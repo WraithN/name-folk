@@ -440,9 +440,8 @@ a:hover { color: var(--accent-dark); }
 .interest-input, .interest-select {
   appearance: none; font: inherit; font-size: 15px; color: var(--ink);
   background: var(--paper); border: 1px solid var(--line-2); border-radius: 9px;
-  padding: 11px 14px; min-width: 260px;
+  padding: 11px 14px; min-width: 0; flex: 1 1 260px; max-width: 100%;
 }
-.interest-select { min-width: 340px; }
 .interest-input:focus, .interest-select:focus {
   outline: 2px solid var(--accent-soft); outline-offset: 1px; border-color: var(--accent);
 }
