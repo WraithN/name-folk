@@ -61,6 +61,16 @@
 
   var DOUBLE = "bcdfgklmnprstvz";
 
+  /* A consonant with no vowel after it still has to become something sayable.
+     ッ is a doubling mark, not a vowel-less consonant, so appending it produced
+     "ッビッニエッ" for Zbigniew. These are the kana Japanese actually reaches for
+     when a foreign cluster has no matching syllable. */
+  var DEFAULT = {
+    b: "ブ", c: "ク", d: "ド", f: "フ", g: "グ", h: "フ", j: "ジ", k: "ク",
+    l: "ル", m: "ム", n: "ン", p: "プ", q: "ク", r: "ル", s: "ス", t: "ト",
+    v: "ヴ", w: "ウ", x: "クス", y: "イ", z: "ズ"
+  };
+
   function rule(word) {
     var s = word.toLowerCase().replace(/[^a-z]/g, "");
     var out = "";
@@ -80,10 +90,9 @@
       if (TRI[three]) { out += TRI[three]; i += 3; continue; }
       if (CV[one] && CV[one][next]) { out += CV[one][next]; i += 2; continue; }
       if (VOWEL[one]) { out += VOWEL[one]; i += 1; continue; }
-      if (next === "h" && "cst".indexOf(one) !== -1) { out += "ッ"; i += 1; continue; }
       if (one === "n") { out += "ン"; i += 1; continue; }
       if (one === "r") { out += "ー"; i += 1; continue; }
-      if ("bcdfghjklmnpqstvwxyz".indexOf(one) !== -1) { out += "ッ"; i += 1; continue; }
+      if (DEFAULT[one]) { out += DEFAULT[one]; i += 1; continue; }
       i += 1;
     }
     return out.replace(/ッッ+/g, "ッ");
