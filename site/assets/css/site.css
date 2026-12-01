@@ -463,21 +463,21 @@ a:hover { color: var(--accent-dark); }
   text-align: center; word-break: break-word;
 }
 
-.kana-grid {
+.name-grid {
   display: grid; gap: var(--s12);
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   margin: var(--s16) 0 var(--s8);
 }
-.kana-item {
+.name-item {
   border: 1px solid var(--line); border-radius: 10px;
   padding: var(--s12) var(--s16); background: var(--card);
 }
-.kana-item .k { display: block; font-size: 19px; line-height: 1.35; }
-.kana-item .l { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.name-item .k { display: block; font-size: 19px; line-height: 1.35; }
+.name-item .l { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
 
 @media (max-width: 520px) {
   .convert-kana { font-size: 26px; }
-  .kana-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .name-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 }
 
 /* ---------- pricing ---------- */

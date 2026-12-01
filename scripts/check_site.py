@@ -41,6 +41,8 @@ PAGES = [
     "/chinese-boy-names/",
     "/japanese-last-names/",
     "/japanese-name-converter/",
+    "/your-name-in-chinese/",
+    "/chinese-name-check/",
     "/elf-names/",
     "/elf-name-generator/",
     "/japanese-name-generator/",
@@ -411,12 +413,28 @@ for target in ("chinese-last-names/", "chinese-girl-names/", "chinese-boy-names/
 # The converter's content is the checked spellings; if the table or the payload
 # disappears the page is an input box that guesses.
 conv = raw("/japanese-name-converter/")
-if len(re.findall(r'class="kana-item"', conv)) < 140:
+if len(re.findall(r'class="name-item"', conv)) < 140:
     fail("9. /japanese-name-converter/: the checked spelling table is missing")
 if 'id="nf-kana"' not in conv:
     fail("9. /japanese-name-converter/: the dictionary payload is missing (the tool would guess)")
 if "assets/js/convert.js" not in conv:
     fail("9. /japanese-name-converter/: convert.js is not loaded")
+
+# The transliteration table is the page: 150 checked forms in the HTML, plus a
+# filter that only hides rows. A page of prose about transliteration with no
+# table would not be worth indexing.
+tr = raw("/your-name-in-chinese/")
+if len(re.findall(r'class="name-item"', tr)) < 140:
+    fail("9. /your-name-in-chinese/: the transliteration table is missing")
+if "filter.js" not in tr:
+    fail("9. /your-name-in-chinese/: filter.js is not loaded")
+
+check_page = raw("/chinese-name-check/")
+for marker in ("史珍香", "字辈", "interest-form"):
+    if marker not in check_page:
+        fail(f"9. /chinese-name-check/: missing {marker}")
+if "automatic homophone check" not in check_page:
+    fail("9. /chinese-name-check/: the honesty note about automatic checks is gone")
 
 # ------------------------------------------------------------------- report
 for w in warns:

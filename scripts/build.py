@@ -45,6 +45,7 @@ JA = load("japanese.json")
 ELF = load("elf.json")
 SHELF = load("elf-shelf.json")
 KANA = load("katakana.json")["names"]
+TRANSLIT = load("chinese-translit.json")["names"]
 
 
 # ------------------------------------------------- server-rendered results
@@ -138,15 +139,30 @@ def top_surnames_html(limit=20):
     return '<div class="listwrap">' + head + body + "</div>"
 
 
-def kana_grid(entries):
-    """The checked spellings, as a scannable grid. This is the page's real
-    content: 150 names Japanese actually uses, not 150 machine guesses."""
+def name_grid(entries, filter_key=None):
+    """Shared two-line grid: big script, small Latin reading.
+
+    Used by the katakana table and the Chinese transliteration table, which is
+    why the class is neutral — the same markup, two scripts."""
     cells = "".join(
-        '<div class="kana-item"><span class="k">' + esc(e["kana"]) + "</span>"
-        '<span class="l">' + esc(e["latin"]) + "</span></div>"
+        '<div class="name-item"><span class="k">' + esc(e["big"]) + "</span>"
+        '<span class="l">' + esc(e["latin"]) + " · " + esc(e["small"]) + "</span></div>"
         for e in entries
     )
-    return '<div class="kana-grid">' + cells + "</div>"
+    attr = ' data-filter-list="' + filter_key + '"' if filter_key else ""
+    return '<div class="name-grid"' + attr + ">" + cells + "</div>"
+
+
+def kana_grid(entries):
+    """The checked spellings, as a scannable grid."""
+    return name_grid([{"big": e["kana"], "latin": e["latin"], "small": e["kind"]} for e in entries])
+
+
+def translit_grid(entries):
+    return name_grid(
+        [{"big": e["hanzi"], "latin": e["latin"], "small": e["pinyin"]} for e in entries],
+        filter_key="translit",
+    )
 
 
 def kana_payload():
@@ -895,6 +911,137 @@ PAGES.append({
         ("Chinese last names", "109 surnames, ranked, with meanings", "/chinese-last-names/"),
         ("Chinese girl names", "Given names with a feminine lean", "/chinese-girl-names/"),
         ("Chinese boy names", "Given names with a masculine lean", "/chinese-boy-names/"),
+    ],
+})
+
+PAGES.append({
+    "path": "/your-name-in-chinese/",
+    "dir": "your-name-in-chinese",
+    "title": "Your Name in Chinese — 140+ Standard Transliterations",
+    "desc": ("How Western names are written in Chinese: the standard transliteration for 140 common names, "
+             "why those characters carry no meaning, and when to choose a real Chinese name instead."),
+    "h1": "Your name in Chinese",
+    "lead": ("Michael is 迈克尔. Those three characters were chosen for their sound and nothing else — that is "
+             "what a transliteration is. Below are the standard forms, and what they do and do not give you."),
+    "mode": "none",
+    "modecfg": {"mode": "none"},
+    "tool": (
+        '<section class="tool">'
+        '<div class="tool-bar tool-bar-stack">'
+        '<div class="field"><label class="field-label" for="name-filter">Find your name</label>'
+        '<input class="search" id="name-filter" data-filter="translit" type="search" '
+        'placeholder="Michael, Smith, 玛丽" autocomplete="off"></div>'
+        "</div>"
+        '<div class="tool-head"><p class="tool-status" id="translit-tally"></p></div>'
+        "</section>"
+    ),
+    "extra_js": '<script src="' + ROOT_TOKEN + 'assets/js/filter.js?v={{ASSET_V}}"></script>',
+    "itemlist_items": [{"name": e["hanzi"] + " — " + e["latin"]} for e in TRANSLIT],
+    "sections": [
+        section("音译: the characters are chosen for sound", """
+<p>A transliteration picks characters that approximate the sounds of your name. <strong>Michael</strong> becomes <strong>迈克尔</strong> (Mài-kè-ěr): three characters standing in for three beats. <strong>Smith</strong> becomes <strong>史密斯</strong> (Shǐ-mì-sī). Nothing in that choice is about what the characters mean — 迈 is "to stride", 尔 is a literary "you", 姆 is "nurse", and strung together they mean nothing at all.</p>
+<p>That is not a flaw. It is the only honest way to carry a name that has no Chinese meaning: you are writing the sound, so you pick the sound.</p>
+""" + translit_grid(TRANSLIT) ),
+        section("Why it looks strange to a Chinese speaker", """
+<p>Because transliteration draws on a small set of characters that are almost never used in real names. 迈, 尔, 姆, 斯, 特, 弗 appear constantly in foreign names and hardly ever in a Chinese one. A Chinese reader sees 迈克尔 and immediately knows the bearer is foreign — the same way an English reader sees "Zhang Wei" and knows the bearer is not.</p>
+<p>Compare a name built for a person: 浩 (vast), 静 (still), 毅 (resolute), 欣 (glad). Those characters carry meaning, they are common in names, and they are chosen by families. A transliteration is chosen by convention, once, and then reused by everyone with your name.</p>
+"""),
+        section("Transliteration or a real Chinese name — pick one", """
+<p>These are different decisions and most guides blur them.</p>
+<ul>
+<li><strong>A transliteration</strong> is for documents: a visa, a residence permit, a company registration, a signature on a Chinese contract. It is stable, official-ish, and carries no meaning. You do not choose it so much as adopt the standard one.</li>
+<li><strong>A Chinese name</strong> is for living under: colleagues, friends, a name you introduce yourself with. It has a surname, characters with meanings, and it is judged by the same tests as any Chinese name — sound, family, use.</li>
+</ul>
+<p>Many people end up with both, and they are not translations of each other. If you want the second one, this site's <a href="{{ROOT}}">Chinese name generator</a> builds one from the surname and given-name library, and <a href="{{ROOT}}chinese-names/">the Chinese names guide</a> explains what the characters are doing.</p>
+"""),
+        section("How your name will actually be shortened", """
+<p>Chinese speakers clip foreign names in speech, usually to the first two characters. 迈克尔 becomes 迈克 (Mike), 克里斯托弗 becomes 克里斯 (Chris), 亚历山大 becomes 亚历 (Alex). This is not laziness — three-character transliterations are long by Chinese standards, where a full name is three characters including the surname.</p>
+<p>So the form that gets used at work is usually not the form on your passport. Worth knowing before you print either one: pick the short form deliberately rather than discovering it.</p>
+"""),
+        section("Where the standard form matters", """
+<p>For anything official, consistency beats elegance. One spelling across the visa, the bank account, the lease and the delivery slip saves a queue at the counter, and Chinese clerks match names by characters, not by sound.</p>
+<p>Two practical notes. Mainland Mandarin and Cantonese transliterations differ — Michael is 迈克尔 in Mandarin and 米高 in Hong Kong usage — so a name chosen in one place may not match a document issued in the other. And some well-known names use an older convention rather than a closer phonetic match: John is 约翰, not something that sounds more like "John", because the form was fixed long ago and everyone knows it.</p>
+"""),
+    ],
+    "faq": [
+        ("Is 迈克尔 my name in Chinese?", "It is your name written with Chinese characters for its sound. It carries no meaning and no family history, which is exactly what a transliteration is for."),
+        ("Do Chinese people use these transliterations for themselves?", "No. They are used for foreign people and for translated works. A Chinese person's own name is chosen by the family, has meaning, and is normally written in characters they were given at birth."),
+        ("Why is John 约翰 instead of something closer?", "Because the form was fixed by convention long before anyone tried for phonetic accuracy, and changing it now would break every document that already uses it. Established transliterations are habits, not calculations."),
+        ("Should I get a real Chinese name as well?", "If you live or work in Chinese, yes — people will ask, and a transliteration is awkward to use as a personal name. Keep the transliteration for paperwork and choose a separate name for daily use."),
+        ("Why is Michael 迈克尔 in mainland China but 米高 in Hong Kong?", "Two different sound systems. The mainland form follows Mandarin; the Hong Kong form follows Cantonese. Same name, two established spellings, and neither is wrong in its own place."),
+        ("Are there variants of my transliteration?", "Yes — older books, Taiwan usage and Hong Kong usage all differ in places. The table here carries the most common mainland forms; if a document already has another spelling, keep that one for consistency."),
+    ],
+    "related": [
+        ("Chinese names", "How a Chinese name is built, and what it means", "/chinese-names/"),
+        ("Chinese name generator", "A real name from the surname and given-name library", "/"),
+        ("Chinese last names", "109 surnames, ranked, with meanings", "/chinese-last-names/"),
+        ("How to check a Chinese name", "The three tests before you commit", "/chinese-name-check/"),
+    ],
+})
+
+PAGES.append({
+    "path": "/chinese-name-check/",
+    "dir": "chinese-name-check",
+    "title": "How to Check a Chinese Name — The Three Tests",
+    "desc": ("Before you commit to a Chinese name: does it sound like something else, does it fit the family, "
+             "does it suit the use. The three checks, how to run them yourself, and what they cannot tell you."),
+    "h1": "How to check a Chinese name",
+    "lead": ("Most bad Chinese names fail the same three tests, and all three can be run before anything is "
+             "written down. Two of them you can do yourself; the third needs a native ear."),
+    "mode": "none",
+    "modecfg": {"mode": "none"},
+    "tool": "",
+    "sections": [
+        section("Test one: say it out loud, surname first", """
+<p>Chinese names fail on sound more than on meaning. Read the surname and given name as one word — not as two words with a pause — because that is how they are spoken.</p>
+<p>The example every Chinese speaker already knows is <strong>史珍香</strong> (Shǐ Zhēnxiāng): three perfectly respectable characters that, run together, sound like 屎真香. Nobody chose it on purpose. It is the classic proof that checking characters one at a time does not work.</p>
+<p>The procedure takes a minute. Write the name in tone-marked pinyin. Say it three times at conversation speed. Then ask a Chinese speaker whether it resembles an everyday word. If it does, change one character — usually the second — and repeat. Tone matters: the same syllable at a different tone is a different word, so a name that is safe in one tone can be unfortunate in another.</p>
+"""),
+        section("Test two: does it fit the family", """
+<p>A name is not chosen in isolation. Four things have to be checked, and none of them are visible in a name list.</p>
+<ul>
+<li><strong>字辈</strong> — the generational character fixed by the father's line. If your family uses one, a name without it reads as a break with the family, however good the characters are.</li>
+<li><strong>Siblings</strong> — a pattern already set by an older child. Two children with unrelated naming styles read as two separate decisions.</li>
+<li><strong>Characters already in use</strong> — a cousin, an uncle, a grandfather. Reusing a senior relative's character is the most common reason a name is rejected after the fact.</li>
+<li><strong>Taboo characters</strong> — a character in an ancestor's name is avoided in many families, even today.</li>
+</ul>
+"""),
+        section("Test three: does it fit the use", """
+<p>The same name is judged differently depending on what it is for, and a name that passes one test can fail another.</p>
+<p><strong>A person</strong> needs a name that survives being said by a teacher, a boss and a landlord — which usually means nothing too literary and nothing too clever. <strong>A character in a novel</strong> can carry a meaning on the nose, because the reader is meant to notice it. <strong>A brand</strong> needs the opposite of a personal name: short, easy to say, and checked for unfortunate readings in the languages your customers speak, not just in Mandarin.</p>
+"""),
+        section("A checklist you can run in ten minutes", """
+<ul>
+<li>Write the full name in characters and in tone-marked pinyin.</li>
+<li>Say it aloud three times, surname joined to given name, at normal speed.</li>
+<li>Ask a Chinese speaker: "does this sound like any everyday word?" — an open question, not "is this OK?".</li>
+<li>Check the 字辈 with the family, and search the family for the characters you plan to use.</li>
+<li>Say what the name is for: a person, a character, a brand. Judge it against that, not against a generic standard.</li>
+<li>Write the name on something small — a name card, a form — and look at it again the next day. Names that fail usually fail on the second look, not the first.</li>
+</ul>
+"""),
+        section("What these tests cannot tell you", """
+<p>Three limits, stated plainly, because every guide that skips them is selling something.</p>
+<p><strong>Dialect.</strong> The sound test above is a Mandarin test. A name that is clean in Beijing can be a joke in Guangzhou or Xiamen, where Cantonese, Hokkien and Hakka have different homophones. If your family speaks one of those, the check has to be run in that language too — and that needs a speaker of it, not a dictionary.</p>
+<p><strong>Era.</strong> A name reads as a birth year. 建国 reads 1960s; 梓涵 reads 2010s. Whether that matters depends on whether you want the name to sound current, and no rule decides it for you.</p>
+<p><strong>Two characters chosen separately.</strong> A pair can pass every individual check and still not read as a name, because names are recognised as units. That judgement is the one thing that genuinely needs a person who has heard thousands of them.</p>
+"""),
+        section("If you want someone to run them for you", """
+<p>This site does not sell a checker, and there is no automatic one here — an automatic homophone check would need every dialect and would still miss the pair-reading that matters most. What is planned is a review: one name, checked against these three tests by a person, with the dialect limits stated rather than hidden.</p>
+""" + interest_box("name-review") ),
+    ],
+    "faq": [
+        ("Can I check a Chinese name myself?", "Two of the three tests, yes — family fit and use. The sound test needs a native speaker, because homophones depend on tone and dialect, and no written rule covers both."),
+        ("What is the most common mistake?", "Choosing characters one at a time and never reading the whole name aloud. 史珍香 is the famous example: three good characters, one unfortunate word."),
+        ("Should I use 五行 or 五格 (name numerology)?", "This page does not. Those systems are widely used in Chinese naming practice, but they are not evidence about how a name sounds or reads, and this site only makes claims it can check. If a family wants them, that is a family decision, not a correction."),
+        ("Why can't a tool check the sound?", "Because the failure mode is a pun in a specific dialect at a specific tone, and the set of dialects is large. A tool would either check Mandarin only and overstate its coverage, or miss the puns that matter."),
+        ("Is a name that sounds fine in Mandarin safe everywhere?", "No. Cantonese, Hokkien and Hakka have different homophones. A name clean in Beijing can be a joke in Guangzhou — the check has to happen in the language the family actually speaks."),
+    ],
+    "related": [
+        ("Chinese names", "How the parts are built, and what meanings do", "/chinese-names/"),
+        ("Chinese name generator", "Roll a name, then run the three tests on it", "/"),
+        ("Chinese boy names", "Given names with meanings and eras", "/chinese-boy-names/"),
+        ("Chinese girl names", "Given names with meanings and eras", "/chinese-girl-names/"),
     ],
 })
 
