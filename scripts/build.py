@@ -44,6 +44,7 @@ CH = load("chinese.json")
 JA = load("japanese.json")
 ELF = load("elf.json")
 SHELF = load("elf-shelf.json")
+KANA = load("katakana.json")["names"]
 
 
 # ------------------------------------------------- server-rendered results
@@ -135,6 +136,49 @@ def top_surnames_html(limit=20):
         for x in rows
     )
     return '<div class="listwrap">' + head + body + "</div>"
+
+
+def kana_grid(entries):
+    """The checked spellings, as a scannable grid. This is the page's real
+    content: 150 names Japanese actually uses, not 150 machine guesses."""
+    cells = "".join(
+        '<div class="kana-item"><span class="k">' + esc(e["kana"]) + "</span>"
+        '<span class="l">' + esc(e["latin"]) + "</span></div>"
+        for e in entries
+    )
+    return '<div class="kana-grid">' + cells + "</div>"
+
+
+def kana_payload():
+    """The checked spellings, inline: the converter must work with no network
+    call, and the same dictionary that renders the table is the one it looks up."""
+    data = json.dumps([{"latin": e["latin"], "kana": e["kana"]} for e in KANA],
+                      ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return '<script type="application/json" id="nf-kana">' + data + "</script>"
+
+
+def converter_tool():
+    return (
+        '<section class="tool">'
+        '<form id="convert-form">'
+        '<div class="tool-bar">'
+        '<div class="field" style="flex:1 1 320px">'
+        '<label class="field-label" for="latin-name">Your name in Latin letters</label>'
+        '<input class="search" id="latin-name" type="text" placeholder="Michael Smith" '
+        'autocomplete="off" spellcheck="false" required>'
+        "</div>"
+        '<button class="btn" type="submit">Convert</button>'
+        "</div>"
+        "</form>"
+        '<div class="tool-head">'
+        '<p class="tool-status" id="convert-status">Type a name — the katakana updates as you type.</p>'
+        '<button class="linkbtn" id="convert-copy" type="button">Copy</button>'
+        "</div>"
+        '<div class="convert-out"><span class="convert-kana" data-kana>—</span></div>'
+        '<p class="hint tool-note">Runs entirely in your browser: no account, no API call, and the same '
+        "input always gives the same output.</p>"
+        "</section>"
+    )
 
 
 def list_items(cfg):
@@ -309,9 +353,10 @@ def jsonld_blocks(page):
                 for q, a in page["faq"]
             ],
         })
-    if page.get("itemlist") and page.get("ssr_items"):
+    if page.get("itemlist") and (page.get("itemlist_items") or page.get("ssr_items")):
         entries = []
-        for i, o in enumerate(page["ssr_items"][:120], start=1):
+        source_items = page.get("itemlist_items") or page.get("ssr_items")
+        for i, o in enumerate(source_items[:120], start=1):
             label = o.get("hanzi")
             if label:
                 label = label + (" " + o["pinyin"] if o.get("pinyin") else "")
@@ -325,7 +370,7 @@ def jsonld_blocks(page):
             "@type": "ItemList",
             "name": page["h1"],
             "url": page["canonical"],
-            "numberOfItems": len(page["ssr_items"]),
+            "numberOfItems": len(source_items),
             "itemListElement": entries,
         })
     if page["path"] == "/":
@@ -854,6 +899,64 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/japanese-name-converter/",
+    "dir": "japanese-name-converter",
+    "title": "Japanese Name Converter — Your Name in Katakana",
+    "desc": ("Type your name and get the katakana Japanese actually uses for it, from a checked list of "
+             "150 names, with the five rules that decide the spelling and what the result is not."),
+    "h1": "Your name in Japanese",
+    "lead": ("Foreign names are written in katakana, and the spelling is not a translation — it is how the "
+             "sounds survive in Japanese. Type a name below; the list underneath covers the ones people ask about most."),
+    "mode": "none",
+    "modecfg": {"mode": "none"},
+    "tool": converter_tool() + kana_payload(),
+    "extra_js": '<script src="' + ROOT_TOKEN + 'assets/js/convert.js"></script>',
+    "itemlist_items": [{"name": e["kana"] + " — " + e["latin"]} for e in KANA[:120]],
+    "sections": [
+        section("What a katakana name is, and what it is not", """
+<p>Katakana is the script Japanese uses for foreign words, so a foreign name is written in it: <strong>Michael</strong> becomes <strong>マイケル</strong>. That is a phonetic rendering, not a Japanese name. A Japanese person called 山田 is 山田 in every document and never ヤマダ; the katakana version exists so that the name can be pronounced by someone reading Japanese.</p>
+<p>Which means two things. It is the correct thing to write on a Japanese form, and it is not something you can translate back — <em>マイケル</em> contains no meaning, no kanji, and no family history. If you want a name that carries meaning, that is a different job: this site's <a href="{{ROOT}}japanese-name-generator/">Japanese name generator</a> does that one.</p>
+"""),
+        section("The five rules that decide the spelling", """
+<p>Every katakana name is the result of the same five decisions. Knowing them explains why your name looks the way it does.</p>
+<ul>
+<li><strong>Consonants get vowels.</strong> Japanese syllables are consonant-plus-vowel, so a cluster is broken up: <em>Smith</em> has one vowel and five katakana — スミス.</li>
+<li><strong>Long vowels get a ー.</strong> English "er", "ar" and "or" usually become a long vowel: <em>Peter</em> → ピーター, <em>Car</em>- names → カー.</li>
+<li><strong>Final n is ン</strong>, and it is written ン before b, p and m rather than ム: <em>Compton</em> → コンプトン.</li>
+<li><strong>t and d before i take small vowels.</strong> <em>ti</em> becomes ティ and <em>di</em> becomes ディ — party is パーティー, not パーチー. Older texts write チ and ジ; modern usage prefers ティ and ディ.</li>
+<li><strong>Doubled consonants get a small ッ.</strong> <em>Bedford</em> → ベッドフォード, <em>Hilton</em> → ヒルトン but <em>Hitton</em> → ヒットン.</li>
+</ul>
+<p>Two more that come up constantly: <strong>v</strong> is written ヴ in modern usage (ヴィクター) though older text uses バ; and <strong>l</strong> and <strong>r</strong> collapse into the same row, which is why <em>Laura</em> and <em>Raura</em> would look identical.</p>
+"""),
+        section("The names people ask about most", """
+<p>Hand-checked spellings, not machine output — these are the forms Japanese actually uses. Anything outside this list goes through the rule engine above, which is labelled as approximate for a reason.</p>
+""" + kana_grid(KANA) ),
+        section("Why your name comes out longer", """
+<p>Japanese has about a fifth of the distinct syllables English does, so sounds that English distinguishes simply do not exist. <strong>Smith</strong> is five katakana for five letters because every consonant needed a vowel attached. <strong>Strengths</strong> — one syllable in English — becomes something close to ストレングス, five syllables, and most Japanese speakers will still find it hard.</p>
+<p>This is not a defect in the conversion. It is what happens when a language with closed syllables meets one without them, and it is why Japanese speakers often shorten foreign names in speech: <em>Michael</em> becomes マイケル in writing and マイク in the office.</p>
+"""),
+        section("If you actually live in Japan", """
+<p>Then the katakana spelling stops being a curiosity and becomes paperwork. Your residence card carries your name in katakana (or in Latin letters, for some nationalities), bank forms ask for カタカナ, and delivery slips are printed with it. Getting the spelling consistent matters more than getting it elegant — one version across every document.</p>
+<p>Some residents also register a 通称名, a Japanese-style alias used for everyday life. That is a different thing again: an alias has kanji and a meaning, and it is registered, not invented. This page does neither; it gives you the phonetic spelling that the forms are asking for.</p>
+"""),
+    ],
+    "faq": [
+        ("Is this my real name in Japanese?", "It is your name written in Japanese script, phonetically. A Japanese name would have kanji and a meaning; a katakana form has neither, which is exactly why it is used for foreign names."),
+        ("Why does my name have a ー in it?", "That is a long vowel, and it usually comes from an English \"er\", \"ar\" or \"or\". Peter → ピーター. It marks length, not an extra letter."),
+        ("Should I use katakana or kanji?", "Katakana for a foreign name, on every official form. Kanji would mean assigning your name characters that carry meanings you did not choose — a different and much bigger decision."),
+        ("Why is L written as R?", "Japanese has one liquid consonant row (ラ リ ル レ ロ) used for both l and r. Laura and Raura would be identical in katakana; context, not spelling, tells them apart."),
+        ("Can I trust the output for a name not in the list?", "Treat it as a draft. The rule engine follows the same five rules, but unusual clusters need a speaker's ear. The list above is the part that is checked."),
+        ("Can I use this for a tattoo or a business name?", "Please have a native speaker read it first. Katakana names look simple and are easy to get subtly wrong, and a tattoo is not a thing you revise."),
+    ],
+    "related": [
+        ("Japanese name generator", "A Japanese-style name with kanji and meaning", "/japanese-name-generator/"),
+        ("Japanese last names", "115 surnames with romaji and meaning", "/japanese-last-names/"),
+        ("Chinese names", "How the Chinese equivalent works", "/chinese-names/"),
+        ("Elf names", "For characters rather than people", "/elf-names/"),
+    ],
+})
+
+PAGES.append({
     "path": "/japanese-last-names/",
     "dir": "japanese-last-names",
     "title": "Japanese Last Names — 100+ Surnames With Romaji and Meaning",
@@ -1296,9 +1399,9 @@ PAGES.append({
     ],
     "related": [
         ("Japanese last names", "The full surname list with meanings", "/japanese-last-names/"),
+        ("Your name in Japanese", "Katakana spelling of your own name", "/japanese-name-converter/"),
         ("Chinese name generator", "Chinese names with characters and pinyin", "/"),
         ("Elf name generator", "For fantasy characters", "/elf-name-generator/"),
-        ("Chinese last names", "The Chinese surname list", "/chinese-last-names/"),
     ],
 })
 
@@ -1584,7 +1687,7 @@ def build():
                 ssr_items = elf_items(n, fam) if fam else elf_items_multi(n)
                 ssr_html, ssr_kind = ssr_cards(ssr_items), "cards"
         page["ssr_items"], page["ssr_kind"] = ssr_items, ssr_kind
-        page["itemlist"] = page["mode"] in ("list", "elf-list")
+        page["itemlist"] = page["mode"] in ("list", "elf-list") or bool(page.get("itemlist_items"))
         tool_html = with_results(
             page["tool"], ssr_html, len(ssr_items),
             ssr_payload(ssr_items) if ssr_kind == "cards" else "",
@@ -1612,6 +1715,7 @@ def build():
             "{{MODECFG}}": json.dumps(page["modecfg"], ensure_ascii=False),
             "{{ROOT}}": root,
             "{{ASSET_V}}": asset_v,
+            "{{EXTRA_JS}}": page.get("extra_js", ""),
         }
         for k, v in repl.items():
             html = html.replace(k, v)

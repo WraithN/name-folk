@@ -40,6 +40,7 @@ PAGES = [
     "/chinese-girl-names/",
     "/chinese-boy-names/",
     "/japanese-last-names/",
+    "/japanese-name-converter/",
     "/elf-names/",
     "/elf-name-generator/",
     "/japanese-name-generator/",
@@ -406,6 +407,16 @@ if len(re.findall(r'<div class="row">', hub)) < 20:
 for target in ("chinese-last-names/", "chinese-girl-names/", "chinese-boy-names/", "pricing/"):
     if target not in hub:
         fail(f"9. /chinese-names/: no link to {target}")
+
+# The converter's content is the checked spellings; if the table or the payload
+# disappears the page is an input box that guesses.
+conv = raw("/japanese-name-converter/")
+if len(re.findall(r'class="kana-item"', conv)) < 140:
+    fail("9. /japanese-name-converter/: the checked spelling table is missing")
+if 'id="nf-kana"' not in conv:
+    fail("9. /japanese-name-converter/: the dictionary payload is missing (the tool would guess)")
+if "assets/js/convert.js" not in conv:
+    fail("9. /japanese-name-converter/: convert.js is not loaded")
 
 # ------------------------------------------------------------------- report
 for w in warns:
