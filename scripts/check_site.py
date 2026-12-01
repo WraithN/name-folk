@@ -40,6 +40,8 @@ PAGES = [
     "/chinese-girl-names/",
     "/chinese-boy-names/",
     "/japanese-last-names/",
+    "/japanese-girl-names/",
+    "/japanese-boy-names/",
     "/japanese-name-converter/",
     "/your-name-in-chinese/",
     "/chinese-name-check/",
@@ -277,7 +279,8 @@ if os.path.exists(nf):
 # 8 ------------------------------------------------------- review offer wiring
 INTEREST_PAGES = ["/", "/japanese-name-generator/", "/elf-name-generator/"]
 OTHER_PAGES = ["/chinese-last-names/", "/chinese-girl-names/", "/chinese-boy-names/",
-               "/japanese-last-names/", "/elf-names/"]
+               "/japanese-last-names/", "/japanese-girl-names/", "/japanese-boy-names/",
+               "/elf-names/"]
 
 
 def raw(path):
@@ -360,7 +363,7 @@ for path in PAGES:
 # an empty #results, the page is a JavaScript shell and the content is not
 # indexed — that is a regression no amount of copy can fix.
 for path in ["/chinese-last-names/", "/chinese-girl-names/", "/chinese-boy-names/",
-             "/japanese-last-names/"]:
+             "/japanese-last-names/", "/japanese-girl-names/", "/japanese-boy-names/"]:
     html = raw(path)
     rows = re.findall(r'<div class="row">', html)
     if len(rows) < 50:

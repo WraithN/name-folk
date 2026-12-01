@@ -210,6 +210,10 @@ def list_items(cfg):
         pool = CH["male"] if cfg.get("gender") == "male" else CH["female"]
         return [{"hanzi": x["hanzi"], "pinyin": x["pinyin"], "meaning": x["meaning"],
                  "rarity": x.get("rarity", "common"), "rank": None} for x in pool]
+    if src == "jp-given":
+        pool = JA["male"] if cfg.get("gender") == "male" else JA["female"]
+        return [{"hanzi": x["kanji"], "pinyin": x["romaji"], "meaning": x["meaning"],
+                 "rarity": x.get("rarity", "common"), "rank": None} for x in pool]
     return [{"hanzi": x["kanji"], "pinyin": x["romaji"], "meaning": x["meaning"],
              "rarity": x.get("rarity", "common"), "rank": None} for x in JA["surnames"]]
 
@@ -1042,6 +1046,106 @@ PAGES.append({
         ("Chinese name generator", "Roll a name, then run the three tests on it", "/"),
         ("Chinese boy names", "Given names with meanings and eras", "/chinese-boy-names/"),
         ("Chinese girl names", "Given names with meanings and eras", "/chinese-girl-names/"),
+    ],
+})
+
+PAGES.append({
+    "path": "/japanese-girl-names/",
+    "dir": "japanese-girl-names",
+    "title": "Japanese Girl Names — 165 Names With Kanji, Reading and Meaning",
+    "desc": ("Japanese girl names with the kanji, the reading people actually use, and what the characters "
+             "mean — sorted by the era each one reads as, from classic -ko names to 2020s favourites."),
+    "h1": "Japanese girl names",
+    "lead": ("Every name here is one people carry: the kanji, the reading actually used, and what the "
+             "characters say. The era tag matters more than the meaning — a girl's name dates its bearer."),
+    "mode": "list",
+    "modecfg": {"mode": "list", "source": "jp-given", "gender": "female"},
+    "tool": tool_list("jp-given", "female"),
+    "sections": [
+        section("What a Japanese girl's name is made of", """
+<p>One or two kanji, rarely more, with a reading that is not derivable from the characters alone. <strong>陽菜</strong> is usually Hina — sun plus greens — and nothing about the characters tells you that. Japanese given names use <em>nanori</em>, readings that exist only in names, and the same pair of characters can belong to several different names.</p>
+<p>This is why every entry on this page carries the reading next to the kanji. A list of kanji without readings is unusable: a Japanese reader would have to guess, and would often guess wrong.</p>
+"""),
+        section("The three eras you can hear", """
+<p>Japanese girl names date their bearer more sharply than most naming traditions, and the pattern is audible.</p>
+<ul>
+<li><strong>Pre-1980s:</strong> names ending in <em>-ko</em> (child) — 幸子, 京子, 恵子, 久美子. Massively common, now read as a grandmother's or mother's generation.</li>
+<li><strong>1980s–2000s:</strong> the <em>-ko</em> ending drops away and two-character names take over — 美咲, 由美, 沙耶香. Still readable as a woman in her forties.</li>
+<li><strong>2010s–2020s:</strong> nature and light, often ending in <em>-na</em>, <em>-ri</em> or <em>-ka</em> — 陽菜, 結衣, 凛, 陽葵, 芽依. This is the current fashion, and it will date the same way.</li>
+</ul>
+<p>For a fictional character the era is a shortcut: a 25-year-old called 幸子 reads as either a very traditional family or an author who did not check.</p>
+"""),
+        section("Reading it out loud is the hard part", """
+<p>Three things go wrong when non-speakers choose a Japanese name.</p>
+<p><strong>The reading is guessed.</strong> 陽菜 can be Hina or Haruna; 心 is Kokoro but also Shin. Ask the family, or check the intended reading against common usage — a name whose reading nobody gets right on the first attempt costs the child a lifetime of corrections.</p>
+<p><strong>The sound collides.</strong> Japanese has few syllables, so homophones are dense. A name that means something lovely can sound like an ordinary word; the check is the same one you would do in any language — say the whole name, first and last, at speed.</p>
+<p><strong>The kanji are too clever.</strong> The <em>kirakira</em> names of the 2000s pushed readings far from the characters (地球 read as "Earth", 光宙 as Pikachu). Some are now legal adults who go by a nickname. If the aim is a name rather than a statement, the characters should agree with the reading.</p>
+"""),
+        section("Choosing one", """
+<p>Start from the sound, then check the characters, then check the era you are landing in. If the name reads as a decade you did not intend, that is not a mistake — it is a choice you should make on purpose, especially for a character whose age the reader is meant to infer.</p>
+<p>For a real child, the practical test is simple: can a teacher read it from the register on the first day, and can a clerk write it without asking twice? Both are answered by the reading, not by the meaning.</p>
+"""),
+    ],
+    "faq": [
+        ("Are these real Japanese names?", "Yes. Each entry is a name people carry, with the kanji and the reading actually used. The combination of a real surname with one of them is plausible rather than a registered person's exact name."),
+        ("Why do so many end in -ko?", "子 (ko) means child and was the default ending for girls' names from the Meiji period through the 1970s. It fell out of fashion in the 1980s and now reads as an older generation."),
+        ("Can the same kanji have different readings?", "Constantly. 陽菜 is Hina or Haruna; 心 is Kokoro or Shin. Name readings (nanori) are not predictable from the characters, which is why the reading is printed next to every name here."),
+        ("What is a kirakira name?", "A name whose reading is pushed far from what the characters say — the 2000s fashion for uniqueness. Some are striking, many cause the bearer a lifetime of explanations. This list keeps readings close to the characters."),
+        ("Can I use one of these for a character in a novel?", "Yes. They are ordinary names, not trademarked characters. If the character is Japanese, pair it with a real surname — mixing a given name with an invented surname reads as a mistake."),
+    ],
+    "related": [
+        ("Japanese boy names", "The other half of the same library", "/japanese-boy-names/"),
+        ("Japanese last names", "115 surnames with romaji and meaning", "/japanese-last-names/"),
+        ("Japanese name generator", "Roll a full name with kanji", "/japanese-name-generator/"),
+        ("Your name in Japanese", "Katakana spelling of a foreign name", "/japanese-name-converter/"),
+    ],
+})
+
+PAGES.append({
+    "path": "/japanese-boy-names/",
+    "dir": "japanese-boy-names",
+    "title": "Japanese Boy Names — 166 Names With Kanji, Reading and Meaning",
+    "desc": ("Japanese boy names with kanji, the reading people actually use, and the meaning of each "
+             "character — from -ro and -ta classics to the 2010s 陽翔, 悠人 and 颯太 generation."),
+    "h1": "Japanese boy names",
+    "lead": ("Kanji, reading and meaning for names people actually carry — plus the endings that date a "
+             "name, which matter more here than in most naming traditions."),
+    "mode": "list",
+    "modecfg": {"mode": "list", "source": "jp-given", "gender": "male"},
+    "tool": tool_list("jp-given", "male"),
+    "sections": [
+        section("What a Japanese boy's name is made of", """
+<p>Usually two kanji, sometimes one, with a reading that follows convention rather than the characters. <strong>陽翔</strong> is Haruto — sun plus soar — and the reading is a name reading, not a dictionary one. The character 翔 ("to soar") appears in a large share of modern boys' names for exactly that reason.</p>
+<p>The endings do most of the signalling: <em>-ro</em> (郎, son) belongs to the 一郎 / 太郎 generation, <em>-ta</em> and <em>-to</em> (太, 人, 斗) belong to the 1990s and after, and single-character names like 樹, 湊 and 蒼 have come back over the last twenty years.</p>
+"""),
+        section("The three eras you can hear", """
+<ul>
+<li><strong>Pre-1980s:</strong> 一郎, 太郎, 健一, 和夫, 正雄. Numbered sons and qualities — reads as a grandfather.</li>
+<li><strong>1980s–2000s:</strong> 大輔, 健太, 翔太, 拓也, 直樹. Two kanji, a strong second character, still everywhere in offices.</li>
+<li><strong>2010s–2020s:</strong> 陽翔, 悠人, 颯太, 湊, 樹, 蒼. Sky and nature, softer readings, and a strong preference for how the name sounds rather than what it means.</li>
+</ul>
+<p>For a character, the era is the fastest way to signal age without stating it. A 20-year-old called 和夫 needs an explanation; a 60-year-old called 陽翔 needs a different one.</p>
+"""),
+        section("The warrior characters, and when not to use them", """
+<p>勇 (courage), 武 (martial), 剛 (firm), 毅 (resolute) and 駿 (a fast horse) are the cluster people search for when they want a masculine name, and they are real: 武 and 勇 both appear in ordinary names of the pre-war and post-war generations.</p>
+<p>They are also heavy. 武 reads as a claim about the person, and a quiet child carries it awkwardly. The names that age best combine one strong character with a neutral one — 勇 + 人, 剛 + 太 — rather than stacking two from the list.</p>
+"""),
+        section("Reading and paperwork", """
+<p>Two practical tests apply to every name on this page. <strong>Can a teacher read it from a register?</strong> If the reading is unusual, the child spends their school years correcting people. <strong>Can a clerk type it?</strong> Every kanji here is in common use (the 常用漢字 set plus standard name characters), so a form will accept it — which is not true of the more inventive names of the 2000s.</p>
+"""),
+    ],
+    "faq": [
+        ("Are these real Japanese names?", "Yes — real given names with the kanji and reading people use. Paired with a real surname they are plausible combinations, not the registered name of a specific person."),
+        ("Why do so many end in -ta or -ro?", "郎 (ro, son) marked birth order in the 一郎 / 二郎 era; 太 (ta, great) took over in the 1980s and 1990s. Endings are the fastest way to date a Japanese name."),
+        ("Is 陽翔 really Haruto?", "Yes. 陽 (sun) and 翔 (soar) are read Haru and To in names. Name readings (nanori) are not predictable from the characters, which is why every entry prints the reading."),
+        ("Can a boy's name be one kanji?", "Yes, and it has become more common: 樹, 湊, 蒼, 駿, 純. Single-character names read as modern and slightly spare."),
+        ("Can I use these for a character?", "Yes. Pair them with a real surname from the Japanese last names list; an invented surname next to a real given name is what makes a name look wrong to a Japanese reader."),
+    ],
+    "related": [
+        ("Japanese girl names", "The other half of the same library", "/japanese-girl-names/"),
+        ("Japanese last names", "115 surnames with romaji and meaning", "/japanese-last-names/"),
+        ("Japanese name generator", "Roll a full name with kanji", "/japanese-name-generator/"),
+        ("Your name in Japanese", "Katakana spelling of a foreign name", "/japanese-name-converter/"),
     ],
 })
 
