@@ -35,6 +35,7 @@ BASE = "https://namefolk.app"
 
 PAGES = [
     "/",
+    "/chinese-names/",
     "/chinese-last-names/",
     "/chinese-girl-names/",
     "/chinese-boy-names/",
@@ -396,6 +397,15 @@ for path in ["/chinese-last-names/", "/japanese-last-names/", "/elf-names/"]:
 _app = open(os.path.join(SITE, "assets", "js", "app.js"), encoding="utf-8").read()
 if _app.count("announce(") < 4:
     fail("9. app.js: a seeded (server-rendered) batch no longer announces itself")
+
+# The hub has to earn its place: it must carry the ranked surname table and
+# link out to all four Chinese pages, or it is a doorway with a headline.
+hub = raw("/chinese-names/")
+if len(re.findall(r'<div class="row">', hub)) < 20:
+    fail("9. /chinese-names/: the top-surnames table is missing from the HTML")
+for target in ("chinese-last-names/", "chinese-girl-names/", "chinese-boy-names/", "pricing/"):
+    if target not in hub:
+        fail(f"9. /chinese-names/: no link to {target}")
 
 # ------------------------------------------------------------------- report
 for w in warns:

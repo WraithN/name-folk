@@ -119,6 +119,24 @@ def shelf_items():
              "rarity": x["vibe"], "rank": None} for x in SHELF["names"]]
 
 
+def top_surnames_html(limit=20):
+    """The ranked head of the surname list, inlined on the hub page.
+
+    Same markup and column order as the full list so the two pages look like
+    one library, not two designs."""
+    rows = sorted([x for x in CH["surnames"] if x.get("rank")], key=lambda x: x["rank"])[:limit]
+    head = ('<div class="row row-head"><span>Surname</span><span>Meaning</span>'
+            "<span>Rank</span></div>")
+    body = "".join(
+        '<div class="row"><span class="cell"><span class="han">' + esc(x["hanzi"])
+        + '</span><span class="py">' + esc(x["pinyin"]) + "</span></span>"
+        + '<span class="gl">' + esc(x["meaning"]) + "</span>"
+        + '<span class="rk">#' + str(x["rank"]) + "</span></div>"
+        for x in rows
+    )
+    return '<div class="listwrap">' + head + body + "</div>"
+
+
 def list_items(cfg):
     """The same ordered source app.js builds for list mode."""
     src = cfg.get("source")
@@ -497,7 +515,7 @@ def nav_html(page):
 
     return (
         '<nav class="topnav" aria-label="Sections">'
-        + link("", "Chinese names", cur == "/")
+        + link("chinese-names/", "Chinese names", cur.startswith("/chinese"))
         + link("japanese-name-generator/", "Japanese names", cur.startswith("/japanese"))
         + link("elf-names/", "Elf names", cur.startswith("/elf"))
         + "</nav>"
@@ -618,8 +636,19 @@ PAGES.append({
 <p>When two surnames share a reading, the choice is usually fixed by family, not preference. The exceptions are people who changed their surname, or who chose a Chinese name for themselves — there, pick the character whose meaning you can defend, because someone will ask.</p>
 <p>王 for 'king', 文 for 'literary', 高 for 'tall', 康 for 'health', 安 for 'calm' — these read as deliberate. 朱 is vermilion, 黄 is yellow, 白 is white; colour surnames are common and unremarkable, not poetic.</p>
 """),
+        section("Chinese family names — the same list, three names for it", """
+<p>Surname, last name and family name are not three things. They are three English words for one Chinese word: <strong>姓</strong> (xìng). The only difference is which tradition you learned the naming vocabulary in — <em>last name</em> comes from the western habit of writing the family name second, which is exactly why it is called "last" and exactly what Chinese does not do.</p>
+<p>Every entry on this page is all three at once: it is the surname a Chinese speaker writes first, the family name inherited from the father in the overwhelming majority of cases, and the last name an English form would put at the end. If you are searching for "Chinese family names", this is the list.</p>
+"""),
+        section("Chinese last names and what they mean", """
+<p>Most Chinese surnames are not poetic, and it is worth saying what they actually are. Three origins cover the majority: <strong>place names</strong> (the state, estate or village a family came from), <strong>titles and offices</strong> held by an ancestor, and <strong>a character borrowed</strong> from an earlier name in the same line.</p>
+<p>The meaning column here glosses the character as it is used today. 王 is "king" because that is what the character means and what the title meant — not because every Wang descends from royalty, which would be both unlikely and untraceable after three thousand years. 马 is "horse". 牛 is "ox". A surname built from an animal is a common pattern across many cultures and is not an insult in Chinese.</p>
+<p>What the gloss is <em>not</em> is an etymology of your family. Chinese surnames are old enough that most claimed origins are clan legend; the character's meaning is the only part that can be checked.</p>
+"""),
     ],
     "faq": [
+        ("Is a surname the same as a last name or family name?",
+         "Yes. All three describe 姓 (xìng), the inherited part of a Chinese name. English uses three words because its own naming history is messier; Chinese has one, and it always comes first."),
         ("How many Chinese surnames are there?",
          "Several thousand are recorded in historical surname dictionaries, but the practical list is far smaller: the top hundred surnames account for the large majority of the population, and anything outside the top three hundred is unusual enough that people comment on it."),
         ("Is 'Li' the same as 'Lee'?",
@@ -677,8 +706,15 @@ PAGES.append({
 <p>The safe procedure is short. Write the pinyin with tones, say it three times at conversation speed, then ask a Chinese speaker whether it resembles any everyday word. If it does, swap one character — usually the second one — and repeat.</p>
 <div class="note">This list deliberately excludes combinations with known homophone problems. That is also why some pretty character pairs you might expect are missing.</div>
 """),
+        section("Chinese female names, women's names, names for girls", """
+<p>English searchers use four phrasings for the same list: <em>Chinese girl names</em>, <em>Chinese female names</em>, <em>Chinese names for girls</em>, and <em>Chinese women's names</em>. Chinese has one: 女名 (nǚmíng), "female given name". There is no separate naming grammar — a woman's name is not marked, and the same characters can appear in a man's name.</p>
+<p>What actually separates them is convention, and convention moves by decade. 秀, 英, 兰 and 芳 cluster in names from the 1950s–70s. 静, 怡, 欣 and 悦 belong to the 1990s. 一诺, 梓涵 and 可欣 read as 2010s. A name that sounds dated to a Chinese speaker is usually a birth year, not a mistake — which is why the tags on this list name an era rather than a rule.</p>
+<p>The practical consequence: if you want a name that sounds current, you are looking for the character families a decade is using, not for a feminine suffix. Chinese has none.</p>
+"""),
     ],
     "faq": [
+        ("What is the difference between Chinese girl names and Chinese female names?",
+         "None. Both translate 女名 (nǚmíng). English has four phrasings for the same list — girl names, female names, names for girls, women's names — and Chinese treats them as one category, marked by convention rather than by grammar."),
         ("Are these names common in China today?",
          "They fall into two groups. Names like 秀英, 丽华, 慧敏 are extremely common but belong to earlier generations; names like 雨萱, 若曦, 芷晴 are common among children born since about 2000. Both are ordinary Chinese names — just from different decades."),
         ("Can a girl's name be used for a boy?",
@@ -727,8 +763,14 @@ PAGES.append({
 <p>If you need a name that does not commit to a gender, the neutral pool is small but reliable: 一 (one), 欣 (glad), 宇 (universe), 晨 (dawn), 亦 (also), 宁 (peace), 安 (calm), 文 (literary). Two neutral characters together, like 一诺 or 亦辰, work for anyone.</p>
 <p>Beware of assuming a character is neutral because it sounds neutral in translation. 涛 and 峰 are overwhelmingly male; 瑶, 婉 and 蕾 overwhelmingly female.</p>
 """),
+        section("Male Chinese names, and the ones that mean warrior", """
+<p>The English phrasings vary — <em>Chinese boy names</em>, <em>Chinese male names</em>, <em>names for boys</em>, <em>first names for males</em> — but Chinese has one word, 男名 (nánmíng), and one convention. Nothing in the grammar marks a name as male; what marks it is the character set a generation reaches for.</p>
+<p><strong>The warrior characters</strong> are a real cluster, and the search that finds this page usually wants them. 武 (wǔ) military, 勇 (yǒng) brave, 毅 (yì) resolute, 刚 (gāng) firm, 锋 (fēng) blade edge, 勋 (xūn) merit, 战 (zhàn) battle, 戈 (gē) halberd.</p>
+<p>Use them with restraint. A name is a claim the child has to carry: 战 (battle) is a strong word to hand someone who turns out to be a quiet child, while 毅 (resolute) describes a quality rather than a weapon and ages far better. The pattern that works is one hard character plus one softening one — 毅 + 文, 锋 + 宁 — rather than two from the list above.</p>
+"""),
     ],
     "faq": [
+        ("Which Chinese characters mean warrior?", "武 (military), 勇 (brave), 毅 (resolute), 刚 (firm), 锋 (blade edge), 勋 (merit) and 战 (battle). They are a real cluster in male names, but 战 and 戈 are heavy for a child: 毅 and 勇 describe a quality, while 战 describes a war."),
         ("Which of these are the most common Chinese boy names?",
          "Across all living generations, 伟, 强, 军, 磊, 涛 and 建国 are the most frequent. Among children born since 2000, 子轩, 浩宇, 宇轩 and 泽宇 dominate. Both lists are represented here, and the era tag on each entry tells you which group it belongs to."),
         ("What does 子 mean at the start of a name?",
@@ -743,6 +785,71 @@ PAGES.append({
         ("Chinese girl names", "The feminine side of the same library", "/chinese-girl-names/"),
         ("Chinese last names", "Surname list with pinyin and meaning", "/chinese-last-names/"),
         ("Elf names", "For fantasy characters instead", "/elf-names/"),
+    ],
+})
+
+PAGES.append({
+    "path": "/chinese-names/",
+    "dir": "chinese-names",
+    "title": "Chinese Names and Meanings — How a Name Is Actually Built",
+    "desc": ("How a Chinese name works: surname then given name, usually three characters, with the meaning "
+             "carried by the characters. The twenty most common surnames and where to find the full lists."),
+    "h1": "Chinese names and meanings",
+    "lead": ("A Chinese name is usually three characters doing three jobs: a surname, a given name, and a "
+             "meaning carried across both. Once you can see the three parts, every list on this site reads differently."),
+    "mode": "none",
+    "modecfg": {"mode": "none"},
+    "tool": "",
+    "sections": [
+        section("The shape of a Chinese name", """
+<p>Surname first, given name second, no space. <strong>王浩然</strong> is 王 (Wáng) plus 浩然 (Hàorán) — the surname is one character, the given name is two, and together they are three. Nothing goes between them, and there is no middle name in the English sense: 浩然 is one name, not a first name plus something else.</p>
+<p>Single-character given names exist (王伟) but they have been the minority since the 1980s, and a two-character given name is now the default. That is worth knowing before you pick: a name that looks elegant in a list of three-character names will read as older or more formal if you shorten it.</p>
+<p>Written in English the order flips — <em>Haoran Wang</em>, given name first — which is why the romanised form of the same person looks like two different names depending on who wrote it down.</p>
+"""),
+        section("What the word for “name” actually is", """
+<p>If you came here asking how to say <em>name</em> in Chinese, the answer is three different words doing three different jobs:</p>
+<ul>
+<li><strong>名字</strong> (míngzi) — the everyday word, "name", the thing you are given.</li>
+<li><strong>姓名</strong> (xìngmíng) — the formal word, "full name", surname included. Used on forms.</li>
+<li><strong>姓</strong> (xìng) — surname, the part you inherit and almost never change.</li>
+</ul>
+<p>"My name is…" is 我叫… (wǒ jiào…), which takes the full name and needs no verb for "is". Chinese rarely uses a copula when introducing a name, and that is the single most common thing non-speakers get wrong in the first sentence.</p>
+"""),
+        section("The twenty most common surnames", """
+<p>Ranked by how often the surname is carried today. The full list — a hundred and nine, with the reading and the character gloss for each — is on the <a href="{{ROOT}}chinese-last-names/">Chinese last names</a> page.</p>
+""" + top_surnames_html(20) ),
+        section("Where the meaning comes from", """
+<p>Two layers, and it is worth keeping them apart.</p>
+<p><strong>The character's own gloss.</strong> 浩 is "vast", 然 is "so, thus" — a dictionary meaning that exists before any name does. The lists on this site carry that gloss, because it is the part you can check.</p>
+<p><strong>The combination.</strong> 浩然 as a pair reads "vast and upright", which is a claim about a person rather than a translation of two characters. That layer is convention: Chinese readers will reach for the same association, but it is not in the dictionary.</p>
+<p>What is <em>not</em> a source of meaning: the sound alone. A name that means something admirable and sounds like something unfortunate is not a good name, which is the check most name lists skip. <a href="{{ROOT}}chinese-boy-names/">The boy list</a> and <a href="{{ROOT}}chinese-girl-names/">the girl list</a> both keep the gloss visible so you can make that judgement yourself.</p>
+"""),
+        section("What changes between the generations", """
+<p>Chinese given names carry a birth year the way English names carry a class. 秀英, 桂兰 and 建国 read 1950s–70s; 静怡, 欣悦 and 子轩 read 1990s; 一诺, 梓涵 and 可欣 read 2010s. This is not a rule anyone wrote down — it is what a decade of parents happened to like at the same time.</p>
+<p>For a fictional character the era is useful: a 28-year-old with a 1950s name is either from a very traditional family or the author did not check. For a real child it is a warning against taking the most popular name of the moment, because the popularity is visible decades later.</p>
+"""),
+        section("The three checks before you commit", """
+<p>Every name has to survive all three, and they fail in different ways.</p>
+<ul>
+<li><strong>Sound.</strong> Read the surname and given name as one word. The unfortunate pairs are the ones that only appear when the characters run together — 史珍香 is the example every Chinese speaker already knows.</li>
+<li><strong>Family.</strong> A 字辈 character fixed by the generation, an older sibling whose name sets a pattern, a name already used in the household. Ignoring these is the most common reason a name gets rejected after the fact.</li>
+<li><strong>Use.</strong> A name for a person, a character in a novel and a brand are judged by different standards, and a name that passes one can fail the others.</li>
+</ul>
+<p>This site does not sell anything yet; if you want a review of one specific name against those three checks, <a href="{{ROOT}}pricing/">say so on the pricing page</a> and it goes into the queue.</p>
+"""),
+    ],
+    "faq": [
+        ("Is a Chinese name one word or three?", "Three characters, usually: one surname plus a two-character given name. Chinese writes them with no space, which is why a name looks like one long word in a list and like three separate characters in a dictionary."),
+        ("Do Chinese people have middle names?", "No. A Chinese name is a surname plus a one- or two-character given name, and the given name is a single unit. 浩然 is one name, not two."),
+        ("Why does the surname come first?", "Because Chinese writes the family before the individual — the opposite of the English convention, which is why 王浩然 becomes Haoran Wang when it is romanised. Both orders describe the same person."),
+        ("How do you say “name” in Chinese?", "名字 (míngzi) for the everyday word, 姓名 (xìngmíng) on forms, 姓 (xìng) for the surname alone. “My name is…” is 我叫… (wǒ jiào…)."),
+        ("Can I choose a Chinese name for myself?", "People do, and it is common among learners and for professional use. The three checks above still apply, and the surname is the part to be most careful with: taking a rare or famous surname reads as a claim about your family."),
+    ],
+    "related": [
+        ("Chinese name generator", "Surname plus given name, with readings", "/"),
+        ("Chinese last names", "109 surnames, ranked, with meanings", "/chinese-last-names/"),
+        ("Chinese girl names", "Given names with a feminine lean", "/chinese-girl-names/"),
+        ("Chinese boy names", "Given names with a masculine lean", "/chinese-boy-names/"),
     ],
 })
 
