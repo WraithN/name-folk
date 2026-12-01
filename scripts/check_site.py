@@ -346,10 +346,10 @@ if "form-action 'self'" not in hd:
 
 # Long-cached assets must carry a content hash, or a corrected file keeps being
 # served from cache after a deploy (that is exactly how a visible honeypot field
-# survived one). Every css/js reference needs ?v=.
-for path in INTEREST_PAGES + OTHER_PAGES + ["/pricing/"]:
-    html = raw(path)
-    for ref in re.findall(r'(?:src|href)="([^"]*assets/(?:css|js)/[^"]*)"', html):
+# survived one). Every css/js reference needs ?v= — on every page, including the
+# ones that load an extra script.
+for path in PAGES:
+    for ref in re.findall(r'(?:src|href)="([^"]*assets/(?:css|js)/[^"]*)"', raw(path)):
         if "?v=" not in ref:
             fail(f"8. {path}: asset without a version hash: {ref}")
 

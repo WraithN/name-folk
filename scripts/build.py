@@ -910,7 +910,7 @@ PAGES.append({
     "mode": "none",
     "modecfg": {"mode": "none"},
     "tool": converter_tool() + kana_payload(),
-    "extra_js": '<script src="' + ROOT_TOKEN + 'assets/js/convert.js"></script>',
+    "extra_js": '<script src="' + ROOT_TOKEN + 'assets/js/convert.js?v={{ASSET_V}}"></script>',
     "itemlist_items": [{"name": e["kana"] + " — " + e["latin"]} for e in KANA[:120]],
     "sections": [
         section("What a katakana name is, and what it is not", """
@@ -1725,7 +1725,7 @@ def build():
             html = html.replace(k, v)
         # Second pass: RELATED / PITCH are assembled before the page context is
         # known, so their links still carry {{ROOT}} at this point.
-        html = html.replace(ROOT_TOKEN, root)
+        html = html.replace(ROOT_TOKEN, root).replace("{{ASSET_V}}", asset_v)
         assert "{{" not in html, "unreplaced token in " + page["path"]
 
         out_dir = os.path.join(SITE, page["dir"]) if page["dir"] else SITE
