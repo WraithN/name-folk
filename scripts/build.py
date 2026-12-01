@@ -1628,20 +1628,24 @@ def routes_file():
 # ---------------------------------------------------------------- assemble
 
 def asset_version():
-    """Short content hash of every file the pages load by a fixed name.
+    """Short content hash of every css/js file the pages load.
 
-    /assets/* is served with a long cache, and the filenames never change, so a
+    /assets/* is served with a long cache and the filenames never change, so a
     deploy that edits site.css or app.js would otherwise keep serving the old
-    bytes to anyone who visited within the cache window (that is how a corrected
-    form once shipped with a visible honeypot field). The hash goes in the query
-    string: new content, new URL, no cache to bust by hand.
+    bytes to anyone who visited within the cache window. This walks the two
+    asset directories instead of naming files, because the list of names is
+    exactly the thing that goes stale — a new script (convert.js) once kept
+    serving its old version because nobody added it here.
     """
     h = hashlib.sha256()
-    for rel in ("assets/css/site.css", "assets/js/app.js", "assets/js/interest.js", "assets/js/db.js"):
-        path = os.path.join(SITE, *rel.split("/"))
-        if os.path.exists(path):
-            with open(path, "rb") as f:
-                h.update(f.read())
+    for rel in ("assets/css", "assets/js"):
+        folder = os.path.join(SITE, *rel.split("/"))
+        if not os.path.isdir(folder):
+            continue
+        for name in sorted(os.listdir(folder)):
+            if name.endswith((".css", ".js")):
+                with open(os.path.join(folder, name), "rb") as f:
+                    h.update(f.read())
     return h.hexdigest()[:10]
 
 
