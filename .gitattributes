@@ -1,0 +1,10 @@
+# Normalise every text file to LF in the repo AND in the working tree.
+# core.autocrlf=true otherwise rewrites site/ to CRLF on checkout on Windows,
+# so `python scripts/build.py` would produce a worktree that is "modified"
+# against its own committed output, and the bytes uploaded to Cloudflare would
+# differ from the bytes in git. One site, one set of bytes.
+* text=auto eol=lf
+
+*.png binary
+*.zip binary
+*.ico binary
