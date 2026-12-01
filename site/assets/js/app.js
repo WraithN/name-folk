@@ -396,6 +396,9 @@
         var st0 = document.getElementById("status");
         if (st0) st0.textContent = seeded.length + " names · drawn from the local library";
         bindCopies(box);
+        // Still announce: the interest block reads the name from this event, and
+        // it is the top of the funnel — skipping run() must not skip either.
+        announce(seeded, cfg.mode === "cn-full" ? "zh" : cfg.mode === "jp-full" ? "ja" : "elf");
       } else {
         run();
       }
@@ -450,6 +453,7 @@
         var stElf = document.getElementById("status");
         if (stElf) stElf.textContent = seededElf.length + " names · " + famSel;
         bindCopies(box);
+        announce(seededElf, "elf");
       } else {
         runList();
       }

@@ -377,6 +377,12 @@ for path in ["/chinese-last-names/", "/japanese-last-names/", "/elf-names/"]:
     if n < 24:
         fail(f"9. {path}: ItemList claims only {n} items")
 
+# Seeded batches skip run(), and run() was what announced the current name to
+# the interest block and fired the funnel event. Losing that quietly cost both.
+_app = open(os.path.join(SITE, "assets", "js", "app.js"), encoding="utf-8").read()
+if _app.count("announce(") < 4:
+    fail("9. app.js: a seeded (server-rendered) batch no longer announces itself")
+
 # ------------------------------------------------------------------- report
 for w in warns:
     print("warn:", w)
