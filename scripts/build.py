@@ -186,8 +186,8 @@ def pitch_band():
     )
 
 
-REVIEW_MAILTO = "mailto:hello@namefolk.app?subject=Name%20review"
-WAITLIST_MAILTO = "mailto:hello@namefolk.app?subject=Automatic%20review%20waitlist"
+REVIEW_MAILTO = "mailto:support@namefolk.app?subject=Name%20review"
+WAITLIST_MAILTO = "mailto:support@namefolk.app?subject=Automatic%20review%20waitlist"
 
 
 def review_block(culture):
@@ -804,12 +804,12 @@ PRICE_CARDS = """
       <li>Judged against your use: a person, a character, a brand</li>
       <li>Written answer within 24 hours, by hand</li>
     </ul>
-    <p class="price-foot"><a href="mailto:hello@namefolk.app?subject=Name%20review">First 20, by hand</a></p>
+    <p class="price-foot"><a href="mailto:support@namefolk.app?subject=Name%20review">First 20, by hand</a></p>
   </div>
 </div>
 <p class="price-caveat">No payment flow is connected yet — see the note below before you plan around it. The review is the only option you can act on today, and it runs by email.</p>
 <div class="note">
-<p><strong>Payments are not open.</strong> When they are, the first hundred people on the list get the pack at $3.99 instead of $4.99. There is no form and no account: send an empty email to <a href="mailto:hello@namefolk.app?subject=Name%20Pack%20waitlist">hello@namefolk.app</a> with the subject line left as it is, and you are on it. Nothing else is collected, and nothing is sent to you until the pack opens.</p>
+<p><strong>Payments are not open.</strong> When they are, the first hundred people on the list get the pack at $3.99 instead of $4.99. There is no form and no account: send an empty email to <a href="mailto:support@namefolk.app?subject=Name%20Pack%20waitlist">support@namefolk.app</a> with the subject line left as it is, and you are on it. Nothing else is collected, and nothing is sent to you until the pack opens.</p>
 </div>
 """.strip()
 

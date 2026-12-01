@@ -8,6 +8,17 @@
   var current = "";
   var culture = block ? (block.getAttribute("data-review") || "") : "";
 
+  /* The address lives in the HTML (build.py owns it). Reading it here instead of
+   * repeating it means changing the address in one place cannot leave the JS
+   * rewriting every mailto back to the old one. */
+  function mailBase(selector) {
+    var el = block && block.querySelector(selector);
+    var href = el ? el.getAttribute("href") || "" : "";
+    return href.split("?")[0];
+  }
+  var payBase = mailBase("[data-review-pay]");
+  var waitBase = mailBase("[data-review-wait]");
+
   function send(kind, name) {
     if (!window.fetch) return;
     var body = JSON.stringify({ k: kind, p: location.pathname, n: name || "", c: culture });
@@ -29,11 +40,11 @@
     if (el) el.textContent = name;
 
     var pay = block.querySelector("[data-review-pay]");
-    if (pay) pay.setAttribute("href", "mailto:hello@namefolk.app?subject=" +
+    if (pay) pay.setAttribute("href", payBase + "?subject=" +
       encodeURIComponent("Name review — " + name));
 
     var wait = block.querySelector("[data-review-wait]");
-    if (wait) wait.setAttribute("href", "mailto:hello@namefolk.app?subject=" +
+    if (wait) wait.setAttribute("href", waitBase + "?subject=" +
       encodeURIComponent("Automatic review waitlist — " + name));
   }
 

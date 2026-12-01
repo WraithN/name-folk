@@ -328,6 +328,13 @@ if os.path.exists(rd):
         if not src.startswith("/"):
             fail(f"8. _redirects line {i}: source must be relative, got {src!r} (Pages drops it)")
 
+# The address must exist in one place only: the generated HTML. A JS copy would
+# silently rewrite every mailto back to the old address after a copy change.
+for js in ("app.js", "review.js"):
+    p = os.path.join(SITE, "assets", "js", js)
+    if os.path.exists(p) and "mailto:" in open(p, encoding="utf-8").read():
+        fail(f"8. {js} hardcodes a mailto: address that build.py cannot update")
+
 # ------------------------------------------------------------------- report
 for w in warns:
     print("warn:", w)
