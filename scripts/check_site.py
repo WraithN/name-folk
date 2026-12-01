@@ -347,6 +347,36 @@ for path in INTEREST_PAGES + OTHER_PAGES + ["/pricing/"]:
         if "?v=" not in ref:
             fail(f"8. {path}: asset without a version hash: {ref}")
 
+# 9 ------------------------------------------------- server-rendered content
+# The whole point of these pages is the names in them. If the HTML arrives with
+# an empty #results, the page is a JavaScript shell and the content is not
+# indexed — that is a regression no amount of copy can fix.
+for path in ["/chinese-last-names/", "/chinese-girl-names/", "/chinese-boy-names/",
+             "/japanese-last-names/"]:
+    html = raw(path)
+    rows = re.findall(r'<div class="row">', html)
+    if len(rows) < 50:
+        fail(f"9. {path}: only {len(rows)} rows in the HTML (build-time rendering broke)")
+    if 'id="results" data-ssr="' not in html:
+        fail(f"9. {path}: #results is not marked as server-rendered")
+    if re.search(r'<div id="results"[^>]*></div>', html):
+        fail(f"9. {path}: #results is empty in the source")
+
+elf_html = raw("/elf-names/")
+if len(re.findall(r'<article class="namecard">', elf_html)) < 24:
+    fail("9. /elf-names/: fewer than 24 cards in the HTML")
+
+for path in ["/", "/japanese-name-generator/", "/elf-name-generator/"]:
+    if len(re.findall(r'<article class="namecard">', raw(path))) < 6:
+        fail(f"9. {path}: the generator ships without a first batch in the HTML")
+
+for path in ["/chinese-last-names/", "/japanese-last-names/", "/elf-names/"]:
+    if '"@type": "ItemList"' not in raw(path):
+        fail(f"9. {path}: no ItemList structured data")
+    n = json.loads(re.search(r'"numberOfItems": (\d+)', raw(path)).group(1))
+    if n < 24:
+        fail(f"9. {path}: ItemList claims only {n} items")
+
 # ------------------------------------------------------------------- report
 for w in warns:
     print("warn:", w)

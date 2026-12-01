@@ -45,6 +45,160 @@ JA = load("japanese.json")
 ELF = load("elf.json")
 
 
+# ------------------------------------------------- server-rendered results
+#
+# Every page used to ship an empty <div id="results"> and fill it in JavaScript,
+# which meant the HTML a crawler (and a reader without JS) received contained
+# zero names — the content these pages exist for was, in the only sense that
+# matters to a search engine, not written. These helpers render the first batch
+# into the document at build time; the browser takes over from there.
+#
+# The markup must match app.js nameCard / listRow byte for byte, or the first
+# interaction would visibly reflow the page.
+
+ELF_BRIDGE = {"high": "l", "wood": "r", "dark": "l", "sea": "n"}
+VOWELS = "aeiouy"
+
+# How many list rows the build writes into the HTML. The rest are rendered on
+# demand, so the first paint is ~100 names rather than a spinner and "Show more"
+# still has something to do.
+SSR_LIST_LIMIT = 100
+
+
+def elf_name(family, pre, suf):
+    """Same syllable rules as elfName() in app.js, minus the randomness."""
+    a = pre["syl"].lower()
+    b = suf["syl"]
+    last, first = a[-1], b[0].lower()
+    if last == first:
+        body = a + b[1:]
+    elif len(b) > 2 and a[-2:] == b[:2].lower():
+        body = a + b[2:]
+    elif last in VOWELS and first in VOWELS:
+        body = a + ELF_BRIDGE.get(family["id"], "l") + b
+    else:
+        body = a + b
+    return body[:1].upper() + body[1:]
+
+
+def elf_items(count, family_id="high"):
+    """Walk the prefix x suffix grid instead of sampling it, so the build is
+    reproducible and the URL and the HTML agree."""
+    fams = ELF["families"]
+    fam = next((f for f in fams if f["id"] == family_id), fams[0])
+    out, seen = [], set()
+    for pre in fam["prefixes"]:
+        for suf in fam["suffixes"]:
+            if len(out) >= count:
+                return out
+            name = elf_name(fam, pre, suf)
+            if name in seen:
+                continue
+            seen.add(name)
+            out.append({"name": name, "roman": fam["label"],
+                        "meaning": pre["gloss"] + " · " + suf["gloss"],
+                        "tags": [], "copy": name, "rarity": "common"})
+    return out
+
+
+def list_items(cfg):
+    """The same ordered source app.js builds for list mode."""
+    src = cfg.get("source")
+    if src == "cn-surnames":
+        return [{"hanzi": x["hanzi"], "pinyin": x["pinyin"], "meaning": x["meaning"],
+                 "rarity": x.get("rarity", "common"), "rank": x.get("rank")}
+                for x in CH["surnames"]]
+    if src == "cn-given":
+        pool = CH["male"] if cfg.get("gender") == "male" else CH["female"]
+        return [{"hanzi": x["hanzi"], "pinyin": x["pinyin"], "meaning": x["meaning"],
+                 "rarity": x.get("rarity", "common"), "rank": None} for x in pool]
+    return [{"hanzi": x["kanji"], "pinyin": x["romaji"], "meaning": x["meaning"],
+             "rarity": x.get("rarity", "common"), "rank": None} for x in JA["surnames"]]
+
+
+def gen_items(cfg, count=12):
+    """A deterministic first batch for the generator pages.
+
+    app.js keeps this batch until the visitor asks for another one, so the first
+    paint is stable and the source contains twelve real names instead of a
+    spinner. Picking by stride spreads the surnames rather than repeating one.
+    """
+    mode = cfg.get("mode")
+    if mode == "elf-gen":
+        return elf_items(count)
+    if mode == "jp-full":
+        surnames, givens = JA["surnames"], JA["female"] + JA["male"]
+        out = []
+        for i in range(count):
+            s = surnames[i % len(surnames)]
+            g = givens[(i * 13) % len(givens)]
+            out.append({"name": s["kanji"] + g["kanji"],
+                        "roman": s["romaji"] + " " + g["romaji"],
+                        "meaning": g["meaning"], "tags": (g.get("tags") or [])[:3],
+                        "copy": s["kanji"] + g["kanji"] + " (" + s["romaji"] + " " + g["romaji"] + ")",
+                        "rarity": g.get("rarity", "common")})
+        return out
+    surnames = CH["surnames"] if mode == "cn-full" else None
+    givens = CH["female"] + CH["male"]
+    out = []
+    for i in range(count):
+        s = surnames[i % len(surnames)]
+        g = givens[(i * 13) % len(givens)]
+        out.append({"name": s["hanzi"] + g["hanzi"],
+                    "roman": s["pinyin"] + " " + g["pinyin"],
+                    "meaning": g["meaning"], "tags": (g.get("tags") or [])[:3],
+                    "copy": s["hanzi"] + g["hanzi"] + " (" + s["pinyin"] + " " + g["pinyin"] + ")",
+                    "rarity": g.get("rarity", "common")})
+    return out
+
+
+def ssr_rows(items):
+    return "".join(
+        '<div class="row"><span class="cell"><span class="han">' + esc(o["hanzi"])
+        + '</span><span class="py">' + esc(o["pinyin"]) + "</span></span>"
+        + '<span class="gl">' + esc(o["meaning"]) + "</span>"
+        + '<span class="rk">' + ("#" + str(o["rank"]) if o.get("rank") else esc(o.get("rarity", ""))) + "</span></div>"
+        for o in items
+    )
+
+
+def ssr_cards(items):
+    out = []
+    for o in items:
+        tags = "".join('<span class="tag">' + esc(t) + "</span>" for t in (o.get("tags") or [])[:3])
+        out.append(
+            '<article class="namecard">'
+            '<button class="copy" type="button" aria-label="Copy name" data-copy="'
+            + esc(o.get("copy") or o["name"]) + '">Copy</button>'
+            '<span class="nm">' + esc(o["name"]) + "</span>"
+            '<span class="rm">' + esc(o["roman"]) + "</span>"
+            '<span class="mn">' + esc(o["meaning"]) + "</span>"
+            '<span class="tags">' + tags + "</span></article>"
+        )
+    return "".join(out)
+
+
+def ssr_payload(items):
+    """The same batch as JSON, so `Copy all` works before anything is generated."""
+    if not items:
+        return ""
+    data = json.dumps(items, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return '<script type="application/json" id="nf-initial">' + data + "</script>"
+
+
+EMPTY_RESULTS = re.compile(r'<div id="results"([^>]*)></div>')
+
+
+def with_results(tool_html, inner, count, payload=""):
+    m = EMPTY_RESULTS.search(tool_html)
+    if not m:
+        return tool_html
+    return tool_html.replace(
+        m.group(0),
+        '<div id="results"' + m.group(1) + ' data-ssr="' + str(count) + '">' + inner + "</div>" + payload,
+    )
+
+
 def esc(s):
     return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
             .replace('"', "&quot;"))
@@ -116,6 +270,25 @@ def jsonld_blocks(page):
                  "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}}
                 for q, a in page["faq"]
             ],
+        })
+    if page.get("itemlist") and page.get("ssr_items"):
+        entries = []
+        for i, o in enumerate(page["ssr_items"][:120], start=1):
+            label = o.get("hanzi")
+            if label:
+                label = label + (" " + o["pinyin"] if o.get("pinyin") else "")
+            else:
+                label = o.get("name", "")
+            if o.get("meaning"):
+                label = label + " — " + o["meaning"]
+            entries.append({"@type": "ListItem", "position": i, "name": label})
+        blocks.append({
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": page["h1"],
+            "url": page["canonical"],
+            "numberOfItems": len(page["ssr_items"]),
+            "itemListElement": entries,
         })
     if page["path"] == "/":
         blocks.append({
@@ -281,11 +454,12 @@ def nav_html(page):
 
     def link(href, label, active):
         mark = ' aria-current="page"' if active else ""
-        return f'<a href="{root}{href}"{mark}>{label}</a>'
+        target = (root + href) if href else (root or "./")
+        return f'<a href="{target}"{mark}>{label}</a>'
 
     return (
         '<nav class="topnav" aria-label="Sections">'
-        + link("chinese-last-names/", "Chinese names", cur.startswith("/chinese"))
+        + link("", "Chinese names", cur == "/")
         + link("japanese-name-generator/", "Japanese names", cur.startswith("/japanese"))
         + link("elf-names/", "Elf names", cur.startswith("/elf"))
         + "</nav>"
@@ -371,6 +545,7 @@ PAGES.append({
         ("Chinese girl names", "Given names with a feminine lean", "/chinese-girl-names/"),
         ("Chinese boy names", "Given names with a masculine lean", "/chinese-boy-names/"),
         ("Japanese name generator", "The same approach, for Japanese names", "/japanese-name-generator/"),
+        ("Elf name generator", "Names from four syllable families, on demand", "/elf-name-generator/"),
     ],
 })
 
@@ -579,6 +754,7 @@ PAGES.append({
 })
 
 ELF_TEXT = """
+<p>Want names rolled on demand instead of reading a list? The <a href="{{ROOT}}elf-name-generator/">elf name generator</a> does that, filtered by family.</p>
 <p>There is no registry of elf names, so anything claiming to be authoritative is inventing its own authority. What a usable elf-name tool needs instead is a consistent sound system: a small set of syllables, each with a meaning, combined by rule.</p>
 <p>This library has four families — High, Wood, Dark and Sea — and each has its own syllables:</p>
 <ul>
@@ -1033,13 +1209,35 @@ def build():
         page["trail"] = trail
 
         html = tpl
+
+        ssr_items, ssr_html, ssr_kind = [], "", None
+        if page.get("tool"):
+            mode = page["mode"]
+            if mode == "list":
+                # 100 in the document; the rest stays behind "Show more", which
+                # is the mechanism this cap keeps exercised.
+                ssr_items = list_items(page["modecfg"])[:SSR_LIST_LIMIT]
+                ssr_html, ssr_kind = ssr_rows(ssr_items), "list"
+            elif mode in ("cn-full", "jp-full", "elf-gen"):
+                ssr_items = gen_items(page["modecfg"], page["modecfg"].get("count", 12))
+                ssr_html, ssr_kind = ssr_cards(ssr_items), "cards"
+            elif mode == "elf-list":
+                ssr_items = elf_items(page["modecfg"].get("count", 48), "high")
+                ssr_html, ssr_kind = ssr_cards(ssr_items), "cards"
+        page["ssr_items"], page["ssr_kind"] = ssr_items, ssr_kind
+        page["itemlist"] = page["mode"] in ("list", "elf-list")
+        tool_html = with_results(
+            page["tool"], ssr_html, len(ssr_items),
+            ssr_payload(ssr_items) if ssr_kind == "cards" else "",
+        )
+
         repl = {
             "{{TITLE}}": esc(page["title"]),
             "{{DESC}}": esc(page["desc"]),
             "{{CANONICAL}}": page["canonical"],
             "{{H1}}": esc(page["h1"]),
             "{{LEAD}}": esc(page["lead"]),
-            "{{TOOL}}": page["tool"],
+            "{{TOOL}}": tool_html,
             "{{ANALYTICS}}": analytics_block(),
             "{{PITCH}}": page.get("pitch", ""),
             "{{INTEREST}}": interest_block(page.get("interest")),

@@ -95,7 +95,8 @@
     }).join("");
     var node = el(
       '<article class="namecard">' +
-        '<button class="copy" type="button" aria-label="Copy name">Copy</button>' +
+        '<button class="copy" type="button" aria-label="Copy name" data-copy="' +
+          esc(o.copy || o.name) + '">Copy</button>' +
         '<span class="nm">' + esc(o.name) + "</span>" +
         '<span class="rm">' + esc(o.roman) + "</span>" +
         '<span class="mn">' + esc(o.meaning) + "</span>" +
@@ -106,6 +107,27 @@
       copyText(o.copy || o.name, e.currentTarget);
     });
     return node;
+  }
+
+  /* Cards rendered at build time have no listeners yet; bind them in place so a
+     server-rendered page behaves like a generated one from the first click. */
+  function bindCopies(root) {
+    Array.prototype.forEach.call(root.querySelectorAll(".namecard .copy"), function (btn) {
+      if (btn.getAttribute("data-bound")) return;
+      btn.setAttribute("data-bound", "1");
+      btn.addEventListener("click", function (e) {
+        copyText(btn.getAttribute("data-copy") || "", e.currentTarget);
+      });
+    });
+  }
+
+  function initialItems() {
+    var el = document.getElementById("nf-initial");
+    if (!el) return null;
+    try {
+      var data = JSON.parse(el.textContent);
+      return data && data.length ? data : null;
+    } catch (e) { return null; }
   }
 
   function listRow(o) {
@@ -274,6 +296,12 @@
 
     var view = { q: "", initial: "any", limit: 60 };
 
+    /* The build already wrote the first slice into the HTML. Start the view at
+       that length so the first render reproduces it instead of collapsing the
+       list under the reader. */
+    var ssr = parseInt(box.getAttribute("data-ssr") || "0", 10);
+    if (ssr > 0) view.limit = ssr;
+
     function render() {
       var items = source.filter(function (x) {
         if (view.initial !== "any" && initialOf(x.pinyin) !== view.initial) return false;
@@ -361,7 +389,16 @@
         announce(list, cfg.mode === "cn-full" ? "zh" : cfg.mode === "jp-full" ? "ja" : "elf");
       }
 
-      run();
+      var seeded = initialItems();
+      if (seeded) {
+        // Built into the HTML: keep it, and wire the copy buttons it shipped with.
+        state.last = seeded;
+        var st0 = document.getElementById("status");
+        if (st0) st0.textContent = seeded.length + " names · drawn from the local library";
+        bindCopies(box);
+      } else {
+        run();
+      }
       return;
     }
 
@@ -407,7 +444,15 @@
         if (names) copyText(names, copyAllElf);
       });
 
-      runList();
+      var seededElf = initialItems();
+      if (seededElf) {
+        state.last = seededElf;
+        var stElf = document.getElementById("status");
+        if (stElf) stElf.textContent = seededElf.length + " names · " + famSel;
+        bindCopies(box);
+      } else {
+        runList();
+      }
     }
   }
 
