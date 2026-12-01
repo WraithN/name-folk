@@ -316,6 +316,18 @@ else:
     except json.JSONDecodeError as e:
         fail(f"8. _routes.json is not valid JSON ({e})")
 
+# Pages silently drops a rule whose source is not a relative path, which is how
+# a "www -> apex" line once shipped as dead configuration.
+rd = os.path.join(SITE, "_redirects")
+if os.path.exists(rd):
+    for i, line in enumerate(open(rd, encoding="utf-8").read().splitlines(), 1):
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        src = s.split()[0]
+        if not src.startswith("/"):
+            fail(f"8. _redirects line {i}: source must be relative, got {src!r} (Pages drops it)")
+
 # ------------------------------------------------------------------- report
 for w in warns:
     print("warn:", w)

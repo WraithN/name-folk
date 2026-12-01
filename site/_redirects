@@ -1,2 +1,6 @@
-# www -> apex. Harmless when www is not attached to the project.
-https://www.namefolk.app/*  https://namefolk.app/:splat  301
+# No rules on purpose. Pages accepts relative sources only, so a host-level
+# www -> apex redirect belongs in a Cloudflare Redirect Rule, not here:
+#   Dashboard -> Rules -> Redirect Rules -> from www.namefolk.app/* to
+#   https://namefolk.app/${1} , 301, preserve query string.
+# Everything else (trailing slashes, /index.html) is already normalised by
+# Pages, and the canonical tag names the exact URL for the crawler.

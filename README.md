@@ -151,7 +151,7 @@ npx wrangler pages deploy site --project-name name-folk --branch main
 | 文件 | 作用 |
 |---|---|
 | `_headers` | 安全头（nosniff / Referrer-Policy / X-Frame-Options / HSTS / CSP）+ 缓存策略。CSP 是按「全站同源、无外链、无字体 CDN」写的；接了新的外部资源要同步放宽 |
-| `_redirects` | `www.namefolk.app/* → namefolk.app/:splat` 301（www 没绑自定义域时不会触发，留着无副作用） |
+| `_redirects` | **故意没有规则**：Pages 的 `_redirects` 只接受相对路径的 source，写 `https://www.…` 会被直接丢弃（wrangler 会警告 `Only relative URLs are allowed`）。www → apex 必须用控制台的 Redirect Rule，文件里只留了说明 |
 | `404.html` | 自定义 404，`noindex`。Pages 会把任意未命中的路径都交给它，所以它内部一律用根绝对路径 `/assets/...` |
 
 ### 内链是相对路径，canonical 是绝对路径

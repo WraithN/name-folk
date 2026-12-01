@@ -902,10 +902,21 @@ def headers_file():
 
 
 def redirects_file():
-    """Apex is canonical; www only fires once it is added as a custom domain."""
+    """Cloudflare Pages _redirects.
+
+    Deliberately rule-free: Pages only accepts a RELATIVE source path, so a
+    host-level `https://www.…` → apex redirect cannot live in this file — it is
+    parsed, rejected and silently skipped (wrangler warns: "Only relative URLs
+    are allowed"). www → apex has to be a Redirect Rule in the dashboard, or the
+    two hosts simply serve the same build and canonical sorts it out.
+    """
     return (
-        "# www -> apex. Harmless when www is not attached to the project.\n"
-        f"https://www.namefolk.app/*  {BASE}/:splat  301\n"
+        "# No rules on purpose. Pages accepts relative sources only, so a host-level\n"
+        "# www -> apex redirect belongs in a Cloudflare Redirect Rule, not here:\n"
+        "#   Dashboard -> Rules -> Redirect Rules -> from www.namefolk.app/* to\n"
+        f"#   {BASE}/${{1}} , 301, preserve query string.\n"
+        "# Everything else (trailing slashes, /index.html) is already normalised by\n"
+        "# Pages, and the canonical tag names the exact URL for the crawler.\n"
     )
 
 
