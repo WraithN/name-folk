@@ -38,7 +38,7 @@
 
 <main id="main">
   <div class="wrap">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Japanese name generator</span></nav>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a><span class="sep">/</span><span>Japanese name generator</span></nav>
 
     <header class="pagehead">
       <h1>Japanese name generator</h1>
@@ -52,7 +52,7 @@
 
 <section class="tool"><div class="tool-bar"><div class="field"><span class="field-label">Given name for</span><div class="chips" data-chips="gender"><button class="chip" type="button" aria-pressed="true">Any</button><button class="chip" type="button" aria-pressed="false">Girl</button><button class="chip" type="button" aria-pressed="false">Boy</button></div></div><div class="field"><span class="field-label">How common</span><div class="chips" data-chips="rarity"><button class="chip" type="button" aria-pressed="true">Any</button><button class="chip" type="button" aria-pressed="false">Common</button><button class="chip" type="button" aria-pressed="false">Rare</button></div></div><button class="btn" id="go" type="button">Generate 12 names</button></div><div class="tool-head"><p class="tool-status" id="status"></p><button class="linkbtn" id="copyall" type="button">Copy all</button></div><div id="results" class="results"></div><p class="hint tool-note">Surnames come from a frequency-ordered list; given names are curated, not assembled character by character.</p></section>
 
-<aside class="pitch"><p class="pitch-txt"><strong>Need a hundred at once?</strong> The Name Pack exports 100 names per culture as CSV and PDF, with the readings and meanings already filled in. $4.99 once, no subscription, no ads.</p><a class="pitch-cta" href="https://namefolk.app/pricing/">See what is in the pack</a></aside>
+<aside class="pitch"><p class="pitch-txt"><strong>Need a hundred at once?</strong> The Name Pack exports 100 names per culture as CSV and PDF, with the readings and meanings already filled in. $4.99 once, no subscription, no ads.</p><a class="pitch-cta" href="../pricing/">See what is in the pack</a></aside>
 
 <div class="prose"><section><h2>What you get, and why it is ordered that way</h2>
 <p>Each result shows three things: the name in kanji (佐藤 蓮), the romaji (Sato Ren), and the meaning of the given name's kanji (lotus). That is the minimum a usable Japanese name needs, because each layer is used in a different place.</p>
@@ -79,7 +79,7 @@
 
 <section class="faq"><h2>Questions</h2><details><summary>Is this a real Japanese name?</summary><p>The surname is real and common, and the given name is one people carry. It is a plausible combination rather than a registered name for a specific person — there is no claim that anyone on earth has exactly this name plus this spelling.</p></details><details><summary>Why is the given name sometimes one kanji and sometimes two?</summary><p>Both are normal. Two-kanji given names (陽翔, 美咲) are common and read as modern; one-kanji names (蓮, 誠, 翼) are equally real and often read as slightly more classical or more assertive.</p></details><details><summary>Can the surname and given name I get be combined differently?</summary><p>Yes, if it is your character. The surname is fixed by the family, but the given name kanji are a free choice — as long as the pairing forms a name a native reader recognises. Random kanji pairs read as a mistake.</p></details><details><summary>How do I write a Japanese name in English?</summary><p>Given name first, surname second — Ren Sato — unless the document is a Japanese form or an official record, which keeps the surname first. Do not hyphenate, and do not abbreviate the given name to an initial.</p></details></section>
 
-<section class="related"><h2>Go deeper</h2><div class="related-grid"><a class="rel" href="https://namefolk.app/japanese-last-names/"><span class="t">Japanese last names</span><span class="d">The full surname list with meanings</span></a><a class="rel" href="https://namefolk.app/"><span class="t">Chinese name generator</span><span class="d">Chinese names with characters and pinyin</span></a><a class="rel" href="https://namefolk.app/elf-name-generator/"><span class="t">Elf name generator</span><span class="d">For fantasy characters</span></a><a class="rel" href="https://namefolk.app/chinese-last-names/"><span class="t">Chinese last names</span><span class="d">The Chinese surname list</span></a></div></section>
+<section class="related"><h2>Go deeper</h2><div class="related-grid"><a class="rel" href="../japanese-last-names/"><span class="t">Japanese last names</span><span class="d">The full surname list with meanings</span></a><a class="rel" href="../"><span class="t">Chinese name generator</span><span class="d">Chinese names with characters and pinyin</span></a><a class="rel" href="../elf-name-generator/"><span class="t">Elf name generator</span><span class="d">For fantasy characters</span></a><a class="rel" href="../chinese-last-names/"><span class="t">Chinese last names</span><span class="d">The Chinese surname list</span></a></div></section>
   </div>
 </main>
 
@@ -104,17 +104,10 @@
 <script>NF.init({"mode": "jp-full", "count": 12});</script>
 <script>
 /* Local preview fix: over file:// Chrome treats "dir/" as a real folder and
-   shows a directory listing instead of dir/index.html. Production is untouched. */
+   shows a directory listing instead of dir/index.html. Production is untouched.
+   Every link is page-relative now, so nothing else needs rewriting. */
 (function () {
   if (location.protocol !== 'file:') return;
-  var root = '../';
-  document.querySelectorAll('a[href]').forEach(function (a) {
-    var h = a.getAttribute('href');
-    if (!h) return;
-    if (/^https?:\/\/namefolk\.app\//i.test(h)) {
-      a.setAttribute('href', root + h.replace(/^https?:\/\/namefolk\.app\//i, ''));
-    }
-  });
   document.querySelectorAll('a[href]').forEach(function (a) {
     var h = a.getAttribute('href');
     if (h && !/^(https?:|mailto:|#|javascript:)/i.test(h) && h.slice(-1) === '/') {

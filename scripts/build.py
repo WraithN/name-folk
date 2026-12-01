@@ -18,6 +18,12 @@ SITE = os.path.join(ROOT, "site")
 BASE = "https://namefolk.app"
 TODAY = "2026-12-01"
 
+# Internal links are page-relative, never absolute. BASE stays in canonical,
+# og:url, JSON-LD and sitemap; <a href> uses this token so the same build works
+# at the domain root, on a *.pages.dev preview, under a sub-path and over
+# file:// — an absolute https://namefolk.app href breaks all three of those.
+ROOT_TOKEN = "{{ROOT}}"
+
 # Cloudflare Web Analytics. Paste the token from the Cloudflare dashboard
 # (Analytics & Logs -> Web Analytics -> Add site) and rebuild. Leave it empty
 # and no script is emitted at all — the site ships with zero tracking by default.
@@ -65,20 +71,23 @@ def related_block(links):
     if not links:
         return ""
     cards = "".join(
-        f'<a class="rel" href="{BASE}{href}"><span class="t">{esc(t)}</span>'
+        f'<a class="rel" href="{ROOT_TOKEN}{href.lstrip("/")}"><span class="t">{esc(t)}</span>'
         f'<span class="d">{esc(d)}</span></a>'
         for t, d, href in links
     )
     return f'<section class="related"><h2>Go deeper</h2><div class="related-grid">{cards}</div></section>'
 
 
-def crumbs(trail):
+def crumbs(trail, root):
     parts = []
     for label, href in trail:
         if href is None:
             parts.append(f"<span>{esc(label)}</span>")
         else:
-            parts.append(f'<a href="{href}">{esc(label)}</a>')
+            # "/" means Home: from a one-level page that is "../", from the root
+            # page "./". Never an absolute "/" — that leaves the site over file://.
+            target = (root or "./") if href == "/" else root + href.lstrip("/")
+            parts.append(f'<a href="{target}">{esc(label)}</a>')
     return '<span class="sep">/</span>'.join(parts)
 
 
@@ -172,7 +181,7 @@ def pitch_band():
         '<p class="pitch-txt"><strong>Need a hundred at once?</strong> '
         'The Name Pack exports 100 names per culture as CSV and PDF, with the readings and meanings '
         'already filled in. $4.99 once, no subscription, no ads.</p>'
-        f'<a class="pitch-cta" href="{BASE}/pricing/">See what is in the pack</a>'
+        f'<a class="pitch-cta" href="{ROOT_TOKEN}pricing/">See what is in the pack</a>'
         "</aside>"
     )
 
@@ -795,6 +804,107 @@ PAGES.append({
 })
 
 
+# ---------------------------------------------------------------- deploy files
+
+def headers_file():
+    """Cloudflare Pages _headers. Hosts that do not read it simply ignore it."""
+    return "\n".join([
+        "# Every asset is same-origin here: no CDN, no font host, no analytics",
+        "# unless CF_ANALYTICS_TOKEN is set, so the policy can stay strict.",
+        "/*",
+        "  X-Content-Type-Options: nosniff",
+        "  Referrer-Policy: strict-origin-when-cross-origin",
+        "  X-Frame-Options: DENY",
+        "  Permissions-Policy: camera=(), microphone=(), geolocation=()",
+        "  Strict-Transport-Security: max-age=31536000",
+        "  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; upgrade-insecure-requests",
+        "",
+        "# Filenames are not content-hashed, so this is a short cache, not immutable.",
+        "/assets/*",
+        "  Cache-Control: public, max-age=3600",
+        "",
+        "/sitemap.xml",
+        "  Cache-Control: public, max-age=3600",
+        "/robots.txt",
+        "  Cache-Control: public, max-age=3600",
+        "",
+    ])
+
+
+def redirects_file():
+    """Apex is canonical; www only fires once it is added as a custom domain."""
+    return (
+        "# www -> apex. Harmless when www is not attached to the project.\n"
+        f"https://www.namefolk.app/*  {BASE}/:splat  301\n"
+    )
+
+
+def not_found_page():
+    """404.html. Cloudflare Pages serves it for any unmatched path, keeping the
+    requested URL in the address bar — so everything here MUST be root-absolute
+    (/assets/...), unlike the nine real pages, which are page-relative."""
+    return """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Namefolk</title>
+<meta name="description" content="This page does not exist. The three name libraries are linked below.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#faf7f0">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-name">Namefolk</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="pagehead">
+      <h1>That page is not here</h1>
+      <p class="lead">The link is broken or the page moved. Everything this site has is below.</p>
+    </header>
+
+    <section class="related">
+      <h2>Go deeper</h2>
+      <div class="related-grid">
+        <a class="rel" href="/"><span class="t">Chinese name generator</span><span class="d">Surname plus given name, with the readings and meanings.</span></a>
+        <a class="rel" href="/chinese-last-names/"><span class="t">Chinese last names</span><span class="d">The 100 most frequent surnames, ranked.</span></a>
+        <a class="rel" href="/japanese-last-names/"><span class="t">Japanese last names</span><span class="d">Kanji, romaji and what each name refers to.</span></a>
+        <a class="rel" href="/elf-names/"><span class="t">Elf names</span><span class="d">Two-syllable names by family, with the parts spelled out.</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p class="foot-brand">Namefolk</p>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/chinese-last-names/">Chinese last names</a>
+        <a href="/japanese-last-names/">Japanese last names</a>
+        <a href="/elf-names/">Elf names</a>
+        <a href="/pricing/">Pricing</a>
+      </nav>
+    </div>
+    <p class="foot-meta">© 2026 Namefolk</p>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
 # ---------------------------------------------------------------- assemble
 
 def build():
@@ -833,7 +943,7 @@ def build():
             "{{RELATED}}": related_block(page["related"]),
             "{{JSONLD}}": jsonld_blocks(page),
             "{{NAV}}": nav_html(page),
-            "{{CRUMB}}": crumbs(trail),
+            "{{CRUMB}}": crumbs(trail, root),
             "{{OGIMAGE}}": BASE + "/assets/og.png",
             "{{YEAR}}": "2026",
             "{{UPDATED}}": "1 December 2026",
@@ -842,6 +952,9 @@ def build():
         }
         for k, v in repl.items():
             html = html.replace(k, v)
+        # Second pass: RELATED / PITCH are assembled before the page context is
+        # known, so their links still carry {{ROOT}} at this point.
+        html = html.replace(ROOT_TOKEN, root)
         assert "{{" not in html, "unreplaced token in " + page["path"]
 
         out_dir = os.path.join(SITE, page["dir"]) if page["dir"] else SITE
@@ -862,6 +975,12 @@ def build():
 
     with open(os.path.join(SITE, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+
+    for name, body in (("_headers", headers_file()),
+                       ("_redirects", redirects_file()),
+                       ("404.html", not_found_page())):
+        with open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n") as f:
+            f.write(body)
 
     print(f"built {len(PAGES)} pages -> {SITE}")
 

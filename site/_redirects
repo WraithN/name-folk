@@ -1,0 +1,2 @@
+# www -> apex. Harmless when www is not attached to the project.
+https://www.namefolk.app/*  https://namefolk.app/:splat  301

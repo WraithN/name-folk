@@ -38,7 +38,7 @@
 
 <main id="main">
   <div class="wrap">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Elf name generator</span></nav>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a><span class="sep">/</span><span>Elf name generator</span></nav>
 
     <header class="pagehead">
       <h1>Elf name generator</h1>
@@ -52,7 +52,7 @@
 
 <section class="tool"><div class="tool-bar"><div class="field"><span class="field-label">Family</span><div class="chips" data-chips="family"><button class="chip" type="button" aria-pressed="false">High elf</button><button class="chip" type="button" aria-pressed="false">Wood elf</button><button class="chip" type="button" aria-pressed="false">Dark elf</button><button class="chip" type="button" aria-pressed="false">Sea elf</button></div></div><button class="btn" id="go" type="button">Generate 12 names</button></div><div class="tool-head"><p class="tool-status" id="status"></p><button class="linkbtn" id="copyall" type="button">Copy all</button></div><div id="results" class="results"></div><p class="hint tool-note">Roll again as many times as you like — the names come from a local syllable library, not a model call.</p></section>
 
-<aside class="pitch"><p class="pitch-txt"><strong>Need a hundred at once?</strong> The Name Pack exports 100 names per culture as CSV and PDF, with the readings and meanings already filled in. $4.99 once, no subscription, no ads.</p><a class="pitch-cta" href="https://namefolk.app/pricing/">See what is in the pack</a></aside>
+<aside class="pitch"><p class="pitch-txt"><strong>Need a hundred at once?</strong> The Name Pack exports 100 names per culture as CSV and PDF, with the readings and meanings already filled in. $4.99 once, no subscription, no ads.</p><a class="pitch-cta" href="../pricing/">See what is in the pack</a></aside>
 
 <div class="prose"><section><h2>How to use it without producing a joke name</h2>
 <p>An elf name generator has one failure mode: names that are technically grammatical but sound like a sneeze. Three habits prevent it.</p>
@@ -78,7 +78,7 @@
 
 <section class="faq"><h2>Questions</h2><details><summary>Is the generator deterministic?</summary><p>No. Each roll draws independently, so you will get different names. If you want the same name again, copy it — there is no seed to reproduce the batch.</p></details><details><summary>Can the same name appear twice?</summary><p>Not within one batch: duplicates are filtered out. Across batches it can happen, because the syllable pool is deliberately finite.</p></details><details><summary>What if I want a name for a male or female elf?</summary><p>Elf names in this system are unisex. Families carry the character, not gender; if you want a gendered feel, softer endings like -wen, -illa and -essa read feminine to most English readers while -dith, -ryn and -ath read masculine, but that is a convention of English, not a rule.</p></details><details><summary>Can I use these names commercially?</summary><p>The names are generated combinations of common fantasy syllables and are not taken from any published work, so there is no licensing issue with them. That is not legal advice, and a distinctive name you build a brand around is worth a trademark search.</p></details></section>
 
-<section class="related"><h2>Go deeper</h2><div class="related-grid"><a class="rel" href="https://namefolk.app/elf-names/"><span class="t">Elf names</span><span class="d">The full list, family by family</span></a><a class="rel" href="https://namefolk.app/japanese-last-names/"><span class="t">Japanese last names</span><span class="d">Real surnames with meanings</span></a><a class="rel" href="https://namefolk.app/"><span class="t">Chinese name generator</span><span class="d">Chinese names with characters</span></a><a class="rel" href="https://namefolk.app/japanese-name-generator/"><span class="t">Japanese name generator</span><span class="d">Japanese names with kanji</span></a></div></section>
+<section class="related"><h2>Go deeper</h2><div class="related-grid"><a class="rel" href="../elf-names/"><span class="t">Elf names</span><span class="d">The full list, family by family</span></a><a class="rel" href="../japanese-last-names/"><span class="t">Japanese last names</span><span class="d">Real surnames with meanings</span></a><a class="rel" href="../"><span class="t">Chinese name generator</span><span class="d">Chinese names with characters</span></a><a class="rel" href="../japanese-name-generator/"><span class="t">Japanese name generator</span><span class="d">Japanese names with kanji</span></a></div></section>
   </div>
 </main>
 
@@ -103,17 +103,10 @@
 <script>NF.init({"mode": "elf-gen", "count": 12});</script>
 <script>
 /* Local preview fix: over file:// Chrome treats "dir/" as a real folder and
-   shows a directory listing instead of dir/index.html. Production is untouched. */
+   shows a directory listing instead of dir/index.html. Production is untouched.
+   Every link is page-relative now, so nothing else needs rewriting. */
 (function () {
   if (location.protocol !== 'file:') return;
-  var root = '../';
-  document.querySelectorAll('a[href]').forEach(function (a) {
-    var h = a.getAttribute('href');
-    if (!h) return;
-    if (/^https?:\/\/namefolk\.app\//i.test(h)) {
-      a.setAttribute('href', root + h.replace(/^https?:\/\/namefolk\.app\//i, ''));
-    }
-  });
   document.querySelectorAll('a[href]').forEach(function (a) {
     var h = a.getAttribute('href');
     if (h && !/^(https?:|mailto:|#|javascript:)/i.test(h) && h.slice(-1) === '/') {

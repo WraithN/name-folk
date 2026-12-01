@@ -38,7 +38,7 @@
 
 <main id="main">
   <div class="wrap">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Chinese girl names</span></nav>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a><span class="sep">/</span><span>Chinese girl names</span></nav>
 
     <header class="pagehead">
       <h1>Chinese girl names</h1>
@@ -79,7 +79,7 @@
 
 <section class="faq"><h2>Questions</h2><details><summary>Are these names common in China today?</summary><p>They fall into two groups. Names like 秀英, 丽华, 慧敏 are extremely common but belong to earlier generations; names like 雨萱, 若曦, 芷晴 are common among children born since about 2000. Both are ordinary Chinese names — just from different decades.</p></details><details><summary>Can a girl's name be used for a boy?</summary><p>Some characters are neutral — 宇, 晨, 一, 欣 — and carry no strong gender signal. Others, like 婉, 淑, 兰, 瑶, are firmly feminine, and a boy with one of those would be commented on. If you want a neutral name, pick from the neutral character list rather than from this page.</p></details><details><summary>Should the given name be one character or two?</summary><p>Two is the modern default and the safer choice. One-character given names exist and are perfectly valid, but a large share of the population already uses the most common single characters, so single-character names collide far more often.</p></details><details><summary>What does the meaning line describe?</summary><p>It explains the two characters of the given name, not the surname. Surnames are inherited and nobody chose them for their meaning, so glossing them would be misleading in a name-picking context.</p></details></section>
 
-<section class="related"><h2>Go deeper</h2><div class="related-grid"><a class="rel" href="https://namefolk.app/"><span class="t">Chinese name generator</span><span class="d">Pair a given name with a surname</span></a><a class="rel" href="https://namefolk.app/chinese-boy-names/"><span class="t">Chinese boy names</span><span class="d">The masculine side of the same library</span></a><a class="rel" href="https://namefolk.app/chinese-last-names/"><span class="t">Chinese last names</span><span class="d">Surname list with pinyin and meaning</span></a><a class="rel" href="https://namefolk.app/japanese-name-generator/"><span class="t">Japanese name generator</span><span class="d">Japanese given names and surnames</span></a></div></section>
+<section class="related"><h2>Go deeper</h2><div class="related-grid"><a class="rel" href="../"><span class="t">Chinese name generator</span><span class="d">Pair a given name with a surname</span></a><a class="rel" href="../chinese-boy-names/"><span class="t">Chinese boy names</span><span class="d">The masculine side of the same library</span></a><a class="rel" href="../chinese-last-names/"><span class="t">Chinese last names</span><span class="d">Surname list with pinyin and meaning</span></a><a class="rel" href="../japanese-name-generator/"><span class="t">Japanese name generator</span><span class="d">Japanese given names and surnames</span></a></div></section>
   </div>
 </main>
 
@@ -104,17 +104,10 @@
 <script>NF.init({"mode": "list", "source": "cn-given", "gender": "female"});</script>
 <script>
 /* Local preview fix: over file:// Chrome treats "dir/" as a real folder and
-   shows a directory listing instead of dir/index.html. Production is untouched. */
+   shows a directory listing instead of dir/index.html. Production is untouched.
+   Every link is page-relative now, so nothing else needs rewriting. */
 (function () {
   if (location.protocol !== 'file:') return;
-  var root = '../';
-  document.querySelectorAll('a[href]').forEach(function (a) {
-    var h = a.getAttribute('href');
-    if (!h) return;
-    if (/^https?:\/\/namefolk\.app\//i.test(h)) {
-      a.setAttribute('href', root + h.replace(/^https?:\/\/namefolk\.app\//i, ''));
-    }
-  });
   document.querySelectorAll('a[href]').forEach(function (a) {
     var h = a.getAttribute('href');
     if (h && !/^(https?:|mailto:|#|javascript:)/i.test(h) && h.slice(-1) === '/') {

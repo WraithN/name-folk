@@ -38,7 +38,7 @@
 
 <main id="main">
   <div class="wrap">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Chinese boy names</span></nav>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a><span class="sep">/</span><span>Chinese boy names</span></nav>
 
     <header class="pagehead">
       <h1>Chinese boy names</h1>
@@ -73,7 +73,7 @@
 
 <section class="faq"><h2>Questions</h2><details><summary>Which of these are the most common Chinese boy names?</summary><p>Across all living generations, 伟, 强, 军, 磊, 涛 and 建国 are the most frequent. Among children born since 2000, 子轩, 浩宇, 宇轩 and 泽宇 dominate. Both lists are represented here, and the era tag on each entry tells you which group it belongs to.</p></details><details><summary>What does 子 mean at the start of a name?</summary><p>It is an honorific for a scholar or a noble, and in modern names it simply adds a classical flavour — 子轩, 子墨, 子涵. It is not a word meaning 'son' in this position, so it does not carry a family expectation.</p></details><details><summary>Can I combine two characters myself?</summary><p>You can, and people do, but the result is not guaranteed. Two respectable characters can still produce an unfortunate sound, or read as two separate words stuck together. This list only contains pairs that were checked as pairs.</p></details><details><summary>Do Chinese names have a middle name?</summary><p>No. A Chinese name is a surname plus a one- or two-character given name, and the given name is a single unit — 浩然 is one name, not a first name plus a middle name.</p></details></section>
 
-<section class="related"><h2>Go deeper</h2><div class="related-grid"><a class="rel" href="https://namefolk.app/"><span class="t">Chinese name generator</span><span class="d">Put a surname in front of a given name</span></a><a class="rel" href="https://namefolk.app/chinese-girl-names/"><span class="t">Chinese girl names</span><span class="d">The feminine side of the same library</span></a><a class="rel" href="https://namefolk.app/chinese-last-names/"><span class="t">Chinese last names</span><span class="d">Surname list with pinyin and meaning</span></a><a class="rel" href="https://namefolk.app/elf-names/"><span class="t">Elf names</span><span class="d">For fantasy characters instead</span></a></div></section>
+<section class="related"><h2>Go deeper</h2><div class="related-grid"><a class="rel" href="../"><span class="t">Chinese name generator</span><span class="d">Put a surname in front of a given name</span></a><a class="rel" href="../chinese-girl-names/"><span class="t">Chinese girl names</span><span class="d">The feminine side of the same library</span></a><a class="rel" href="../chinese-last-names/"><span class="t">Chinese last names</span><span class="d">Surname list with pinyin and meaning</span></a><a class="rel" href="../elf-names/"><span class="t">Elf names</span><span class="d">For fantasy characters instead</span></a></div></section>
   </div>
 </main>
 
@@ -98,17 +98,10 @@
 <script>NF.init({"mode": "list", "source": "cn-given", "gender": "male"});</script>
 <script>
 /* Local preview fix: over file:// Chrome treats "dir/" as a real folder and
-   shows a directory listing instead of dir/index.html. Production is untouched. */
+   shows a directory listing instead of dir/index.html. Production is untouched.
+   Every link is page-relative now, so nothing else needs rewriting. */
 (function () {
   if (location.protocol !== 'file:') return;
-  var root = '../';
-  document.querySelectorAll('a[href]').forEach(function (a) {
-    var h = a.getAttribute('href');
-    if (!h) return;
-    if (/^https?:\/\/namefolk\.app\//i.test(h)) {
-      a.setAttribute('href', root + h.replace(/^https?:\/\/namefolk\.app\//i, ''));
-    }
-  });
   document.querySelectorAll('a[href]').forEach(function (a) {
     var h = a.getAttribute('href');
     if (h && !/^(https?:|mailto:|#|javascript:)/i.test(h) && h.slice(-1) === '/') {

@@ -38,7 +38,7 @@
 
 <main id="main">
   <div class="wrap">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Elf names</span></nav>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a><span class="sep">/</span><span>Elf names</span></nav>
 
     <header class="pagehead">
       <h1>Elf names</h1>
@@ -80,7 +80,7 @@
 
 <section class="faq"><h2>Questions</h2><details><summary>Are these names from a specific book or game?</summary><p>No. These are original combinations from a syllable system, not names taken from any published setting. That is deliberate: borrowed names carry a setting's lore with them, and original ones can be dropped into any world without contradiction.</p></details><details><summary>How many elf names can this generate?</summary><p>Each family combines eighteen to twenty prefixes with fifteen to seventeen endings, which works out to about 1,160 distinct names across all four. The list above is a sample, not the whole set — and the inventory is the limit, so extending it is a matter of adding syllables, not adding a model.</p></details><details><summary>Why does each name have a meaning?</summary><p>Because the syllables have meanings, so the name does too — <em>Vae</em> shadow plus <em>dith</em> veil gives a shadow veil. A meaning line is the difference between a name and a random string of letters, and it is what lets you answer when someone asks what it means.</p></details><details><summary>How do I pick one for a character?</summary><p>Start with the family, not the name. Decide whether the character is luminous, grounded, severe or calm, then take the first name from that family that you can pronounce without hesitating. If you stumble saying it, readers will too.</p></details></section>
 
-<section class="related"><h2>Go deeper</h2><div class="related-grid"><a class="rel" href="https://namefolk.app/elf-name-generator/"><span class="t">Elf name generator</span><span class="d">Roll names on demand with filters</span></a><a class="rel" href="https://namefolk.app/japanese-name-generator/"><span class="t">Japanese name generator</span><span class="d">Real-world names, same interface</span></a><a class="rel" href="https://namefolk.app/"><span class="t">Chinese name generator</span><span class="d">Real-world Chinese names</span></a><a class="rel" href="https://namefolk.app/japanese-last-names/"><span class="t">Japanese last names</span><span class="d">Surname list with meanings</span></a></div></section>
+<section class="related"><h2>Go deeper</h2><div class="related-grid"><a class="rel" href="../elf-name-generator/"><span class="t">Elf name generator</span><span class="d">Roll names on demand with filters</span></a><a class="rel" href="../japanese-name-generator/"><span class="t">Japanese name generator</span><span class="d">Real-world names, same interface</span></a><a class="rel" href="../"><span class="t">Chinese name generator</span><span class="d">Real-world Chinese names</span></a><a class="rel" href="../japanese-last-names/"><span class="t">Japanese last names</span><span class="d">Surname list with meanings</span></a></div></section>
   </div>
 </main>
 
@@ -105,17 +105,10 @@
 <script>NF.init({"mode": "elf-list", "count": 48});</script>
 <script>
 /* Local preview fix: over file:// Chrome treats "dir/" as a real folder and
-   shows a directory listing instead of dir/index.html. Production is untouched. */
+   shows a directory listing instead of dir/index.html. Production is untouched.
+   Every link is page-relative now, so nothing else needs rewriting. */
 (function () {
   if (location.protocol !== 'file:') return;
-  var root = '../';
-  document.querySelectorAll('a[href]').forEach(function (a) {
-    var h = a.getAttribute('href');
-    if (!h) return;
-    if (/^https?:\/\/namefolk\.app\//i.test(h)) {
-      a.setAttribute('href', root + h.replace(/^https?:\/\/namefolk\.app\//i, ''));
-    }
-  });
   document.querySelectorAll('a[href]').forEach(function (a) {
     var h = a.getAttribute('href');
     if (h && !/^(https?:|mailto:|#|javascript:)/i.test(h) && h.slice(-1) === '/') {

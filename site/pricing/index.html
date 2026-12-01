@@ -38,7 +38,7 @@
 
 <main id="main">
   <div class="wrap">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Pricing</span></nav>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a><span class="sep">/</span><span>Pricing</span></nav>
 
     <header class="pagehead">
       <h1>Pricing</h1>
@@ -112,7 +112,7 @@
 
 <section class="faq"><h2>Questions</h2><details><summary>Can I buy anything right now?</summary><p>No. The free generators work today; the payment flow is not connected yet. Everything on this page is the plan, not a checkout — the prices and the contents are what the pack is meant to be, and they may still change before it opens.</p></details><details><summary>Will the free version be limited once the pack exists?</summary><p>No. Rolling names and reading their meanings stays free and unlimited. The pack only adds a file export; it does not unlock anything that is currently visible for free.</p></details><details><summary>Why is there no subscription?</summary><p>Because naming is not a monthly need. A one-time price is easier to justify and easier to say no to, which is the point — if the pack is not worth $4.99 once, it is not worth $4.99 a month either.</p></details><details><summary>Can I use the names commercially?</summary><p>The names themselves are ordinary combinations of real characters or fantasy syllables, so nothing stops you using one. The Studio licence covers bulk export and the accompanying data; it is not a trademark clearance, and a name you build a brand around deserves its own search.</p></details></section>
 
-<section class="related"><h2>Go deeper</h2><div class="related-grid"><a class="rel" href="https://namefolk.app/"><span class="t">Chinese name generator</span><span class="d">The main tool, with characters and meanings</span></a><a class="rel" href="https://namefolk.app/japanese-name-generator/"><span class="t">Japanese name generator</span><span class="d">Real surnames and given names</span></a><a class="rel" href="https://namefolk.app/elf-name-generator/"><span class="t">Elf name generator</span><span class="d">Names from four syllable families</span></a></div></section>
+<section class="related"><h2>Go deeper</h2><div class="related-grid"><a class="rel" href="../"><span class="t">Chinese name generator</span><span class="d">The main tool, with characters and meanings</span></a><a class="rel" href="../japanese-name-generator/"><span class="t">Japanese name generator</span><span class="d">Real surnames and given names</span></a><a class="rel" href="../elf-name-generator/"><span class="t">Elf name generator</span><span class="d">Names from four syllable families</span></a></div></section>
   </div>
 </main>
 
@@ -137,17 +137,10 @@
 <script>NF.init({"mode": "none"});</script>
 <script>
 /* Local preview fix: over file:// Chrome treats "dir/" as a real folder and
-   shows a directory listing instead of dir/index.html. Production is untouched. */
+   shows a directory listing instead of dir/index.html. Production is untouched.
+   Every link is page-relative now, so nothing else needs rewriting. */
 (function () {
   if (location.protocol !== 'file:') return;
-  var root = '../';
-  document.querySelectorAll('a[href]').forEach(function (a) {
-    var h = a.getAttribute('href');
-    if (!h) return;
-    if (/^https?:\/\/namefolk\.app\//i.test(h)) {
-      a.setAttribute('href', root + h.replace(/^https?:\/\/namefolk\.app\//i, ''));
-    }
-  });
   document.querySelectorAll('a[href]').forEach(function (a) {
     var h = a.getAttribute('href');
     if (h && !/^(https?:|mailto:|#|javascript:)/i.test(h) && h.slice(-1) === '/') {

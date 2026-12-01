@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""Pre-deploy gate for the built site. Run after scripts/build.py.
+
+  python scripts/check_site.py
+
+Exits 1 on the first category that fails. No dependencies, no network: it only
+reads site/ and asserts what a static host will actually serve.
+
+What it catches, in the order the checks run:
+  1. dead links        - an <a href> that resolves to no file
+  2. absolute self-links - an internal link written as https://namefolk.app/...
+                           (works on the live domain, 404s on a pages.dev preview
+                           and over file://)
+  3. asset refs        - stylesheet / script / img / icon that resolve to nothing
+  4. head hygiene      - title, description, canonical, og:*, one <h1>, lang
+  5. JSON-LD           - every application/ld+json block must be valid JSON
+  6. sitemap / robots  - one <loc> per page, every loc has a built file
+  7. deploy files      - _headers / _redirects / 404.html exist
+"""
+
+import json
+import os
+import posixpath
+import re
+import sys
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = os.path.join(ROOT, "site")
+BASE = "https://namefolk.app"
+
+PAGES = [
+    "/",
+    "/chinese-last-names/",
+    "/chinese-girl-names/",
+    "/chinese-boy-names/",
+    "/japanese-last-names/",
+    "/elf-names/",
+    "/elf-name-generator/",
+    "/japanese-name-generator/",
+    "/pricing/",
+]
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []        # <a href>
+        self.assets = []       # link[href] / script[src] / img[src]
+        self.head = {}
+        self.h1 = []
+        self.ids = []
+        self.jsonld = []
+        self._in_script = False
+        self._script_type = ""
+        self._buf = []
+        self._in_h1 = False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.append(a["id"])
+        if tag == "a" and "href" in a:
+            self.links.append(a["href"])
+        elif tag in ("link", "script", "img", "source"):
+            ref = a.get("href") or a.get("src")
+            if ref:
+                self.assets.append(ref)
+        if tag == "meta" and "name" in a and "content" in a:
+            self.head[a["name"]] = a["content"]
+        if tag == "meta" and "property" in a and "content" in a:
+            self.head[a["property"]] = a["content"]
+        if tag == "link" and a.get("rel") == "canonical":
+            self.head["canonical"] = a.get("href", "")
+        if tag == "title":
+            self._buf, self._in_h1 = [], "title"
+        elif tag == "h1":
+            self._buf, self._in_h1 = [], "h1"
+        elif tag == "html":
+            self.head["lang"] = a.get("lang")
+        elif tag == "script":
+            self._in_script = True
+            self._script_type = a.get("type", "")
+            self._buf = []
+
+    def handle_data(self, data):
+        if self._in_h1:
+            self._buf.append(data)
+        if self._in_script:
+            self._buf.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "title" and self._in_h1 == "title":
+            self.head["_title"] = "".join(self._buf).strip()
+            self._in_h1 = False
+        elif tag == "h1" and self._in_h1 == "h1":
+            self.h1.append("".join(self._buf).strip())
+            self._in_h1 = False
+        elif tag == "script" and self._in_script:
+            if self._script_type == "application/ld+json":
+                self.jsonld.append("".join(self._buf))
+            self._in_script = False
+            self._script_type = ""
+            self._buf = []
+
+
+def target_file(url_path):
+    """Map a site path to the file a static host would serve."""
+    p = url_path.split("#")[0].split("?")[0]
+    if p.endswith("/"):
+        p += "index.html"
+    elif not posixpath.splitext(p)[1]:
+        p += "/index.html"
+    return os.path.join(SITE, *p.lstrip("/").split("/"))
+
+
+def resolve(page_path, href):
+    """Resolve href against the page URL. Returns (kind, payload)."""
+    parts = urlsplit(href)
+    if parts.scheme in ("mailto", "tel", "javascript"):
+        return ("skip", href)
+    if parts.scheme in ("http", "https"):
+        if href.startswith(BASE + "/") or href == BASE:
+            return ("self", parts.path or "/")
+        return ("external", href)
+    if href.startswith("#"):
+        return ("skip", href)
+    if href.startswith("/"):          # root-absolute (404.html only)
+        return ("internal", parts.path or "/")
+    base_dir = posixpath.dirname(page_path)
+    return ("internal", posixpath.normpath(posixpath.join(base_dir, parts.path or ".")))
+
+
+fails = []
+warns = []
+
+
+def fail(msg):
+    fails.append(msg)
+
+
+parsed = {}
+for path in PAGES:
+    f = target_file(path)
+    if not os.path.exists(f):
+        fail(f"1. dead page: {path} has no file")
+        continue
+    p = Page()
+    p.feed(open(f, encoding="utf-8").read())
+    parsed[path] = p
+
+# 1 + 2 ------------------------------------------------------------- links
+for path, p in parsed.items():
+    for href in p.links:
+        kind, payload = resolve(path, href)
+        if kind == "self":
+            fail(f"2. absolute self-link on {path}: {href}")
+        elif kind == "internal":
+            if not os.path.exists(target_file(payload)):
+                fail(f"1. dead link on {path}: {href} -> {payload}")
+        elif kind == "external":
+            warns.append(f"external link on {path}: {href}")
+
+# 3 ----------------------------------------------------------------- assets
+for path, p in parsed.items():
+    for ref in p.assets:
+        kind, payload = resolve(path, ref)
+        if kind in ("internal", "self"):
+            if not os.path.exists(target_file(payload)):
+                fail(f"3. dead asset on {path}: {ref} -> {payload}")
+
+# 4 ------------------------------------------------------------- head hygiene
+titles, canons = {}, {}
+for path, p in parsed.items():
+    h = p.head
+    if h.get("lang") != "en":
+        fail(f"4. {path}: <html lang> is {h.get('lang')!r}")
+    if not h.get("_title"):
+        fail(f"4. {path}: no <title>")
+    titles.setdefault(h.get("_title"), []).append(path)
+    if len(h.get("description", "")) < 50:
+        fail(f"4. {path}: meta description missing or short")
+    want = BASE + path
+    if h.get("canonical") != want:
+        fail(f"4. {path}: canonical is {h.get('canonical')!r}, expected {want!r}")
+    canons.setdefault(h.get("canonical"), []).append(path)
+    for prop in ("og:title", "og:description", "og:url", "og:image"):
+        if not h.get(prop):
+            fail(f"4. {path}: missing {prop}")
+    if h.get("og:url") != want:
+        fail(f"4. {path}: og:url is {h.get('og:url')!r}")
+    if h.get("og:image") and not h["og:image"].startswith(BASE + "/"):
+        fail(f"4. {path}: og:image must be absolute, got {h['og:image']!r}")
+    if "viewport" not in h:
+        fail(f"4. {path}: no viewport meta")
+    if len(p.h1) != 1:
+        fail(f"4. {path}: {len(p.h1)} <h1> elements")
+    if len(p.ids) != len(set(p.ids)):
+        dup = sorted({i for i in p.ids if p.ids.count(i) > 1})
+        fail(f"4. {path}: duplicate id(s) {dup}")
+
+for t, paths in titles.items():
+    if len(paths) > 1:
+        fail(f"4. duplicate <title> across {paths}: {t!r}")
+for c, paths in canons.items():
+    if len(paths) > 1:
+        fail(f"4. duplicate canonical across {paths}")
+
+# 5 ---------------------------------------------------------------- JSON-LD
+for path, p in parsed.items():
+    if not p.jsonld:
+        fail(f"5. {path}: no JSON-LD block")
+    for block in p.jsonld:
+        try:
+            json.loads(block)
+        except json.JSONDecodeError as e:
+            fail(f"5. {path}: bad JSON-LD ({e})")
+
+# 6 -------------------------------------------------------- sitemap / robots
+sm_file = os.path.join(SITE, "sitemap.xml")
+if not os.path.exists(sm_file):
+    fail("6. sitemap.xml missing")
+else:
+    sm = open(sm_file, encoding="utf-8").read()
+    locs = re.findall(r"<loc>(.*?)</loc>", sm)
+    if sorted(locs) != sorted(BASE + p for p in PAGES):
+        fail(f"6. sitemap does not list exactly the {len(PAGES)} pages: {sorted(set(locs) ^ set(BASE + p for p in PAGES))}")
+
+robots = os.path.join(SITE, "robots.txt")
+if not os.path.exists(robots):
+    fail("6. robots.txt missing")
+else:
+    rb = open(robots, encoding="utf-8").read()
+    if f"Sitemap: {BASE}/sitemap.xml" not in rb:
+        fail("6. robots.txt does not point at the sitemap")
+    if "Disallow: /" in rb:
+        fail("6. robots.txt disallows the whole site")
+
+# 7 ------------------------------------------------------------ deploy files
+for name in ("_headers", "_redirects", "404.html"):
+    if not os.path.exists(os.path.join(SITE, name)):
+        fail(f"7. {name} missing from site/")
+
+if os.path.exists(os.path.join(SITE, "_headers")):
+    hd = open(os.path.join(SITE, "_headers"), encoding="utf-8").read()
+    for token in ("X-Content-Type-Options", "Content-Security-Policy", "/assets/*"):
+        if token not in hd:
+            fail(f"7. _headers lacks {token}")
+
+nf = os.path.join(SITE, "404.html")
+if os.path.exists(nf):
+    p = Page()
+    p.feed(open(nf, encoding="utf-8").read())
+    if p.head.get("robots") != "noindex, follow":
+        fail("7. 404.html must be noindex")
+    for href in p.links:
+        kind, payload = resolve("/404.html", href)
+        if kind == "internal" and not os.path.exists(target_file(payload)):
+            fail(f"7. 404.html dead link: {href}")
+    for ref in p.assets:
+        kind, payload = resolve("/404.html", ref)
+        if kind == "internal" and not os.path.exists(target_file(payload)):
+            fail(f"7. 404.html dead asset: {ref}")
+
+# ------------------------------------------------------------------- report
+for w in warns:
+    print("warn:", w)
+if fails:
+    print(f"\nFAIL — {len(fails)} problem(s):")
+    for f in fails:
+        print("  -", f)
+    sys.exit(1)
+print(f"OK — {len(parsed)} pages, {sum(len(p.links) for p in parsed.values())} links, "
+      f"{sum(len(p.jsonld) for p in parsed.values())} JSON-LD blocks, sitemap/robots/404/_headers sound")

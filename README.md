@@ -15,7 +15,8 @@ site/index.html          ← 双击即可，纯静态，file:// 下所有功能�
 ```
 src/data/          名字种子库（人工整理，带 gloss）：chinese.json / japanese.json / elf.json
 src/templates/     页面模板（单文件，token 替换）
-scripts/build.py   生成 8 个页面 + sitemap.xml + robots.txt + db.js
+scripts/build.py   生成 9 个页面 + sitemap.xml + robots.txt + db.js + 404.html + _headers + _redirects
+scripts/check_site.py      上线门禁：死链、绝对内链、资源、head、JSON-LD、sitemap、部署文件
 scripts/expand_library.py  把种子库展开成可入库的 CSV（26,877 行）
 site/              构建产物，这就是要上传的东西
 db/schema.sql      名字库表结构 + pick_names() 加权抽样函数（PostgreSQL）
@@ -79,6 +80,35 @@ data/expanded/     展开后的 CSV，列名与 names 表一一对应
 
 ## 部署
 
-`site/` 整个目录上传即可（Netlify / Cloudflare Pages / 任意静态托管）。域名指向后在 GSC 提交 `https://namefolk.app/sitemap.xml`。
+```
+python scripts/build.py        # 重新生成 site/
+python scripts/check_site.py   # 门禁：不过就别上传
+npx wrangler pages deploy site --project-name name-folk --branch main
+```
 
-`robots.txt` 里的 Sitemap 地址写死为 `https://namefolk.app`，换域名要改 `scripts/build.py` 顶部的 `BASE`，再重新构建。
+`site/` 整个目录就是交付物，任意静态托管都能跑（Cloudflare Pages / Netlify / S3）。`site/` 里已经带上 Cloudflare Pages 需要的三个文件：
+
+| 文件 | 作用 |
+|---|---|
+| `_headers` | 安全头（nosniff / Referrer-Policy / X-Frame-Options / HSTS / CSP）+ 缓存策略。CSP 是按「全站同源、无外链、无字体 CDN」写的；接了新的外部资源要同步放宽 |
+| `_redirects` | `www.namefolk.app/* → namefolk.app/:splat` 301（www 没绑自定义域时不会触发，留着无副作用） |
+| `404.html` | 自定义 404，`noindex`。Pages 会把任意未命中的路径都交给它，所以它内部一律用根绝对路径 `/assets/...` |
+
+### 内链是相对路径，canonical 是绝对路径
+
+`<a href>` 一律页面相对（`../chinese-girl-names/`），因为同一份构建要能在三种环境下都对：
+
+- 正式域 `https://namefolk.app/xx/`
+- `*.pages.dev` 预览（绝对内链会跳到还没源站的正式域，直接超时）
+- 本地 `file://` 双击
+
+`BASE`（`https://namefolk.app`）只出现在 canonical、`og:url`、`og:image`、JSON-LD 和 sitemap 里——这些按规范必须是绝对地址。**换域名改 `scripts/build.py` 顶部的 `BASE` 再重建**，`check_site.py` 会按同一个 `BASE` 校验 canonical 与 sitemap 是否一致。
+
+### 上线顺序
+
+1. 建 Pages 项目 → 上传 → 绑自定义域 `namefolk.app`（DNS 已在 Cloudflare，绑完即生效）
+2. 确认 `https://namefolk.app/` 200，`/chinese-last-names` 308 到带斜杠的地址
+3. 在 GSC 提交 `https://namefolk.app/sitemap.xml`
+4. **不要在绑域名之前把 `*.pages.dev` 交给搜索引擎**：canonical 指向正式域，先收录预览版等于自己造重复内容
+
+`CF_ANALYTICS_TOKEN` 留空时不会输出任何统计脚本（零跟踪）；填了 Cloudflare Web Analytics 的 token 后会多一个 `static.cloudflareinsights.com` 的 beacon，`_headers` 里的 CSP 已经放行它。

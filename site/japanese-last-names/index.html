@@ -38,7 +38,7 @@
 
 <main id="main">
   <div class="wrap">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Japanese last names</span></nav>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a><span class="sep">/</span><span>Japanese last names</span></nav>
 
     <header class="pagehead">
       <h1>Japanese last names</h1>
@@ -68,7 +68,7 @@
 
 <section class="faq"><h2>Questions</h2><details><summary>Are Japanese surnames written before or after the given name?</summary><p>In Japanese, the surname comes first: 佐藤 蓮 is Sato Ren — Sato is the family name. In English-language writing, Japanese names are usually reordered to given-name-first, Ren Sato, to match Western convention. Both conventions are in use, so the order in a document is worth checking.</p></details><details><summary>Why do so many Japanese surnames mean places?</summary><p>Because most of them were created in a short window. When the Meiji government required every household to register a surname, people took names from where they lived — a mountain, a field, a village, a river mouth. Surnames that predate that period belong mostly to former samurai and noble families, like Fujiwara or Sugawara.</p></details><details><summary>Is 'Sato' the same as 'Satoh' or 'Satou'?</summary><p>Same name, different romanization. 佐藤 is Satō with a long final vowel; it is written Sato, Satoh or Satou depending on the system and the family's own preference. For search and forms, Sato is the standard.</p></details><details><summary>Can I pick any kanji to go with a surname?</summary><p>For a real name no — the kanji are fixed by the family. For a fictional character, the given name kanji are a choice, but they should form a real, readable name: Japanese given names have conventional character sets, and a random pair of kanji reads as a mistake to a native reader.</p></details></section>
 
-<section class="related"><h2>Go deeper</h2><div class="related-grid"><a class="rel" href="https://namefolk.app/japanese-name-generator/"><span class="t">Japanese name generator</span><span class="d">Combine a surname with a given name</span></a><a class="rel" href="https://namefolk.app/chinese-last-names/"><span class="t">Chinese last names</span><span class="d">The Chinese surname list, same format</span></a><a class="rel" href="https://namefolk.app/elf-names/"><span class="t">Elf names</span><span class="d">Fantasy names built from syllables</span></a><a class="rel" href="https://namefolk.app/"><span class="t">Chinese name generator</span><span class="d">Start from the Chinese side</span></a></div></section>
+<section class="related"><h2>Go deeper</h2><div class="related-grid"><a class="rel" href="../japanese-name-generator/"><span class="t">Japanese name generator</span><span class="d">Combine a surname with a given name</span></a><a class="rel" href="../chinese-last-names/"><span class="t">Chinese last names</span><span class="d">The Chinese surname list, same format</span></a><a class="rel" href="../elf-names/"><span class="t">Elf names</span><span class="d">Fantasy names built from syllables</span></a><a class="rel" href="../"><span class="t">Chinese name generator</span><span class="d">Start from the Chinese side</span></a></div></section>
   </div>
 </main>
 
@@ -93,17 +93,10 @@
 <script>NF.init({"mode": "list", "source": "jp-surnames"});</script>
 <script>
 /* Local preview fix: over file:// Chrome treats "dir/" as a real folder and
-   shows a directory listing instead of dir/index.html. Production is untouched. */
+   shows a directory listing instead of dir/index.html. Production is untouched.
+   Every link is page-relative now, so nothing else needs rewriting. */
 (function () {
   if (location.protocol !== 'file:') return;
-  var root = '../';
-  document.querySelectorAll('a[href]').forEach(function (a) {
-    var h = a.getAttribute('href');
-    if (!h) return;
-    if (/^https?:\/\/namefolk\.app\//i.test(h)) {
-      a.setAttribute('href', root + h.replace(/^https?:\/\/namefolk\.app\//i, ''));
-    }
-  });
   document.querySelectorAll('a[href]').forEach(function (a) {
     var h = a.getAttribute('href');
     if (h && !/^(https?:|mailto:|#|javascript:)/i.test(h) && h.slice(-1) === '/') {
