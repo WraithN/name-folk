@@ -369,8 +369,11 @@ a:hover { color: var(--accent-dark); }
   padding: var(--s16); background: var(--card); text-decoration: none; color: var(--ink);
 }
 .rel:hover { border-color: var(--line-2); box-shadow: var(--shadow); color: var(--ink); }
-.rel .t { font-size: 15px; font-weight: 600; }
-.rel .d { font-size: 13px; color: var(--muted); margin-top: var(--s4); line-height: 1.5; }
+/* Both are spans inside a block link: without display:block the title and the
+   description run together on one line ("Chinese name generatorCombine a
+   surname…") and the margin-top below has no effect. */
+.rel .t { display: block; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.rel .d { display: block; font-size: 13px; color: var(--muted); margin-top: var(--s8); line-height: 1.5; }
 
 /* ---------- pitch (the one upsell line under a tool) ---------- */
 
@@ -515,7 +518,7 @@ a:hover { color: var(--accent-dark); }
   .row .gl { grid-column: 1 / -1; font-size: 14px; }
   .row-head span:nth-child(2) { display: none; }
   .row-head { grid-template-columns: 1fr auto; }
-  .namecard .nm { font-size: 24px; };
+  .namecard .nm { font-size: 24px; }
   .results { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 }
 
