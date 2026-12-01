@@ -20,12 +20,45 @@ const FEATURES = new Set([
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/* A lead nobody reads is a lead lost. Once the row is written, a notification
+ * goes out through Resend — fire-and-forget via waitUntil, so the visitor's
+ * submit returns immediately and a mail outage can never look like a failure to
+ * them. The key lives in the Pages environment, never in this file. */
+async function notify(env, lead) {
+  if (!env.RESEND_API_KEY || !env.NOTIFY_TO) return;
+  var body = [
+    "email   : " + lead.email,
+    "feature : " + lead.feature,
+    "page    : " + lead.path,
+    "name    : " + (lead.name || "-"),
+    "day     : " + new Date().toISOString().slice(0, 10),
+  ].join("\n");
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        authorization: "Bearer " + env.RESEND_API_KEY,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        from: env.NOTIFY_FROM || "Namefolk <onboarding@resend.dev>",
+        to: [env.NOTIFY_TO],
+        subject: "[Namefolk] someone asked for " + lead.feature,
+        text: body,
+      }),
+    });
+    if (!res.ok) console.log("notify: resend answered " + res.status);
+  } catch (e) {
+    console.log("notify: " + String(e));
+  }
+}
+
 function clean(value, max) {
   if (typeof value !== "string") return "";
   return value.slice(0, max).replace(/[\u0000-\u001f\u007f<>]/g, "").trim();
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const url = new URL(request.url);
 
   const origin = request.headers.get("origin");
@@ -74,6 +107,12 @@ export async function onRequestPost({ request, env }) {
       await env.DB.prepare(
         "INSERT INTO events (day, kind, path, name, culture) VALUES (date('now'), 'interest_submit', ?, ?, ?)"
       ).bind(path, name || null, feature).run();
+      // Only a genuinely new lead is worth an email; a repeat submit is not.
+      if (typeof waitUntil === "function") {
+        waitUntil(notify(env, { email, feature, path, name }));
+      } else {
+        await notify(env, { email, feature, path, name });
+      }
     }
   } catch (e) {
     return new Response(null, { status: 204 });

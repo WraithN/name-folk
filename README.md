@@ -112,6 +112,18 @@ data/expanded/     展开后的 CSV，列名与 names 表一一对应
 
 **不存**：IP、User-Agent、Referer、cookie、session id。没有 D1 绑定时两个写接口都直接回 204 并丢弃——计数坏了不能连累页面。表单带蜜罐字段，机器人提交静默丢弃。
 
+**有人留邮箱时会发一封通知**（Resend）。`functions/api/interest.js` 在 lead 真正插入后（重复提交不发）用 `waitUntil` 异步发信，所以访客的提交永远不会因为发信失败而报错。三个环境变量都在 Pages 项目里，代码里只有 `env.*`：
+
+| 变量 | 说明 |
+|---|---|
+| `RESEND_API_KEY` | secret_text，控制台保存后不可再读 |
+| `NOTIFY_TO` | 收件邮箱（默认 `nathon.wang713@gmail.com`） |
+| `NOTIFY_FROM` | 默认 `Namefolk <onboarding@resend.dev>`；没有验证域名前，Resend 只允许发到账号本人的邮箱 |
+
+验证过：提交一次 → 收到主题 `[Namefolk] someone asked for <feature>`，Resend 侧 `last_event=delivered`；用同一邮箱+同一功能重复提交 → 不重复发信。
+
+**以后想以 `support@namefolk.app` 发信**（给买家回审名结果）：Resend → Domains → Add domain → 把三条 DNS 记录加到 Cloudflare → 通过后把 `NOTIFY_FROM` 换成 `Namefolk <support@namefolk.app>`。
+
 读数据（`STATS_TOKEN` 已配在 Pages 项目的 production + preview 环境变量里）：
 
 ```
