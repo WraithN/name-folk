@@ -453,8 +453,9 @@
       var seededElf = initialItems();
       if (seededElf) {
         state.last = seededElf;
+        var famLabel = famSel === "all" ? "all four families" : famSel + " elf";
         var stElf = document.getElementById("status");
-        if (stElf) stElf.textContent = seededElf.length + " names · " + famSel;
+        if (stElf) stElf.textContent = seededElf.length + " names · " + famLabel;
         bindCopies(box);
         announce(seededElf, "elf");
       } else {
