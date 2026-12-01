@@ -267,9 +267,9 @@ if os.path.exists(nf):
             fail(f"7. 404.html dead asset: {ref}")
 
 # 8 ------------------------------------------------------- review offer wiring
-REVIEW_PAGES = ["/", "/japanese-name-generator/", "/elf-name-generator/"]
+INTEREST_PAGES = ["/", "/japanese-name-generator/", "/elf-name-generator/"]
 OTHER_PAGES = ["/chinese-last-names/", "/chinese-girl-names/", "/chinese-boy-names/",
-               "/japanese-last-names/", "/elf-names/", "/pricing/"]
+               "/japanese-last-names/", "/elf-names/"]
 
 
 def raw(path):
@@ -277,33 +277,31 @@ def raw(path):
     return open(f, encoding="utf-8").read() if os.path.exists(f) else ""
 
 
-for path in REVIEW_PAGES:
+for path in INTEREST_PAGES:
     html = raw(path)
-    if 'data-review="' not in html:
-        fail(f"8. {path}: generator page has no review block")
+    if 'data-interest-block="' not in html:
+        fail(f"8. {path}: generator page has no interest block")
         continue
-    for marker in ("data-review-name", "data-review-pay", "data-review-wait"):
+    for marker in ("data-interest-name", "interest-form", "interest.js"):
         if marker not in html:
-            fail(f"8. {path}: review block lacks {marker}")
-    if "assets/js/review.js" not in html:
-        fail(f"8. {path}: review.js is not loaded")
-    if "<h1" in html.split('<aside class="review"')[1].split("</aside>")[0]:
-        fail(f"8. {path}: review block contains an <h1>")
+            fail(f"8. {path}: interest block lacks {marker}")
+    if "<h1" in html.split('<aside class="interest"')[1].split("</aside>")[0]:
+        fail(f"8. {path}: interest block contains an <h1>")
+    if "no price is set" not in html and "$" in html.split('<aside class="interest"')[1].split("</aside>")[0]:
+        fail(f"8. {path}: interest block mentions a price — nothing is for sale")
 
 for path in OTHER_PAGES:
-    if 'data-review="' in raw(path):
-        fail(f"8. {path}: review block must not appear here (nothing to attach it to)")
+    if 'data-interest-block="' in raw(path):
+        fail(f"8. {path}: interest block must not appear here (nothing to attach it to)")
 
-thanks = os.path.join(SITE, "review", "thanks", "index.html")
-if not os.path.exists(thanks):
-    fail("8. review/thanks/index.html missing (the payment return page)")
-else:
-    p = Page()
-    p.feed(open(thanks, encoding="utf-8").read())
-    if p.head.get("robots") != "noindex, nofollow":
-        fail("8. review/thanks must be noindex, nofollow")
-    if "/api/event" not in open(thanks, encoding="utf-8").read():
-        fail("8. review/thanks does not record the paid event")
+# The pricing page is the one place a visitor picks a feature by name.
+pricing = raw("/pricing/")
+if "interest-form" not in pricing:
+    fail("8. /pricing/: no interest form")
+if 'name="feature"' not in pricing:
+    fail("8. /pricing/: the form does not record which feature was asked for")
+if "$" in pricing:
+    fail("8. /pricing/: a price is shown, but nothing is for sale")
 
 routes = os.path.join(SITE, "_routes.json")
 if not os.path.exists(routes):
@@ -330,10 +328,15 @@ if os.path.exists(rd):
 
 # The address must exist in one place only: the generated HTML. A JS copy would
 # silently rewrite every mailto back to the old address after a copy change.
-for js in ("app.js", "review.js"):
+for js in ("app.js", "interest.js"):
     p = os.path.join(SITE, "assets", "js", js)
     if os.path.exists(p) and "mailto:" in open(p, encoding="utf-8").read():
         fail(f"8. {js} hardcodes a mailto: address that build.py cannot update")
+
+# A form the CSP would block is worse than no form.
+hd = open(os.path.join(SITE, "_headers"), encoding="utf-8").read()
+if "form-action 'self'" not in hd:
+    fail("8. _headers blocks form submission (form-action must allow 'self')")
 
 # ------------------------------------------------------------------- report
 for w in warns:

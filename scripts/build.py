@@ -174,55 +174,79 @@ def analytics_block():
     )
 
 
-def pitch_band():
-    """Inline upsell under the tool. One product, one price, no subscription."""
+INTEREST_CTA = "Tell me when it exists"
+
+
+def interest_box(feature, options=None):
+    """One email field, used by the results block and by the pricing page.
+
+    This site sells nothing yet: the only thing a visitor can do is say which
+    unbuilt feature they want. Everything here is opt-in, one address, and the
+    page says what is stored.
+    """
+    fid = "email-" + feature
+    if options:
+        picker = (
+            f'<label class="interest-label" for="feature-{feature}">Which one</label>'
+            f'<select class="interest-select" id="feature-{feature}" name="feature">'
+            + "".join(f'<option value="{v}">{esc(l)}</option>' for v, l in options)
+            + "</select>"
+        )
+        fixed = ""
+    else:
+        picker = ""
+        fixed = f'<input type="hidden" name="feature" value="{feature}">'
+
     return (
-        '<aside class="pitch">'
-        '<p class="pitch-txt"><strong>Need a hundred at once?</strong> '
-        'The Name Pack exports 100 names per culture as CSV and PDF, with the readings and meanings '
-        'already filled in. $4.99 once, no subscription, no ads.</p>'
-        f'<a class="pitch-cta" href="{ROOT_TOKEN}pricing/">See what is in the pack</a>'
-        "</aside>"
+        f'<form class="interest-form" data-interest="{feature}" novalidate>'
+        + picker
+        + '<label class="interest-label" for="' + fid + '">Your email</label>'
+        '<div class="interest-row">'
+        f'<input class="interest-input" id="{fid}" type="email" name="email" '
+        'placeholder="you@example.com" autocomplete="email" required>'
+        f'<button class="btn" type="submit">{INTEREST_CTA}</button>'
+        "</div>"
+        + fixed
+        + '<div class="interest-hp" aria-hidden="true">'
+        '<input type="text" name="company" tabindex="-1" autocomplete="off"></div>'
+        '<p class="interest-status" data-interest-status role="status" aria-live="polite"></p>'
+        '<p class="interest-note">One email if this gets built, nothing else. '
+        "The address and the feature you picked are stored until you ask for them to be removed; "
+        "no account, no IP, no tracking cookie.</p>"
+        "</form>"
     )
 
 
-REVIEW_MAILTO = "mailto:support@namefolk.app?subject=Name%20review"
-WAITLIST_MAILTO = "mailto:support@namefolk.app?subject=Automatic%20review%20waitlist"
+def interest_block(culture):
+    """The demand hook, attached to the name on screen rather than to a pricing page.
 
-
-def review_block(culture):
-    """The paid hook, attached to the name on screen rather than to a pricing page.
-
-    It sells a judgement, not a file, and it says what it cannot judge — a pun
-    check that claims to cover every dialect is a refund waiting to happen.
+    It asks for a want, not a payment: no price, no checkout, no promise of
+    delivery. The three checks are the ones people ask for by email, and the
+    copy says plainly which part of them cannot be judged from the outside.
     """
     if not culture:
         return ""
     return (
-        f'<aside class="review" data-review="{culture}">'
-        '<p class="review-kicker">Name review · $6 · one name · answered in 24 hours</p>'
-        '<h2 class="review-h">Is <span data-review-name>this name</span> right for you?</h2>'
-        "<p class=\"review-lead\">The generator can rank a name by what its characters mean. It cannot know "
-        "your family, and it will happily hand you a name that reads well in Mandarin and badly in the "
-        "language your child will actually grow up speaking.</p>"
-        '<ul class="review-list">'
-        "<li><strong>Homophones.</strong> The obvious Mandarin collisions, and — if you are naming a child "
+        f'<aside class="interest" data-interest-block="{culture}">'
+        '<p class="interest-kicker">Not built yet · leave an address to ask for it</p>'
+        '<h2 class="interest-h">Is <span data-interest-name>this name</span> right for you?</h2>'
+        "<p class=\"interest-lead\">The generator ranks a name by what its characters mean. It cannot "
+        "know your family, and it will happily hand you a name that reads well in Mandarin and badly in "
+        "the language your child will actually grow up speaking. These are the three checks people ask "
+        "for, and none of them exist yet:</p>"
+        '<ul class="interest-list">'
+        "<li><strong>Homophones.</strong> The obvious Mandarin collisions, and — for a child growing up "
         "abroad — how the romanised name sounds said out loud in English.</li>"
-        "<li><strong>Family fit.</strong> 字辈 characters, sibling pairs, characters the family already uses, "
-        "and names already taken in the household.</li>"
+        "<li><strong>Family fit.</strong> 字辈 characters, sibling pairs, characters the family already "
+        "uses, and names already taken in the household.</li>"
         "<li><strong>Use.</strong> A person, a character in a book, a brand: the same name is judged "
-        "differently, and it is judged against the one you tell us.</li>"
+        "differently, and it would be judged against the one you state.</li>"
         "</ul>"
-        '<p class="review-caveat"><strong>What it will not claim: a guarantee.</strong> Pun judgements depend '
-        "on the dialect your family actually speaks, and Cantonese, Hokkien and Hakka do not agree with "
-        "Mandarin. The answer says which ones were checked and which cannot be judged without asking them.</p>"
-        '<div class="review-actions">'
-        f'<a class="btn" href="{REVIEW_MAILTO}" data-review-pay>Email about a review — $6</a>'
-        f'<a class="linkbtn" href="{WAITLIST_MAILTO}" data-review-wait>Tell me when this runs by itself</a>'
-        "</div>"
-        '<p class="review-note">The first 20 are done by hand, and you pay after reading the answer. '
-        "Clicks on this box are counted as a number — no cookies, no IP, no account.</p>"
-        "</aside>"
+        '<p class="interest-caveat">If it is built, the honest version says what it cannot judge. Pun '
+        "judgement depends on the dialect a family actually speaks: Cantonese, Hokkien and Hakka do not "
+        "agree with Mandarin, and a name that is clean in Beijing can be a joke in Guangzhou.</p>"
+        + interest_box("name-review")
+        + "</aside>"
     )
 
 
@@ -296,8 +320,7 @@ PAGES.append({
              "the three things a Chinese name actually has to get right."),
     "mode": "cn-full",
     "modecfg": {"mode": "cn-full", "count": 12},
-    "pitch": pitch_band(),
-    "review": "zh",
+    "interest": "zh",
     "tool": tool_generate(
         "cn-full", 12,
         extra_fields=(
@@ -624,8 +647,7 @@ PAGES.append({
              "shape and a meaning built from its syllables."),
     "mode": "elf-gen",
     "modecfg": {"mode": "elf-gen", "count": 12},
-    "pitch": pitch_band(),
-    "review": "elf",
+    "interest": "elf",
     "tool": tool_generate(
         "elf-gen", 12,
         extra_fields=(
@@ -691,8 +713,7 @@ PAGES.append({
              "romaji — so the name is usable in a story, a form, or a conversation."),
     "mode": "jp-full",
     "modecfg": {"mode": "jp-full", "count": 12},
-    "pitch": pitch_band(),
-    "review": "ja",
+    "interest": "ja",
     "tool": tool_generate(
         "jp-full", 12,
         extra_fields=(
@@ -751,16 +772,14 @@ PAGES.append({
 # ---------------------------------------------------------------- pricing
 
 PRICING_INTRO = """
-<p>Two things cost money here, and neither of them is reading names. The generators stay free and unlimited. What you pay for is either <strong>a file you can work with</strong> (the export) or <strong>a judgement about one specific name</strong> (the review). Those are different jobs and they are priced separately on purpose.</p>
+<p>Nothing here is for sale. The generators are free and stay free; the rest of this page is a list of things people keep asking for, and each one gets built when enough people ask. Leave an address against the one you want and you will hear when it exists — no account, no card, nothing charged.</p>
 """.strip()
-
-REVIEW_PAGE = "/pricing/#name-review"
 
 PRICE_CARDS = """
 <div class="price-grid">
-  <div class="price-card">
-    <p class="caps">Free</p>
-    <p class="amount">$0</p>
+  <div class="price-card price-card-lead">
+    <p class="caps">Available now</p>
+    <p class="amount">Free</p>
     <p class="price-sub">No account, no limit</p>
     <ul class="price-list">
       <li>Every generator, unlimited rolls</li>
@@ -768,81 +787,58 @@ PRICE_CARDS = """
       <li>Copy one name at a time</li>
       <li>Meaning explained for every name</li>
     </ul>
-    <p class="price-foot">Available now</p>
-  </div>
-  <div class="price-card price-card-lead">
-    <p class="caps">Name Pack</p>
-    <p class="amount">$4.99<span class="once">once</span></p>
-    <p class="price-sub">One culture, one export</p>
-    <ul class="price-list">
-      <li>100 names in a single file</li>
-      <li>CSV and a one-page PDF</li>
-      <li>Reading, meaning and frequency columns</li>
-      <li>No ads, kept forever</li>
-    </ul>
-    <p class="price-foot">Opening soon</p>
+    <p class="price-foot">Working today</p>
   </div>
   <div class="price-card">
-    <p class="caps">Studio</p>
-    <p class="amount">$24<span class="once">once</span></p>
-    <p class="price-sub">All three cultures</p>
+    <p class="caps">Planned</p>
+    <p class="price-sub">Not built, not priced</p>
     <ul class="price-list">
-      <li>1,000 names across Chinese, Japanese and elf</li>
-      <li>CSV and JSON, ready for a game or a novel</li>
-      <li>Commercial licence for characters and brand work</li>
-      <li>One year of updates to the same library</li>
+      <li><strong>Bulk export</strong> — 100 names in one file, readings and meanings filled in</li>
+      <li><strong>Commercial batch</strong> — names cleared for a game, a brand or a novel</li>
+      <li><strong>Name review</strong> — homophones, family fit, and the use you state</li>
+      <li><strong>From your own name</strong> — a Chinese or Japanese name built out of the one you already have</li>
     </ul>
-    <p class="price-foot">Opening soon</p>
-  </div>
-  <div class="price-card price-card-review" id="name-review">
-    <p class="caps">Name review</p>
-    <p class="amount">$6<span class="once">one name</span></p>
-    <p class="price-sub">A judgement, not a file</p>
-    <ul class="price-list">
-      <li>Homophones in Mandarin — and in English if the child grows up abroad</li>
-      <li>Family fit: 字辈, sibling pairs, characters your family already uses</li>
-      <li>Judged against your use: a person, a character, a brand</li>
-      <li>Written answer within 24 hours, by hand</li>
-    </ul>
-    <p class="price-foot"><a href="mailto:support@namefolk.app?subject=Name%20review">First 20, by hand</a></p>
+    <p class="price-foot">Ask for one below</p>
   </div>
 </div>
-<p class="price-caveat">No payment flow is connected yet — see the note below before you plan around it. The review is the only option you can act on today, and it runs by email.</p>
-<div class="note">
-<p><strong>Payments are not open.</strong> When they are, the first hundred people on the list get the pack at $3.99 instead of $4.99. There is no form and no account: send an empty email to <a href="mailto:support@namefolk.app?subject=Name%20Pack%20waitlist">support@namefolk.app</a> with the subject line left as it is, and you are on it. Nothing else is collected, and nothing is sent to you until the pack opens.</p>
-</div>
+""" + interest_box("pricing", options=[
+    ("bulk-export", "Bulk export — 100 names in a file"),
+    ("commercial-batch", "Commercial batch — cleared for a game or brand"),
+    ("name-review", "Name review — homophones and family fit"),
+    ("name-from-mine", "From my own name — a Chinese or Japanese name built from mine"),
+]) + """
+<p class="price-caveat">No payment is connected, no price is set, and nothing on this page can be bought. The list above is a queue, not a catalogue.</p>
 """.strip()
 
 PAGES.append({
     "path": "/pricing/",
     "dir": "pricing",
-    "title": "Pricing — Free Generators, One-Time Name Pack",
-    "desc": ("The generators are free and unlimited. A one-time Name Pack exports 100 names with readings and "
-             "meanings as CSV and PDF. No subscription, no account."),
+    "title": "Pricing — The Generators Are Free, the Rest Is a Queue",
+    "desc": ("Every generator is free and unlimited. Nothing else is for sale yet: the planned features are "
+             "listed in the order people ask for them, and an email against one is the whole price."),
     "h1": "Pricing",
-    "lead": ("Free while it is being built, free afterwards for single names. One payment, once, if you need a "
-             "hundred names in a file."),
+    "lead": ("Nothing is for sale. The generators are free and stay free. Everything else on this page is a "
+             "queue — say which one you want and it moves up."),
     "mode": "none",
     "modecfg": {"mode": "none"},
     "tool": "",
     "sections": [
-        section("What each option is for", PRICING_INTRO + PRICE_CARDS),
-        section("Why one-time, and why two different products", """
-<p>A subscription assumes you keep using the tool. Naming a character is something most people do a few times a year, for one project at a time — charging a monthly fee for that would be a worse deal than charging once, and it invites cancellation the moment the project ends.</p>
-<p>So the split is by <em>what you are buying</em>, not by time. Rolling names and reading their meanings stays free: it costs nothing to serve, and it is what these pages are for. The two paid things are the ones that cost real work — <strong>a file built to your columns</strong> (the export), and <strong>a person reading one name against your family and your use</strong> (the review).</p>
-<p>They are deliberately separate. Most visitors want neither. Some want a hundred names in a spreadsheet and can judge the shortlist themselves; some want one name checked and will never export a list. Bundling them would mean charging every buyer for work they did not ask for.</p>
+        section("What is free, and what is planned", PRICING_INTRO + PRICE_CARDS),
+        section("Why nothing is for sale yet", """
+<p>It is easy to put a price on a page and call the page a product. It is harder to find out whether anyone wants the thing before it exists. So the order here is reversed: ask first, build second, price third.</p>
+<p>The free generators are not a trial and will not be taken away. Rolling names and reading their meanings costs almost nothing to serve, which is why it can stay free forever. The planned features cost real work — a file built to your columns, a batch cleared for commercial use, a person reading one name against a family — and each one gets built when the addresses asking for it justify the work.</p>
+<p>That means no pre-order, no founding-member discount, no fake checkout button. If a planned feature never gets built, nothing was charged and nothing is owed.</p>
 """ ),
-        section("What a name review actually checks", """
-<p>You send the name, the surname it sits next to, who it is for, and anything already fixed in the family — a 字辈 character, an older sibling, a name that is already used. The answer covers:</p>
+        section("What the review would check, if it gets built", """
+<p>You would send the name, the surname it sits next to, who it is for, and anything already fixed in the family — a 字辈 character, an older sibling, a name that is already used. Three checks, in this order:</p>
 <ul>
-<li><strong>Homophones.</strong> The obvious Mandarin collisions, including the ones that only appear once surname and given name are read as one word. If the child will grow up outside China, the romanised name is read aloud in English too, because that is the version their classmates will use.</li>
+<li><strong>Homophones.</strong> The obvious Mandarin collisions, including the ones that only appear once surname and given name are read as one word. If the child will grow up outside China, the romanised name gets read aloud in English too, because that is the version their classmates will use.</li>
 <li><strong>Family fit.</strong> Generational characters, sibling sets, characters the family already uses, and names already taken in the household.</li>
-<li><strong>Use.</strong> A person, a character in a book, a brand — the same name is judged differently, and it is judged against the use you state rather than against a generic standard.</li>
+<li><strong>Use.</strong> A person, a character in a book, a brand — the same name is judged differently, and it would be judged against the use you state rather than against a generic standard.</li>
 </ul>
-<p><strong>What it will not claim is a guarantee.</strong> Pun judgement depends on the dialect a family actually speaks: Cantonese, Hokkien and Hakka do not agree with Mandarin, and a name that is clean in Beijing can be a joke in Guangzhou. Every answer says which readings were checked and which cannot be judged without asking the family directly.</p>
-<p><strong>Why it is done by hand.</strong> A model will confidently clear a name it has no business clearing, and the failure mode is a person living with it. The first twenty reviews are answered by a person, in writing, within 24 hours. You read the answer first and pay afterwards.</p>
+<p><strong>The honest part is what it cannot do.</strong> Pun judgement depends on the dialect a family actually speaks: Cantonese, Hokkien and Hakka do not agree with Mandarin, and a name that is clean in Beijing can be a joke in Guangzhou. Any version of this feature that promises "no puns, guaranteed" is lying to you, and that version will not be built here.</p>
 """ ),
-        section("What the export actually contains", """
+        section("What the bulk export would contain", """
 <p>One row per name, with the fields you would otherwise be copying by hand:</p>
 <ul>
 <li><strong>name</strong> — the characters for Chinese and Japanese, the composed form for elf</li>
@@ -851,20 +847,20 @@ PAGES.append({
 <li><strong>frequency</strong> — common, mid or rare, so a list of a hundred is not a hundred identical choices</li>
 <li><strong>tags</strong> — nature, virtue, literary, and so on, for filtering in your own tool</li>
 </ul>
-<p>The PDF is the same data as a one-page contact sheet, for when you want to read it on paper rather than in a spreadsheet.</p>
+<p>A one-page PDF contact sheet is the other half of it, for reading on paper rather than in a spreadsheet.</p>
 """ ),
     ],
     "faq": [
         ("Can I buy anything right now?",
-         "The name review is the only thing you can act on today, and it runs by email: send the name and the context, and you get an answer within 24 hours. The Name Pack and Studio exports are not open yet — their prices are the plan, not a checkout."),
-        ("What does the $6 name review include?",
-         "One name, checked for homophones in Mandarin and in English if the child grows up abroad, for family fit (字辈, sibling pairs, names already in use), and for the use you state — a person, a character, a brand. One written answer, within 24 hours, by hand. Not a list, not a batch."),
-        ("Will the free version be limited once the pack exists?",
-         "No. Rolling names and reading their meanings stays free and unlimited. The pack only adds a file export; it does not unlock anything that is currently visible for free."),
-        ("Why is there no subscription?",
-         "Because naming is not a monthly need. A one-time price is easier to justify and easier to say no to, which is the point — if the pack is not worth $4.99 once, it is not worth $4.99 a month either."),
+         "No. Nothing on this site is for sale, no price is set, and no checkout exists. The free generators are the whole product today."),
+        ("How does a planned feature get built?",
+         "By people asking for it. Pick a feature, leave an address, and it goes into the queue with a count behind it. When enough addresses are behind one, it gets built — and the list gets one email, at that point, not before."),
+        ("What happens to the email I leave?",
+         "It is stored with the feature you picked and the day, so the count can be made and so you can be told when it exists. No IP, no cookie, no profile. Reply once and ask and it is deleted; there is no account to close."),
+        ("Will the free version be limited later?",
+         "No. Rolling names and reading their meanings stays free and unlimited. Anything paid would be a new capability — an export, a batch, a judgement — not a lock on what is already visible."),
         ("Can I use the names commercially?",
-         "The names themselves are ordinary combinations of real characters or fantasy syllables, so nothing stops you using one. The Studio licence covers bulk export and the accompanying data; it is not a trademark clearance, and a name you build a brand around deserves its own search."),
+         "The names themselves are ordinary combinations of real characters or fantasy syllables, so nothing stops you using one today. A commercial batch, when it exists, would add the cleared data and the licence terms; it is not a trademark clearance, and a name you build a brand around deserves its own search."),
     ],
     "related": [
         ("Chinese name generator", "The main tool, with characters and meanings", "/"),
@@ -887,7 +883,7 @@ def headers_file():
         "  X-Frame-Options: DENY",
         "  Permissions-Policy: camera=(), microphone=(), geolocation=()",
         "  Strict-Transport-Security: max-age=31536000",
-        "  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; upgrade-insecure-requests",
+        "  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; upgrade-insecure-requests",
         "",
         "# Filenames are not content-hashed, so this is a short cache, not immutable.",
         "/assets/*",
@@ -986,84 +982,6 @@ def not_found_page():
 """
 
 
-def review_thanks_page():
-    """Where a payment provider sends the buyer after a review purchase.
-
-    It records one `paid` event and says nothing else: the answer itself arrives
-    by email, and this page must not imply an automatic delivery that does not
-    exist. noindex, and it is never linked from the site."""
-    return """<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thank you — Namefolk</title>
-<meta name="description" content="Your name review request was received.">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#faf7f0">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="/">
-      <span class="brand-mark" aria-hidden="true">N</span>
-      <span class="brand-name">Namefolk</span>
-    </a>
-  </div>
-</header>
-
-<main id="main">
-  <div class="wrap">
-    <header class="pagehead">
-      <h1>Thank you</h1>
-      <p class="lead">The name is in the queue. A written answer goes to the address you paid with, within 24 hours — it comes from a person, not an automated report, so it will look like ordinary email.</p>
-    </header>
-    <section class="related">
-      <h2>While you wait</h2>
-      <div class="related-grid">
-        <a class="rel" href="/"><span class="t">Keep rolling names</span><span class="d">The generator stays free and unlimited.</span></a>
-        <a class="rel" href="/pricing/"><span class="t">What was included</span><span class="d">Homophones, family fit, and the use you stated.</span></a>
-      </div>
-    </section>
-  </div>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-in">
-      <p class="foot-brand">Namefolk</p>
-      <nav class="foot-nav" aria-label="Footer">
-        <a href="/chinese-last-names/">Chinese last names</a>
-        <a href="/japanese-last-names/">Japanese last names</a>
-        <a href="/elf-names/">Elf names</a>
-        <a href="/pricing/">Pricing</a>
-      </nav>
-    </div>
-    <p class="foot-meta">© 2026 Namefolk</p>
-  </div>
-</footer>
-
-<script>
-/* One event, no payload beyond the page path. Best-effort: if the endpoint is
-   not deployed, nothing happens and the buyer is not affected. */
-try {
-  fetch("/api/event", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ k: "paid", p: "/review/thanks/", n: "", c: "" }),
-    credentials: "omit"
-  }).catch(function () {});
-} catch (e) {}
-</script>
-</body>
-</html>
-"""
-
-
 def routes_file():
     """Cloudflare Pages _routes.json: only /api/* invokes a Function.
     Everything else is served as a static asset, so a page view costs nothing."""
@@ -1103,7 +1021,7 @@ def build():
             "{{TOOL}}": page["tool"],
             "{{ANALYTICS}}": analytics_block(),
             "{{PITCH}}": page.get("pitch", ""),
-            "{{REVIEW}}": review_block(page.get("review")),
+            "{{INTEREST}}": interest_block(page.get("interest")),
             "{{SECTIONS}}": '<div class="prose">' + "".join(page["sections"]) + "</div>",
             "{{FAQ}}": faq_block(page["faq"]),
             "{{RELATED}}": related_block(page["related"]),
@@ -1148,11 +1066,6 @@ def build():
                        ("404.html", not_found_page())):
         with open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(body)
-
-    thanks_dir = os.path.join(SITE, "review", "thanks")
-    os.makedirs(thanks_dir, exist_ok=True)
-    with open(os.path.join(thanks_dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(review_thanks_page())
 
     print(f"built {len(PAGES)} pages -> {SITE}")
 

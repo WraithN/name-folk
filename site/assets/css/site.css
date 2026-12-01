@@ -391,9 +391,9 @@ a:hover { color: var(--accent-dark); }
 }
 .pitch-cta:hover { color: var(--accent-dark); border-color: var(--accent-dark); }
 
-/* ---------- review offer (the paid judgement, tied to one name) ---------- */
+/* ---------- interest offer (a want, not a sale, tied to one name) ---------- */
 
-.review {
+.interest {
   margin: var(--s24) 0 0;
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
@@ -401,33 +401,53 @@ a:hover { color: var(--accent-dark); }
   background: var(--card);
   padding: var(--s24);
 }
-.review-kicker {
+.interest-kicker {
   margin: 0 0 var(--s8); font-size: 11px; text-transform: uppercase;
   letter-spacing: var(--track-caps); color: var(--accent-dark); font-weight: 600;
 }
-.review-h {
+.interest-h {
   font-family: var(--serif); font-size: 21px; font-weight: 600; line-height: 1.35;
   margin: 0 0 var(--s8); color: var(--ink);
 }
-.review-h span { color: var(--accent-dark); }
-.review-lead {
+.interest-h span { color: var(--accent-dark); }
+.interest-lead {
   margin: 0 0 var(--s16); font-size: 15px; line-height: 1.6;
   color: var(--ink-2); max-width: 66ch;
 }
-.review-list {
+.interest-list {
   margin: 0 0 var(--s16); padding-left: 20px; font-size: 15px; line-height: 1.6;
   color: var(--ink-2); max-width: 66ch;
 }
-.review-list li { margin-bottom: var(--s8); }
-.review-list strong { color: var(--ink); font-weight: 600; }
-.review-caveat {
+.interest-list li { margin-bottom: var(--s8); }
+.interest-list strong { color: var(--ink); font-weight: 600; }
+.interest-caveat {
   margin: 0 0 var(--s24); font-size: 13px; line-height: 1.6;
   color: var(--muted); max-width: 68ch;
 }
-.review-caveat strong { color: var(--ink-2); }
-.review-actions { display: flex; align-items: center; gap: var(--s24); flex-wrap: wrap; }
-.review-actions .btn { margin-left: 0; text-decoration: none; }
-.review-note { margin: var(--s16) 0 0; font-size: 13px; color: var(--muted); }
+.interest-caveat strong { color: var(--ink-2); }
+.interest-note { margin: var(--s16) 0 0; font-size: 13px; color: var(--muted); max-width: 66ch; }
+
+/* the only interactive thing left: one field, one button */
+.interest-form { margin-top: var(--s8); }
+.interest-label {
+  display: block; font-size: 11px; text-transform: uppercase;
+  letter-spacing: var(--track-caps); color: var(--muted); margin-bottom: var(--s8);
+}
+.interest-row { display: flex; gap: var(--s12); flex-wrap: wrap; align-items: center; }
+.interest-input, .interest-select {
+  appearance: none; font: inherit; font-size: 15px; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--line-2); border-radius: 9px;
+  padding: 11px 14px; min-width: 260px;
+}
+.interest-select { min-width: 340px; }
+.interest-input:focus, .interest-select:focus {
+  outline: 2px solid var(--accent-soft); outline-offset: 1px; border-color: var(--accent);
+}
+.interest-row .btn { margin-left: 0; }
+.interest-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.interest-status { margin: var(--s12) 0 0; font-size: 14px; line-height: 1.5; min-height: 1px; }
+.interest-status.is-ok { color: var(--ink); }
+.interest-status.is-error { color: #a33; }
 
 /* ---------- pricing ---------- */
 

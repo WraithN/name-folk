@@ -12,7 +12,7 @@
  * must not break the page that sent it.
  */
 
-const KINDS = new Set(["generate", "review_click", "review_waitlist", "paid"]);
+const KINDS = new Set(["generate", "interest_submit", "paid"]);
 
 function clean(value, max) {
   if (typeof value !== "string") return "";

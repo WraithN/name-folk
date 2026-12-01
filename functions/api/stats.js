@@ -1,9 +1,13 @@
-/* GET /api/stats?token=… — the funnel, as aggregates.
+/* GET /api/stats?token=… — demand, as counts plus the addresses behind it.
  *
- * Gated by STATS_TOKEN (set in the Pages project). When the variable is absent,
- * the route answers 501 rather than exposing counts to anyone who guesses the
- * path. There is no dashboard here on purpose: the numbers are four rows, and
- * SQL in the D1 console is a better tool than a UI we would have to maintain.
+ * Gated by STATS_TOKEN. When the variable is absent the route answers 501
+ * rather than exposing addresses to anyone who guesses the path.
+ *
+ * Two questions it answers:
+ *   rows  — how many page views produced a name, and how many of those asked
+ *           for a feature (the only funnel that exists before anything is sold)
+ *   leads — who asked, for what, on which day, so the list can be mailed when
+ *           a feature actually ships
  */
 
 export async function onRequestGet({ request, env }) {
@@ -13,13 +17,24 @@ export async function onRequestGet({ request, env }) {
   }
   if (!env.DB) return new Response("no database bound", { status: 501 });
 
-  const { results } = await env.DB.prepare(
-    "SELECT day, kind, COUNT(*) AS n FROM events GROUP BY day, kind ORDER BY day DESC, kind"
-  ).all();
+  const [events, byFeature, leads] = await env.DB.batch([
+    env.DB.prepare(
+      "SELECT day, kind, COUNT(*) AS n FROM events GROUP BY day, kind ORDER BY day DESC, kind"
+    ),
+    env.DB.prepare(
+      "SELECT feature, COUNT(*) AS n FROM leads GROUP BY feature ORDER BY n DESC"
+    ),
+    env.DB.prepare(
+      "SELECT email, feature, day FROM leads ORDER BY day DESC, email LIMIT 500"
+    ),
+  ]);
 
-  return Response.json({ ok: true, rows: results }, {
-    headers: { "cache-control": "no-store" }
-  });
+  return Response.json({
+    ok: true,
+    rows: events.results || [],
+    features: byFeature.results || [],
+    leads: leads.results || []
+  }, { headers: { "cache-control": "no-store" } });
 }
 
 export async function onRequest({ request }) {

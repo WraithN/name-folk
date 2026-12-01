@@ -18,9 +18,11 @@ src/templates/     页面模板（单文件，token 替换）
 scripts/build.py   生成 9 个页面 + sitemap.xml + robots.txt + db.js + 404.html + _headers + _redirects + _routes.json + 审名回执页
 scripts/check_site.py      上线门禁：死链、绝对内链、资源、head、JSON-LD、sitemap、部署文件、审名块接线
 scripts/expand_library.py  把种子库展开成可入库的 CSV（26,877 行）
-functions/api/event.js     POST /api/event：漏斗埋点（3 个计数，无 cookie / 无 IP）
-functions/api/stats.js     GET /api/stats?token=…：按天按类型的聚合数
-db/d1-events.sql           D1 建表语句（events）
+functions/api/event.js     POST /api/event：漏斗计数（generate / interest_submit，无 cookie 无 IP）
+functions/api/interest.js  POST /api/interest：收邮箱 + 他想要哪个功能（唯一接受访客写入的接口）
+functions/api/stats.js     GET /api/stats?token=…：聚合 + leads 明细
+db/d1-events.sql           D1 建表语句（events + leads）
+db/d1-002-interest.sql     迁移：把旧的 review_click 口径换成 interest_submit，并加 leads 表
 site/              构建产物，这就是要上传的东西
 db/schema.sql      名字库表结构 + pick_names() 加权抽样函数（PostgreSQL）
 docs/名字库设计.md  字段规范、三层成本结构、到 10–20 万的算式
@@ -74,44 +76,41 @@ data/expanded/     展开后的 CSV，列名与 names 表一一对应
 | 社交分享 | 1200×630 OG 图，`src/templates/og_card.html` 渲染而来 | 之前没有 OG 图，分享出去是空白卡 |
 | 本地预览 | `file://` 下脚本把 `dir/` 改写成 `dir/index.html`，线上不生效 | Chrome 打开本地目录会显示目录列表而不是 index.html |
 
-## 付费钩子（页面已做，交易未接）
+## 现在没有付费：只收集需求
 
-- `/pricing/` 页：Free / Name Pack $4.99 / Studio $24 三档，全部写明「Opening soon」，并有一段说明为什么不做订阅制。页尾有 mailto 早鸟名单（$3.99），不收表单、不建账号。
-- 三个生成器页（首页、日文、精灵）的结果区下面各有一条 `.pitch` 竖条：一句话说清「要 100 个就走 Name Pack」，链到 `/pricing/`。
-- 页脚有 Pricing 入口；导航保持三条文化线不塞第四个入口。
-- **没有**接支付，没有订单页，没有下载交付。钩子只负责把意图提前标出来，交易等流量跑起来再补。
+这个站**不卖任何东西**，没有价格、没有购物车、没有跳转支付。`/pricing/` 页现在的定位是"排队表"：列出四个**还没做**的功能，让访客挑一个留下邮箱。
 
-## 收费钩子：审名（$6）× 导出（$4.99 / $24）
+| 计划中的功能 | 值不值得做，看有多少人留邮箱 |
+|---|---|
+| Bulk export | 一次导出 100 个名字（CSV/PDF），读音和含义都填好 |
+| Commercial batch | 商用批量：游戏、品牌、小说用 |
+| Name review | 谐音、字辈/家族冲突、场景适配 |
+| From your own name | 用你自己现有的名字生成一个中文/日文名 |
 
-付费被拆成两类，不是两个档位：
+入口只有两个，都由 `build.py` 生成：
 
-| 卖的东西 | 为什么能收费 | 现在能不能买 |
-|---|---|---|
-| **导出**（Name Pack / Studio） | 文件活：按列拼好、PDF、商用授权 | 不能，页面写 Opening soon |
-| **审名**（$6 / 一个名字） | 判断活：谐音、字辈与已有名字冲突、场景适配 | **能**，走邮件，人工 24 小时内回 |
+- **结果区下方**（只在首页 / 日文 / 精灵三个生成器页）：标题带当前那个名字（`data-interest-name` 由 `app.js` 的 `nf:results` 事件填进去），下面就是那个邮箱框。姓氏/精灵名录这类列表页**不放**——那里没有"这一个名字"可问。
+- **`/pricing/`**：一条带 `select` 的表单，能记录访客要的是哪一个功能。
 
-审名块挂在**三个生成器页的结果区下方**（首页 / 日文 / 精灵），标题里带当前那个名字（`data-review-name` 由 `app.js` 的 `nf:results` 事件填进去），而不是一个通用定价页。列表类页面（姓氏、精灵名录）不放——那里没有"这一个名字"可审。
-
-三条硬约束写进文案，不要为了转化删掉：
+三条不能为了转化删掉的文案约束：
 
 1. 谐音只标**明显的**，方言（粤语 / 闽南 / 客家）判不了就说判不了
-2. 不承诺"保证没有谐音梗"，漏一次就是退款加差评
-3. 前 20 单人工交付，**先看答案再付钱**——这也是为什么不接支付网关也能收钱
+2. 不承诺"保证没有谐音梗"——任何这样承诺的版本都是骗人的
+3. 页面明确写"No payment is connected, no price is set"；没做出来的功能，一分钱都没收
 
-`scripts/build.py` 里 `REVIEW_MAILTO` / `WAITLIST_MAILTO` 两个常量就是全部入口，换成 Lemon Squeezy 链接只需要改这里；接上网关后把回跳地址指到 `/review/thanks/`，那页会记一条 `paid` 事件。
+**以后接支付时**：`functions/api/interest.js` 里的写入点就是收单前的位置，`events.kind` 已经留了 `paid`，回执页 `/review/thanks/` 会在有网关时再加回来（现在故意不存在，避免出现一个说明"已付款"却没有付款的页面）。
 
-## 埋点：/api/event（无 cookie、无 IP、无账号）
+## 埋点：/api/event + /api/interest（无 cookie、无 IP）
 
-只回答一个问题：看到名字的人里，多少个点了审名，多少个付了钱。
+只回答一个问题：看到名字的人里，有多少人愿意留下邮箱。
 
-| 字段 | 存什么 |
+| 接口 | 存什么 |
 |---|---|
-| `kind` | `generate` / `review_click` / `review_waitlist` / `paid`，白名单之外一律 400 |
-| `path` | 当前页面路径，截断 64 字符 |
-| `name` | 名额（**来自我们自己的名字库，不是用户输入**），截断 24 字符 |
-| `culture` | `zh` / `ja` / `elf` |
+| `POST /api/event` | `kind`（`generate` / `interest_submit` / `paid`，白名单外一律 400）、`path`、`name`（**来自我们自己的名字库，不是用户输入**）、`culture` |
+| `POST /api/interest` | `email`、`feature`、`day`、`path`、`name`；同一 (email, feature) 只留一行，所以计数是"多少人要"，不是"点了多少次" |
+| `GET /api/stats?token=…` | 上面的聚合 + leads 明细（前 500 条） |
 
-**不存**：IP、User-Agent、Referer、cookie、session id，任何可以把两次访问串成一个人的东西。没有 D1 绑定时接口直接回 204 并把事件丢掉——计数坏了不能连累页面。
+**不存**：IP、User-Agent、Referer、cookie、session id。没有 D1 绑定时两个写接口都直接回 204 并丢弃——计数坏了不能连累页面。表单带蜜罐字段，机器人提交静默丢弃。
 
 读数据（`STATS_TOKEN` 已配在 Pages 项目的 production + preview 环境变量里）：
 
@@ -119,14 +118,16 @@ data/expanded/     展开后的 CSV，列名与 names 表一一对应
 curl "https://name-folk.pages.dev/api/stats?token=<STATS_TOKEN>"
 ```
 
-或者直接在 Cloudflare 控制台的 D1 里跑 SQL：
+返回三段：`rows`（按天按事件的计数）、`features`（每个功能有多少人要）、`leads`（邮箱明细，用来发"功能上线了"的那封信）。
+
+或者在 D1 控制台跑 SQL：
 
 ```sql
+SELECT feature, COUNT(*) n FROM leads GROUP BY feature ORDER BY n DESC;   -- 下一步该做什么，看这张
 SELECT day, kind, COUNT(*) n FROM events GROUP BY day, kind ORDER BY day DESC;
-SELECT name, COUNT(*) n FROM events WHERE kind='review_click' GROUP BY name ORDER BY n DESC LIMIT 20;
 ```
 
-第二条是最有用的：它告诉你**哪些名字让人愿意掏钱**，而不是哪些页面有流量。
+第一条是最有用的：它直接给出功能排序，而不是页面流量。
 
 一次性配置（已经做过，重装环境时照抄）：
 
