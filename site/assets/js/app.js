@@ -128,6 +128,19 @@
     items.forEach(function (o) { box.appendChild(builder(o)); });
   }
 
+  /* Tell review.js which name is on screen. Cheap, and silent when no one listens. */
+  function announce(list, culture) {
+    try {
+      document.dispatchEvent(new CustomEvent("nf:results", {
+        detail: {
+          name: (list[0] && list[0].name) || "",
+          count: list.length,
+          culture: culture
+        }
+      }));
+    } catch (e) { /* old browser: the review block keeps its default wording */ }
+  }
+
   function chipGroup(name, options, current, onChange) {
     var wrap = document.querySelector('[data-chips="' + name + '"]');
     if (!wrap) return;
@@ -345,6 +358,7 @@
         fillResults(box, list, nameCard);
         var st = document.getElementById("status");
         if (st) st.textContent = list.length + " names · drawn from the local library";
+        announce(list, cfg.mode === "cn-full" ? "zh" : cfg.mode === "jp-full" ? "ja" : "elf");
       }
 
       run();
@@ -384,6 +398,7 @@
         fillResults(box, list, nameCard);
         var st = document.getElementById("status");
         if (st) st.textContent = list.length + " names · " + famLabel;
+        announce(list, "elf");
       }
 
       var copyAllElf = document.getElementById("copyall");

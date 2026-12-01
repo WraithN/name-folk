@@ -375,7 +375,7 @@ a:hover { color: var(--accent-dark); }
 /* ---------- pitch (the one upsell line under a tool) ---------- */
 
 .pitch {
-  margin: -32px 0 var(--s48);
+  margin: var(--s16) 0 var(--s48);
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--paper-2);
@@ -390,6 +390,44 @@ a:hover { color: var(--accent-dark); }
   border-bottom: 1px solid var(--accent); padding-bottom: 1px;
 }
 .pitch-cta:hover { color: var(--accent-dark); border-color: var(--accent-dark); }
+
+/* ---------- review offer (the paid judgement, tied to one name) ---------- */
+
+.review {
+  margin: var(--s24) 0 0;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--card);
+  padding: var(--s24);
+}
+.review-kicker {
+  margin: 0 0 var(--s8); font-size: 11px; text-transform: uppercase;
+  letter-spacing: var(--track-caps); color: var(--accent-dark); font-weight: 600;
+}
+.review-h {
+  font-family: var(--serif); font-size: 21px; font-weight: 600; line-height: 1.35;
+  margin: 0 0 var(--s8); color: var(--ink);
+}
+.review-h span { color: var(--accent-dark); }
+.review-lead {
+  margin: 0 0 var(--s16); font-size: 15px; line-height: 1.6;
+  color: var(--ink-2); max-width: 66ch;
+}
+.review-list {
+  margin: 0 0 var(--s16); padding-left: 20px; font-size: 15px; line-height: 1.6;
+  color: var(--ink-2); max-width: 66ch;
+}
+.review-list li { margin-bottom: var(--s8); }
+.review-list strong { color: var(--ink); font-weight: 600; }
+.review-caveat {
+  margin: 0 0 var(--s24); font-size: 13px; line-height: 1.6;
+  color: var(--muted); max-width: 68ch;
+}
+.review-caveat strong { color: var(--ink-2); }
+.review-actions { display: flex; align-items: center; gap: var(--s24); flex-wrap: wrap; }
+.review-actions .btn { margin-left: 0; text-decoration: none; }
+.review-note { margin: var(--s16) 0 0; font-size: 13px; color: var(--muted); }
 
 /* ---------- pricing ---------- */
 

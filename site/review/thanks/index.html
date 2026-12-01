@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you — Namefolk</title>
+<meta name="description" content="Your name review request was received.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#faf7f0">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-name">Namefolk</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="pagehead">
+      <h1>Thank you</h1>
+      <p class="lead">The name is in the queue. A written answer goes to the address you paid with, within 24 hours — it comes from a person, not an automated report, so it will look like ordinary email.</p>
+    </header>
+    <section class="related">
+      <h2>While you wait</h2>
+      <div class="related-grid">
+        <a class="rel" href="/"><span class="t">Keep rolling names</span><span class="d">The generator stays free and unlimited.</span></a>
+        <a class="rel" href="/pricing/"><span class="t">What was included</span><span class="d">Homophones, family fit, and the use you stated.</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p class="foot-brand">Namefolk</p>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/chinese-last-names/">Chinese last names</a>
+        <a href="/japanese-last-names/">Japanese last names</a>
+        <a href="/elf-names/">Elf names</a>
+        <a href="/pricing/">Pricing</a>
+      </nav>
+    </div>
+    <p class="foot-meta">© 2026 Namefolk</p>
+  </div>
+</footer>
+
+<script>
+/* One event, no payload beyond the page path. Best-effort: if the endpoint is
+   not deployed, nothing happens and the buyer is not affected. */
+try {
+  fetch("/api/event", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ k: "paid", p: "/review/thanks/", n: "", c: "" }),
+    credentials: "omit"
+  }).catch(function () {});
+} catch (e) {}
+</script>
+</body>
+</html>

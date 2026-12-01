@@ -15,9 +15,12 @@ site/index.html          ← 双击即可，纯静态，file:// 下所有功能�
 ```
 src/data/          名字种子库（人工整理，带 gloss）：chinese.json / japanese.json / elf.json
 src/templates/     页面模板（单文件，token 替换）
-scripts/build.py   生成 9 个页面 + sitemap.xml + robots.txt + db.js + 404.html + _headers + _redirects
-scripts/check_site.py      上线门禁：死链、绝对内链、资源、head、JSON-LD、sitemap、部署文件
+scripts/build.py   生成 9 个页面 + sitemap.xml + robots.txt + db.js + 404.html + _headers + _redirects + _routes.json + 审名回执页
+scripts/check_site.py      上线门禁：死链、绝对内链、资源、head、JSON-LD、sitemap、部署文件、审名块接线
 scripts/expand_library.py  把种子库展开成可入库的 CSV（26,877 行）
+functions/api/event.js     POST /api/event：漏斗埋点（3 个计数，无 cookie / 无 IP）
+functions/api/stats.js     GET /api/stats?token=…：按天按类型的聚合数
+db/d1-events.sql           D1 建表语句（events）
 site/              构建产物，这就是要上传的东西
 db/schema.sql      名字库表结构 + pick_names() 加权抽样函数（PostgreSQL）
 docs/名字库设计.md  字段规范、三层成本结构、到 10–20 万的算式
@@ -77,6 +80,63 @@ data/expanded/     展开后的 CSV，列名与 names 表一一对应
 - 三个生成器页（首页、日文、精灵）的结果区下面各有一条 `.pitch` 竖条：一句话说清「要 100 个就走 Name Pack」，链到 `/pricing/`。
 - 页脚有 Pricing 入口；导航保持三条文化线不塞第四个入口。
 - **没有**接支付，没有订单页，没有下载交付。钩子只负责把意图提前标出来，交易等流量跑起来再补。
+
+## 收费钩子：审名（$6）× 导出（$4.99 / $24）
+
+付费被拆成两类，不是两个档位：
+
+| 卖的东西 | 为什么能收费 | 现在能不能买 |
+|---|---|---|
+| **导出**（Name Pack / Studio） | 文件活：按列拼好、PDF、商用授权 | 不能，页面写 Opening soon |
+| **审名**（$6 / 一个名字） | 判断活：谐音、字辈与已有名字冲突、场景适配 | **能**，走邮件，人工 24 小时内回 |
+
+审名块挂在**三个生成器页的结果区下方**（首页 / 日文 / 精灵），标题里带当前那个名字（`data-review-name` 由 `app.js` 的 `nf:results` 事件填进去），而不是一个通用定价页。列表类页面（姓氏、精灵名录）不放——那里没有"这一个名字"可审。
+
+三条硬约束写进文案，不要为了转化删掉：
+
+1. 谐音只标**明显的**，方言（粤语 / 闽南 / 客家）判不了就说判不了
+2. 不承诺"保证没有谐音梗"，漏一次就是退款加差评
+3. 前 20 单人工交付，**先看答案再付钱**——这也是为什么不接支付网关也能收钱
+
+`scripts/build.py` 里 `REVIEW_MAILTO` / `WAITLIST_MAILTO` 两个常量就是全部入口，换成 Lemon Squeezy 链接只需要改这里；接上网关后把回跳地址指到 `/review/thanks/`，那页会记一条 `paid` 事件。
+
+## 埋点：/api/event（无 cookie、无 IP、无账号）
+
+只回答一个问题：看到名字的人里，多少个点了审名，多少个付了钱。
+
+| 字段 | 存什么 |
+|---|---|
+| `kind` | `generate` / `review_click` / `review_waitlist` / `paid`，白名单之外一律 400 |
+| `path` | 当前页面路径，截断 64 字符 |
+| `name` | 名额（**来自我们自己的名字库，不是用户输入**），截断 24 字符 |
+| `culture` | `zh` / `ja` / `elf` |
+
+**不存**：IP、User-Agent、Referer、cookie、session id，任何可以把两次访问串成一个人的东西。没有 D1 绑定时接口直接回 204 并把事件丢掉——计数坏了不能连累页面。
+
+读数据（`STATS_TOKEN` 已配在 Pages 项目的 production + preview 环境变量里）：
+
+```
+curl "https://name-folk.pages.dev/api/stats?token=<STATS_TOKEN>"
+```
+
+或者直接在 Cloudflare 控制台的 D1 里跑 SQL：
+
+```sql
+SELECT day, kind, COUNT(*) n FROM events GROUP BY day, kind ORDER BY day DESC;
+SELECT name, COUNT(*) n FROM events WHERE kind='review_click' GROUP BY name ORDER BY n DESC LIMIT 20;
+```
+
+第二条是最有用的：它告诉你**哪些名字让人愿意掏钱**，而不是哪些页面有流量。
+
+一次性配置（已经做过，重装环境时照抄）：
+
+```
+wrangler d1 create namefolk-events
+wrangler d1 execute namefolk-events --remote --file db/d1-events.sql
+# 然后在 Pages 项目 Settings → Bindings 里加 D1：变量名 DB；环境变量加 STATS_TOKEN
+```
+
+90 天前的数据可以直接删（漏斗只关心一个季度）：`DELETE FROM events WHERE day < date('now','-90 day');`
 
 ## 部署
 

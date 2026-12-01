@@ -16,6 +16,9 @@ What it catches, in the order the checks run:
   5. JSON-LD           - every application/ld+json block must be valid JSON
   6. sitemap / robots  - one <loc> per page, every loc has a built file
   7. deploy files      - _headers / _redirects / 404.html exist
+  8. review wiring     - the block is on the three generator pages only, the
+                         return page is noindex, _routes.json keeps Functions
+                         off every static request
 """
 
 import json
@@ -262,6 +265,56 @@ if os.path.exists(nf):
         kind, payload = resolve("/404.html", ref)
         if kind == "internal" and not os.path.exists(target_file(payload)):
             fail(f"7. 404.html dead asset: {ref}")
+
+# 8 ------------------------------------------------------- review offer wiring
+REVIEW_PAGES = ["/", "/japanese-name-generator/", "/elf-name-generator/"]
+OTHER_PAGES = ["/chinese-last-names/", "/chinese-girl-names/", "/chinese-boy-names/",
+               "/japanese-last-names/", "/elf-names/", "/pricing/"]
+
+
+def raw(path):
+    f = target_file(path)
+    return open(f, encoding="utf-8").read() if os.path.exists(f) else ""
+
+
+for path in REVIEW_PAGES:
+    html = raw(path)
+    if 'data-review="' not in html:
+        fail(f"8. {path}: generator page has no review block")
+        continue
+    for marker in ("data-review-name", "data-review-pay", "data-review-wait"):
+        if marker not in html:
+            fail(f"8. {path}: review block lacks {marker}")
+    if "assets/js/review.js" not in html:
+        fail(f"8. {path}: review.js is not loaded")
+    if "<h1" in html.split('<aside class="review"')[1].split("</aside>")[0]:
+        fail(f"8. {path}: review block contains an <h1>")
+
+for path in OTHER_PAGES:
+    if 'data-review="' in raw(path):
+        fail(f"8. {path}: review block must not appear here (nothing to attach it to)")
+
+thanks = os.path.join(SITE, "review", "thanks", "index.html")
+if not os.path.exists(thanks):
+    fail("8. review/thanks/index.html missing (the payment return page)")
+else:
+    p = Page()
+    p.feed(open(thanks, encoding="utf-8").read())
+    if p.head.get("robots") != "noindex, nofollow":
+        fail("8. review/thanks must be noindex, nofollow")
+    if "/api/event" not in open(thanks, encoding="utf-8").read():
+        fail("8. review/thanks does not record the paid event")
+
+routes = os.path.join(SITE, "_routes.json")
+if not os.path.exists(routes):
+    fail("8. _routes.json missing: every page view would invoke a Function")
+else:
+    try:
+        rj = json.load(open(routes, encoding="utf-8"))
+        if "/api/*" not in rj.get("include", []):
+            fail("8. _routes.json does not include /api/*")
+    except json.JSONDecodeError as e:
+        fail(f"8. _routes.json is not valid JSON ({e})")
 
 # ------------------------------------------------------------------- report
 for w in warns:

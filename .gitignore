@@ -12,3 +12,7 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# wrangler 本地状态（pages dev / d1 本地库）
+.wrangler/
+.dev.vars
