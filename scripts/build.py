@@ -43,6 +43,7 @@ def load(name):
 CH = load("chinese.json")
 JA = load("japanese.json")
 ELF = load("elf.json")
+SHELF = load("elf-shelf.json")
 
 
 # ------------------------------------------------- server-rendered results
@@ -101,9 +102,28 @@ def elf_items(count, family_id="high"):
     return out
 
 
+def elf_items_multi(count):
+    """Same interleave as runList() for the "All families" view: a slice of each
+    family in turn, so the list reads as four traditions rather than one."""
+    fams = ELF["families"]
+    per = -(-count // len(fams))
+    out = []
+    for fam in fams:
+        out.extend(elf_items(per, fam["id"]))
+    return out[:count]
+
+
+def shelf_items():
+    """Elf on the Shelf: a plain name, the sort of elf it suits, who it is for."""
+    return [{"hanzi": x["name"], "pinyin": "", "meaning": x["note"],
+             "rarity": x["vibe"], "rank": None} for x in SHELF["names"]]
+
+
 def list_items(cfg):
     """The same ordered source app.js builds for list mode."""
     src = cfg.get("source")
+    if src == "shelf":
+        return shelf_items()
     if src == "cn-surnames":
         return [{"hanzi": x["hanzi"], "pinyin": x["pinyin"], "meaning": x["meaning"],
                  "rarity": x.get("rarity", "common"), "rank": x.get("rank")}
@@ -444,6 +464,24 @@ def tool_list(source, gender=None):
         "</div>"
         '<div class="tool-foot"><button class="btn btn-ghost" id="more" type="button" hidden>Show more</button></div>'
         '<p class="hint tool-note">Every row shows the characters, the romanized reading, and what the characters mean.</p>'
+        "</section>"
+    )
+
+
+def tool_shelf_list():
+    return (
+        '<section class="tool">'
+        '<div class="tool-bar tool-bar-stack">'
+        '<div class="field"><label class="field-label" for="q">Search a name, or the sort of elf</label>'
+        '<input class="search" id="q" type="search" placeholder="sparkle, mischief, quiet" autocomplete="off"></div>'
+        "</div>"
+        '<div class="tool-head"><p class="tool-status" id="tally"></p></div>'
+        '<div class="listwrap">'
+        '<div class="row row-head"><span>Name</span><span>What it suits</span><span>For</span></div>'
+        '<div id="results"></div>'
+        "</div>"
+        '<div class="tool-foot"><button class="btn btn-ghost" id="more" type="button" hidden>Show more</button></div>'
+        '<p class="hint tool-note">Every name carries a note on the sort of elf it fits. Pick by behaviour, not by sound.</p>'
         "</section>"
     )
 
@@ -807,9 +845,221 @@ PAGES.append({
     ],
     "related": [
         ("Elf name generator", "Roll names on demand with filters", "/elf-name-generator/"),
-        ("Japanese name generator", "Real-world names, same interface", "/japanese-name-generator/"),
-        ("Chinese name generator", "Real-world Chinese names", "/"),
-        ("Japanese last names", "Surname list with meanings", "/japanese-last-names/"),
+        ("Dark elf names", "Shadow, thorn and clipped endings", "/dark-elf-names/"),
+        ("Wood elf names", "Greens, brooks and groves", "/wood-elf-names/"),
+        ("High elf names", "Luminous three-syllable names", "/high-elf-names/"),
+        ("Elf on the Shelf names", "For the December doll", "/elf-on-the-shelf-names/"),
+    ],
+})
+
+
+# ---------------------------------------------------------------- elf families
+#
+# One page per syllable family. The data already exists — 18 to 20 openings and
+# 15 to 17 endings per family — so each page ships 100+ real names at build time
+# instead of a spinner, and each one answers the setting questions that sit in
+# the same search results (Skyrim, D&D, WoW) without pretending to be a wiki.
+
+PAGES.append({
+    "path": "/dark-elf-names/",
+    "dir": "dark-elf-names",
+    "title": "Dark Elf Names — 100+ Shadow, Thorn and Cinder Names",
+    "desc": ("Dark elf names built from the shadow syllable set: shadow, thorn, cinder, raven and night, "
+             "with clipped endings. A hundred names with meanings, plus what makes one read as dark."),
+    "h1": "Dark elf names",
+    "lead": ("The same syllable system as the other families, turned cold: shadow, thorn, cinder, raven, "
+             "with endings that stop the name short instead of letting it ring."),
+    "mode": "elf-list",
+    "modecfg": {"mode": "elf-list", "count": 100, "family": "dark"},
+    "tool": tool_elf_list(),
+    "sections": [
+        section("What makes a name read as dark", """
+<p>Four things, and they are all in the syllable table rather than in a mood. <strong>Openings</strong> come from loss and edge: <em>Vae</em> shadow, <em>Zin</em> thorn, <em>Kae</em> cinder, <em>Mor</em> night, <em>Nae</em> void, <em>Cyr</em> raven, <em>Dra</em> crimson. <strong>Endings</strong> stop rather than trail: <em>-dith</em> veil, <em>-ryn</em> blade, <em>-ish</em> ash, <em>-iss</em> silence, <em>-ir</em> gloom.</p>
+<p>Put together, the name ends on a consonant cluster or a clipped vowel, which is why it sounds like something closing. A dark elf called <em>Vaelthil</em> would read high elf with a black coat on; <em>Vaedith</em> reads dark, because the ending is a veil and not a star.</p>
+"""),
+        section("Where these names fit, and where they do not", """
+<p>Three settings own this corner of the genre and they do not agree with each other. Dungeons &amp; Dragons drow names lean on apostrophes and doubled consonants. Skyrim's Dunmer use short, blunt, almost Japanese-sounding forms. World of Warcraft blood elves go ornate and melodic, closer to high elf than to dark.</p>
+<p>The names on this page are original combinations from one syllable system — not from any of those settings, and not lifted from their characters. That is deliberate: a borrowed name arrives with its setting's lore attached, and you spend the rest of the campaign explaining why your elf is called that.</p>
+"""),
+        section("The two mistakes everyone makes", """
+<p><strong>Apostrophe soup.</strong> Two apostrophes in one name is a genre joke at this point. One is a rhythm mark; three is a keyboard accident. These names use none, and they still read dark.</p>
+<p><strong>Consonant pileups.</strong> A name that the reader stumbles over gets skimmed, and a skimmed name is a forgotten character. The syllable table avoids collisions on purpose — the generator drops doubled letters and inserts a bridge consonant between two vowels — so every name on this page is readable on the first attempt.</p>
+"""),
+        section("Picking one for a character", """
+<p>Start from the role, not from the sound. <strong>An enforcer</strong> takes a clipped two-syllable name (<em>Zinryn</em>, <em>Kaeiss</em>) because it sounds like a decision. <strong>An exile or a scholar</strong> takes three syllables with a veil or a gloom on the end (<em>Moraedith</em>, <em>Naevelir</em>) because it sounds like someone who has been elsewhere a long time. <strong>A villain</strong> should not get the darkest name in the list — the reader has to be able to say it without flinching, or the threat reads as theatrical.</p>
+"""),
+    ],
+    "faq": [
+        ("Are these drow names?",
+         "No. They are original combinations from a syllable system, not names from D&D, Skyrim, War of Warcraft or any published setting. Drow names have their own conventions (apostrophes, doubled consonants) and this page deliberately does not copy them."),
+        ("Why are there no apostrophes?",
+         "Because most readers trip on them and the genre uses more of them than it needs. The dark sound here comes from the syllable meanings and the clipped endings, not from punctuation."),
+        ("Can I use these in a novel or a game?",
+         "Yes. They are ordinary combinations of invented syllables, so nothing stops you — the same is true of the whole library. Nothing on this site is a trademark clearance, though: a name you build a brand around deserves its own search."),
+        ("What is the difference between these and the names on the elf names page?",
+         "Only the family. That page mixes all four syllable sets; this one is the dark set alone, so every name here reads cold."),
+    ],
+    "related": [
+        ("Elf names", "All four families in one list", "/elf-names/"),
+        ("High elf names", "Luminous, three syllables", "/high-elf-names/"),
+        ("Wood elf names", "Greens, brooks and groves", "/wood-elf-names/"),
+        ("Elf name generator", "Roll a new batch by family", "/elf-name-generator/"),
+    ],
+})
+
+PAGES.append({
+    "path": "/wood-elf-names/",
+    "dir": "wood-elf-names",
+    "title": "Wood Elf Names — 100+ Names From Leaves, Brooks and Groves",
+    "desc": ("Wood elf names from the growable half of the syllable set: leaf, green, brook, fern, blossom "
+             "and oak, with endings for grove, moss and root. A hundred names with meanings."),
+    "h1": "Wood elf names",
+    "lead": ("Wood elf names are short and botanical: <em>fen</em> leaf, <em>thal</em> green, <em>nim</em> "
+             "brook, <em>sil</em> fern, with endings that mean grove, moss or deep root."),
+    "mode": "elf-list",
+    "modecfg": {"mode": "elf-list", "count": 100, "family": "wood"},
+    "tool": tool_elf_list(),
+    "sections": [
+        section("What a wood elf name sounds like", """
+<p>Soft consonants, short vowels, and an ending that lands on something growing. The openings in this family are almost all nouns you could point at outdoors — <em>Fen</em> leaf, <em>Thal</em> green, <em>Nim</em> brook, <em>Sil</em> fern, <em>Mae</em> blossom, <em>Dor</em> oak, <em>Wynn</em> meadow, <em>Las</em> mist — and the endings are the part of the plant you are looking at: <em>-del</em> leaf-shadow, <em>-eth</em> grove, <em>-im</em> moss, <em>-ara</em> thicket, <em>-ond</em> deep root.</p>
+"""),
+        section("Two syllables, and why that matters", """
+<p>Wood elf names run two syllables where high elf names run three or more. That is the whole difference in register: a two-syllable name sounds like someone you could meet, and a three-syllable one sounds like someone with a title. <em>Nimdel</em> is a ranger. <em>Aelthilwen</em> is a ranger's queen.</p>
+<p>It also makes the names easier to keep apart in a party or a chapter. If two wood elves in the same story both end in <em>-eth</em>, the reader will merge them by page four.</p>
+"""),
+        section("Where these names fit", """
+<p>D&amp;D wood elves, Skyrim's Bosmer, and any setting where elves live close to the ground rather than in towers. The names here are original — built from the syllable table, not taken from a published setting — so they can be dropped into any world without dragging a licence or a backstory along.</p>
+"""),
+        section("The mistake that flattens this family", """
+<p>Soft endings are the point, and soft endings everywhere make every name sound the same. If a roster of six wood elves all end in <em>-eth</em> and <em>-del</em>, they read as one character with six names. Mix in one hard consonant — <em>Dorrin</em>, <em>Thalk</em> — and the soft ones start working again.</p>
+"""),
+    ],
+    "faq": [
+        ("Are these Tolkien's wood elf names?",
+         "No. Tolkien's Elvish has its own grammar and vocabulary, and borrowing from it usually shows. These are original syllable combinations that follow the same broad instinct — soft consonants, botanical meanings — without copying his language."),
+        ("Do wood elves have surnames?",
+         "In most settings yes, and they are usually place- or tree-based. This library generates given names; the elf names page covers how the family sets work, and a surname can be built from a second syllable pair."),
+        ("Can I use these in a game or a novel?",
+         "Yes. They are invented combinations of invented syllables. Nothing here is a trademark clearance, and a name you build a brand around deserves its own search."),
+    ],
+    "related": [
+        ("Elf names", "All four families in one list", "/elf-names/"),
+        ("Dark elf names", "Shadow, thorn and ash", "/dark-elf-names/"),
+        ("High elf names", "Luminous, three syllables", "/high-elf-names/"),
+        ("Elf name generator", "Roll a new batch by family", "/elf-name-generator/"),
+    ],
+})
+
+PAGES.append({
+    "path": "/high-elf-names/",
+    "dir": "high-elf-names",
+    "title": "High Elf Names — 100+ Luminous, Long-Syllable Names",
+    "desc": ("High elf names with light, sky, silver and dawn in them, and endings for crown, whisper and "
+             "tower. A hundred names with meanings, plus the stress rule that keeps them sayable."),
+    "h1": "High elf names",
+    "lead": ("High elf names are the long ones: open vowels, luminous openings — <em>ael</em> light, "
+             "<em>cael</em> sky, <em>ith</em> silver, <em>syl</em> moon — and endings for crown, whisper or tower."),
+    "mode": "elf-list",
+    "modecfg": {"mode": "elf-list", "count": 100, "family": "high"},
+    "tool": tool_elf_list(),
+    "sections": [
+        section("What makes a name sound high", """
+<p>Light and altitude, stated in the syllables rather than implied by them. <em>Ael</em> light, <em>Cael</em> sky, <em>El</em> star, <em>Ith</em> silver, <em>Vaen</em> dawn, <em>Syl</em> moon, <em>Ther</em> gold, <em>Lyr</em> song — then an ending that closes with authority: <em>-ria</em> crown, <em>-ndor</em> high tower, <em>-wen</em> whisper, <em>-ien</em> ancient.</p>
+<p>Nothing in that list is harsh. There is no <em>k</em>, no <em>x</em>, no clipped final consonant, which is exactly why the family reads as carved rather than grown — the sound never has to stop abruptly.</p>
+"""),
+        section("Three syllables and the stress rule", """
+<p>High elf names here run three syllables or more, and the stress falls on the second: ael-THI-len, cae-LY-ria, ith-VAEN-or. Say them with the stress on the first syllable and they collapse into generic fantasy; put it late and they sound like a spell being cast.</p>
+<p>The same rule is why the names in this family get long without becoming unreadable — the vowels are open and the bridge consonant between two vowels is fixed, so there is always something to hold on to.</p>
+"""),
+        section("Where these names fit", """
+<p>D&amp;D high elves, Skyrim's Altmer, and any setting where the elves are older, richer and colder than the people around them. These names are original combinations rather than Tolkien's Elvish or a setting's canon, which means no lore arrives with them and no explanation is owed.</p>
+"""),
+        section("Two ways this family goes wrong", """
+<p><strong>Everything ends in -iel.</strong> Or <em>-wen</em>, or <em>-ria</em>. One ending repeated across a cast turns six characters into one. Vary the ending before you vary anything else.</p>
+<p><strong>Too many vowels.</strong> <em>Aelaeiel</em> looks impressive and cannot be said. If a name has three vowel pairs in a row, it is decoration, not a name.</p>
+"""),
+    ],
+    "faq": [
+        ("Are these Tolkien's elf names?",
+         "No. Tolkien's languages have their own grammar, and half-recalled Elvish is easy to spot. These are original syllable combinations that share the instinct — light, height, long open vowels — without reproducing his vocabulary."),
+        ("Why do high elf names have more syllables?",
+         "Because length reads as age and rank. A two-syllable name sounds like someone you could meet; a three- or four-syllable one sounds like someone with a title. The family is built so the extra syllables stay pronounceable."),
+        ("Where is the stress?",
+         "On the second syllable for the names on this page: ael-THI-len, cae-LY-ria, ith-VAEN-or. Stress on the first syllable flattens them; stress on the last makes them sound like an incantation."),
+    ],
+    "related": [
+        ("Elf names", "All four families in one list", "/elf-names/"),
+        ("Dark elf names", "Shadow, thorn and ash", "/dark-elf-names/"),
+        ("Wood elf names", "Greens, brooks and groves", "/wood-elf-names/"),
+        ("Elf name generator", "Roll a new batch by family", "/elf-name-generator/"),
+    ],
+})
+
+
+# ---------------------------------------------------------------- elf on the shelf
+
+PAGES.append({
+    "path": "/elf-on-the-shelf-names/",
+    "dir": "elf-on-the-shelf-names",
+    "title": "Elf on the Shelf Names — 120+ Ideas Sorted by Personality",
+    "desc": ("A hundred and twenty names households actually give the Christmas elf, each with the sort of "
+             "mischief it suits — boy, girl and either-way, plus how to pick one a child can shout."),
+    "h1": "Elf on the Shelf names",
+    "lead": ("The doll arrives on the first of December and needs a name by breakfast. These are the ones "
+             "households actually use, each tagged with the sort of elf it fits — pick by behaviour, not by sound."),
+    "mode": "list",
+    "modecfg": {"mode": "list", "source": "shelf"},
+    "tool": tool_shelf_list(),
+    "sections": [
+        section("How to pick one in thirty seconds", """
+<p>Three tests, in this order.</p>
+<ul>
+<li><strong>Can a five-year-old shout it across a room?</strong> Two syllables beats three. <em>Buddy</em> and <em>Pip</em> survive the school run; <em>Clementine</em> does not, and the child will shorten it anyway.</li>
+<li><strong>Will you still like saying it on the twenty-third?</strong> The elf gets named once and discussed daily for three weeks. Anything you would not say forty times is the wrong name.</li>
+<li><strong>Does it match what the elf actually does?</strong> This is the part that makes the name stick. A tidy elf called <em>Pickles</em> is a running argument; a destructive one called <em>Pickles</em> is a punchline.</li>
+</ul>
+"""),
+        section("Match the name to the mischief", """
+<p>Every note in the list above is about behaviour, because that is what a name is for here. Some patterns:</p>
+<ul>
+<li><strong>The tidy elf</strong> — <em>Toby</em>, <em>Eli</em>, <em>Hazel</em>. Gets the gentle names, and the gentle jokes.</li>
+<li><strong>The destructive one</strong> — <em>Ozzy</em>, <em>Fathead</em>-grade syllables, <em>Pickles</em>, <em>Zigzag</em>. Plurals and hard consonants help: <em>Sprinkles</em> is impossible to say angrily.</li>
+<li><strong>The one that hangs upside down</strong> — <em>Comet</em>, <em>Dash</em>, <em>Nix</em>. One movement per name.</li>
+<li><strong>The one that brings tiny props</strong> — <em>Pixel</em>, <em>Gizmo</em>, <em>Tinsel</em>. Slightly mechanical, slightly too much.</li>
+</ul>
+"""),
+        section("Names that backfire", """
+<p><strong>The joke name.</strong> <em>Elfis</em> is funny on day one and a chore by day ten, and the child will not let you retire it. If you want the joke, put it in the surname and give the elf an ordinary first name.</p>
+<p><strong>A family member's name.</strong> Naming the elf after a sibling turns it into a comparison machine. The elf should be a character, not a stand-in.</p>
+<p><strong>Anything you cannot spell.</strong> You will write it on a card, on a note from the elf, and in a group chat. Twice a week.</p>
+"""),
+        section("What the tradition actually is", """
+<p>The doll and the book arrived together in 2005: a scout elf who watches during the day, flies back to report, and lands somewhere new each morning. The one rule that matters is that it cannot be touched, which is the rule that makes the whole thing work — the elf has to move on its own for the story to hold.</p>
+<p>Naming the elf is not in the book. Households added it, the way households add everything. That is also why the names on this page are ordinary human names and kitchen-shelf words rather than fantasy inventions: nobody is naming an elf in the Tolkien sense. They are naming a doll that is about to end up in the fruit bowl.</p>
+<p><em>The Elf on the Shelf is a book and doll from CCA and B, LLC. This page is an independent list of names families use and is not affiliated with or endorsed by them.</em></p>
+"""),
+        section("Renaming, second elves, and hand-me-downs", """
+<p><strong>Can you rename it?</strong> Yes. Nothing breaks. Children do it, usually in the second week, when the elf has revealed its personality.</p>
+<p><strong>Two elves, two names.</strong> Make them clearly different in length and first letter — <em>Pip</em> and <em>Sparkle</em>, not <em>Sparkle</em> and <em>Sparkles</em>. The child has to keep them apart at speed.</p>
+<p><strong>A hand-me-down elf</strong> arrives with a name from another household. Keeping it is fine and often better: the name is the only continuity the doll has.</p>
+"""),
+    ],
+    "faq": [
+        ("Does the elf come with a name?",
+         "No. The book never names the scout elf, and the doll is sold unnamed. Families invent the name, which is why there is no official list to check against."),
+        ("Can we rename our elf after the first week?",
+         "Yes, and children usually do once they see what the elf is like. Nothing about the tradition depends on the name staying fixed."),
+        ("Is Elf on the Shelf a brand?",
+         "Yes — the book and doll are from CCA and B, LLC. This page is an independent list of names families use, not an official one, and it is not affiliated with them."),
+        ("What if my child picks a name I cannot stand?",
+         "Say yes. The elf lasts three weeks and the child remembers being allowed to choose. You can steer the shortlist by reading two or three options out loud rather than the whole list."),
+        ("Do the names have to be Christmassy?",
+         "No. Half the list is ordinary human names — <em>Kevin</em>, <em>Pete</em>, <em>Suzy</em> — and those often age better than a pun, because the joke in the house becomes the elf rather than the name."),
+    ],
+    "related": [
+        ("Elf names", "The fantasy side: four syllable families", "/elf-names/"),
+        ("Elf name generator", "Roll a fantasy elf name", "/elf-name-generator/"),
+        ("High elf names", "For a very different sort of elf", "/high-elf-names/"),
     ],
 })
 
@@ -1189,7 +1439,7 @@ def build():
     tpl = open(os.path.join(SRC, "templates", "page.html"), encoding="utf-8").read()
 
     # db.js
-    db = {"chinese": CH, "japanese": JA, "elf": ELF}
+    db = {"chinese": CH, "japanese": JA, "elf": ELF, "shelf": SHELF["names"]}
     with open(os.path.join(SITE, "assets", "js", "db.js"), "w", encoding="utf-8", newline="\n") as f:
         f.write("/* generated by scripts/build.py — edit src/data/*.json instead */\n")
         f.write("window.NF_DB = ")
@@ -1222,7 +1472,9 @@ def build():
                 ssr_items = gen_items(page["modecfg"], page["modecfg"].get("count", 12))
                 ssr_html, ssr_kind = ssr_cards(ssr_items), "cards"
             elif mode == "elf-list":
-                ssr_items = elf_items(page["modecfg"].get("count", 48), "high")
+                fam = page["modecfg"].get("family")
+                n = page["modecfg"].get("count", 48)
+                ssr_items = elf_items(n, fam) if fam else elf_items_multi(n)
                 ssr_html, ssr_kind = ssr_cards(ssr_items), "cards"
         page["ssr_items"], page["ssr_kind"] = ssr_items, ssr_kind
         page["itemlist"] = page["mode"] in ("list", "elf-list")

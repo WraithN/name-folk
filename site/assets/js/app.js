@@ -290,6 +290,9 @@
     else if (cfg.source === "cn-given") source = DB.chinese[cfg.gender === "male" ? "male" : "female"].map(function (x) {
       return { hanzi: x.hanzi, pinyin: x.pinyin, meaning: x.meaning, rarity: x.rarity, rank: null };
     });
+    else if (cfg.source === "shelf") source = DB.shelf.map(function (x) {
+      return { hanzi: x.name, pinyin: "", meaning: x.note, rarity: x.vibe, rank: null };
+    });
     else source = DB.japanese.surnames.map(function (x) {
       return { hanzi: x.kanji, pinyin: x.romaji, meaning: x.meaning, rarity: x.rarity, rank: null };
     });
@@ -411,10 +414,10 @@
     }
 
     if (cfg.mode === "elf-list") {
-      var famSel = "all";
+      var famSel = cfg.family || "all";
       chipGroup("family", [{ value: "all", label: "All families" }].concat(
         DB.elf.families.map(function (f) { return { value: f.id, label: f.label }; })
-      ), "all", function (v) { famSel = v; runList(); });
+      ), famSel, function (v) { famSel = v; runList(); });
 
       function runList() {
         var total = cfg.count || 24;

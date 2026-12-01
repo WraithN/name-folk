@@ -42,6 +42,10 @@ PAGES = [
     "/elf-names/",
     "/elf-name-generator/",
     "/japanese-name-generator/",
+    "/dark-elf-names/",
+    "/wood-elf-names/",
+    "/high-elf-names/",
+    "/elf-on-the-shelf-names/",
     "/pricing/",
 ]
 
@@ -365,6 +369,16 @@ for path in ["/chinese-last-names/", "/chinese-girl-names/", "/chinese-boy-names
 elf_html = raw("/elf-names/")
 if len(re.findall(r'<article class="namecard">', elf_html)) < 24:
     fail("9. /elf-names/: fewer than 24 cards in the HTML")
+
+for path in ["/dark-elf-names/", "/wood-elf-names/", "/high-elf-names/"]:
+    if len(re.findall(r'<article class="namecard">', raw(path))) < 100:
+        fail(f"9. {path}: the family page ships fewer than 100 names in the HTML")
+
+shelf = raw("/elf-on-the-shelf-names/")
+if len(re.findall(r'<div class="row">', shelf)) < 100:
+    fail("9. /elf-on-the-shelf-names/: fewer than 100 rows in the HTML")
+if "not affiliated" not in shelf:
+    fail("9. /elf-on-the-shelf-names/: the trademark note is missing")
 
 for path in ["/", "/japanese-name-generator/", "/elf-name-generator/"]:
     if len(re.findall(r'<article class="namecard">', raw(path))) < 6:
