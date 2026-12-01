@@ -1,0 +1,138 @@
+﻿culture,kind,script,script_norm,roman,roman_norm,initial,gender,meaning,syllables,rarity,style,rank,tags,weight,source,confidence
+elf,syllable,Ael,ael,Ael,ael,A,any,light,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Cael,cael,Cael,cael,C,any,sky,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,El,el,El,el,E,any,star,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Ith,ith,Ith,ith,I,any,silver,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Vaen,vaen,Vaen,vaen,V,any,dawn,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Syl,syl,Syl,syl,S,any,moon,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Ther,ther,Ther,ther,T,any,gold,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Lyr,lyr,Lyr,lyr,L,any,song,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,An,an,An,an,A,any,dream,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Ori,ori,Ori,ori,O,any,sunrise,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Aer,aer,Aer,aer,A,any,air,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Lum,lum,Lum,lum,L,any,glow,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Ser,ser,Ser,ser,S,any,brightness,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Tir,tir,Tir,tir,T,any,spire,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Eil,eil,Eil,eil,E,any,halo,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Sol,sol,Sol,sol,S,any,sun,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Cal,cal,Cal,cal,C,any,crystal,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Riel,riel,Riel,riel,R,any,crown-light,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Il,il,Il,il,I,any,starlight,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,Mael,mael,Mael,mael,M,any,princely,1,common,high,,{prefix},4,seed,1.0
+elf,syllable,thil,thil,thil,thil,T,any,of the stars,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,wen,wen,wen,wen,W,any,whisper,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,ria,ria,ria,ria,R,any,crown,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,ael,ael,ael,ael,A,any,radiance,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,ien,ien,ien,ien,I,any,ancient,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,essa,essa,essa,essa,E,any,blessing,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,ndor,ndor,ndor,ndor,N,any,high tower,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,uin,uin,uin,uin,U,any,white,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,eon,eon,eon,eon,E,any,eternal,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,iel,iel,iel,iel,I,any,song-bright,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,ara,ara,ara,ara,A,any,dawn-song,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,vyn,vyn,vyn,vyn,V,any,of the light,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,ion,ion,ion,ion,I,any,of the sky,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,mir,mir,mir,mir,M,any,mirror,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,nor,nor,nor,nor,N,any,north star,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,yra,yra,yra,yra,Y,any,bright,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,tor,tor,tor,tor,T,any,keeper,1,common,high,,{suffix},4,seed,1.0
+elf,syllable,Fen,fen,Fen,fen,F,any,leaf,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Thal,thal,Thal,thal,T,any,green,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Nim,nim,Nim,nim,N,any,brook,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Sil,sil,Sil,sil,S,any,fern,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Mae,mae,Mae,mae,M,any,blossom,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Dor,dor,Dor,dor,D,any,oak,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Wynn,wynn,Wynn,wynn,W,any,meadow,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Las,las,Las,las,L,any,mist,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Bel,bel,Bel,bel,B,any,birch,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Bram,bram,Bram,bram,B,any,bramble,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Ced,ced,Ced,ced,C,any,cedar,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Haz,haz,Haz,haz,H,any,hazel,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Iva,iva,Iva,iva,I,any,ivy,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Rus,rus,Rus,rus,R,any,rush,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Myr,myr,Myr,myr,M,any,myrtle,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Ol,ol,Ol,ol,O,any,olive,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Sal,sal,Sal,sal,S,any,willow,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,Vayn,vayn,Vayn,vayn,V,any,vervain,1,common,wood,,{prefix},4,seed,1.0
+elf,syllable,del,del,del,del,D,any,leaf-shadow,1,common,wood,,{suffix},4,seed,1.0
+elf,syllable,wen,wen,wen,wen,W,any,whisper,1,common,wood,,{suffix},4,seed,1.0
+elf,syllable,ra,ra,ra,ra,R,any,breeze,1,common,wood,,{suffix},4,seed,1.0
+elf,syllable,eth,eth,eth,eth,E,any,grove,1,common,wood,,{suffix},4,seed,1.0
+elf,syllable,im,im,im,im,I,any,moss,1,common,wood,,{suffix},4,seed,1.0
+elf,syllable,ara,ara,ara,ara,A,any,thicket,1,common,wood,,{suffix},4,seed,1.0
+elf,syllable,ond,ond,ond,ond,O,any,deep root,1,common,wood,,{suffix},4,seed,1.0
+elf,syllable,illa,illa,illa,illa,I,any,in bloom,1,common,wood,,{suffix},4,seed,1.0
+elf,syllable,eer,eer,eer,eer,E,any,soft,1,common,wood,,{suffix},4,seed,1.0
+elf,syllable,ella,ella,ella,ella,E,any,blossoming,1,common,wood,,{suffix},4,seed,1.0
+elf,syllable,ell,ell,ell,ell,E,any,hollow,1,common,wood,,{suffix},4,seed,1.0
+elf,syllable,ery,ery,ery,ery,E,any,orchard,1,common,wood,,{suffix},4,seed,1.0
+elf,syllable,ath,ath,ath,ath,A,any,hearth,1,common,wood,,{suffix},4,seed,1.0
+elf,syllable,lin,lin,lin,lin,L,any,sapling,1,common,wood,,{suffix},4,seed,1.0
+elf,syllable,um,um,um,um,U,any,canopy,1,common,wood,,{suffix},4,seed,1.0
+elf,syllable,yth,yth,yth,yth,Y,any,hedge,1,common,wood,,{suffix},4,seed,1.0
+elf,syllable,Vae,vae,Vae,vae,V,any,shadow,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Zin,zin,Zin,zin,Z,any,thorn,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Kae,kae,Kae,kae,K,any,cinder,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Mor,mor,Mor,mor,M,any,night,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Nae,nae,Nae,nae,N,any,void,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Cyr,cyr,Cyr,cyr,C,any,raven,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Xan,xan,Xan,xan,X,any,dusk,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Dra,dra,Dra,dra,D,any,crimson,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Sar,sar,Sar,sar,S,any,obsidian,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Nyx,nyx,Nyx,nyx,N,any,nightfall,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Vel,vel,Vel,vel,V,any,smoke,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Ul,ul,Ul,ul,U,any,hollow,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Kor,kor,Kor,kor,K,any,cold,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Xul,xul,Xul,xul,X,any,deep pit,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Thae,thae,Thae,thae,T,any,thirst,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Bre,bre,Bre,bre,B,any,briar,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Dre,dre,Dre,dre,D,any,dread,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,Ony,ony,Ony,ony,O,any,onyx,1,common,dark,,{prefix},4,seed,1.0
+elf,syllable,dith,dith,dith,dith,D,any,veil,1,common,dark,,{suffix},4,seed,1.0
+elf,syllable,ryn,ryn,ryn,ryn,R,any,blade,1,common,dark,,{suffix},4,seed,1.0
+elf,syllable,ish,ish,ish,ish,I,any,ash,1,common,dark,,{suffix},4,seed,1.0
+elf,syllable,ael,ael,ael,ael,A,any,pale light,1,common,dark,,{suffix},4,seed,1.0
+elf,syllable,nyth,nyth,nyth,nyth,N,any,night,1,common,dark,,{suffix},4,seed,1.0
+elf,syllable,iss,iss,iss,iss,I,any,silence,1,common,dark,,{suffix},4,seed,1.0
+elf,syllable,ir,ir,ir,ir,I,any,gloom,1,common,dark,,{suffix},4,seed,1.0
+elf,syllable,ath,ath,ath,ath,A,any,ember,1,common,dark,,{suffix},4,seed,1.0
+elf,syllable,ur,ur,ur,ur,U,any,hollow,1,common,dark,,{suffix},4,seed,1.0
+elf,syllable,eth,eth,eth,eth,E,any,whisper,1,common,dark,,{suffix},4,seed,1.0
+elf,syllable,ure,ure,ure,ure,U,any,frost,1,common,dark,,{suffix},4,seed,1.0
+elf,syllable,ist,ist,ist,ist,I,any,edge,1,common,dark,,{suffix},4,seed,1.0
+elf,syllable,yl,yl,yl,yl,Y,any,spiral,1,common,dark,,{suffix},4,seed,1.0
+elf,syllable,om,om,om,om,O,any,abyss,1,common,dark,,{suffix},4,seed,1.0
+elf,syllable,ive,ive,ive,ive,I,any,void,1,common,dark,,{suffix},4,seed,1.0
+elf,syllable,Mar,mar,Mar,mar,M,any,tide,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Ond,ond,Ond,ond,O,any,wave,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Mer,mer,Mer,mer,M,any,sea,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Cor,cor,Cor,cor,C,any,coral,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Pel,pel,Pel,pel,P,any,deep water,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Thal,thal,Thal,thal,T,any,salt,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Ria,ria,Ria,ria,R,any,current,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Ner,ner,Ner,ner,N,any,undertow,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Nai,nai,Nai,nai,N,any,water-spirit,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Oce,oce,Oce,oce,O,any,ocean,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Cym,cym,Cym,cym,C,any,wave-crest,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Bri,bri,Bri,bri,B,any,brine,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Del,del,Del,del,D,any,delta,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Gul,gul,Gul,gul,G,any,gulf,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Sho,sho,Sho,sho,S,any,shoal,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Lun,lun,Lun,lun,L,any,lagoon,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Tid,tid,Tid,tid,T,any,tide-race,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,Und,und,Und,und,U,any,salt-deep,1,common,sea,,{prefix},4,seed,1.0
+elf,syllable,an,an,an,an,A,any,sea-song,1,common,sea,,{suffix},4,seed,1.0
+elf,syllable,yll,yll,yll,yll,Y,any,tide,1,common,sea,,{suffix},4,seed,1.0
+elf,syllable,ena,ena,ena,ena,E,any,foam,1,common,sea,,{suffix},4,seed,1.0
+elf,syllable,or,or,or,or,O,any,shell,1,common,sea,,{suffix},4,seed,1.0
+elf,syllable,essa,essa,essa,essa,E,any,pearl,1,common,sea,,{suffix},4,seed,1.0
+elf,syllable,ith,ith,ith,ith,I,any,current,1,common,sea,,{suffix},4,seed,1.0
+elf,syllable,ara,ara,ara,ara,A,any,salt wind,1,common,sea,,{suffix},4,seed,1.0
+elf,syllable,in,in,in,in,I,any,drift,1,common,sea,,{suffix},4,seed,1.0
+elf,syllable,ona,ona,ona,ona,O,any,deep song,1,common,sea,,{suffix},4,seed,1.0
+elf,syllable,une,une,une,une,U,any,moon-tide,1,common,sea,,{suffix},4,seed,1.0
+elf,syllable,elle,elle,elle,elle,E,any,shell-song,1,common,sea,,{suffix},4,seed,1.0
+elf,syllable,ora,ora,ora,ora,O,any,shore,1,common,sea,,{suffix},4,seed,1.0
+elf,syllable,wyn,wyn,wyn,wyn,W,any,wave-song,1,common,sea,,{suffix},4,seed,1.0
+elf,syllable,al,al,al,al,A,any,salt air,1,common,sea,,{suffix},4,seed,1.0
+elf,syllable,yne,yne,yne,yne,Y,any,spray,1,common,sea,,{suffix},4,seed,1.0

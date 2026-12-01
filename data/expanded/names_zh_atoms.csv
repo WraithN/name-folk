@@ -1,0 +1,235 @@
+﻿culture,kind,script,script_norm,roman,roman_norm,initial,gender,meaning,syllables,rarity,style,rank,tags,weight,source,confidence
+zh,surname,王,王,Wáng,wang,W,any,"king, royal",1,common,,1,{classic},4,seed,1.0
+zh,surname,李,李,Lǐ,li,L,any,plum tree,1,common,,2,{nature},4,seed,1.0
+zh,surname,张,张,Zhāng,zhang,Z,any,"to open, to spread out",1,common,,3,{classic},4,seed,1.0
+zh,surname,刘,刘,Liú,liu,L,any,battle-axe (the old form of the character),1,common,,4,{classic},4,seed,1.0
+zh,surname,陈,陈,Chén,chen,C,any,"to lay out, old",1,common,,5,{classic},4,seed,1.0
+zh,surname,杨,杨,Yáng,yang,Y,any,poplar tree,1,common,,6,{nature},4,seed,1.0
+zh,surname,黄,黄,Huáng,huang,H,any,yellow,1,common,,7,{color},4,seed,1.0
+zh,surname,赵,赵,Zhào,zhao,Z,any,an ancient state name,1,common,,8,{classic},4,seed,1.0
+zh,surname,吴,吴,Wú,wu,W,any,an ancient state name,1,common,,9,{classic},4,seed,1.0
+zh,surname,周,周,Zhōu,zhou,Z,any,"circle, all around",1,common,,10,{classic},4,seed,1.0
+zh,surname,徐,徐,Xú,xu,X,any,"slow, unhurried",1,common,,11,{classic},4,seed,1.0
+zh,surname,孙,孙,Sūn,sun,S,any,grandchild,1,common,,12,{family},4,seed,1.0
+zh,surname,马,马,Mǎ,ma,M,any,horse,1,common,,13,{animal},4,seed,1.0
+zh,surname,朱,朱,Zhū,zhu,Z,any,vermilion red,1,common,,14,{color},4,seed,1.0
+zh,surname,胡,胡,Hú,hu,H,any,"beard, wild",1,common,,15,{classic},4,seed,1.0
+zh,surname,郭,郭,Guō,guo,G,any,outer city wall,1,common,,16,{classic},4,seed,1.0
+zh,surname,何,何,Hé,he,H,any,"to carry, what",1,common,,17,{classic},4,seed,1.0
+zh,surname,高,高,Gāo,gao,G,any,"tall, high",1,common,,18,{virtue},4,seed,1.0
+zh,surname,林,林,Lín,lin,L,any,forest,1,common,,19,{nature},4,seed,1.0
+zh,surname,罗,罗,Luó,luo,L,any,"net, to spread out",1,common,,20,{classic},4,seed,1.0
+zh,surname,梁,梁,Liáng,liang,L,any,"beam of a house, bridge",1,common,,,{classic},4,seed,1.0
+zh,surname,宋,宋,Sòng,song,S,any,an ancient state name,1,common,,,{classic},4,seed,1.0
+zh,surname,郑,郑,Zhèng,zheng,Z,any,an ancient state name,1,common,,,{classic},4,seed,1.0
+zh,surname,谢,谢,Xiè,xie,X,any,to thank,1,common,,,{virtue},4,seed,1.0
+zh,surname,韩,韩,Hán,han,H,any,an ancient state name,1,common,,,{classic},4,seed,1.0
+zh,surname,唐,唐,Táng,tang,T,any,an ancient dynasty name,1,common,,,{classic},4,seed,1.0
+zh,surname,于,于,Yú,yu,Y,any,"at, in",1,common,,,{classic},4,seed,1.0
+zh,surname,董,董,Dǒng,dong,D,any,to supervise,1,common,,,{classic},4,seed,1.0
+zh,surname,萧,萧,Xiāo,xiao,X,any,"mugwort, desolate",1,common,,,{nature},4,seed,1.0
+zh,surname,程,程,Chéng,cheng,C,any,"rule, measured distance",1,common,,,{virtue},4,seed,1.0
+zh,surname,曹,曹,Cáo,cao,C,any,a group of officials,1,common,,,{classic},4,seed,1.0
+zh,surname,袁,袁,Yuán,yuan,Y,any,long robe,1,common,,,{classic},4,seed,1.0
+zh,surname,邓,邓,Dèng,deng,D,any,an ancient state name,1,common,,,{classic},4,seed,1.0
+zh,surname,许,许,Xǔ,xu,X,any,"to allow, to promise",1,common,,,{virtue},4,seed,1.0
+zh,surname,傅,傅,Fù,fu,F,any,"teacher, to instruct",1,common,,,{classic},4,seed,1.0
+zh,surname,沈,沈,Shěn,shen,S,any,"deep water, to sink",1,common,,,{nature},4,seed,1.0
+zh,surname,曾,曾,Zēng,zeng,Z,any,"once, already",1,common,,,{classic},4,seed,1.0
+zh,surname,彭,彭,Péng,peng,P,any,sound of a drum,1,common,,,{sound},4,seed,1.0
+zh,surname,吕,吕,Lǚ,lu,L,any,"spine, a musical note",1,common,,,{classic},4,seed,1.0
+zh,surname,苏,苏,Sū,su,S,any,"to revive, to come back to life",1,common,,,{virtue},4,seed,1.0
+zh,surname,卢,卢,Lú,lu,L,any,a vessel for rice,1,common,,,{classic},4,seed,1.0
+zh,surname,蒋,蒋,Jiǎng,jiang,J,any,a kind of reed,1,common,,,{nature},4,seed,1.0
+zh,surname,蔡,蔡,Cài,cai,C,any,an ancient state name,1,common,,,{classic},4,seed,1.0
+zh,surname,贾,贾,Jiǎ,jia,J,any,merchant,1,common,,,{classic},4,seed,1.0
+zh,surname,丁,丁,Dīng,ding,D,any,"fourth heavenly stem, an adult",1,common,,,{classic},4,seed,1.0
+zh,surname,魏,魏,Wèi,wei,W,any,"tall, an ancient state",1,common,,,{classic},4,seed,1.0
+zh,surname,薛,薛,Xuē,xue,X,any,an ancient state name,1,common,,,{classic},4,seed,1.0
+zh,surname,叶,叶,Yè,ye,Y,any,leaf,1,common,,,{nature},4,seed,1.0
+zh,surname,阎,阎,Yán,yan,Y,any,gate of a village,1,common,,,{classic},4,seed,1.0
+zh,surname,余,余,Yú,yu,Y,any,"surplus, remaining",1,common,,,{classic},4,seed,1.0
+zh,surname,潘,潘,Pān,pan,P,any,water flowing over rice fields,1,common,,,{nature},4,seed,1.0
+zh,surname,杜,杜,Dù,du,D,any,"pear tree, to stop",1,common,,,{nature},4,seed,1.0
+zh,surname,戴,戴,Dài,dai,D,any,"to wear, to bear",1,common,,,{classic},4,seed,1.0
+zh,surname,夏,夏,Xià,xia,X,any,"summer, a dynasty",1,common,,,{season},4,seed,1.0
+zh,surname,钟,钟,Zhōng,zhong,Z,any,"bell, to gather",1,common,,,{sound},4,seed,1.0
+zh,surname,汪,汪,Wāng,wang,W,any,deep and wide water,1,common,,,{nature},4,seed,1.0
+zh,surname,田,田,Tián,tian,T,any,field,1,common,,,{nature},4,seed,1.0
+zh,surname,任,任,Rèn,ren,R,any,"to bear, an office",1,common,,,{classic},4,seed,1.0
+zh,surname,姜,姜,Jiāng,jiang,J,any,ginger,1,common,,,{nature},4,seed,1.0
+zh,surname,范,范,Fàn,fan,F,any,"model, pattern",1,common,,,{virtue},4,seed,1.0
+zh,surname,方,方,Fāng,fang,F,any,"square, direction",1,common,,,{shape},4,seed,1.0
+zh,surname,石,石,Shí,shi,S,any,stone,1,common,,,{nature},4,seed,1.0
+zh,surname,姚,姚,Yáo,yao,Y,any,an ancient clan name,1,common,,,{classic},4,seed,1.0
+zh,surname,谭,谭,Tán,tan,T,any,"deep, to talk",1,common,,,{classic},4,seed,1.0
+zh,surname,廖,廖,Liào,liao,L,any,"empty, sparse",1,common,,,{classic},4,seed,1.0
+zh,surname,邹,邹,Zōu,zou,Z,any,an ancient state name,1,common,,,{classic},4,seed,1.0
+zh,surname,熊,熊,Xióng,xiong,X,any,bear,1,common,,,{animal},4,seed,1.0
+zh,surname,金,金,Jīn,jin,J,any,"gold, metal",1,common,,,{element},4,seed,1.0
+zh,surname,陆,陆,Lù,lu,L,any,"land, dry ground",1,common,,,{nature},4,seed,1.0
+zh,surname,郝,郝,Hǎo,hao,H,any,an ancient place name,1,common,,,{classic},4,seed,1.0
+zh,surname,孔,孔,Kǒng,kong,K,any,"hole, opening",1,common,,,{classic},4,seed,1.0
+zh,surname,白,白,Bái,bai,B,any,"white, clear",1,common,,,{color},4,seed,1.0
+zh,surname,崔,崔,Cuī,cui,C,any,tall and steep,1,common,,,{classic},4,seed,1.0
+zh,surname,康,康,Kāng,kang,K,any,"health, peace",1,common,,,{virtue},4,seed,1.0
+zh,surname,毛,毛,Máo,mao,M,any,"hair, feather",1,common,,,{classic},4,seed,1.0
+zh,surname,邱,邱,Qiū,qiu,Q,any,"mound, hill",1,common,,,{nature},4,seed,1.0
+zh,surname,秦,秦,Qín,qin,Q,any,an ancient dynasty name,1,common,,,{classic},4,seed,1.0
+zh,surname,江,江,Jiāng,jiang,J,any,great river,1,common,,,{nature},4,seed,1.0
+zh,surname,史,史,Shǐ,shi,S,any,"history, record keeper",1,common,,,{classic},4,seed,1.0
+zh,surname,顾,顾,Gù,gu,G,any,"to look after, to turn back",1,common,,,{virtue},4,seed,1.0
+zh,surname,侯,侯,Hóu,hou,H,any,"marquis, archer",1,common,,,{classic},4,seed,1.0
+zh,surname,邵,邵,Shào,shao,S,any,an ancient place name,1,common,,,{classic},4,seed,1.0
+zh,surname,孟,孟,Mèng,meng,M,any,eldest of the siblings,1,common,,,{family},4,seed,1.0
+zh,surname,龙,龙,Lóng,long,L,any,dragon,1,common,,,{myth},4,seed,1.0
+zh,surname,万,万,Wàn,wan,W,any,ten thousand,1,common,,,{number},4,seed,1.0
+zh,surname,段,段,Duàn,duan,D,any,"a segment, a section",1,common,,,{classic},4,seed,1.0
+zh,surname,雷,雷,Léi,lei,L,any,thunder,1,common,,,{nature},4,seed,1.0
+zh,surname,钱,钱,Qián,qian,Q,any,"coin, money",1,common,,,{object},4,seed,1.0
+zh,surname,汤,汤,Tāng,tang,T,any,"hot water, soup",1,common,,,{nature},4,seed,1.0
+zh,surname,尹,尹,Yǐn,yin,Y,any,to govern,1,common,,,{classic},4,seed,1.0
+zh,surname,黎,黎,Lí,li,L,any,"black, a multitude",1,common,,,{color},4,seed,1.0
+zh,surname,易,易,Yì,yi,Y,any,"easy, to change",1,common,,,{virtue},4,seed,1.0
+zh,surname,常,常,Cháng,chang,C,any,"constant, always",1,common,,,{virtue},4,seed,1.0
+zh,surname,武,武,Wǔ,wu,W,any,"martial, military",1,common,,,{virtue},4,seed,1.0
+zh,surname,乔,乔,Qiáo,qiao,Q,any,"tall, to bridge over",1,rare,,,{classic},1,seed,1.0
+zh,surname,贺,贺,Hè,he,H,any,to congratulate,1,rare,,,{virtue},1,seed,1.0
+zh,surname,赖,赖,Lài,lai,L,any,to rely on,1,rare,,,{classic},1,seed,1.0
+zh,surname,龚,龚,Gōng,gong,G,any,"to respect, to supply",1,rare,,,{virtue},1,seed,1.0
+zh,surname,文,文,Wén,wen,W,any,"literary, pattern",1,rare,,,{virtue},1,seed,1.0
+zh,surname,司,司,Sī,si,S,any,"to manage, an office",1,rare,,,{classic},1,seed,1.0
+zh,surname,尚,尚,Shàng,shang,S,any,"to esteem, still",1,rare,,,{virtue},1,seed,1.0
+zh,surname,欧阳,欧阳,Ōuyáng,ouyang,O,any,double surname: south of the hills,2,rare,,,{double},1,seed,1.0
+zh,surname,司马,司马,Sīmǎ,sima,S,any,double surname: master of the horses,2,rare,,,{double},1,seed,1.0
+zh,surname,上官,上官,Shàngguān,shangguan,S,any,double surname: high official,2,rare,,,{double},1,seed,1.0
+zh,surname,诸葛,诸葛,Zhūgě,zhuge,Z,any,double surname: from a place name,2,rare,,,{double},1,seed,1.0
+zh,surname,皇甫,皇甫,Huángfǔ,huangfu,H,any,double surname: royal elder,2,rare,,,{double},1,seed,1.0
+zh,surname,东方,东方,Dōngfāng,dongfang,D,any,double surname: the east,2,rare,,,{double},1,seed,1.0
+zh,surname,慕容,慕容,Mùróng,murong,M,any,double surname: a clan name,2,rare,,,{double},1,seed,1.0
+zh,surname,尉迟,尉迟,Yùchí,yuchi,Y,any,double surname: a prohibitor of latecomers,2,rare,,,{double},1,seed,1.0
+zh,given,雨萱,雨萱,Yǔxuān,yuxuan,Y,female,rain and daylily — the flower said to make you forget sorrow,2,common,classic,,"{nature,poetic}",4,seed,1.0
+zh,given,诗涵,诗涵,Shīhán,shihan,S,female,poetry held inside,2,common,classic,,"{literary,gentle}",4,seed,1.0
+zh,given,若曦,若曦,Ruòxī,ruoxi,R,female,like the first light of morning,2,common,classic,,"{light,poetic}",4,seed,1.0
+zh,given,一诺,一诺,Yīnuò,yinuo,Y,female,a single promise,2,common,modern,,"{virtue,modern}",4,seed,1.0
+zh,given,欣怡,欣怡,Xīnyí,xinyi,X,female,glad and harmonious,2,common,classic,,"{joy,gentle}",4,seed,1.0
+zh,given,子涵,子涵,Zǐhán,zihan,Z,female,the child who contains depth,2,common,modern,,"{modern,gentle}",4,seed,1.0
+zh,given,梦瑶,梦瑶,Mèngyáo,mengyao,M,female,dream and fine jade,2,common,classic,,"{dream,jewel}",4,seed,1.0
+zh,given,紫萱,紫萱,Zǐxuān,zixuan,Z,female,purple daylily,2,common,classic,,"{nature,poetic}",4,seed,1.0
+zh,given,语彤,语彤,Yǔtóng,yutong,Y,female,soft words and red clouds,2,common,classic,,"{color,literary}",4,seed,1.0
+zh,given,芷晴,芷晴,Zhǐqíng,zhiqing,Z,female,angelica herb and clear weather,2,common,classic,,"{nature,light}",4,seed,1.0
+zh,given,可欣,可欣,Kěxīn,kexin,K,female,worthy of joy,2,common,classic,,{joy},4,seed,1.0
+zh,given,佳宁,佳宁,Jiāníng,jianing,J,female,fine and peaceful,2,common,classic,,"{peace,virtue}",4,seed,1.0
+zh,given,安琪,安琪,Ānqí,anqi,A,female,peaceful and fine jade,2,common,classic,,"{peace,jewel}",4,seed,1.0
+zh,given,晨曦,晨曦,Chénxī,chenxi,C,female,the light of early morning,2,common,classic,,{light},4,seed,1.0
+zh,given,亦菲,亦菲,Yìfēi,yifei,Y,female,"also fragrant, like blossoms",2,common,classic,,{nature},4,seed,1.0
+zh,given,婧琪,婧琪,Jìngqí,jingqi,J,female,a talented woman and rare jade,2,common,classic,,"{jewel,literary}",4,seed,1.0
+zh,given,心怡,心怡,Xīnyí,xinyi,X,female,the heart at ease,2,common,classic,,{joy},4,seed,1.0
+zh,given,婉清,婉清,Wǎnqīng,wanqing,W,female,graceful and clear,2,common,classic,,"{gentle,classic}",4,seed,1.0
+zh,given,晓晴,晓晴,Xiǎoqíng,xiaoqing,X,female,dawn and clear sky,2,common,classic,,"{light,nature}",4,seed,1.0
+zh,given,明月,明月,Míngyuè,mingyue,M,female,bright moon,2,common,classic,,"{moon,poetic}",4,seed,1.0
+zh,given,月华,月华,Yuèhuá,yuehua,Y,female,the radiance of the moon,2,common,classic,,"{moon,poetic}",4,seed,1.0
+zh,given,清荷,清荷,Qīnghé,qinghe,Q,female,clear lotus,2,common,classic,,"{nature,poetic}",4,seed,1.0
+zh,given,芸溪,芸溪,Yúnxī,yunxi,Y,female,rue herb and a mountain stream,2,common,classic,,{nature},4,seed,1.0
+zh,given,碧瑶,碧瑶,Bìyáo,biyao,B,female,green jade,2,common,classic,,"{jewel,color}",4,seed,1.0
+zh,given,琼华,琼华,Qiónghuá,qionghua,Q,female,fine jade and radiance,2,common,classic,,"{jewel,classic}",4,seed,1.0
+zh,given,素云,素云,Sùyún,suyun,S,female,plain white clouds,2,common,classic,,{nature},4,seed,1.0
+zh,given,云舒,云舒,Yúnshū,yunshu,Y,female,clouds unfolding across the sky,2,common,classic,,"{nature,literary}",4,seed,1.0
+zh,given,疏影,疏影,Shūyǐng,shuying,S,female,"sparse shadows, as of plum branches",2,rare,classic,,"{literary,poetic}",1,seed,1.0
+zh,given,采薇,采薇,Cǎiwēi,caiwei,C,female,"gathering ferns, from the Book of Songs",2,rare,classic,,"{classic,literary}",1,seed,1.0
+zh,given,若水,若水,Ruòshuǐ,ruoshui,R,female,"like water — soft, yet unstoppable",2,rare,classic,,"{water,virtue}",1,seed,1.0
+zh,given,映雪,映雪,Yìngxuě,yingxue,Y,female,snow that lights up the room by reflection,2,rare,classic,,"{literary,nature}",1,seed,1.0
+zh,given,含章,含章,Hánzhāng,hanzhang,H,female,"holding beauty within, from the I Ching",2,rare,classic,,"{classic,literary}",1,seed,1.0
+zh,given,依诺,依诺,Yīnuò,yinuo,Y,female,to keep a promise,2,common,modern,,"{virtue,modern}",4,seed,1.0
+zh,given,乐瑶,乐瑶,Lèyáo,leyao,L,female,joyful jade,2,common,classic,,"{joy,jewel}",4,seed,1.0
+zh,given,慕晴,慕晴,Mùqíng,muqing,M,female,to long for clear weather,2,common,classic,,{poetic},4,seed,1.0
+zh,given,灵珊,灵珊,Língshān,lingshan,L,female,spirit and red coral,2,common,classic,,{jewel},4,seed,1.0
+zh,given,泽萱,泽萱,Zéxuān,zexuan,Z,female,grace that reaches the daylily,2,common,classic,,"{nature,virtue}",4,seed,1.0
+zh,given,星澜,星澜,Xīnglán,xinglan,X,female,star and rippling water,2,rare,classic,,"{stars,water}",1,seed,1.0
+zh,given,汐月,汐月,Xīyuè,xiyue,X,female,evening tide under the moon,2,rare,classic,,"{moon,water}",1,seed,1.0
+zh,given,梦琪,梦琪,Mèngqí,mengqi,M,female,dream and rare jade,2,common,classic,,"{dream,jewel}",4,seed,1.0
+zh,given,芷蕾,芷蕾,Zhǐlěi,zhilei,Z,female,angelica and a flower bud,2,common,classic,,{nature},4,seed,1.0
+zh,given,怡然,怡然,Yírán,yiran,Y,female,content and at ease,2,common,classic,,"{joy,peace}",4,seed,1.0
+zh,given,夏琳,夏琳,Xiàlín,xialin,X,female,summer and fine jade,2,common,classic,,"{season,jewel}",4,seed,1.0
+zh,given,文倩,文倩,Wénqiàn,wenqian,W,female,refined and lovely,2,common,classic,,"{literary,gentle}",4,seed,1.0
+zh,given,欣妍,欣妍,Xīnyán,xinyan,X,female,glad and beautiful,2,common,classic,,"{joy,beauty}",4,seed,1.0
+zh,given,秀英,秀英,Xiùyīng,xiuying,X,female,elegant and heroic — a classic mid-century name,2,common,classic,,{classic},4,seed,1.0
+zh,given,桂英,桂英,Guìyīng,guiying,G,female,osmanthus and heroism,2,common,classic,,"{classic,nature}",4,seed,1.0
+zh,given,玉兰,玉兰,Yùlán,yulan,Y,female,jade magnolia,2,common,classic,,"{classic,nature}",4,seed,1.0
+zh,given,秀兰,秀兰,Xiùlán,xiulan,X,female,elegant orchid,2,common,classic,,"{classic,nature}",4,seed,1.0
+zh,given,丽华,丽华,Lìhuá,lihua,L,female,beautiful and splendid,2,common,classic,,"{classic,beauty}",4,seed,1.0
+zh,given,静怡,静怡,Jìngyí,jingyi,J,female,quiet and harmonious,2,common,classic,,"{peace,gentle}",4,seed,1.0
+zh,given,雅琪,雅琪,Yǎqí,yaqi,Y,female,refined and fine jade,2,common,classic,,"{jewel,virtue}",4,seed,1.0
+zh,given,思涵,思涵,Sīhán,sihan,S,female,thoughtful and deep,2,common,classic,,"{literary,gentle}",4,seed,1.0
+zh,given,慧敏,慧敏,Huìmǐn,huimin,H,female,wise and quick,2,common,classic,,"{virtue,classic}",4,seed,1.0
+zh,given,淑贞,淑贞,Shūzhēn,shuzhen,S,female,virtuous and steadfast,2,common,classic,,"{classic,virtue}",4,seed,1.0
+zh,given,惠芳,惠芳,Huìfāng,huifang,H,female,kindness and fragrance,2,common,classic,,{classic},4,seed,1.0
+zh,given,美玲,美玲,Měilíng,meiling,M,female,beauty and the tinkle of jade,2,common,classic,,"{classic,jewel}",4,seed,1.0
+zh,given,春梅,春梅,Chūnméi,chunmei,C,female,spring plum blossom,2,common,classic,,"{season,nature}",4,seed,1.0
+zh,given,秋菊,秋菊,Qiūjú,qiuju,Q,female,autumn chrysanthemum,2,common,classic,,"{season,nature}",4,seed,1.0
+zh,given,雪莲,雪莲,Xuělián,xuelian,X,female,snow lotus,2,common,classic,,{nature},4,seed,1.0
+zh,given,沐瑶,沐瑶,Mùyáo,muyao,M,female,bathed in jade light,2,rare,classic,,"{jewel,poetic}",1,seed,1.0
+zh,given,露晞,露晞,Lùxī,luxi,L,female,dew drying in the morning sun,2,rare,classic,,"{literary,nature}",1,seed,1.0
+zh,given,语嫣,语嫣,Yǔyān,yuyan,Y,female,"soft speech, lovely manner",2,rare,classic,,"{literary,beauty}",1,seed,1.0
+zh,given,青梧,青梧,Qīngwú,qingwu,Q,female,green parasol tree,2,rare,classic,,"{nature,literary}",1,seed,1.0
+zh,given,知微,知微,Zhīwēi,zhiwei,Z,female,to perceive the smallest things,2,rare,classic,,"{virtue,literary}",1,seed,1.0
+zh,given,素问,素问,Sùwèn,suwen,S,female,the plain questions — a classic medical text,2,rare,classic,,{classic},1,seed,1.0
+zh,given,寒酥,寒酥,Hánsū,hansu,H,female,a poetic word for snow,2,rare,classic,,"{nature,poetic}",1,seed,1.0
+zh,given,锦书,锦书,Jǐnshū,jinshu,J,female,a letter written on brocade,2,rare,classic,,{literary},1,seed,1.0
+zh,given,南枝,南枝,Nánzhī,nanzhi,N,female,the southern branch — plum blossoms that bloom first,2,rare,classic,,"{nature,poetic}",1,seed,1.0
+zh,given,浩然,浩然,Hàorán,haoran,H,male,"vast and upright, from Mencius",2,common,classic,,"{classic,virtue}",4,seed,1.0
+zh,given,子轩,子轩,Zǐxuān,zixuan,Z,male,"the noble one, in a high carriage",2,common,modern,,{modern},4,seed,1.0
+zh,given,俊杰,俊杰,Jùnjié,junjie,J,male,outstanding and capable,2,common,classic,,{virtue},4,seed,1.0
+zh,given,宇航,宇航,Yǔháng,yuhang,Y,male,sailing through the universe,2,common,modern,,"{modern,space}",4,seed,1.0
+zh,given,天佑,天佑,Tiānyòu,tianyou,T,male,heaven protects him,2,common,classic,,{blessing},4,seed,1.0
+zh,given,明轩,明轩,Míngxuān,mingxuan,M,male,bright and tall,2,common,modern,,"{light,modern}",4,seed,1.0
+zh,given,泽宇,泽宇,Zéyǔ,zeyu,Z,male,grace filling the universe,2,common,classic,,"{virtue,space}",4,seed,1.0
+zh,given,思远,思远,Sīyuǎn,siyuan,S,male,thinking of what lies far away,2,common,classic,,{literary},4,seed,1.0
+zh,given,文博,文博,Wénbó,wenbo,W,male,learned and broad,2,common,classic,,"{literary,virtue}",4,seed,1.0
+zh,given,志强,志强,Zhìqiáng,zhiqiang,Z,male,strong in will,2,common,classic,,"{virtue,classic}",4,seed,1.0
+zh,given,建国,建国,Jiànguó,jianguo,J,male,to build the nation — a classic mid-century name,2,common,classic,,{classic},4,seed,1.0
+zh,given,伟,伟,Wěi,wei,W,male,"great, towering",1,common,classic,,{virtue},4,seed,1.0
+zh,given,磊,磊,Lěi,lei,L,male,a pile of upright stones — openness,1,common,classic,,{virtue},4,seed,1.0
+zh,given,涛,涛,Tāo,tao,T,male,great waves,1,common,classic,,{water},4,seed,1.0
+zh,given,峰,峰,Fēng,feng,F,male,mountain peak,1,common,classic,,{nature},4,seed,1.0
+zh,given,鹏,鹏,Péng,peng,P,male,the roc — a bird of immense flight,1,common,classic,,"{myth,animal}",4,seed,1.0
+zh,given,浩宇,浩宇,Hàoyǔ,haoyu,H,male,boundless universe,2,common,classic,,{space},4,seed,1.0
+zh,given,昊天,昊天,Hàotiān,haotian,H,male,the vast sky,2,common,classic,,"{classic,sky}",4,seed,1.0
+zh,given,子墨,子墨,Zǐmò,zimo,Z,male,ink — the scholar's craft,2,common,modern,,"{literary,modern}",4,seed,1.0
+zh,given,亦辰,亦辰,Yìchén,yichen,Y,male,also a star of the morning,2,common,classic,,{stars},4,seed,1.0
+zh,given,锦程,锦程,Jǐnchéng,jincheng,J,male,a brocade-bright road ahead,2,common,classic,,{blessing},4,seed,1.0
+zh,given,鸿飞,鸿飞,Hóngfēi,hongfei,H,male,the great goose in flight,2,common,classic,,"{animal,classic}",4,seed,1.0
+zh,given,少卿,少卿,Shàoqīng,shaoqing,S,male,a young minister of state,2,rare,classic,,{classic},1,seed,1.0
+zh,given,清越,清越,Qīngyuè,qingyue,Q,male,"clear and rising, like a bell's note",2,rare,classic,,"{sound,literary}",1,seed,1.0
+zh,given,怀瑾,怀瑾,Huáijǐn,huaijin,H,male,holding fine jade — to keep virtue close,2,rare,classic,,"{virtue,jewel}",1,seed,1.0
+zh,given,修远,修远,Xiūyuǎn,xiuyuan,X,male,the road is long — from Qu Yuan,2,rare,classic,,"{classic,literary}",1,seed,1.0
+zh,given,慕白,慕白,Mùbái,mubai,M,male,to admire the pure white,2,rare,classic,,"{literary,color}",1,seed,1.0
+zh,given,云舟,云舟,Yúnzhōu,yunzhou,Y,male,a boat among the clouds,2,rare,classic,,"{sky,poetic}",1,seed,1.0
+zh,given,长风,长风,Chángfēng,changfeng,C,male,a long endless wind,2,rare,classic,,"{nature,literary}",1,seed,1.0
+zh,given,墨白,墨白,Mòbái,mobai,M,male,ink and white — the two extremes of a painting,2,rare,classic,,"{color,literary}",1,seed,1.0
+zh,given,亦舟,亦舟,Yìzhōu,yizhou,Y,male,also a small boat,2,rare,classic,,{water},1,seed,1.0
+zh,given,致远,致远,Zhìyuǎn,zhiyuan,Z,male,"to reach far, from Zhuge Liang",2,common,classic,,"{classic,virtue}",4,seed,1.0
+zh,given,景行,景行,Jǐngxíng,jingxing,J,male,the great road — a model to follow,2,rare,classic,,"{classic,virtue}",1,seed,1.0
+zh,given,弘毅,弘毅,Hóngyì,hongyi,H,male,"broad and resolute, from the Analects",2,rare,classic,,"{classic,virtue}",1,seed,1.0
+zh,given,立言,立言,Lìyán,liyan,L,male,to establish words that last,2,rare,classic,,"{literary,virtue}",1,seed,1.0
+zh,given,定山,定山,Dìngshān,dingshan,D,male,to steady the mountain,2,rare,classic,,"{nature,virtue}",1,seed,1.0
+zh,given,惟谦,惟谦,Wéiqiān,weiqian,W,male,only humility,2,rare,classic,,{virtue},1,seed,1.0
+zh,given,思齐,思齐,Sīqí,siqi,S,male,"to emulate the best, from the Analects",2,rare,classic,,"{classic,virtue}",1,seed,1.0
+zh,given,承翰,承翰,Chénghàn,chenghan,C,male,carrying on the writing brush,2,rare,classic,,{literary},1,seed,1.0
+zh,given,泽楷,泽楷,Zékǎi,zekai,Z,male,grace and a model to others,2,common,classic,,{virtue},4,seed,1.0
+zh,given,俊熙,俊熙,Jùnxī,junxi,J,male,outstanding and bright,2,common,modern,,"{modern,light}",4,seed,1.0
+zh,given,逸飞,逸飞,Yìfēi,yifei,Y,male,flying free,2,common,modern,,{modern},4,seed,1.0
+zh,given,天磊,天磊,Tiānlěi,tianlei,T,male,stones stacked to the sky,2,common,classic,,{nature},4,seed,1.0
+zh,given,子豪,子豪,Zǐháo,zihao,Z,male,the noble and bold one,2,common,modern,,"{virtue,modern}",4,seed,1.0
+zh,given,家豪,家豪,Jiāháo,jiahao,J,male,the household's bold one,2,common,classic,,{family},4,seed,1.0
+zh,given,志远,志远,Zhìyuǎn,zhiyuan,Z,male,will that reaches far,2,common,classic,,{virtue},4,seed,1.0
+zh,given,宇轩,宇轩,Yǔxuān,yuxuan,Y,male,the universe and a high carriage,2,common,modern,,"{space,modern}",4,seed,1.0
+zh,given,晨阳,晨阳,Chényáng,chenyang,C,male,the morning sun,2,common,classic,,{light},4,seed,1.0
+zh,given,博文,博文,Bówén,bowen,B,male,broad in learning,2,common,classic,,{literary},4,seed,1.0
+zh,given,嘉诚,嘉诚,Jiāchéng,jiacheng,J,male,fine and sincere,2,common,classic,,{virtue},4,seed,1.0
+zh,given,旭东,旭东,Xùdōng,xudong,X,male,the rising sun in the east,2,common,classic,,{light},4,seed,1.0
+zh,given,连云,连云,Liányún,lianyun,L,male,clouds joined together,2,rare,classic,,{sky},1,seed,1.0
+zh,given,舟远,舟远,Zhōuyuǎn,zhouyuan,Z,male,a boat going far,2,rare,classic,,{water},1,seed,1.0
+zh,given,砚秋,砚秋,Yànqiū,yanqiu,Y,male,an inkstone in autumn,2,rare,classic,,"{literary,season}",1,seed,1.0
+zh,given,祈年,祈年,Qínián,qinian,Q,male,praying for a good year,2,rare,classic,,{blessing},1,seed,1.0
+zh,given,望舒,望舒,Wàngshū,wangshu,W,male,"the charioteer of the moon, from Chu Ci",2,rare,classic,,"{moon,classic}",1,seed,1.0

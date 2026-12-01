@@ -1,0 +1,14 @@
+# 构建产物（由 scripts/build.py 生成 site/ 后打包，不入库）
+namefolk-site.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

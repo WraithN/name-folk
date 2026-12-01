@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elf Name Generator — Roll Names by Family, With Meanings</title>
+<meta name="description" content="Generate elf names on demand from four syllable families. Pick High, Wood, Dark or Sea, get a pronounceable name and the meaning of its parts.">
+<link rel="canonical" href="https://namefolk.app/elf-name-generator/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Namefolk">
+<meta property="og:title" content="Elf Name Generator — Roll Names by Family, With Meanings">
+<meta property="og:description" content="Generate elf names on demand from four syllable families. Pick High, Wood, Dark or Sea, get a pronounceable name and the meaning of its parts.">
+<meta property="og:url" content="https://namefolk.app/elf-name-generator/">
+<meta property="og:image" content="https://namefolk.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://namefolk.app/assets/og.png">
+<meta name="theme-color" content="#faf7f0">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://namefolk.app/"}, {"@type": "ListItem", "position": 2, "name": "Elf name generator", "item": "https://namefolk.app/elf-name-generator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the generator deterministic?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each roll draws independently, so you will get different names. If you want the same name again, copy it — there is no seed to reproduce the batch."}}, {"@type": "Question", "name": "Can the same name appear twice?", "acceptedAnswer": {"@type": "Answer", "text": "Not within one batch: duplicates are filtered out. Across batches it can happen, because the syllable pool is deliberately finite."}}, {"@type": "Question", "name": "What if I want a name for a male or female elf?", "acceptedAnswer": {"@type": "Answer", "text": "Elf names in this system are unisex. Families carry the character, not gender; if you want a gendered feel, softer endings like -wen, -illa and -essa read feminine to most English readers while -dith, -ryn and -ath read masculine, but that is a convention of English, not a rule."}}, {"@type": "Question", "name": "Can I use these names commercially?", "acceptedAnswer": {"@type": "Answer", "text": "The names are generated combinations of common fantasy syllables and are not taken from any published work, so there is no licensing issue with them. That is not legal advice, and a distinctive name you build a brand around is worth a trademark search."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-name">Namefolk</span>
+    </a>
+    <nav class="topnav" aria-label="Sections"><a href="../chinese-last-names/">Chinese names</a><a href="../japanese-name-generator/">Japanese names</a><a href="../elf-names/" aria-current="page">Elf names</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Elf name generator</span></nav>
+
+    <header class="pagehead">
+      <h1>Elf name generator</h1>
+      <p class="lead">Pick a family, roll a batch, keep what fits. Every name comes with a pronunciation-safe shape and a meaning built from its syllables.</p>
+      <ul class="trust">
+        <li>Free</li>
+        <li>No sign-up</li>
+        <li>Every name explained</li>
+      </ul>
+    </header>
+
+<section class="tool"><div class="tool-bar"><div class="field"><span class="field-label">Family</span><div class="chips" data-chips="family"><button class="chip" type="button" aria-pressed="false">High elf</button><button class="chip" type="button" aria-pressed="false">Wood elf</button><button class="chip" type="button" aria-pressed="false">Dark elf</button><button class="chip" type="button" aria-pressed="false">Sea elf</button></div></div><button class="btn" id="go" type="button">Generate 12 names</button></div><div class="tool-head"><p class="tool-status" id="status"></p><button class="linkbtn" id="copyall" type="button">Copy all</button></div><div id="results" class="results"></div><p class="hint tool-note">Roll again as many times as you like — the names come from a local syllable library, not a model call.</p></section>
+
+<aside class="pitch"><p class="pitch-txt"><strong>Need a hundred at once?</strong> The Name Pack exports 100 names per culture as CSV and PDF, with the readings and meanings already filled in. $4.99 once, no subscription, no ads.</p><a class="pitch-cta" href="https://namefolk.app/pricing/">See what is in the pack</a></aside>
+
+<div class="prose"><section><h2>How to use it without producing a joke name</h2>
+<p>An elf name generator has one failure mode: names that are technically grammatical but sound like a sneeze. Three habits prevent it.</p>
+<ol>
+<li><strong>Choose the family first.</strong> One family per character, or per faction. Mixing High and Dark in one culture reads as inconsistency, not variety.</li>
+<li><strong>Say it out loud before you write it down.</strong> If you stumble, delete it. A name readers cannot pronounce is a name they skip over.</li>
+<li><strong>Keep the endings apart across a cast.</strong> If your protagonist is Aelthil, do not name the antagonist Vaelthil — the two will blur, and readers will lose track of who is who.</li>
+</ol>
+<p>The generator avoids double consonants at the join and caps names at thirteen letters for exactly this reason.</p>
+</section><section><h2>What the syllables mean</h2>
+<p>Names are composed from two parts, and the meaning line is simply the two glosses joined. Learn a dozen syllables and you can read almost any name the tool produces:</p>
+<ul>
+<li><strong>Light and sky:</strong> ael light · cael sky · el star · ith silver · vaen dawn · syl moon · ther gold · ori sunrise</li>
+<li><strong>Ground and growth:</strong> fen leaf · thal green · nim brook · sil fern · mae blossom · dor oak · wynn meadow · las mist</li>
+<li><strong>Night and edge:</strong> vae shadow · zin thorn · kae cinder · mor night · nae void · cyr raven · xan dusk · dra crimson</li>
+<li><strong>Water:</strong> mar tide · ond wave · mer sea · cor coral · pel deep water · ria current · ner undertow</li>
+</ul>
+<p>Endings work the same way: <em>-thil</em> of the stars, <em>-wen</em> whisper, <em>-ria</em> crown, <em>-essa</em> blessing or pearl, <em>-ond</em> deep root, <em>-dith</em> veil.</p>
+</section><section><h2>Beyond elves</h2>
+<p>The same engine is useful for any non-human culture that needs a consistent sound: dwarves if you favour the ground and growth syllables with shorter joins, sea peoples from the water set, and fae or spirits from the light set with three syllables instead of two.</p>
+<p>The rule that makes it work is the same in every case — a small syllable inventory, used consistently. A culture whose names draw on fifty unrelated sounds does not sound like a culture; it sounds like a list.</p>
+</section></div>
+
+<section class="faq"><h2>Questions</h2><details><summary>Is the generator deterministic?</summary><p>No. Each roll draws independently, so you will get different names. If you want the same name again, copy it — there is no seed to reproduce the batch.</p></details><details><summary>Can the same name appear twice?</summary><p>Not within one batch: duplicates are filtered out. Across batches it can happen, because the syllable pool is deliberately finite.</p></details><details><summary>What if I want a name for a male or female elf?</summary><p>Elf names in this system are unisex. Families carry the character, not gender; if you want a gendered feel, softer endings like -wen, -illa and -essa read feminine to most English readers while -dith, -ryn and -ath read masculine, but that is a convention of English, not a rule.</p></details><details><summary>Can I use these names commercially?</summary><p>The names are generated combinations of common fantasy syllables and are not taken from any published work, so there is no licensing issue with them. That is not legal advice, and a distinctive name you build a brand around is worth a trademark search.</p></details></section>
+
+<section class="related"><h2>Go deeper</h2><div class="related-grid"><a class="rel" href="https://namefolk.app/elf-names/"><span class="t">Elf names</span><span class="d">The full list, family by family</span></a><a class="rel" href="https://namefolk.app/japanese-last-names/"><span class="t">Japanese last names</span><span class="d">Real surnames with meanings</span></a><a class="rel" href="https://namefolk.app/"><span class="t">Chinese name generator</span><span class="d">Chinese names with characters</span></a><a class="rel" href="https://namefolk.app/japanese-name-generator/"><span class="t">Japanese name generator</span><span class="d">Japanese names with kanji</span></a></div></section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p class="foot-brand">Namefolk</p>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="../chinese-last-names/">Chinese last names</a>
+        <a href="../japanese-last-names/">Japanese last names</a>
+        <a href="../elf-names/">Elf names</a>
+        <a href="../pricing/">Pricing</a>
+      </nav>
+    </div>
+    <p class="foot-note">Meanings here gloss the characters or the syllables. They are not statements about any real person, family or clan.</p>
+    <p class="foot-meta">© 2026 Namefolk &nbsp;·&nbsp; Last updated 1 December 2026</p>
+  </div>
+</footer>
+
+<script src="../assets/js/db.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>NF.init({"mode": "elf-gen", "count": 12});</script>
+<script>
+/* Local preview fix: over file:// Chrome treats "dir/" as a real folder and
+   shows a directory listing instead of dir/index.html. Production is untouched. */
+(function () {
+  if (location.protocol !== 'file:') return;
+  var root = '../';
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var h = a.getAttribute('href');
+    if (!h) return;
+    if (/^https?:\/\/namefolk\.app\//i.test(h)) {
+      a.setAttribute('href', root + h.replace(/^https?:\/\/namefolk\.app\//i, ''));
+    }
+  });
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var h = a.getAttribute('href');
+    if (h && !/^(https?:|mailto:|#|javascript:)/i.test(h) && h.slice(-1) === '/') {
+      a.setAttribute('href', h + 'index.html');
+    }
+  });
+})();
+</script>
+</body>
+</html>

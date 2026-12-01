@@ -1,0 +1,1166 @@
+﻿culture,kind,script,script_norm,roman,roman_norm,initial,gender,meaning,syllables,rarity,style,rank,tags,weight,source,confidence
+elf,full,Aelthil,aelthil,Aelthil,aelthil,A,any,light of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Aelwen,aelwen,Aelwen,aelwen,A,any,light whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Aelria,aelria,Aelria,aelria,A,any,light crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Aelael,aelael,Aelael,aelael,A,any,light radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Aelien,aelien,Aelien,aelien,A,any,light ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Aelessa,aelessa,Aelessa,aelessa,A,any,light blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Aelndor,aelndor,Aelndor,aelndor,A,any,light high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Aeluin,aeluin,Aeluin,aeluin,A,any,light white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Aeleon,aeleon,Aeleon,aeleon,A,any,light eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Aeliel,aeliel,Aeliel,aeliel,A,any,light song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Aelara,aelara,Aelara,aelara,A,any,light dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Aelvyn,aelvyn,Aelvyn,aelvyn,A,any,light of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Aelion,aelion,Aelion,aelion,A,any,light of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Aelmir,aelmir,Aelmir,aelmir,A,any,light mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Aelnor,aelnor,Aelnor,aelnor,A,any,light north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Aelyra,aelyra,Aelyra,aelyra,A,any,light bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Aeltor,aeltor,Aeltor,aeltor,A,any,light keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Caelthil,caelthil,Caelthil,caelthil,C,any,sky of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Caelwen,caelwen,Caelwen,caelwen,C,any,sky whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Caelria,caelria,Caelria,caelria,C,any,sky crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Caelael,caelael,Caelael,caelael,C,any,sky radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Caelien,caelien,Caelien,caelien,C,any,sky ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Caelessa,caelessa,Caelessa,caelessa,C,any,sky blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Caelndor,caelndor,Caelndor,caelndor,C,any,sky high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Caeluin,caeluin,Caeluin,caeluin,C,any,sky white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Caeleon,caeleon,Caeleon,caeleon,C,any,sky eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Caeliel,caeliel,Caeliel,caeliel,C,any,sky song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Caelara,caelara,Caelara,caelara,C,any,sky dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Caelvyn,caelvyn,Caelvyn,caelvyn,C,any,sky of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Caelion,caelion,Caelion,caelion,C,any,sky of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Caelmir,caelmir,Caelmir,caelmir,C,any,sky mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Caelnor,caelnor,Caelnor,caelnor,C,any,sky north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Caelyra,caelyra,Caelyra,caelyra,C,any,sky bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Caeltor,caeltor,Caeltor,caeltor,C,any,sky keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Elthil,elthil,Elthil,elthil,E,any,star of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Elwen,elwen,Elwen,elwen,E,any,star whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Elria,elria,Elria,elria,E,any,star crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Elael,elael,Elael,elael,E,any,star radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Elien,elien,Elien,elien,E,any,star ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Elessa,elessa,Elessa,elessa,E,any,star blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Elndor,elndor,Elndor,elndor,E,any,star high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Eluin,eluin,Eluin,eluin,E,any,star white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Eleon,eleon,Eleon,eleon,E,any,star eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Eliel,eliel,Eliel,eliel,E,any,star song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Elara,elara,Elara,elara,E,any,star dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Elvyn,elvyn,Elvyn,elvyn,E,any,star of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Elion,elion,Elion,elion,E,any,star of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Elmir,elmir,Elmir,elmir,E,any,star mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Elnor,elnor,Elnor,elnor,E,any,star north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Elyra,elyra,Elyra,elyra,E,any,star bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Eltor,eltor,Eltor,eltor,E,any,star keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Iththil,iththil,Iththil,iththil,I,any,silver of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Ithwen,ithwen,Ithwen,ithwen,I,any,silver whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Ithria,ithria,Ithria,ithria,I,any,silver crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Ithael,ithael,Ithael,ithael,I,any,silver radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Ithien,ithien,Ithien,ithien,I,any,silver ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Ithessa,ithessa,Ithessa,ithessa,I,any,silver blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Ithndor,ithndor,Ithndor,ithndor,I,any,silver high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Ithuin,ithuin,Ithuin,ithuin,I,any,silver white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Itheon,itheon,Itheon,itheon,I,any,silver eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Ithiel,ithiel,Ithiel,ithiel,I,any,silver song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Ithara,ithara,Ithara,ithara,I,any,silver dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Ithvyn,ithvyn,Ithvyn,ithvyn,I,any,silver of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Ithion,ithion,Ithion,ithion,I,any,silver of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Ithmir,ithmir,Ithmir,ithmir,I,any,silver mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Ithnor,ithnor,Ithnor,ithnor,I,any,silver north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Ithyra,ithyra,Ithyra,ithyra,I,any,silver bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Ithtor,ithtor,Ithtor,ithtor,I,any,silver keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Vaenthil,vaenthil,Vaenthil,vaenthil,V,any,dawn of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Vaenwen,vaenwen,Vaenwen,vaenwen,V,any,dawn whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Vaenria,vaenria,Vaenria,vaenria,V,any,dawn crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Vaenael,vaenael,Vaenael,vaenael,V,any,dawn radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Vaenien,vaenien,Vaenien,vaenien,V,any,dawn ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Vaenessa,vaenessa,Vaenessa,vaenessa,V,any,dawn blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Vaendor,vaendor,Vaendor,vaendor,V,any,dawn high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Vaenuin,vaenuin,Vaenuin,vaenuin,V,any,dawn white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Vaeneon,vaeneon,Vaeneon,vaeneon,V,any,dawn eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Vaeniel,vaeniel,Vaeniel,vaeniel,V,any,dawn song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Vaenara,vaenara,Vaenara,vaenara,V,any,dawn dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Vaenvyn,vaenvyn,Vaenvyn,vaenvyn,V,any,dawn of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Vaenion,vaenion,Vaenion,vaenion,V,any,dawn of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Vaenmir,vaenmir,Vaenmir,vaenmir,V,any,dawn mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Vaenor,vaenor,Vaenor,vaenor,V,any,dawn north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Vaenyra,vaenyra,Vaenyra,vaenyra,V,any,dawn bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Vaentor,vaentor,Vaentor,vaentor,V,any,dawn keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Sylthil,sylthil,Sylthil,sylthil,S,any,moon of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Sylwen,sylwen,Sylwen,sylwen,S,any,moon whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Sylria,sylria,Sylria,sylria,S,any,moon crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Sylael,sylael,Sylael,sylael,S,any,moon radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Sylien,sylien,Sylien,sylien,S,any,moon ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Sylessa,sylessa,Sylessa,sylessa,S,any,moon blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Sylndor,sylndor,Sylndor,sylndor,S,any,moon high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Syluin,syluin,Syluin,syluin,S,any,moon white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Syleon,syleon,Syleon,syleon,S,any,moon eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Syliel,syliel,Syliel,syliel,S,any,moon song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Sylara,sylara,Sylara,sylara,S,any,moon dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Sylvyn,sylvyn,Sylvyn,sylvyn,S,any,moon of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Sylion,sylion,Sylion,sylion,S,any,moon of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Sylmir,sylmir,Sylmir,sylmir,S,any,moon mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Sylnor,sylnor,Sylnor,sylnor,S,any,moon north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Sylyra,sylyra,Sylyra,sylyra,S,any,moon bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Syltor,syltor,Syltor,syltor,S,any,moon keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Therthil,therthil,Therthil,therthil,T,any,gold of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Therwen,therwen,Therwen,therwen,T,any,gold whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Theria,theria,Theria,theria,T,any,gold crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Therael,therael,Therael,therael,T,any,gold radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Therien,therien,Therien,therien,T,any,gold ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Theressa,theressa,Theressa,theressa,T,any,gold blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Therndor,therndor,Therndor,therndor,T,any,gold high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Theruin,theruin,Theruin,theruin,T,any,gold white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Thereon,thereon,Thereon,thereon,T,any,gold eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Theriel,theriel,Theriel,theriel,T,any,gold song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Therara,therara,Therara,therara,T,any,gold dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Thervyn,thervyn,Thervyn,thervyn,T,any,gold of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Therion,therion,Therion,therion,T,any,gold of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Thermir,thermir,Thermir,thermir,T,any,gold mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Thernor,thernor,Thernor,thernor,T,any,gold north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Theryra,theryra,Theryra,theryra,T,any,gold bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Thertor,thertor,Thertor,thertor,T,any,gold keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Lyrthil,lyrthil,Lyrthil,lyrthil,L,any,song of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Lyrwen,lyrwen,Lyrwen,lyrwen,L,any,song whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Lyria,lyria,Lyria,lyria,L,any,song crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Lyrael,lyrael,Lyrael,lyrael,L,any,song radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Lyrien,lyrien,Lyrien,lyrien,L,any,song ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Lyressa,lyressa,Lyressa,lyressa,L,any,song blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Lyrndor,lyrndor,Lyrndor,lyrndor,L,any,song high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Lyruin,lyruin,Lyruin,lyruin,L,any,song white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Lyreon,lyreon,Lyreon,lyreon,L,any,song eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Lyriel,lyriel,Lyriel,lyriel,L,any,song song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Lyrara,lyrara,Lyrara,lyrara,L,any,song dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Lyrvyn,lyrvyn,Lyrvyn,lyrvyn,L,any,song of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Lyrion,lyrion,Lyrion,lyrion,L,any,song of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Lyrmir,lyrmir,Lyrmir,lyrmir,L,any,song mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Lyrnor,lyrnor,Lyrnor,lyrnor,L,any,song north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Lyryra,lyryra,Lyryra,lyryra,L,any,song bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Lyrtor,lyrtor,Lyrtor,lyrtor,L,any,song keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Anthil,anthil,Anthil,anthil,A,any,dream of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Anwen,anwen,Anwen,anwen,A,any,dream whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Anria,anria,Anria,anria,A,any,dream crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Anael,anael,Anael,anael,A,any,dream radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Anien,anien,Anien,anien,A,any,dream ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Anessa,anessa,Anessa,anessa,A,any,dream blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Andor,andor,Andor,andor,A,any,dream high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Anuin,anuin,Anuin,anuin,A,any,dream white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Aneon,aneon,Aneon,aneon,A,any,dream eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Aniel,aniel,Aniel,aniel,A,any,dream song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Anara,anara,Anara,anara,A,any,dream dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Anvyn,anvyn,Anvyn,anvyn,A,any,dream of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Anion,anion,Anion,anion,A,any,dream of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Anmir,anmir,Anmir,anmir,A,any,dream mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Anor,anor,Anor,anor,A,any,dream north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Anyra,anyra,Anyra,anyra,A,any,dream bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Antor,antor,Antor,antor,A,any,dream keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Orithil,orithil,Orithil,orithil,O,any,sunrise of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Oriwen,oriwen,Oriwen,oriwen,O,any,sunrise whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Oriria,oriria,Oriria,oriria,O,any,sunrise crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Orilael,orilael,Orilael,orilael,O,any,sunrise radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Orien,orien,Orien,orien,O,any,sunrise ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Orilessa,orilessa,Orilessa,orilessa,O,any,sunrise blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Orindor,orindor,Orindor,orindor,O,any,sunrise high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Oriluin,oriluin,Oriluin,oriluin,O,any,sunrise white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Orileon,orileon,Orileon,orileon,O,any,sunrise eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Oriel,oriel,Oriel,oriel,O,any,sunrise song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Orilara,orilara,Orilara,orilara,O,any,sunrise dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Orivyn,orivyn,Orivyn,orivyn,O,any,sunrise of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Orion,orion,Orion,orion,O,any,sunrise of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Orimir,orimir,Orimir,orimir,O,any,sunrise mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Orinor,orinor,Orinor,orinor,O,any,sunrise north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Orilyra,orilyra,Orilyra,orilyra,O,any,sunrise bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Oritor,oritor,Oritor,oritor,O,any,sunrise keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Aerthil,aerthil,Aerthil,aerthil,A,any,air of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Aerwen,aerwen,Aerwen,aerwen,A,any,air whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Aeria,aeria,Aeria,aeria,A,any,air crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Aerael,aerael,Aerael,aerael,A,any,air radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Aerien,aerien,Aerien,aerien,A,any,air ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Aeressa,aeressa,Aeressa,aeressa,A,any,air blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Aerndor,aerndor,Aerndor,aerndor,A,any,air high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Aeruin,aeruin,Aeruin,aeruin,A,any,air white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Aereon,aereon,Aereon,aereon,A,any,air eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Aeriel,aeriel,Aeriel,aeriel,A,any,air song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Aerara,aerara,Aerara,aerara,A,any,air dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Aervyn,aervyn,Aervyn,aervyn,A,any,air of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Aerion,aerion,Aerion,aerion,A,any,air of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Aermir,aermir,Aermir,aermir,A,any,air mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Aernor,aernor,Aernor,aernor,A,any,air north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Aeryra,aeryra,Aeryra,aeryra,A,any,air bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Aertor,aertor,Aertor,aertor,A,any,air keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Lumthil,lumthil,Lumthil,lumthil,L,any,glow of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Lumwen,lumwen,Lumwen,lumwen,L,any,glow whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Lumria,lumria,Lumria,lumria,L,any,glow crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Lumael,lumael,Lumael,lumael,L,any,glow radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Lumien,lumien,Lumien,lumien,L,any,glow ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Lumessa,lumessa,Lumessa,lumessa,L,any,glow blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Lumndor,lumndor,Lumndor,lumndor,L,any,glow high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Lumuin,lumuin,Lumuin,lumuin,L,any,glow white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Lumeon,lumeon,Lumeon,lumeon,L,any,glow eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Lumiel,lumiel,Lumiel,lumiel,L,any,glow song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Lumara,lumara,Lumara,lumara,L,any,glow dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Lumvyn,lumvyn,Lumvyn,lumvyn,L,any,glow of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Lumion,lumion,Lumion,lumion,L,any,glow of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Lumir,lumir,Lumir,lumir,L,any,glow mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Lumnor,lumnor,Lumnor,lumnor,L,any,glow north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Lumyra,lumyra,Lumyra,lumyra,L,any,glow bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Lumtor,lumtor,Lumtor,lumtor,L,any,glow keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Serthil,serthil,Serthil,serthil,S,any,brightness of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Serwen,serwen,Serwen,serwen,S,any,brightness whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Seria,seria,Seria,seria,S,any,brightness crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Serael,serael,Serael,serael,S,any,brightness radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Serien,serien,Serien,serien,S,any,brightness ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Seressa,seressa,Seressa,seressa,S,any,brightness blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Serndor,serndor,Serndor,serndor,S,any,brightness high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Seruin,seruin,Seruin,seruin,S,any,brightness white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Sereon,sereon,Sereon,sereon,S,any,brightness eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Seriel,seriel,Seriel,seriel,S,any,brightness song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Serara,serara,Serara,serara,S,any,brightness dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Servyn,servyn,Servyn,servyn,S,any,brightness of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Serion,serion,Serion,serion,S,any,brightness of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Sermir,sermir,Sermir,sermir,S,any,brightness mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Sernor,sernor,Sernor,sernor,S,any,brightness north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Seryra,seryra,Seryra,seryra,S,any,brightness bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Sertor,sertor,Sertor,sertor,S,any,brightness keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Tirthil,tirthil,Tirthil,tirthil,T,any,spire of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Tirwen,tirwen,Tirwen,tirwen,T,any,spire whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Tiria,tiria,Tiria,tiria,T,any,spire crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Tirael,tirael,Tirael,tirael,T,any,spire radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Tirien,tirien,Tirien,tirien,T,any,spire ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Tiressa,tiressa,Tiressa,tiressa,T,any,spire blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Tirndor,tirndor,Tirndor,tirndor,T,any,spire high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Tiruin,tiruin,Tiruin,tiruin,T,any,spire white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Tireon,tireon,Tireon,tireon,T,any,spire eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Tiriel,tiriel,Tiriel,tiriel,T,any,spire song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Tirara,tirara,Tirara,tirara,T,any,spire dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Tirvyn,tirvyn,Tirvyn,tirvyn,T,any,spire of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Tirion,tirion,Tirion,tirion,T,any,spire of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Tirmir,tirmir,Tirmir,tirmir,T,any,spire mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Tirnor,tirnor,Tirnor,tirnor,T,any,spire north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Tiryra,tiryra,Tiryra,tiryra,T,any,spire bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Tirtor,tirtor,Tirtor,tirtor,T,any,spire keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Eilthil,eilthil,Eilthil,eilthil,E,any,halo of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Eilwen,eilwen,Eilwen,eilwen,E,any,halo whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Eilria,eilria,Eilria,eilria,E,any,halo crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Eilael,eilael,Eilael,eilael,E,any,halo radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Eilien,eilien,Eilien,eilien,E,any,halo ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Eilessa,eilessa,Eilessa,eilessa,E,any,halo blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Eilndor,eilndor,Eilndor,eilndor,E,any,halo high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Eiluin,eiluin,Eiluin,eiluin,E,any,halo white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Eileon,eileon,Eileon,eileon,E,any,halo eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Eiliel,eiliel,Eiliel,eiliel,E,any,halo song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Eilara,eilara,Eilara,eilara,E,any,halo dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Eilvyn,eilvyn,Eilvyn,eilvyn,E,any,halo of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Eilion,eilion,Eilion,eilion,E,any,halo of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Eilmir,eilmir,Eilmir,eilmir,E,any,halo mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Eilnor,eilnor,Eilnor,eilnor,E,any,halo north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Eilyra,eilyra,Eilyra,eilyra,E,any,halo bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Eiltor,eiltor,Eiltor,eiltor,E,any,halo keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Solthil,solthil,Solthil,solthil,S,any,sun of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Solwen,solwen,Solwen,solwen,S,any,sun whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Solria,solria,Solria,solria,S,any,sun crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Solael,solael,Solael,solael,S,any,sun radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Solien,solien,Solien,solien,S,any,sun ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Solessa,solessa,Solessa,solessa,S,any,sun blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Solndor,solndor,Solndor,solndor,S,any,sun high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Soluin,soluin,Soluin,soluin,S,any,sun white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Soleon,soleon,Soleon,soleon,S,any,sun eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Soliel,soliel,Soliel,soliel,S,any,sun song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Solara,solara,Solara,solara,S,any,sun dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Solvyn,solvyn,Solvyn,solvyn,S,any,sun of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Solion,solion,Solion,solion,S,any,sun of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Solmir,solmir,Solmir,solmir,S,any,sun mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Solnor,solnor,Solnor,solnor,S,any,sun north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Solyra,solyra,Solyra,solyra,S,any,sun bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Soltor,soltor,Soltor,soltor,S,any,sun keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Calthil,calthil,Calthil,calthil,C,any,crystal of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Calwen,calwen,Calwen,calwen,C,any,crystal whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Calria,calria,Calria,calria,C,any,crystal crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Calael,calael,Calael,calael,C,any,crystal radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Calien,calien,Calien,calien,C,any,crystal ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Calessa,calessa,Calessa,calessa,C,any,crystal blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Calndor,calndor,Calndor,calndor,C,any,crystal high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Caluin,caluin,Caluin,caluin,C,any,crystal white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Caleon,caleon,Caleon,caleon,C,any,crystal eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Caliel,caliel,Caliel,caliel,C,any,crystal song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Calara,calara,Calara,calara,C,any,crystal dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Calvyn,calvyn,Calvyn,calvyn,C,any,crystal of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Calion,calion,Calion,calion,C,any,crystal of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Calmir,calmir,Calmir,calmir,C,any,crystal mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Calnor,calnor,Calnor,calnor,C,any,crystal north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Calyra,calyra,Calyra,calyra,C,any,crystal bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Caltor,caltor,Caltor,caltor,C,any,crystal keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Rielthil,rielthil,Rielthil,rielthil,R,any,crown-light of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Rielwen,rielwen,Rielwen,rielwen,R,any,crown-light whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Rielria,rielria,Rielria,rielria,R,any,crown-light crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Rielael,rielael,Rielael,rielael,R,any,crown-light radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Rielien,rielien,Rielien,rielien,R,any,crown-light ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Rielessa,rielessa,Rielessa,rielessa,R,any,crown-light blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Rielndor,rielndor,Rielndor,rielndor,R,any,crown-light high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Rieluin,rieluin,Rieluin,rieluin,R,any,crown-light white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Rieleon,rieleon,Rieleon,rieleon,R,any,crown-light eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Rieliel,rieliel,Rieliel,rieliel,R,any,crown-light song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Rielara,rielara,Rielara,rielara,R,any,crown-light dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Rielvyn,rielvyn,Rielvyn,rielvyn,R,any,crown-light of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Rielion,rielion,Rielion,rielion,R,any,crown-light of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Rielmir,rielmir,Rielmir,rielmir,R,any,crown-light mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Rielnor,rielnor,Rielnor,rielnor,R,any,crown-light north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Rielyra,rielyra,Rielyra,rielyra,R,any,crown-light bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Rieltor,rieltor,Rieltor,rieltor,R,any,crown-light keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Ilthil,ilthil,Ilthil,ilthil,I,any,starlight of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Ilwen,ilwen,Ilwen,ilwen,I,any,starlight whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Ilria,ilria,Ilria,ilria,I,any,starlight crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Ilael,ilael,Ilael,ilael,I,any,starlight radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Ilien,ilien,Ilien,ilien,I,any,starlight ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Ilessa,ilessa,Ilessa,ilessa,I,any,starlight blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Ilndor,ilndor,Ilndor,ilndor,I,any,starlight high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Iluin,iluin,Iluin,iluin,I,any,starlight white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Ileon,ileon,Ileon,ileon,I,any,starlight eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Iliel,iliel,Iliel,iliel,I,any,starlight song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Ilara,ilara,Ilara,ilara,I,any,starlight dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Ilvyn,ilvyn,Ilvyn,ilvyn,I,any,starlight of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Ilion,ilion,Ilion,ilion,I,any,starlight of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Ilmir,ilmir,Ilmir,ilmir,I,any,starlight mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Ilnor,ilnor,Ilnor,ilnor,I,any,starlight north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Ilyra,ilyra,Ilyra,ilyra,I,any,starlight bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Iltor,iltor,Iltor,iltor,I,any,starlight keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Maelthil,maelthil,Maelthil,maelthil,M,any,princely of the stars,2,common,high,,"{high,stars}",4,combinatorial,1.0
+elf,full,Maelwen,maelwen,Maelwen,maelwen,M,any,princely whisper,2,common,high,,"{high,whisper}",4,combinatorial,1.0
+elf,full,Maelria,maelria,Maelria,maelria,M,any,princely crown,2,common,high,,"{high,crown}",4,combinatorial,1.0
+elf,full,Maelael,maelael,Maelael,maelael,M,any,princely radiance,2,common,high,,"{high,radiance}",4,combinatorial,1.0
+elf,full,Maelien,maelien,Maelien,maelien,M,any,princely ancient,2,common,high,,"{high,ancient}",4,combinatorial,1.0
+elf,full,Maelessa,maelessa,Maelessa,maelessa,M,any,princely blessing,2,common,high,,"{high,blessing}",4,combinatorial,1.0
+elf,full,Maelndor,maelndor,Maelndor,maelndor,M,any,princely high tower,2,common,high,,"{high,tower}",4,combinatorial,1.0
+elf,full,Maeluin,maeluin,Maeluin,maeluin,M,any,princely white,2,common,high,,"{high,white}",4,combinatorial,1.0
+elf,full,Maeleon,maeleon,Maeleon,maeleon,M,any,princely eternal,2,common,high,,"{high,eternal}",4,combinatorial,1.0
+elf,full,Maeliel,maeliel,Maeliel,maeliel,M,any,princely song-bright,2,common,high,,"{high,song-bright}",4,combinatorial,1.0
+elf,full,Maelara,maelara,Maelara,maelara,M,any,princely dawn-song,2,common,high,,"{high,dawn-song}",4,combinatorial,1.0
+elf,full,Maelvyn,maelvyn,Maelvyn,maelvyn,M,any,princely of the light,2,common,high,,"{high,light}",4,combinatorial,1.0
+elf,full,Maelion,maelion,Maelion,maelion,M,any,princely of the sky,2,common,high,,"{high,sky}",4,combinatorial,1.0
+elf,full,Maelmir,maelmir,Maelmir,maelmir,M,any,princely mirror,2,common,high,,"{high,mirror}",4,combinatorial,1.0
+elf,full,Maelnor,maelnor,Maelnor,maelnor,M,any,princely north star,2,common,high,,"{high,star}",4,combinatorial,1.0
+elf,full,Maelyra,maelyra,Maelyra,maelyra,M,any,princely bright,2,common,high,,"{high,bright}",4,combinatorial,1.0
+elf,full,Maeltor,maeltor,Maeltor,maeltor,M,any,princely keeper,2,common,high,,"{high,keeper}",4,combinatorial,1.0
+elf,full,Fendel,fendel,Fendel,fendel,F,any,leaf leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Fenwen,fenwen,Fenwen,fenwen,F,any,leaf whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Fenra,fenra,Fenra,fenra,F,any,leaf breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Feneth,feneth,Feneth,feneth,F,any,leaf grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Fenim,fenim,Fenim,fenim,F,any,leaf moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Fenara,fenara,Fenara,fenara,F,any,leaf thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Fenond,fenond,Fenond,fenond,F,any,leaf deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Fenilla,fenilla,Fenilla,fenilla,F,any,leaf in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Feneer,feneer,Feneer,feneer,F,any,leaf soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Fenella,fenella,Fenella,fenella,F,any,leaf blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Fenell,fenell,Fenell,fenell,F,any,leaf hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Fenery,fenery,Fenery,fenery,F,any,leaf orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Fenath,fenath,Fenath,fenath,F,any,leaf hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Fenlin,fenlin,Fenlin,fenlin,F,any,leaf sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Fenum,fenum,Fenum,fenum,F,any,leaf canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Fenyth,fenyth,Fenyth,fenyth,F,any,leaf hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Thaldel,thaldel,Thaldel,thaldel,T,any,green leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Thalwen,thalwen,Thalwen,thalwen,T,any,green whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Thalra,thalra,Thalra,thalra,T,any,green breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Thaleth,thaleth,Thaleth,thaleth,T,any,green grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Thalim,thalim,Thalim,thalim,T,any,green moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Thalara,thalara,Thalara,thalara,T,any,green thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Thalond,thalond,Thalond,thalond,T,any,green deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Thalilla,thalilla,Thalilla,thalilla,T,any,green in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Thaleer,thaleer,Thaleer,thaleer,T,any,green soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Thalella,thalella,Thalella,thalella,T,any,green blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Thalell,thalell,Thalell,thalell,T,any,green hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Thalery,thalery,Thalery,thalery,T,any,green orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Thalath,thalath,Thalath,thalath,T,any,green hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Thalin,thalin,Thalin,thalin,T,any,green sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Thalum,thalum,Thalum,thalum,T,any,green canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Thalyth,thalyth,Thalyth,thalyth,T,any,green hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Nimdel,nimdel,Nimdel,nimdel,N,any,brook leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Nimwen,nimwen,Nimwen,nimwen,N,any,brook whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Nimra,nimra,Nimra,nimra,N,any,brook breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Nimeth,nimeth,Nimeth,nimeth,N,any,brook grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Nimim,nimim,Nimim,nimim,N,any,brook moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Nimara,nimara,Nimara,nimara,N,any,brook thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Nimond,nimond,Nimond,nimond,N,any,brook deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Nimilla,nimilla,Nimilla,nimilla,N,any,brook in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Nimeer,nimeer,Nimeer,nimeer,N,any,brook soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Nimella,nimella,Nimella,nimella,N,any,brook blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Nimell,nimell,Nimell,nimell,N,any,brook hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Nimery,nimery,Nimery,nimery,N,any,brook orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Nimath,nimath,Nimath,nimath,N,any,brook hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Nimlin,nimlin,Nimlin,nimlin,N,any,brook sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Nimum,nimum,Nimum,nimum,N,any,brook canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Nimyth,nimyth,Nimyth,nimyth,N,any,brook hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Sildel,sildel,Sildel,sildel,S,any,fern leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Silwen,silwen,Silwen,silwen,S,any,fern whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Silra,silra,Silra,silra,S,any,fern breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Sileth,sileth,Sileth,sileth,S,any,fern grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Silim,silim,Silim,silim,S,any,fern moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Silara,silara,Silara,silara,S,any,fern thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Silond,silond,Silond,silond,S,any,fern deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Sililla,sililla,Sililla,sililla,S,any,fern in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Sileer,sileer,Sileer,sileer,S,any,fern soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Silella,silella,Silella,silella,S,any,fern blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Silell,silell,Silell,silell,S,any,fern hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Silery,silery,Silery,silery,S,any,fern orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Silath,silath,Silath,silath,S,any,fern hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Silin,silin,Silin,silin,S,any,fern sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Silum,silum,Silum,silum,S,any,fern canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Silyth,silyth,Silyth,silyth,S,any,fern hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Maedel,maedel,Maedel,maedel,M,any,blossom leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Maewen,maewen,Maewen,maewen,M,any,blossom whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Maera,maera,Maera,maera,M,any,blossom breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Maeth,maeth,Maeth,maeth,M,any,blossom grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Maerim,maerim,Maerim,maerim,M,any,blossom moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Maerara,maerara,Maerara,maerara,M,any,blossom thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Maerond,maerond,Maerond,maerond,M,any,blossom deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Maerilla,maerilla,Maerilla,maerilla,M,any,blossom in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Maeer,maeer,Maeer,maeer,M,any,blossom soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Maella,maella,Maella,maella,M,any,blossom blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Maell,maell,Maell,maell,M,any,blossom hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Maery,maery,Maery,maery,M,any,blossom orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Maerath,maerath,Maerath,maerath,M,any,blossom hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Maelin,maelin,Maelin,maelin,M,any,blossom sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Maerum,maerum,Maerum,maerum,M,any,blossom canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Maeryth,maeryth,Maeryth,maeryth,M,any,blossom hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Dordel,dordel,Dordel,dordel,D,any,oak leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Dorwen,dorwen,Dorwen,dorwen,D,any,oak whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Dora,dora,Dora,dora,D,any,oak breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Doreth,doreth,Doreth,doreth,D,any,oak grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Dorim,dorim,Dorim,dorim,D,any,oak moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Dorara,dorara,Dorara,dorara,D,any,oak thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Dorond,dorond,Dorond,dorond,D,any,oak deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Dorilla,dorilla,Dorilla,dorilla,D,any,oak in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Doreer,doreer,Doreer,doreer,D,any,oak soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Dorella,dorella,Dorella,dorella,D,any,oak blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Dorell,dorell,Dorell,dorell,D,any,oak hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Dorery,dorery,Dorery,dorery,D,any,oak orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Dorath,dorath,Dorath,dorath,D,any,oak hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Dorlin,dorlin,Dorlin,dorlin,D,any,oak sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Dorum,dorum,Dorum,dorum,D,any,oak canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Doryth,doryth,Doryth,doryth,D,any,oak hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Wynndel,wynndel,Wynndel,wynndel,W,any,meadow leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Wynnwen,wynnwen,Wynnwen,wynnwen,W,any,meadow whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Wynnra,wynnra,Wynnra,wynnra,W,any,meadow breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Wynneth,wynneth,Wynneth,wynneth,W,any,meadow grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Wynnim,wynnim,Wynnim,wynnim,W,any,meadow moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Wynnara,wynnara,Wynnara,wynnara,W,any,meadow thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Wynnond,wynnond,Wynnond,wynnond,W,any,meadow deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Wynnilla,wynnilla,Wynnilla,wynnilla,W,any,meadow in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Wynneer,wynneer,Wynneer,wynneer,W,any,meadow soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Wynnella,wynnella,Wynnella,wynnella,W,any,meadow blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Wynnell,wynnell,Wynnell,wynnell,W,any,meadow hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Wynnery,wynnery,Wynnery,wynnery,W,any,meadow orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Wynnath,wynnath,Wynnath,wynnath,W,any,meadow hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Wynnlin,wynnlin,Wynnlin,wynnlin,W,any,meadow sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Wynnum,wynnum,Wynnum,wynnum,W,any,meadow canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Wynnyth,wynnyth,Wynnyth,wynnyth,W,any,meadow hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Lasdel,lasdel,Lasdel,lasdel,L,any,mist leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Laswen,laswen,Laswen,laswen,L,any,mist whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Lasra,lasra,Lasra,lasra,L,any,mist breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Laseth,laseth,Laseth,laseth,L,any,mist grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Lasim,lasim,Lasim,lasim,L,any,mist moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Lasara,lasara,Lasara,lasara,L,any,mist thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Lasond,lasond,Lasond,lasond,L,any,mist deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Lasilla,lasilla,Lasilla,lasilla,L,any,mist in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Laseer,laseer,Laseer,laseer,L,any,mist soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Lasella,lasella,Lasella,lasella,L,any,mist blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Lasell,lasell,Lasell,lasell,L,any,mist hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Lasery,lasery,Lasery,lasery,L,any,mist orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Lasath,lasath,Lasath,lasath,L,any,mist hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Laslin,laslin,Laslin,laslin,L,any,mist sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Lasum,lasum,Lasum,lasum,L,any,mist canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Lasyth,lasyth,Lasyth,lasyth,L,any,mist hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Beldel,beldel,Beldel,beldel,B,any,birch leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Belwen,belwen,Belwen,belwen,B,any,birch whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Belra,belra,Belra,belra,B,any,birch breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Beleth,beleth,Beleth,beleth,B,any,birch grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Belim,belim,Belim,belim,B,any,birch moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Belara,belara,Belara,belara,B,any,birch thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Belond,belond,Belond,belond,B,any,birch deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Belilla,belilla,Belilla,belilla,B,any,birch in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Beleer,beleer,Beleer,beleer,B,any,birch soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Belella,belella,Belella,belella,B,any,birch blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Belell,belell,Belell,belell,B,any,birch hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Belery,belery,Belery,belery,B,any,birch orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Belath,belath,Belath,belath,B,any,birch hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Belin,belin,Belin,belin,B,any,birch sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Belum,belum,Belum,belum,B,any,birch canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Belyth,belyth,Belyth,belyth,B,any,birch hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Bramdel,bramdel,Bramdel,bramdel,B,any,bramble leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Bramwen,bramwen,Bramwen,bramwen,B,any,bramble whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Bramra,bramra,Bramra,bramra,B,any,bramble breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Brameth,brameth,Brameth,brameth,B,any,bramble grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Bramim,bramim,Bramim,bramim,B,any,bramble moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Bramara,bramara,Bramara,bramara,B,any,bramble thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Bramond,bramond,Bramond,bramond,B,any,bramble deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Bramilla,bramilla,Bramilla,bramilla,B,any,bramble in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Brameer,brameer,Brameer,brameer,B,any,bramble soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Bramella,bramella,Bramella,bramella,B,any,bramble blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Bramell,bramell,Bramell,bramell,B,any,bramble hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Bramery,bramery,Bramery,bramery,B,any,bramble orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Bramath,bramath,Bramath,bramath,B,any,bramble hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Bramlin,bramlin,Bramlin,bramlin,B,any,bramble sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Bramum,bramum,Bramum,bramum,B,any,bramble canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Bramyth,bramyth,Bramyth,bramyth,B,any,bramble hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Cedel,cedel,Cedel,cedel,C,any,cedar leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Cedwen,cedwen,Cedwen,cedwen,C,any,cedar whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Cedra,cedra,Cedra,cedra,C,any,cedar breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Cedeth,cedeth,Cedeth,cedeth,C,any,cedar grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Cedim,cedim,Cedim,cedim,C,any,cedar moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Cedara,cedara,Cedara,cedara,C,any,cedar thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Cedond,cedond,Cedond,cedond,C,any,cedar deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Cedilla,cedilla,Cedilla,cedilla,C,any,cedar in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Cedeer,cedeer,Cedeer,cedeer,C,any,cedar soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Cedella,cedella,Cedella,cedella,C,any,cedar blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Cedell,cedell,Cedell,cedell,C,any,cedar hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Cedery,cedery,Cedery,cedery,C,any,cedar orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Cedath,cedath,Cedath,cedath,C,any,cedar hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Cedlin,cedlin,Cedlin,cedlin,C,any,cedar sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Cedum,cedum,Cedum,cedum,C,any,cedar canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Cedyth,cedyth,Cedyth,cedyth,C,any,cedar hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Hazdel,hazdel,Hazdel,hazdel,H,any,hazel leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Hazwen,hazwen,Hazwen,hazwen,H,any,hazel whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Hazra,hazra,Hazra,hazra,H,any,hazel breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Hazeth,hazeth,Hazeth,hazeth,H,any,hazel grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Hazim,hazim,Hazim,hazim,H,any,hazel moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Hazara,hazara,Hazara,hazara,H,any,hazel thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Hazond,hazond,Hazond,hazond,H,any,hazel deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Hazilla,hazilla,Hazilla,hazilla,H,any,hazel in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Hazeer,hazeer,Hazeer,hazeer,H,any,hazel soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Hazella,hazella,Hazella,hazella,H,any,hazel blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Hazell,hazell,Hazell,hazell,H,any,hazel hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Hazery,hazery,Hazery,hazery,H,any,hazel orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Hazath,hazath,Hazath,hazath,H,any,hazel hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Hazlin,hazlin,Hazlin,hazlin,H,any,hazel sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Hazum,hazum,Hazum,hazum,H,any,hazel canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Hazyth,hazyth,Hazyth,hazyth,H,any,hazel hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Ivadel,ivadel,Ivadel,ivadel,I,any,ivy leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Ivawen,ivawen,Ivawen,ivawen,I,any,ivy whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Ivara,ivara,Ivara,ivara,I,any,ivy breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Ivareth,ivareth,Ivareth,ivareth,I,any,ivy grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Ivarim,ivarim,Ivarim,ivarim,I,any,ivy moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Ivarond,ivarond,Ivarond,ivarond,I,any,ivy deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Ivarilla,ivarilla,Ivarilla,ivarilla,I,any,ivy in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Ivareer,ivareer,Ivareer,ivareer,I,any,ivy soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Ivarella,ivarella,Ivarella,ivarella,I,any,ivy blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Ivarell,ivarell,Ivarell,ivarell,I,any,ivy hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Ivarery,ivarery,Ivarery,ivarery,I,any,ivy orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Ivath,ivath,Ivath,ivath,I,any,ivy hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Ivalin,ivalin,Ivalin,ivalin,I,any,ivy sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Ivarum,ivarum,Ivarum,ivarum,I,any,ivy canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Ivaryth,ivaryth,Ivaryth,ivaryth,I,any,ivy hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Rusdel,rusdel,Rusdel,rusdel,R,any,rush leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Ruswen,ruswen,Ruswen,ruswen,R,any,rush whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Rusra,rusra,Rusra,rusra,R,any,rush breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Ruseth,ruseth,Ruseth,ruseth,R,any,rush grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Rusim,rusim,Rusim,rusim,R,any,rush moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Rusara,rusara,Rusara,rusara,R,any,rush thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Rusond,rusond,Rusond,rusond,R,any,rush deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Rusilla,rusilla,Rusilla,rusilla,R,any,rush in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Ruseer,ruseer,Ruseer,ruseer,R,any,rush soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Rusella,rusella,Rusella,rusella,R,any,rush blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Rusell,rusell,Rusell,rusell,R,any,rush hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Rusery,rusery,Rusery,rusery,R,any,rush orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Rusath,rusath,Rusath,rusath,R,any,rush hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Ruslin,ruslin,Ruslin,ruslin,R,any,rush sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Rusum,rusum,Rusum,rusum,R,any,rush canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Rusyth,rusyth,Rusyth,rusyth,R,any,rush hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Myrdel,myrdel,Myrdel,myrdel,M,any,myrtle leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Myrwen,myrwen,Myrwen,myrwen,M,any,myrtle whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Myra,myra,Myra,myra,M,any,myrtle breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Myreth,myreth,Myreth,myreth,M,any,myrtle grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Myrim,myrim,Myrim,myrim,M,any,myrtle moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Myrara,myrara,Myrara,myrara,M,any,myrtle thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Myrond,myrond,Myrond,myrond,M,any,myrtle deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Myrilla,myrilla,Myrilla,myrilla,M,any,myrtle in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Myreer,myreer,Myreer,myreer,M,any,myrtle soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Myrella,myrella,Myrella,myrella,M,any,myrtle blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Myrell,myrell,Myrell,myrell,M,any,myrtle hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Myrery,myrery,Myrery,myrery,M,any,myrtle orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Myrath,myrath,Myrath,myrath,M,any,myrtle hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Myrlin,myrlin,Myrlin,myrlin,M,any,myrtle sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Myrum,myrum,Myrum,myrum,M,any,myrtle canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Myryth,myryth,Myryth,myryth,M,any,myrtle hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Oldel,oldel,Oldel,oldel,O,any,olive leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Olwen,olwen,Olwen,olwen,O,any,olive whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Olra,olra,Olra,olra,O,any,olive breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Oleth,oleth,Oleth,oleth,O,any,olive grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Olim,olim,Olim,olim,O,any,olive moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Olara,olara,Olara,olara,O,any,olive thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Olond,olond,Olond,olond,O,any,olive deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Olilla,olilla,Olilla,olilla,O,any,olive in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Oleer,oleer,Oleer,oleer,O,any,olive soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Olella,olella,Olella,olella,O,any,olive blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Olell,olell,Olell,olell,O,any,olive hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Olery,olery,Olery,olery,O,any,olive orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Olath,olath,Olath,olath,O,any,olive hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Olin,olin,Olin,olin,O,any,olive sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Olum,olum,Olum,olum,O,any,olive canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Olyth,olyth,Olyth,olyth,O,any,olive hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Saldel,saldel,Saldel,saldel,S,any,willow leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Salwen,salwen,Salwen,salwen,S,any,willow whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Salra,salra,Salra,salra,S,any,willow breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Saleth,saleth,Saleth,saleth,S,any,willow grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Salim,salim,Salim,salim,S,any,willow moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Salara,salara,Salara,salara,S,any,willow thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Salond,salond,Salond,salond,S,any,willow deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Salilla,salilla,Salilla,salilla,S,any,willow in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Saleer,saleer,Saleer,saleer,S,any,willow soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Salella,salella,Salella,salella,S,any,willow blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Salell,salell,Salell,salell,S,any,willow hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Salery,salery,Salery,salery,S,any,willow orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Salath,salath,Salath,salath,S,any,willow hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Salin,salin,Salin,salin,S,any,willow sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Salum,salum,Salum,salum,S,any,willow canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Salyth,salyth,Salyth,salyth,S,any,willow hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Vayndel,vayndel,Vayndel,vayndel,V,any,vervain leaf-shadow,2,common,wood,,"{wood,leaf-shadow}",4,combinatorial,1.0
+elf,full,Vaynwen,vaynwen,Vaynwen,vaynwen,V,any,vervain whisper,2,common,wood,,"{wood,whisper}",4,combinatorial,1.0
+elf,full,Vaynra,vaynra,Vaynra,vaynra,V,any,vervain breeze,2,common,wood,,"{wood,breeze}",4,combinatorial,1.0
+elf,full,Vayneth,vayneth,Vayneth,vayneth,V,any,vervain grove,2,common,wood,,"{wood,grove}",4,combinatorial,1.0
+elf,full,Vaynim,vaynim,Vaynim,vaynim,V,any,vervain moss,2,common,wood,,"{wood,moss}",4,combinatorial,1.0
+elf,full,Vaynara,vaynara,Vaynara,vaynara,V,any,vervain thicket,2,common,wood,,"{wood,thicket}",4,combinatorial,1.0
+elf,full,Vaynond,vaynond,Vaynond,vaynond,V,any,vervain deep root,2,common,wood,,"{wood,root}",4,combinatorial,1.0
+elf,full,Vaynilla,vaynilla,Vaynilla,vaynilla,V,any,vervain in bloom,2,common,wood,,"{wood,bloom}",4,combinatorial,1.0
+elf,full,Vayneer,vayneer,Vayneer,vayneer,V,any,vervain soft,2,common,wood,,"{wood,soft}",4,combinatorial,1.0
+elf,full,Vaynella,vaynella,Vaynella,vaynella,V,any,vervain blossoming,2,common,wood,,"{wood,blossoming}",4,combinatorial,1.0
+elf,full,Vaynell,vaynell,Vaynell,vaynell,V,any,vervain hollow,2,common,wood,,"{wood,hollow}",4,combinatorial,1.0
+elf,full,Vaynery,vaynery,Vaynery,vaynery,V,any,vervain orchard,2,common,wood,,"{wood,orchard}",4,combinatorial,1.0
+elf,full,Vaynath,vaynath,Vaynath,vaynath,V,any,vervain hearth,2,common,wood,,"{wood,hearth}",4,combinatorial,1.0
+elf,full,Vaynlin,vaynlin,Vaynlin,vaynlin,V,any,vervain sapling,2,common,wood,,"{wood,sapling}",4,combinatorial,1.0
+elf,full,Vaynum,vaynum,Vaynum,vaynum,V,any,vervain canopy,2,common,wood,,"{wood,canopy}",4,combinatorial,1.0
+elf,full,Vaynyth,vaynyth,Vaynyth,vaynyth,V,any,vervain hedge,2,common,wood,,"{wood,hedge}",4,combinatorial,1.0
+elf,full,Vaedith,vaedith,Vaedith,vaedith,V,any,shadow veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Vaeryn,vaeryn,Vaeryn,vaeryn,V,any,shadow blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Vaelish,vaelish,Vaelish,vaelish,V,any,shadow ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Vaelael,vaelael,Vaelael,vaelael,V,any,shadow pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Vaenyth,vaenyth,Vaenyth,vaenyth,V,any,shadow night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Vaeliss,vaeliss,Vaeliss,vaeliss,V,any,shadow silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Vaelir,vaelir,Vaelir,vaelir,V,any,shadow gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Vaelath,vaelath,Vaelath,vaelath,V,any,shadow ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Vaelur,vaelur,Vaelur,vaelur,V,any,shadow hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Vaeth,vaeth,Vaeth,vaeth,V,any,shadow whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Vaelure,vaelure,Vaelure,vaelure,V,any,shadow frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Vaelist,vaelist,Vaelist,vaelist,V,any,shadow edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Vaelyl,vaelyl,Vaelyl,vaelyl,V,any,shadow spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Vaelom,vaelom,Vaelom,vaelom,V,any,shadow abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Vaelive,vaelive,Vaelive,vaelive,V,any,shadow void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Zindith,zindith,Zindith,zindith,Z,any,thorn veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Zinryn,zinryn,Zinryn,zinryn,Z,any,thorn blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Zinish,zinish,Zinish,zinish,Z,any,thorn ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Zinael,zinael,Zinael,zinael,Z,any,thorn pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Zinyth,zinyth,Zinyth,zinyth,Z,any,thorn night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Ziniss,ziniss,Ziniss,ziniss,Z,any,thorn silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Zinir,zinir,Zinir,zinir,Z,any,thorn gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Zinath,zinath,Zinath,zinath,Z,any,thorn ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Zinur,zinur,Zinur,zinur,Z,any,thorn hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Zineth,zineth,Zineth,zineth,Z,any,thorn whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Zinure,zinure,Zinure,zinure,Z,any,thorn frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Zinist,zinist,Zinist,zinist,Z,any,thorn edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Zinyl,zinyl,Zinyl,zinyl,Z,any,thorn spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Zinom,zinom,Zinom,zinom,Z,any,thorn abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Zinive,zinive,Zinive,zinive,Z,any,thorn void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Kaedith,kaedith,Kaedith,kaedith,K,any,cinder veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Kaeryn,kaeryn,Kaeryn,kaeryn,K,any,cinder blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Kaelish,kaelish,Kaelish,kaelish,K,any,cinder ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Kaelael,kaelael,Kaelael,kaelael,K,any,cinder pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Kaenyth,kaenyth,Kaenyth,kaenyth,K,any,cinder night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Kaeliss,kaeliss,Kaeliss,kaeliss,K,any,cinder silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Kaelir,kaelir,Kaelir,kaelir,K,any,cinder gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Kaelath,kaelath,Kaelath,kaelath,K,any,cinder ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Kaelur,kaelur,Kaelur,kaelur,K,any,cinder hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Kaeth,kaeth,Kaeth,kaeth,K,any,cinder whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Kaelure,kaelure,Kaelure,kaelure,K,any,cinder frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Kaelist,kaelist,Kaelist,kaelist,K,any,cinder edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Kaelyl,kaelyl,Kaelyl,kaelyl,K,any,cinder spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Kaelom,kaelom,Kaelom,kaelom,K,any,cinder abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Kaelive,kaelive,Kaelive,kaelive,K,any,cinder void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Mordith,mordith,Mordith,mordith,M,any,night veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Moryn,moryn,Moryn,moryn,M,any,night blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Morish,morish,Morish,morish,M,any,night ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Morael,morael,Morael,morael,M,any,night pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Mornyth,mornyth,Mornyth,mornyth,M,any,night night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Moriss,moriss,Moriss,moriss,M,any,night silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Morir,morir,Morir,morir,M,any,night gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Morath,morath,Morath,morath,M,any,night ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Morur,morur,Morur,morur,M,any,night hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Moreth,moreth,Moreth,moreth,M,any,night whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Morure,morure,Morure,morure,M,any,night frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Morist,morist,Morist,morist,M,any,night edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Moryl,moryl,Moryl,moryl,M,any,night spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Morom,morom,Morom,morom,M,any,night abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Morive,morive,Morive,morive,M,any,night void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Naedith,naedith,Naedith,naedith,N,any,void veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Naeryn,naeryn,Naeryn,naeryn,N,any,void blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Naelish,naelish,Naelish,naelish,N,any,void ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Naelael,naelael,Naelael,naelael,N,any,void pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Naenyth,naenyth,Naenyth,naenyth,N,any,void night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Naeliss,naeliss,Naeliss,naeliss,N,any,void silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Naelir,naelir,Naelir,naelir,N,any,void gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Naelath,naelath,Naelath,naelath,N,any,void ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Naelur,naelur,Naelur,naelur,N,any,void hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Naeth,naeth,Naeth,naeth,N,any,void whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Naelure,naelure,Naelure,naelure,N,any,void frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Naelist,naelist,Naelist,naelist,N,any,void edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Naelyl,naelyl,Naelyl,naelyl,N,any,void spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Naelom,naelom,Naelom,naelom,N,any,void abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Naelive,naelive,Naelive,naelive,N,any,void void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Cyrdith,cyrdith,Cyrdith,cyrdith,C,any,raven veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Cyryn,cyryn,Cyryn,cyryn,C,any,raven blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Cyrish,cyrish,Cyrish,cyrish,C,any,raven ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Cyrael,cyrael,Cyrael,cyrael,C,any,raven pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Cyrnyth,cyrnyth,Cyrnyth,cyrnyth,C,any,raven night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Cyriss,cyriss,Cyriss,cyriss,C,any,raven silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Cyrir,cyrir,Cyrir,cyrir,C,any,raven gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Cyrath,cyrath,Cyrath,cyrath,C,any,raven ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Cyrur,cyrur,Cyrur,cyrur,C,any,raven hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Cyreth,cyreth,Cyreth,cyreth,C,any,raven whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Cyrure,cyrure,Cyrure,cyrure,C,any,raven frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Cyrist,cyrist,Cyrist,cyrist,C,any,raven edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Cyryl,cyryl,Cyryl,cyryl,C,any,raven spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Cyrom,cyrom,Cyrom,cyrom,C,any,raven abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Cyrive,cyrive,Cyrive,cyrive,C,any,raven void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Xandith,xandith,Xandith,xandith,X,any,dusk veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Xanryn,xanryn,Xanryn,xanryn,X,any,dusk blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Xanish,xanish,Xanish,xanish,X,any,dusk ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Xanael,xanael,Xanael,xanael,X,any,dusk pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Xanyth,xanyth,Xanyth,xanyth,X,any,dusk night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Xaniss,xaniss,Xaniss,xaniss,X,any,dusk silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Xanir,xanir,Xanir,xanir,X,any,dusk gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Xanath,xanath,Xanath,xanath,X,any,dusk ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Xanur,xanur,Xanur,xanur,X,any,dusk hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Xaneth,xaneth,Xaneth,xaneth,X,any,dusk whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Xanure,xanure,Xanure,xanure,X,any,dusk frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Xanist,xanist,Xanist,xanist,X,any,dusk edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Xanyl,xanyl,Xanyl,xanyl,X,any,dusk spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Xanom,xanom,Xanom,xanom,X,any,dusk abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Xanive,xanive,Xanive,xanive,X,any,dusk void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Dradith,dradith,Dradith,dradith,D,any,crimson veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Draryn,draryn,Draryn,draryn,D,any,crimson blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Dralish,dralish,Dralish,dralish,D,any,crimson ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Drael,drael,Drael,drael,D,any,crimson pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Dranyth,dranyth,Dranyth,dranyth,D,any,crimson night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Draliss,draliss,Draliss,draliss,D,any,crimson silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Dralir,dralir,Dralir,dralir,D,any,crimson gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Drath,drath,Drath,drath,D,any,crimson ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Dralur,dralur,Dralur,dralur,D,any,crimson hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Draleth,draleth,Draleth,draleth,D,any,crimson whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Dralure,dralure,Dralure,dralure,D,any,crimson frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Dralist,dralist,Dralist,dralist,D,any,crimson edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Dralyl,dralyl,Dralyl,dralyl,D,any,crimson spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Dralom,dralom,Dralom,dralom,D,any,crimson abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Dralive,dralive,Dralive,dralive,D,any,crimson void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Sardith,sardith,Sardith,sardith,S,any,obsidian veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Saryn,saryn,Saryn,saryn,S,any,obsidian blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Sarish,sarish,Sarish,sarish,S,any,obsidian ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Sarael,sarael,Sarael,sarael,S,any,obsidian pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Sarnyth,sarnyth,Sarnyth,sarnyth,S,any,obsidian night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Sariss,sariss,Sariss,sariss,S,any,obsidian silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Sarir,sarir,Sarir,sarir,S,any,obsidian gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Sarath,sarath,Sarath,sarath,S,any,obsidian ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Sarur,sarur,Sarur,sarur,S,any,obsidian hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Sareth,sareth,Sareth,sareth,S,any,obsidian whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Sarure,sarure,Sarure,sarure,S,any,obsidian frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Sarist,sarist,Sarist,sarist,S,any,obsidian edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Saryl,saryl,Saryl,saryl,S,any,obsidian spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Sarom,sarom,Sarom,sarom,S,any,obsidian abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Sarive,sarive,Sarive,sarive,S,any,obsidian void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Nyxdith,nyxdith,Nyxdith,nyxdith,N,any,nightfall veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Nyxryn,nyxryn,Nyxryn,nyxryn,N,any,nightfall blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Nyxish,nyxish,Nyxish,nyxish,N,any,nightfall ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Nyxael,nyxael,Nyxael,nyxael,N,any,nightfall pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Nyxnyth,nyxnyth,Nyxnyth,nyxnyth,N,any,nightfall night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Nyxiss,nyxiss,Nyxiss,nyxiss,N,any,nightfall silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Nyxir,nyxir,Nyxir,nyxir,N,any,nightfall gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Nyxath,nyxath,Nyxath,nyxath,N,any,nightfall ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Nyxur,nyxur,Nyxur,nyxur,N,any,nightfall hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Nyxeth,nyxeth,Nyxeth,nyxeth,N,any,nightfall whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Nyxure,nyxure,Nyxure,nyxure,N,any,nightfall frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Nyxist,nyxist,Nyxist,nyxist,N,any,nightfall edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Nyxyl,nyxyl,Nyxyl,nyxyl,N,any,nightfall spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Nyxom,nyxom,Nyxom,nyxom,N,any,nightfall abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Nyxive,nyxive,Nyxive,nyxive,N,any,nightfall void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Veldith,veldith,Veldith,veldith,V,any,smoke veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Velryn,velryn,Velryn,velryn,V,any,smoke blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Velish,velish,Velish,velish,V,any,smoke ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Velael,velael,Velael,velael,V,any,smoke pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Velnyth,velnyth,Velnyth,velnyth,V,any,smoke night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Veliss,veliss,Veliss,veliss,V,any,smoke silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Velir,velir,Velir,velir,V,any,smoke gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Velath,velath,Velath,velath,V,any,smoke ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Velur,velur,Velur,velur,V,any,smoke hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Veleth,veleth,Veleth,veleth,V,any,smoke whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Velure,velure,Velure,velure,V,any,smoke frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Velist,velist,Velist,velist,V,any,smoke edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Velyl,velyl,Velyl,velyl,V,any,smoke spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Velom,velom,Velom,velom,V,any,smoke abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Velive,velive,Velive,velive,V,any,smoke void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Uldith,uldith,Uldith,uldith,U,any,hollow veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Ulryn,ulryn,Ulryn,ulryn,U,any,hollow blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Ulish,ulish,Ulish,ulish,U,any,hollow ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Ulael,ulael,Ulael,ulael,U,any,hollow pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Ulnyth,ulnyth,Ulnyth,ulnyth,U,any,hollow night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Uliss,uliss,Uliss,uliss,U,any,hollow silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Ulir,ulir,Ulir,ulir,U,any,hollow gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Ulath,ulath,Ulath,ulath,U,any,hollow ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Ulur,ulur,Ulur,ulur,U,any,hollow hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Uleth,uleth,Uleth,uleth,U,any,hollow whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Ulure,ulure,Ulure,ulure,U,any,hollow frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Ulist,ulist,Ulist,ulist,U,any,hollow edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Ulyl,ulyl,Ulyl,ulyl,U,any,hollow spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Ulom,ulom,Ulom,ulom,U,any,hollow abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Ulive,ulive,Ulive,ulive,U,any,hollow void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Kordith,kordith,Kordith,kordith,K,any,cold veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Koryn,koryn,Koryn,koryn,K,any,cold blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Korish,korish,Korish,korish,K,any,cold ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Korael,korael,Korael,korael,K,any,cold pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Kornyth,kornyth,Kornyth,kornyth,K,any,cold night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Koriss,koriss,Koriss,koriss,K,any,cold silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Korir,korir,Korir,korir,K,any,cold gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Korath,korath,Korath,korath,K,any,cold ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Korur,korur,Korur,korur,K,any,cold hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Koreth,koreth,Koreth,koreth,K,any,cold whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Korure,korure,Korure,korure,K,any,cold frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Korist,korist,Korist,korist,K,any,cold edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Koryl,koryl,Koryl,koryl,K,any,cold spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Korom,korom,Korom,korom,K,any,cold abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Korive,korive,Korive,korive,K,any,cold void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Xuldith,xuldith,Xuldith,xuldith,X,any,deep pit veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Xulryn,xulryn,Xulryn,xulryn,X,any,deep pit blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Xulish,xulish,Xulish,xulish,X,any,deep pit ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Xulael,xulael,Xulael,xulael,X,any,deep pit pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Xulnyth,xulnyth,Xulnyth,xulnyth,X,any,deep pit night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Xuliss,xuliss,Xuliss,xuliss,X,any,deep pit silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Xulir,xulir,Xulir,xulir,X,any,deep pit gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Xulath,xulath,Xulath,xulath,X,any,deep pit ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Xulur,xulur,Xulur,xulur,X,any,deep pit hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Xuleth,xuleth,Xuleth,xuleth,X,any,deep pit whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Xulure,xulure,Xulure,xulure,X,any,deep pit frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Xulist,xulist,Xulist,xulist,X,any,deep pit edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Xulyl,xulyl,Xulyl,xulyl,X,any,deep pit spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Xulom,xulom,Xulom,xulom,X,any,deep pit abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Xulive,xulive,Xulive,xulive,X,any,deep pit void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Thaedith,thaedith,Thaedith,thaedith,T,any,thirst veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Thaeryn,thaeryn,Thaeryn,thaeryn,T,any,thirst blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Thaelish,thaelish,Thaelish,thaelish,T,any,thirst ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Thaelael,thaelael,Thaelael,thaelael,T,any,thirst pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Thaenyth,thaenyth,Thaenyth,thaenyth,T,any,thirst night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Thaeliss,thaeliss,Thaeliss,thaeliss,T,any,thirst silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Thaelir,thaelir,Thaelir,thaelir,T,any,thirst gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Thaelath,thaelath,Thaelath,thaelath,T,any,thirst ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Thaelur,thaelur,Thaelur,thaelur,T,any,thirst hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Thaeth,thaeth,Thaeth,thaeth,T,any,thirst whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Thaelure,thaelure,Thaelure,thaelure,T,any,thirst frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Thaelist,thaelist,Thaelist,thaelist,T,any,thirst edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Thaelyl,thaelyl,Thaelyl,thaelyl,T,any,thirst spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Thaelom,thaelom,Thaelom,thaelom,T,any,thirst abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Thaelive,thaelive,Thaelive,thaelive,T,any,thirst void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Bredith,bredith,Bredith,bredith,B,any,briar veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Breryn,breryn,Breryn,breryn,B,any,briar blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Brelish,brelish,Brelish,brelish,B,any,briar ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Brelael,brelael,Brelael,brelael,B,any,briar pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Brenyth,brenyth,Brenyth,brenyth,B,any,briar night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Breliss,breliss,Breliss,breliss,B,any,briar silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Brelir,brelir,Brelir,brelir,B,any,briar gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Brelath,brelath,Brelath,brelath,B,any,briar ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Brelur,brelur,Brelur,brelur,B,any,briar hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Breth,breth,Breth,breth,B,any,briar whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Brelure,brelure,Brelure,brelure,B,any,briar frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Brelist,brelist,Brelist,brelist,B,any,briar edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Brelyl,brelyl,Brelyl,brelyl,B,any,briar spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Brelom,brelom,Brelom,brelom,B,any,briar abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Brelive,brelive,Brelive,brelive,B,any,briar void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Dredith,dredith,Dredith,dredith,D,any,dread veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Dreryn,dreryn,Dreryn,dreryn,D,any,dread blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Drelish,drelish,Drelish,drelish,D,any,dread ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Drelael,drelael,Drelael,drelael,D,any,dread pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Drenyth,drenyth,Drenyth,drenyth,D,any,dread night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Dreliss,dreliss,Dreliss,dreliss,D,any,dread silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Drelir,drelir,Drelir,drelir,D,any,dread gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Drelath,drelath,Drelath,drelath,D,any,dread ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Drelur,drelur,Drelur,drelur,D,any,dread hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Dreth,dreth,Dreth,dreth,D,any,dread whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Drelure,drelure,Drelure,drelure,D,any,dread frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Drelist,drelist,Drelist,drelist,D,any,dread edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Drelyl,drelyl,Drelyl,drelyl,D,any,dread spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Drelom,drelom,Drelom,drelom,D,any,dread abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Drelive,drelive,Drelive,drelive,D,any,dread void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Onydith,onydith,Onydith,onydith,O,any,onyx veil,2,common,dark,,"{dark,veil}",4,combinatorial,1.0
+elf,full,Onyryn,onyryn,Onyryn,onyryn,O,any,onyx blade,2,common,dark,,"{dark,blade}",4,combinatorial,1.0
+elf,full,Onylish,onylish,Onylish,onylish,O,any,onyx ash,2,common,dark,,"{dark,ash}",4,combinatorial,1.0
+elf,full,Onylael,onylael,Onylael,onylael,O,any,onyx pale light,2,common,dark,,"{dark,light}",4,combinatorial,1.0
+elf,full,Onynyth,onynyth,Onynyth,onynyth,O,any,onyx night,2,common,dark,,"{dark,night}",4,combinatorial,1.0
+elf,full,Onyliss,onyliss,Onyliss,onyliss,O,any,onyx silence,2,common,dark,,"{dark,silence}",4,combinatorial,1.0
+elf,full,Onylir,onylir,Onylir,onylir,O,any,onyx gloom,2,common,dark,,"{dark,gloom}",4,combinatorial,1.0
+elf,full,Onylath,onylath,Onylath,onylath,O,any,onyx ember,2,common,dark,,"{dark,ember}",4,combinatorial,1.0
+elf,full,Onylur,onylur,Onylur,onylur,O,any,onyx hollow,2,common,dark,,"{dark,hollow}",4,combinatorial,1.0
+elf,full,Onyleth,onyleth,Onyleth,onyleth,O,any,onyx whisper,2,common,dark,,"{dark,whisper}",4,combinatorial,1.0
+elf,full,Onylure,onylure,Onylure,onylure,O,any,onyx frost,2,common,dark,,"{dark,frost}",4,combinatorial,1.0
+elf,full,Onylist,onylist,Onylist,onylist,O,any,onyx edge,2,common,dark,,"{dark,edge}",4,combinatorial,1.0
+elf,full,Onyl,onyl,Onyl,onyl,O,any,onyx spiral,2,common,dark,,"{dark,spiral}",4,combinatorial,1.0
+elf,full,Onylom,onylom,Onylom,onylom,O,any,onyx abyss,2,common,dark,,"{dark,abyss}",4,combinatorial,1.0
+elf,full,Onylive,onylive,Onylive,onylive,O,any,onyx void,2,common,dark,,"{dark,void}",4,combinatorial,1.0
+elf,full,Maran,maran,Maran,maran,M,any,tide sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Maryll,maryll,Maryll,maryll,M,any,tide tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Marena,marena,Marena,marena,M,any,tide foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Maror,maror,Maror,maror,M,any,tide shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Maressa,maressa,Maressa,maressa,M,any,tide pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Marith,marith,Marith,marith,M,any,tide current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Marara,marara,Marara,marara,M,any,tide salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Marin,marin,Marin,marin,M,any,tide drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Marona,marona,Marona,marona,M,any,tide deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Marune,marune,Marune,marune,M,any,tide moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Marelle,marelle,Marelle,marelle,M,any,tide shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Marora,marora,Marora,marora,M,any,tide shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Marwyn,marwyn,Marwyn,marwyn,M,any,tide wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Maral,maral,Maral,maral,M,any,tide salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Maryne,maryne,Maryne,maryne,M,any,tide spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Ondan,ondan,Ondan,ondan,O,any,wave sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Ondyll,ondyll,Ondyll,ondyll,O,any,wave tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Ondena,ondena,Ondena,ondena,O,any,wave foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Ondor,ondor,Ondor,ondor,O,any,wave shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Ondessa,ondessa,Ondessa,ondessa,O,any,wave pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Ondith,ondith,Ondith,ondith,O,any,wave current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Ondara,ondara,Ondara,ondara,O,any,wave salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Ondin,ondin,Ondin,ondin,O,any,wave drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Ondona,ondona,Ondona,ondona,O,any,wave deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Ondune,ondune,Ondune,ondune,O,any,wave moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Ondelle,ondelle,Ondelle,ondelle,O,any,wave shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Ondora,ondora,Ondora,ondora,O,any,wave shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Ondwyn,ondwyn,Ondwyn,ondwyn,O,any,wave wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Ondal,ondal,Ondal,ondal,O,any,wave salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Ondyne,ondyne,Ondyne,ondyne,O,any,wave spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Meran,meran,Meran,meran,M,any,sea sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Meryll,meryll,Meryll,meryll,M,any,sea tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Merena,merena,Merena,merena,M,any,sea foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Meror,meror,Meror,meror,M,any,sea shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Meressa,meressa,Meressa,meressa,M,any,sea pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Merith,merith,Merith,merith,M,any,sea current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Merara,merara,Merara,merara,M,any,sea salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Merin,merin,Merin,merin,M,any,sea drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Merona,merona,Merona,merona,M,any,sea deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Merune,merune,Merune,merune,M,any,sea moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Merelle,merelle,Merelle,merelle,M,any,sea shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Merora,merora,Merora,merora,M,any,sea shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Merwyn,merwyn,Merwyn,merwyn,M,any,sea wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Meral,meral,Meral,meral,M,any,sea salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Meryne,meryne,Meryne,meryne,M,any,sea spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Coran,coran,Coran,coran,C,any,coral sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Coryll,coryll,Coryll,coryll,C,any,coral tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Corena,corena,Corena,corena,C,any,coral foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Coror,coror,Coror,coror,C,any,coral shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Coressa,coressa,Coressa,coressa,C,any,coral pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Corith,corith,Corith,corith,C,any,coral current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Corara,corara,Corara,corara,C,any,coral salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Corin,corin,Corin,corin,C,any,coral drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Corona,corona,Corona,corona,C,any,coral deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Corune,corune,Corune,corune,C,any,coral moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Corelle,corelle,Corelle,corelle,C,any,coral shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Corora,corora,Corora,corora,C,any,coral shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Corwyn,corwyn,Corwyn,corwyn,C,any,coral wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Coral,coral,Coral,coral,C,any,coral salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Coryne,coryne,Coryne,coryne,C,any,coral spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Pelan,pelan,Pelan,pelan,P,any,deep water sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Pelyll,pelyll,Pelyll,pelyll,P,any,deep water tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Pelena,pelena,Pelena,pelena,P,any,deep water foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Pelor,pelor,Pelor,pelor,P,any,deep water shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Pelessa,pelessa,Pelessa,pelessa,P,any,deep water pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Pelith,pelith,Pelith,pelith,P,any,deep water current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Pelara,pelara,Pelara,pelara,P,any,deep water salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Pelin,pelin,Pelin,pelin,P,any,deep water drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Pelona,pelona,Pelona,pelona,P,any,deep water deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Pelune,pelune,Pelune,pelune,P,any,deep water moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Pelelle,pelelle,Pelelle,pelelle,P,any,deep water shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Pelora,pelora,Pelora,pelora,P,any,deep water shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Pelwyn,pelwyn,Pelwyn,pelwyn,P,any,deep water wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Pelal,pelal,Pelal,pelal,P,any,deep water salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Pelyne,pelyne,Pelyne,pelyne,P,any,deep water spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Thalan,thalan,Thalan,thalan,T,any,salt sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Thalyll,thalyll,Thalyll,thalyll,T,any,salt tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Thalena,thalena,Thalena,thalena,T,any,salt foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Thalor,thalor,Thalor,thalor,T,any,salt shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Thalessa,thalessa,Thalessa,thalessa,T,any,salt pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Thalith,thalith,Thalith,thalith,T,any,salt current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Thalona,thalona,Thalona,thalona,T,any,salt deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Thalune,thalune,Thalune,thalune,T,any,salt moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Thalelle,thalelle,Thalelle,thalelle,T,any,salt shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Thalora,thalora,Thalora,thalora,T,any,salt shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Thalwyn,thalwyn,Thalwyn,thalwyn,T,any,salt wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Thalal,thalal,Thalal,thalal,T,any,salt salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Thalyne,thalyne,Thalyne,thalyne,T,any,salt spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Rian,rian,Rian,rian,R,any,current sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Rianyll,rianyll,Rianyll,rianyll,R,any,current tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Rianena,rianena,Rianena,rianena,R,any,current foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Rianor,rianor,Rianor,rianor,R,any,current shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Rianessa,rianessa,Rianessa,rianessa,R,any,current pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Rianith,rianith,Rianith,rianith,R,any,current current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Riara,riara,Riara,riara,R,any,current salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Rianin,rianin,Rianin,rianin,R,any,current drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Rianona,rianona,Rianona,rianona,R,any,current deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Rianune,rianune,Rianune,rianune,R,any,current moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Rianelle,rianelle,Rianelle,rianelle,R,any,current shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Rianora,rianora,Rianora,rianora,R,any,current shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Riawyn,riawyn,Riawyn,riawyn,R,any,current wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Rial,rial,Rial,rial,R,any,current salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Rianyne,rianyne,Rianyne,rianyne,R,any,current spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Neran,neran,Neran,neran,N,any,undertow sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Neryll,neryll,Neryll,neryll,N,any,undertow tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Nerena,nerena,Nerena,nerena,N,any,undertow foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Neror,neror,Neror,neror,N,any,undertow shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Neressa,neressa,Neressa,neressa,N,any,undertow pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Nerith,nerith,Nerith,nerith,N,any,undertow current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Nerara,nerara,Nerara,nerara,N,any,undertow salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Nerin,nerin,Nerin,nerin,N,any,undertow drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Nerona,nerona,Nerona,nerona,N,any,undertow deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Nerune,nerune,Nerune,nerune,N,any,undertow moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Nerelle,nerelle,Nerelle,nerelle,N,any,undertow shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Nerora,nerora,Nerora,nerora,N,any,undertow shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Nerwyn,nerwyn,Nerwyn,nerwyn,N,any,undertow wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Neral,neral,Neral,neral,N,any,undertow salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Neryne,neryne,Neryne,neryne,N,any,undertow spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Nainan,nainan,Nainan,nainan,N,any,water-spirit sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Nainyll,nainyll,Nainyll,nainyll,N,any,water-spirit tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Nainena,nainena,Nainena,nainena,N,any,water-spirit foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Nainor,nainor,Nainor,nainor,N,any,water-spirit shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Nainessa,nainessa,Nainessa,nainessa,N,any,water-spirit pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Naith,naith,Naith,naith,N,any,water-spirit current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Nainara,nainara,Nainara,nainara,N,any,water-spirit salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Nain,nain,Nain,nain,N,any,water-spirit drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Nainona,nainona,Nainona,nainona,N,any,water-spirit deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Nainune,nainune,Nainune,nainune,N,any,water-spirit moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Nainelle,nainelle,Nainelle,nainelle,N,any,water-spirit shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Nainora,nainora,Nainora,nainora,N,any,water-spirit shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Naiwyn,naiwyn,Naiwyn,naiwyn,N,any,water-spirit wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Nainal,nainal,Nainal,nainal,N,any,water-spirit salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Nainyne,nainyne,Nainyne,nainyne,N,any,water-spirit spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Ocenan,ocenan,Ocenan,ocenan,O,any,ocean sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Ocenyll,ocenyll,Ocenyll,ocenyll,O,any,ocean tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Ocena,ocena,Ocena,ocena,O,any,ocean foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Ocenor,ocenor,Ocenor,ocenor,O,any,ocean shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Ocessa,ocessa,Ocessa,ocessa,O,any,ocean pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Ocenith,ocenith,Ocenith,ocenith,O,any,ocean current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Ocenara,ocenara,Ocenara,ocenara,O,any,ocean salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Ocenin,ocenin,Ocenin,ocenin,O,any,ocean drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Ocenona,ocenona,Ocenona,ocenona,O,any,ocean deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Ocenune,ocenune,Ocenune,ocenune,O,any,ocean moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Ocelle,ocelle,Ocelle,ocelle,O,any,ocean shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Ocenora,ocenora,Ocenora,ocenora,O,any,ocean shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Ocewyn,ocewyn,Ocewyn,ocewyn,O,any,ocean wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Ocenal,ocenal,Ocenal,ocenal,O,any,ocean salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Ocenyne,ocenyne,Ocenyne,ocenyne,O,any,ocean spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Cyman,cyman,Cyman,cyman,C,any,wave-crest sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Cymyll,cymyll,Cymyll,cymyll,C,any,wave-crest tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Cymena,cymena,Cymena,cymena,C,any,wave-crest foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Cymor,cymor,Cymor,cymor,C,any,wave-crest shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Cymessa,cymessa,Cymessa,cymessa,C,any,wave-crest pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Cymith,cymith,Cymith,cymith,C,any,wave-crest current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Cymara,cymara,Cymara,cymara,C,any,wave-crest salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Cymin,cymin,Cymin,cymin,C,any,wave-crest drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Cymona,cymona,Cymona,cymona,C,any,wave-crest deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Cymune,cymune,Cymune,cymune,C,any,wave-crest moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Cymelle,cymelle,Cymelle,cymelle,C,any,wave-crest shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Cymora,cymora,Cymora,cymora,C,any,wave-crest shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Cymwyn,cymwyn,Cymwyn,cymwyn,C,any,wave-crest wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Cymal,cymal,Cymal,cymal,C,any,wave-crest salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Cymyne,cymyne,Cymyne,cymyne,C,any,wave-crest spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Brinan,brinan,Brinan,brinan,B,any,brine sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Brinyll,brinyll,Brinyll,brinyll,B,any,brine tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Brinena,brinena,Brinena,brinena,B,any,brine foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Brinor,brinor,Brinor,brinor,B,any,brine shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Brinessa,brinessa,Brinessa,brinessa,B,any,brine pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Brith,brith,Brith,brith,B,any,brine current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Brinara,brinara,Brinara,brinara,B,any,brine salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Brin,brin,Brin,brin,B,any,brine drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Brinona,brinona,Brinona,brinona,B,any,brine deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Brinune,brinune,Brinune,brinune,B,any,brine moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Brinelle,brinelle,Brinelle,brinelle,B,any,brine shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Brinora,brinora,Brinora,brinora,B,any,brine shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Briwyn,briwyn,Briwyn,briwyn,B,any,brine wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Brinal,brinal,Brinal,brinal,B,any,brine salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Brinyne,brinyne,Brinyne,brinyne,B,any,brine spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Delan,delan,Delan,delan,D,any,delta sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Delyll,delyll,Delyll,delyll,D,any,delta tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Delena,delena,Delena,delena,D,any,delta foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Delor,delor,Delor,delor,D,any,delta shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Delessa,delessa,Delessa,delessa,D,any,delta pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Delith,delith,Delith,delith,D,any,delta current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Delara,delara,Delara,delara,D,any,delta salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Delin,delin,Delin,delin,D,any,delta drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Delona,delona,Delona,delona,D,any,delta deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Delune,delune,Delune,delune,D,any,delta moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Delelle,delelle,Delelle,delelle,D,any,delta shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Delora,delora,Delora,delora,D,any,delta shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Delwyn,delwyn,Delwyn,delwyn,D,any,delta wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Delal,delal,Delal,delal,D,any,delta salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Delyne,delyne,Delyne,delyne,D,any,delta spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Gulan,gulan,Gulan,gulan,G,any,gulf sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Gulyll,gulyll,Gulyll,gulyll,G,any,gulf tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Gulena,gulena,Gulena,gulena,G,any,gulf foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Gulor,gulor,Gulor,gulor,G,any,gulf shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Gulessa,gulessa,Gulessa,gulessa,G,any,gulf pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Gulith,gulith,Gulith,gulith,G,any,gulf current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Gulara,gulara,Gulara,gulara,G,any,gulf salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Gulin,gulin,Gulin,gulin,G,any,gulf drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Gulona,gulona,Gulona,gulona,G,any,gulf deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Gulune,gulune,Gulune,gulune,G,any,gulf moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Gulelle,gulelle,Gulelle,gulelle,G,any,gulf shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Gulora,gulora,Gulora,gulora,G,any,gulf shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Gulwyn,gulwyn,Gulwyn,gulwyn,G,any,gulf wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Gulal,gulal,Gulal,gulal,G,any,gulf salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Gulyne,gulyne,Gulyne,gulyne,G,any,gulf spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Shonan,shonan,Shonan,shonan,S,any,shoal sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Shonyll,shonyll,Shonyll,shonyll,S,any,shoal tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Shonena,shonena,Shonena,shonena,S,any,shoal foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Shor,shor,Shor,shor,S,any,shoal shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Shonessa,shonessa,Shonessa,shonessa,S,any,shoal pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Shonith,shonith,Shonith,shonith,S,any,shoal current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Shonara,shonara,Shonara,shonara,S,any,shoal salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Shonin,shonin,Shonin,shonin,S,any,shoal drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Shona,shona,Shona,shona,S,any,shoal deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Shonune,shonune,Shonune,shonune,S,any,shoal moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Shonelle,shonelle,Shonelle,shonelle,S,any,shoal shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Shora,shora,Shora,shora,S,any,shoal shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Showyn,showyn,Showyn,showyn,S,any,shoal wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Shonal,shonal,Shonal,shonal,S,any,shoal salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Shonyne,shonyne,Shonyne,shonyne,S,any,shoal spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Lunan,lunan,Lunan,lunan,L,any,lagoon sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Lunyll,lunyll,Lunyll,lunyll,L,any,lagoon tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Lunena,lunena,Lunena,lunena,L,any,lagoon foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Lunor,lunor,Lunor,lunor,L,any,lagoon shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Lunessa,lunessa,Lunessa,lunessa,L,any,lagoon pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Lunith,lunith,Lunith,lunith,L,any,lagoon current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Lunara,lunara,Lunara,lunara,L,any,lagoon salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Lunin,lunin,Lunin,lunin,L,any,lagoon drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Lunona,lunona,Lunona,lunona,L,any,lagoon deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Lunune,lunune,Lunune,lunune,L,any,lagoon moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Lunelle,lunelle,Lunelle,lunelle,L,any,lagoon shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Lunora,lunora,Lunora,lunora,L,any,lagoon shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Lunwyn,lunwyn,Lunwyn,lunwyn,L,any,lagoon wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Lunal,lunal,Lunal,lunal,L,any,lagoon salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Lunyne,lunyne,Lunyne,lunyne,L,any,lagoon spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Tidan,tidan,Tidan,tidan,T,any,tide-race sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Tidyll,tidyll,Tidyll,tidyll,T,any,tide-race tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Tidena,tidena,Tidena,tidena,T,any,tide-race foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Tidor,tidor,Tidor,tidor,T,any,tide-race shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Tidessa,tidessa,Tidessa,tidessa,T,any,tide-race pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Tidith,tidith,Tidith,tidith,T,any,tide-race current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Tidara,tidara,Tidara,tidara,T,any,tide-race salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Tidin,tidin,Tidin,tidin,T,any,tide-race drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Tidona,tidona,Tidona,tidona,T,any,tide-race deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Tidune,tidune,Tidune,tidune,T,any,tide-race moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Tidelle,tidelle,Tidelle,tidelle,T,any,tide-race shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Tidora,tidora,Tidora,tidora,T,any,tide-race shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Tidwyn,tidwyn,Tidwyn,tidwyn,T,any,tide-race wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Tidal,tidal,Tidal,tidal,T,any,tide-race salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Tidyne,tidyne,Tidyne,tidyne,T,any,tide-race spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0
+elf,full,Undan,undan,Undan,undan,U,any,salt-deep sea-song,2,common,sea,,"{sea,sea-song}",4,combinatorial,1.0
+elf,full,Undyll,undyll,Undyll,undyll,U,any,salt-deep tide,2,common,sea,,"{sea,tide}",4,combinatorial,1.0
+elf,full,Undena,undena,Undena,undena,U,any,salt-deep foam,2,common,sea,,"{sea,foam}",4,combinatorial,1.0
+elf,full,Undor,undor,Undor,undor,U,any,salt-deep shell,2,common,sea,,"{sea,shell}",4,combinatorial,1.0
+elf,full,Undessa,undessa,Undessa,undessa,U,any,salt-deep pearl,2,common,sea,,"{sea,pearl}",4,combinatorial,1.0
+elf,full,Undith,undith,Undith,undith,U,any,salt-deep current,2,common,sea,,"{sea,current}",4,combinatorial,1.0
+elf,full,Undara,undara,Undara,undara,U,any,salt-deep salt wind,2,common,sea,,"{sea,wind}",4,combinatorial,1.0
+elf,full,Undin,undin,Undin,undin,U,any,salt-deep drift,2,common,sea,,"{sea,drift}",4,combinatorial,1.0
+elf,full,Undona,undona,Undona,undona,U,any,salt-deep deep song,2,common,sea,,"{sea,song}",4,combinatorial,1.0
+elf,full,Undune,undune,Undune,undune,U,any,salt-deep moon-tide,2,common,sea,,"{sea,moon-tide}",4,combinatorial,1.0
+elf,full,Undelle,undelle,Undelle,undelle,U,any,salt-deep shell-song,2,common,sea,,"{sea,shell-song}",4,combinatorial,1.0
+elf,full,Undora,undora,Undora,undora,U,any,salt-deep shore,2,common,sea,,"{sea,shore}",4,combinatorial,1.0
+elf,full,Undwyn,undwyn,Undwyn,undwyn,U,any,salt-deep wave-song,2,common,sea,,"{sea,wave-song}",4,combinatorial,1.0
+elf,full,Undal,undal,Undal,undal,U,any,salt-deep salt air,2,common,sea,,"{sea,air}",4,combinatorial,1.0
+elf,full,Undyne,undyne,Undyne,undyne,U,any,salt-deep spray,2,common,sea,,"{sea,spray}",4,combinatorial,1.0

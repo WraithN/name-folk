@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Namefolk">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="{{OGIMAGE}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{OGIMAGE}}">
+<meta name="theme-color" content="#faf7f0">
+<link rel="icon" href="{{ROOT}}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ROOT}}assets/css/site.css">
+{{JSONLD}}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="{{ROOT}}">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-name">Namefolk</span>
+    </a>
+    {{NAV}}
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">{{CRUMB}}</nav>
+
+    <header class="pagehead">
+      <h1>{{H1}}</h1>
+      <p class="lead">{{LEAD}}</p>
+      <ul class="trust">
+        <li>Free</li>
+        <li>No sign-up</li>
+        <li>Every name explained</li>
+      </ul>
+    </header>
+
+{{TOOL}}
+
+{{PITCH}}
+
+{{SECTIONS}}
+
+{{FAQ}}
+
+{{RELATED}}
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p class="foot-brand">Namefolk</p>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="{{ROOT}}chinese-last-names/">Chinese last names</a>
+        <a href="{{ROOT}}japanese-last-names/">Japanese last names</a>
+        <a href="{{ROOT}}elf-names/">Elf names</a>
+        <a href="{{ROOT}}pricing/">Pricing</a>
+      </nav>
+    </div>
+    <p class="foot-note">Meanings here gloss the characters or the syllables. They are not statements about any real person, family or clan.</p>
+    <p class="foot-meta">© {{YEAR}} Namefolk &nbsp;·&nbsp; Last updated {{UPDATED}}</p>
+  </div>
+</footer>
+
+<script src="{{ROOT}}assets/js/db.js"></script>
+<script src="{{ROOT}}assets/js/app.js"></script>
+<script>NF.init({{MODECFG}});</script>
+<script>
+/* Local preview fix: over file:// Chrome treats "dir/" as a real folder and
+   shows a directory listing instead of dir/index.html. Production is untouched. */
+(function () {
+  if (location.protocol !== 'file:') return;
+  var root = '{{ROOT}}';
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var h = a.getAttribute('href');
+    if (!h) return;
+    if (/^https?:\/\/namefolk\.app\//i.test(h)) {
+      a.setAttribute('href', root + h.replace(/^https?:\/\/namefolk\.app\//i, ''));
+    }
+  });
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var h = a.getAttribute('href');
+    if (h && !/^(https?:|mailto:|#|javascript:)/i.test(h) && h.slice(-1) === '/') {
+      a.setAttribute('href', h + 'index.html');
+    }
+  });
+})();
+</script>
+{{ANALYTICS}}</body>
+</html>

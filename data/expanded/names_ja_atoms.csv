@@ -1,0 +1,217 @@
+﻿culture,kind,script,script_norm,roman,roman_norm,initial,gender,meaning,syllables,rarity,style,rank,tags,weight,source,confidence
+ja,surname,佐藤,佐藤,Sato,sato,S,any,assist + wisteria,2,common,,,{top10},4,seed,1.0
+ja,surname,鈴木,鈴木,Suzuki,suzuki,S,any,bell + tree,2,common,,,{top10},4,seed,1.0
+ja,surname,高橋,高橋,Takahashi,takahashi,T,any,high + bridge,2,common,,,{top10},4,seed,1.0
+ja,surname,田中,田中,Tanaka,tanaka,T,any,rice field + middle,2,common,,,{top10},4,seed,1.0
+ja,surname,渡辺,渡辺,Watanabe,watanabe,W,any,to cross + edge,2,common,,,{top10},4,seed,1.0
+ja,surname,伊藤,伊藤,Ito,ito,I,any,that one + wisteria,2,common,,,{top10},4,seed,1.0
+ja,surname,山本,山本,Yamamoto,yamamoto,Y,any,mountain + base,2,common,,,{top10},4,seed,1.0
+ja,surname,中村,中村,Nakamura,nakamura,N,any,middle + village,2,common,,,{top10},4,seed,1.0
+ja,surname,小林,小林,Kobayashi,kobayashi,K,any,small + forest,2,common,,,{top10},4,seed,1.0
+ja,surname,加藤,加藤,Kato,kato,K,any,to add + wisteria,2,common,,,{top10},4,seed,1.0
+ja,surname,吉田,吉田,Yoshida,yoshida,Y,any,good fortune + rice field,2,common,,,{top10},4,seed,1.0
+ja,surname,山田,山田,Yamada,yamada,Y,any,mountain + rice field,2,common,,,{top10},4,seed,1.0
+ja,surname,佐々木,佐々木,Sasaki,sasaki,S,any,assist + assist + tree,3,common,,,{top10},4,seed,1.0
+ja,surname,山口,山口,Yamaguchi,yamaguchi,Y,any,"mountain + mouth, a mountain pass",2,common,,,{top10},4,seed,1.0
+ja,surname,松本,松本,Matsumoto,matsumoto,M,any,pine + base,2,common,,,{top20},4,seed,1.0
+ja,surname,井上,井上,Inoue,inoue,I,any,well + above,2,common,,,{top20},4,seed,1.0
+ja,surname,木村,木村,Kimura,kimura,K,any,tree + village,2,common,,,{top20},4,seed,1.0
+ja,surname,林,林,Hayashi,hayashi,H,any,forest,1,common,,,{top20},4,seed,1.0
+ja,surname,清水,清水,Shimizu,shimizu,S,any,pure + water,2,common,,,{top20},4,seed,1.0
+ja,surname,山崎,山崎,Yamazaki,yamazaki,Y,any,mountain + cape,2,common,,,{top20},4,seed,1.0
+ja,surname,森,森,Mori,mori,M,any,forest,1,common,,,{top20},4,seed,1.0
+ja,surname,池田,池田,Ikeda,ikeda,I,any,pond + rice field,2,common,,,{top20},4,seed,1.0
+ja,surname,橋本,橋本,Hashimoto,hashimoto,H,any,bridge + base,2,common,,,{top20},4,seed,1.0
+ja,surname,阿部,阿部,Abe,abe,A,any,a clan name,2,common,,,{top20},4,seed,1.0
+ja,surname,石川,石川,Ishikawa,ishikawa,I,any,stone + river,2,common,,,{top20},4,seed,1.0
+ja,surname,山下,山下,Yamashita,yamashita,Y,any,mountain + below,2,common,,,{top20},4,seed,1.0
+ja,surname,中島,中島,Nakajima,nakajima,N,any,middle + island,2,common,,,{top20},4,seed,1.0
+ja,surname,石井,石井,Ishii,ishii,I,any,stone + well,2,common,,,{top20},4,seed,1.0
+ja,surname,小川,小川,Ogawa,ogawa,O,any,small + river,2,common,,,{top20},4,seed,1.0
+ja,surname,前田,前田,Maeda,maeda,M,any,front + rice field,2,common,,,{top20},4,seed,1.0
+ja,surname,藤田,藤田,Fujita,fujita,F,any,wisteria + rice field,2,common,,,{top30},4,seed,1.0
+ja,surname,岡田,岡田,Okada,okada,O,any,hill + rice field,2,common,,,{top30},4,seed,1.0
+ja,surname,後藤,後藤,Goto,goto,G,any,behind + wisteria,2,common,,,{top30},4,seed,1.0
+ja,surname,長谷川,長谷川,Hasegawa,hasegawa,H,any,long + valley + river,3,common,,,{top30},4,seed,1.0
+ja,surname,村上,村上,Murakami,murakami,M,any,village + above,2,common,,,{top30},4,seed,1.0
+ja,surname,近藤,近藤,Kondo,kondo,K,any,near + wisteria,2,common,,,{top30},4,seed,1.0
+ja,surname,石田,石田,Ishida,ishida,I,any,stone + rice field,2,common,,,{top30},4,seed,1.0
+ja,surname,坂本,坂本,Sakamoto,sakamoto,S,any,slope + base,2,common,,,{top30},4,seed,1.0
+ja,surname,遠藤,遠藤,Endo,endo,E,any,distant + wisteria,2,common,,,{top30},4,seed,1.0
+ja,surname,青木,青木,Aoki,aoki,A,any,green + tree,2,common,,,{top30},4,seed,1.0
+ja,surname,藤井,藤井,Fujii,fujii,F,any,wisteria + well,2,common,,,{top30},4,seed,1.0
+ja,surname,西村,西村,Nishimura,nishimura,N,any,west + village,2,common,,,{top30},4,seed,1.0
+ja,surname,福田,福田,Fukuda,fukuda,F,any,good fortune + rice field,2,common,,,{top30},4,seed,1.0
+ja,surname,太田,太田,Ota,ota,O,any,big + rice field,2,common,,,{top30},4,seed,1.0
+ja,surname,三浦,三浦,Miura,miura,M,any,three + bay,2,common,,,{top30},4,seed,1.0
+ja,surname,藤原,藤原,Fujiwara,fujiwara,F,any,"wisteria + field, a great court clan",2,common,,,{top30},4,seed,1.0
+ja,surname,岡本,岡本,Okamoto,okamoto,O,any,hill + base,2,common,,,{top40},4,seed,1.0
+ja,surname,松田,松田,Matsuda,matsuda,M,any,pine + rice field,2,common,,,{top40},4,seed,1.0
+ja,surname,中川,中川,Nakagawa,nakagawa,N,any,middle + river,2,common,,,{top40},4,seed,1.0
+ja,surname,中野,中野,Nakano,nakano,N,any,middle + field,2,common,,,{top40},4,seed,1.0
+ja,surname,原田,原田,Harada,harada,H,any,plain + rice field,2,common,,,{top40},4,seed,1.0
+ja,surname,小野,小野,Ono,ono,O,any,small + field,2,common,,,{top40},4,seed,1.0
+ja,surname,田村,田村,Tamura,tamura,T,any,rice field + village,2,common,,,{top40},4,seed,1.0
+ja,surname,竹内,竹内,Takeuchi,takeuchi,T,any,bamboo + inside,2,common,,,{top40},4,seed,1.0
+ja,surname,金子,金子,Kaneko,kaneko,K,any,gold + child,2,common,,,{top40},4,seed,1.0
+ja,surname,和田,和田,Wada,wada,W,any,harmony + rice field,2,common,,,{top40},4,seed,1.0
+ja,surname,中山,中山,Nakayama,nakayama,N,any,middle + mountain,2,common,,,{top40},4,seed,1.0
+ja,surname,上田,上田,Ueda,ueda,U,any,above + rice field,2,common,,,{top40},4,seed,1.0
+ja,surname,森田,森田,Morita,morita,M,any,forest + rice field,2,common,,,{top40},4,seed,1.0
+ja,surname,柴田,柴田,Shibata,shibata,S,any,brushwood + rice field,2,common,,,{top40},4,seed,1.0
+ja,surname,酒井,酒井,Sakai,sakai,S,any,sake + well,2,common,,,{top40},4,seed,1.0
+ja,surname,工藤,工藤,Kudo,kudo,K,any,craft + wisteria,2,common,,,{top40},4,seed,1.0
+ja,surname,横山,横山,Yokoyama,yokoyama,Y,any,sideways + mountain,2,common,,,{top50},4,seed,1.0
+ja,surname,宮崎,宮崎,Miyazaki,miyazaki,M,any,shrine + cape,2,common,,,{top50},4,seed,1.0
+ja,surname,宮本,宮本,Miyamoto,miyamoto,M,any,shrine + base,2,common,,,{top50},4,seed,1.0
+ja,surname,内田,内田,Uchida,uchida,U,any,inside + rice field,2,common,,,{top50},4,seed,1.0
+ja,surname,高木,高木,Takagi,takagi,T,any,tall + tree,2,common,,,{top50},4,seed,1.0
+ja,surname,安藤,安藤,Ando,ando,A,any,calm + wisteria,2,common,,,{top50},4,seed,1.0
+ja,surname,谷口,谷口,Taniguchi,taniguchi,T,any,valley + mouth,2,common,,,{top50},4,seed,1.0
+ja,surname,大野,大野,Ono,ono,O,any,great + field,2,common,,,{top50},4,seed,1.0
+ja,surname,丸山,丸山,Maruyama,maruyama,M,any,round + mountain,2,common,,,{top50},4,seed,1.0
+ja,surname,今井,今井,Imai,imai,I,any,now + well,2,common,,,{top50},4,seed,1.0
+ja,surname,河野,河野,Kono,kono,K,any,river + field,2,common,,,{top50},4,seed,1.0
+ja,surname,藤本,藤本,Fujimoto,fujimoto,F,any,wisteria + base,2,common,,,{top50},4,seed,1.0
+ja,surname,村田,村田,Murata,murata,M,any,village + rice field,2,common,,,{top50},4,seed,1.0
+ja,surname,武田,武田,Takeda,takeda,T,any,martial + rice field,2,common,,,{top50},4,seed,1.0
+ja,surname,上野,上野,Ueno,ueno,U,any,above + field,2,common,,,{top50},4,seed,1.0
+ja,surname,杉山,杉山,Sugiyama,sugiyama,S,any,cedar + mountain,2,common,,,{mid},4,seed,1.0
+ja,surname,増田,増田,Masuda,masuda,M,any,to increase + rice field,2,common,,,{mid},4,seed,1.0
+ja,surname,小島,小島,Kojima,kojima,K,any,small + island,2,common,,,{mid},4,seed,1.0
+ja,surname,小山,小山,Koyama,koyama,K,any,small + mountain,2,common,,,{mid},4,seed,1.0
+ja,surname,平野,平野,Hirano,hirano,H,any,flat + plain,2,common,,,{mid},4,seed,1.0
+ja,surname,大塚,大塚,Otsuka,otsuka,O,any,great + mound,2,common,,,{mid},4,seed,1.0
+ja,surname,千葉,千葉,Chiba,chiba,C,any,a thousand leaves,2,common,,,{mid},4,seed,1.0
+ja,surname,久保,久保,Kubo,kubo,K,any,long + to keep,2,common,,,{mid},4,seed,1.0
+ja,surname,松井,松井,Matsui,matsui,M,any,pine + well,2,common,,,{mid},4,seed,1.0
+ja,surname,岩崎,岩崎,Iwasaki,iwasaki,I,any,rock + cape,2,common,,,{mid},4,seed,1.0
+ja,surname,桜井,桜井,Sakurai,sakurai,S,any,cherry blossom + well,2,common,,,{mid},4,seed,1.0
+ja,surname,木下,木下,Kinoshita,kinoshita,K,any,tree + below,2,common,,,{mid},4,seed,1.0
+ja,surname,野口,野口,Noguchi,noguchi,N,any,field + mouth,2,common,,,{mid},4,seed,1.0
+ja,surname,松尾,松尾,Matsuo,matsuo,M,any,pine + tail,2,common,,,{mid},4,seed,1.0
+ja,surname,菊地,菊地,Kikuchi,kikuchi,K,any,chrysanthemum + earth,2,common,,,{mid},4,seed,1.0
+ja,surname,野村,野村,Nomura,nomura,N,any,field + village,2,common,,,{mid},4,seed,1.0
+ja,surname,新井,新井,Arai,arai,A,any,new + well,2,common,,,{mid},4,seed,1.0
+ja,surname,佐野,佐野,Sano,sano,S,any,assist + field,2,common,,,{mid},4,seed,1.0
+ja,surname,杉本,杉本,Sugimoto,sugimoto,S,any,cedar + base,2,common,,,{mid},4,seed,1.0
+ja,surname,大西,大西,Onishi,onishi,O,any,great + west,2,common,,,{mid},4,seed,1.0
+ja,surname,古川,古川,Furukawa,furukawa,F,any,old + river,2,common,,,{mid},4,seed,1.0
+ja,surname,浜田,浜田,Hamada,hamada,H,any,beach + rice field,2,common,,,{mid},4,seed,1.0
+ja,surname,市川,市川,Ichikawa,ichikawa,I,any,market + river,2,common,,,{mid},4,seed,1.0
+ja,surname,小松,小松,Komatsu,komatsu,K,any,small + pine,2,common,,,{mid},4,seed,1.0
+ja,surname,浅野,浅野,Asano,asano,A,any,shallow + field,2,common,,,{mid},4,seed,1.0
+ja,surname,高野,高野,Takano,takano,T,any,tall + field,2,common,,,{mid},4,seed,1.0
+ja,surname,大久保,大久保,Okubo,okubo,O,any,great + long + keep,3,common,,,{mid},4,seed,1.0
+ja,surname,菅原,菅原,Sugawara,sugawara,S,any,"sedge + plain, a noble clan",2,common,,,{mid},4,seed,1.0
+ja,surname,北村,北村,Kitamura,kitamura,K,any,north + village,2,common,,,{mid},4,seed,1.0
+ja,surname,松浦,松浦,Matsuura,matsuura,M,any,pine + bay,2,common,,,{mid},4,seed,1.0
+ja,surname,平田,平田,Hirata,hirata,H,any,flat + rice field,2,common,,,{mid},4,seed,1.0
+ja,surname,石原,石原,Ishihara,ishihara,I,any,stone + plain,2,common,,,{mid},4,seed,1.0
+ja,surname,星野,星野,Hoshino,hoshino,H,any,star + field,2,rare,,,{poetic},1,seed,1.0
+ja,surname,雪村,雪村,Yukimura,yukimura,Y,any,snow + village,2,rare,,,{poetic},1,seed,1.0
+ja,surname,風間,風間,Kazama,kazama,K,any,wind + between,2,rare,,,{poetic},1,seed,1.0
+ja,surname,月島,月島,Tsukishima,tsukishima,T,any,moon + island,2,rare,,,{poetic},1,seed,1.0
+ja,surname,桐生,桐生,Kiryu,kiryu,K,any,paulownia + life,2,rare,,,{poetic},1,seed,1.0
+ja,surname,朝霧,朝霧,Asagiri,asagiri,A,any,morning + mist,2,rare,,,{poetic},1,seed,1.0
+ja,given,桜,桜,Sakura,sakura,S,female,cherry blossom,1,common,,,"{nature,flower}",4,seed,1.0
+ja,given,結衣,結衣,Yui,yui,Y,female,to tie + clothing,2,common,,,{gentle},4,seed,1.0
+ja,given,陽菜,陽菜,Hina,hina,H,female,sun + greens,2,common,,,"{light,nature}",4,seed,1.0
+ja,given,葵,葵,Aoi,aoi,A,female,hollyhock,1,common,,,{flower},4,seed,1.0
+ja,given,凛,凛,Rin,rin,R,female,"cold, dignified",1,common,,,{virtue},4,seed,1.0
+ja,given,美咲,美咲,Misaki,misaki,M,female,beauty + to bloom,2,common,,,"{beauty,flower}",4,seed,1.0
+ja,given,愛,愛,Ai,ai,A,female,love,1,common,,,{virtue},4,seed,1.0
+ja,given,花,花,Hana,hana,H,female,flower,1,common,,,{flower},4,seed,1.0
+ja,given,春香,春香,Haruka,haruka,H,female,spring + fragrance,2,common,,,"{season,flower}",4,seed,1.0
+ja,given,遥,遥,Haruka,haruka,H,female,far away,1,common,,,{poetic},4,seed,1.0
+ja,given,優花,優花,Yuka,yuka,Y,female,gentle + flower,2,common,,,"{flower,gentle}",4,seed,1.0
+ja,given,千尋,千尋,Chihiro,chihiro,C,female,a thousand fathoms,2,common,,,{water},4,seed,1.0
+ja,given,美穂,美穂,Miho,miho,M,female,beauty + an ear of grain,2,common,,,{nature},4,seed,1.0
+ja,given,奈緒,奈緒,Nao,nao,N,female,a tree + thread,2,common,,,{gentle},4,seed,1.0
+ja,given,真由,真由,Mayu,mayu,M,female,true + reason,2,common,,,{virtue},4,seed,1.0
+ja,given,由紀,由紀,Yuki,yuki,Y,female,reason + chronicle,2,common,,,{classic},4,seed,1.0
+ja,given,沙織,沙織,Saori,saori,S,female,sand + to weave,2,common,,,{classic},4,seed,1.0
+ja,given,恵美,恵美,Emi,emi,E,female,blessing + beauty,2,common,,,{blessing},4,seed,1.0
+ja,given,智子,智子,Tomoko,tomoko,T,female,wisdom + child,2,common,,,{classic},4,seed,1.0
+ja,given,京子,京子,Kyoko,kyoko,K,female,capital + child,2,common,,,{classic},4,seed,1.0
+ja,given,洋子,洋子,Yoko,yoko,Y,female,ocean + child,2,common,,,{classic},4,seed,1.0
+ja,given,直美,直美,Naomi,naomi,N,female,honest + beauty,2,common,,,{classic},4,seed,1.0
+ja,given,綾乃,綾乃,Ayano,ayano,A,female,figured silk + of,2,common,,,{gentle},4,seed,1.0
+ja,given,琴音,琴音,Kotone,kotone,K,female,koto + sound,2,common,,,{sound},4,seed,1.0
+ja,given,詩織,詩織,Shiori,shiori,S,female,poem + to weave,2,common,,,{literary},4,seed,1.0
+ja,given,水希,水希,Mizuki,mizuki,M,female,water + hope,2,common,,,{water},4,seed,1.0
+ja,given,咲希,咲希,Saki,saki,S,female,to bloom + hope,2,common,,,{flower},4,seed,1.0
+ja,given,莉子,莉子,Riko,riko,R,female,jasmine + child,2,common,,,{flower},4,seed,1.0
+ja,given,里奈,里奈,Rina,rina,R,female,village + of,2,common,,,{modern},4,seed,1.0
+ja,given,未来,未来,Mirai,mirai,M,female,the future,2,common,,,{modern},4,seed,1.0
+ja,given,心春,心春,Koharu,koharu,K,female,heart + spring,2,common,,,{season},4,seed,1.0
+ja,given,楓,楓,Kaede,kaede,K,female,maple,1,common,,,{nature},4,seed,1.0
+ja,given,椿,椿,Tsubaki,tsubaki,T,female,camellia,1,rare,,,{flower},1,seed,1.0
+ja,given,霞,霞,Kasumi,kasumi,K,female,"mist, haze",1,rare,,,{nature},1,seed,1.0
+ja,given,千夏,千夏,Chinatsu,chinatsu,C,female,a thousand summers,2,common,,,{season},4,seed,1.0
+ja,given,千代,千代,Chiyo,chiyo,C,female,a thousand generations,2,common,,,{classic},4,seed,1.0
+ja,given,若菜,若菜,Wakana,wakana,W,female,young greens,2,common,,,{nature},4,seed,1.0
+ja,given,七海,七海,Nanami,nanami,N,female,seven seas,2,common,,,{water},4,seed,1.0
+ja,given,舞,舞,Mai,mai,M,female,dance,1,common,,,{art},4,seed,1.0
+ja,given,綾,綾,Aya,aya,A,female,figured silk,1,common,,,{gentle},4,seed,1.0
+ja,given,栞,栞,Shiori,shiori,S,female,a bookmark,1,rare,,,{literary},1,seed,1.0
+ja,given,柚,柚,Yuzu,yuzu,Y,female,citrus fruit,1,rare,,,{nature},1,seed,1.0
+ja,given,雫,雫,Shizuku,shizuku,S,female,a drop of water,1,rare,,,{water},1,seed,1.0
+ja,given,蛍,蛍,Hotaru,hotaru,H,female,firefly,1,rare,,,{nature},1,seed,1.0
+ja,given,鈴,鈴,Suzu,suzu,S,female,a small bell,1,rare,,,{sound},1,seed,1.0
+ja,given,凪,凪,Nagi,nagi,N,female,a calm sea,1,rare,,,"{water,peace}",1,seed,1.0
+ja,given,椿姫,椿姫,Tsubakihime,tsubakihime,T,female,camellia princess,2,rare,,,"{flower,poetic}",1,seed,1.0
+ja,given,紫苑,紫苑,Shion,shion,S,female,aster flower,2,rare,,,{flower},1,seed,1.0
+ja,given,小春,小春,Koharu,koharu,K,female,"a little spring, Indian summer",2,common,,,{season},4,seed,1.0
+ja,given,結菜,結菜,Yuna,yuna,Y,female,to tie + greens,2,common,,,{modern},4,seed,1.0
+ja,given,蓮,蓮,Ren,ren,R,male,lotus,1,common,,,{nature},4,seed,1.0
+ja,given,悠人,悠人,Yuto,yuto,Y,male,calm + person,2,common,,,{gentle},4,seed,1.0
+ja,given,陽翔,陽翔,Haruto,haruto,H,male,sun + to soar,2,common,,,{light},4,seed,1.0
+ja,given,颯太,颯太,Sota,sota,S,male,swift wind + big,2,common,,,{nature},4,seed,1.0
+ja,given,大和,大和,Yamato,yamato,Y,male,great harmony — an old name for Japan,2,common,,,{classic},4,seed,1.0
+ja,given,拓海,拓海,Takumi,takumi,T,male,to open up + the sea,2,common,,,{water},4,seed,1.0
+ja,given,翔太,翔太,Shota,shota,S,male,to soar + big,2,common,,,{sky},4,seed,1.0
+ja,given,優斗,優斗,Yuto,yuto,Y,male,gentle + the dipper,2,common,,,{stars},4,seed,1.0
+ja,given,海斗,海斗,Kaito,kaito,K,male,sea + the dipper,2,common,,,"{water,stars}",4,seed,1.0
+ja,given,陸,陸,Riku,riku,R,male,dry land,1,common,,,{nature},4,seed,1.0
+ja,given,隼人,隼人,Hayato,hayato,H,male,a falcon + person,2,common,,,{animal},4,seed,1.0
+ja,given,龍之介,龍之介,Ryunosuke,ryunosuke,R,male,dragon + of + helper,3,common,,,{myth},4,seed,1.0
+ja,given,一郎,一郎,Ichiro,ichiro,I,male,first son,2,common,,,"{classic,family}",4,seed,1.0
+ja,given,太郎,太郎,Taro,taro,T,male,big first son,2,common,,,"{classic,family}",4,seed,1.0
+ja,given,健太,健太,Kenta,kenta,K,male,healthy + big,2,common,,,{virtue},4,seed,1.0
+ja,given,健一,健一,Kenichi,kenichi,K,male,healthy + first,2,common,,,{classic},4,seed,1.0
+ja,given,誠,誠,Makoto,makoto,M,male,sincerity,1,common,,,{virtue},4,seed,1.0
+ja,given,明,明,Akira,akira,A,male,"bright, clear",1,common,,,{light},4,seed,1.0
+ja,given,勇,勇,Yu,yu,Y,male,brave,1,common,,,{virtue},4,seed,1.0
+ja,given,翼,翼,Tsubasa,tsubasa,T,male,wing,1,common,,,{sky},4,seed,1.0
+ja,given,駿,駿,Shun,shun,S,male,a swift horse,1,common,,,{animal},4,seed,1.0
+ja,given,大地,大地,Daichi,daichi,D,male,the wide earth,2,common,,,{nature},4,seed,1.0
+ja,given,空,空,Sora,sora,S,male,the sky,1,common,,,{sky},4,seed,1.0
+ja,given,光,光,Hikaru,hikaru,H,male,light,1,common,,,{light},4,seed,1.0
+ja,given,涼介,涼介,Ryosuke,ryosuke,R,male,cool + helper,2,common,,,{modern},4,seed,1.0
+ja,given,圭介,圭介,Keisuke,keisuke,K,male,a fine jade tablet + helper,2,common,,,{modern},4,seed,1.0
+ja,given,祐介,祐介,Yusuke,yusuke,Y,male,blessed + helper,2,common,,,{blessing},4,seed,1.0
+ja,given,智也,智也,Tomoya,tomoya,T,male,wisdom + to be,2,common,,,{virtue},4,seed,1.0
+ja,given,和也,和也,Kazuya,kazuya,K,male,harmony + to be,2,common,,,{peace},4,seed,1.0
+ja,given,達也,達也,Tatsuya,tatsuya,T,male,to reach + to be,2,common,,,{virtue},4,seed,1.0
+ja,given,雅也,雅也,Masaya,masaya,M,male,elegance + to be,2,common,,,{gentle},4,seed,1.0
+ja,given,慎吾,慎吾,Shingo,shingo,S,male,careful + I,2,common,,,{virtue},4,seed,1.0
+ja,given,雄大,雄大,Yudai,yudai,Y,male,heroic + great,2,common,,,{virtue},4,seed,1.0
+ja,given,康平,康平,Kohei,kohei,K,male,health + peace,2,common,,,{peace},4,seed,1.0
+ja,given,隆之介,隆之介,Ryunosuke,ryunosuke,R,male,prosperous + of + helper,3,rare,,,{classic},1,seed,1.0
+ja,given,直樹,直樹,Naoki,naoki,N,male,honest + tree,2,common,,,"{virtue,nature}",4,seed,1.0
+ja,given,修,修,Shu,shu,S,male,to cultivate oneself,1,common,,,{virtue},4,seed,1.0
+ja,given,学,学,Gaku,gaku,G,male,to study,1,common,,,{virtue},4,seed,1.0
+ja,given,匠,匠,Takumi,takumi,T,male,"artisan, craftsman",1,rare,,,{craft},1,seed,1.0
+ja,given,奏,奏,Kanade,kanade,K,male,to play music,1,rare,,,{sound},1,seed,1.0
+ja,given,朔,朔,Saku,saku,S,male,the first day of the lunar month,1,rare,,,{moon},1,seed,1.0
+ja,given,律,律,Ritsu,ritsu,R,male,"law, rhythm",1,rare,,,{sound},1,seed,1.0
+ja,given,澄,澄,Toru,toru,T,male,"clear, limpid",1,rare,,,{water},1,seed,1.0
+ja,given,楓,楓,Kaede,kaede,K,male,maple,1,rare,,,{nature},1,seed,1.0
+ja,given,岳,岳,Gaku,gaku,G,male,a high mountain,1,rare,,,{nature},1,seed,1.0
+ja,given,禅,禅,Zen,zen,Z,male,"zen, meditation",1,rare,,,{virtue},1,seed,1.0
+ja,given,隼,隼,Hayabusa,hayabusa,H,male,a peregrine falcon,1,rare,,,{animal},1,seed,1.0
+ja,given,仁,仁,Jin,jin,J,male,benevolence,1,common,,,{virtue},4,seed,1.0
+ja,given,蒼,蒼,Ao,ao,A,male,deep blue-green,1,rare,,,{color},1,seed,1.0
+ja,given,晃,晃,Akira,akira,A,male,to shine brightly,1,rare,,,{light},1,seed,1.0
+ja,given,雄一,雄一,Yuichi,yuichi,Y,male,heroic + first,2,common,,,{classic},4,seed,1.0

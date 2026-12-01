@@ -1,0 +1,27 @@
+{
+  "zh": {
+    "atoms": 234,
+    "full": 13625,
+    "files": [
+      "names_zh_atoms.csv",
+      "names_zh_full.csv"
+    ]
+  },
+  "ja": {
+    "atoms": 216,
+    "full": 11500,
+    "files": [
+      "names_ja_atoms.csv",
+      "names_ja_full.csv"
+    ]
+  },
+  "elf": {
+    "atoms": 137,
+    "full": 1165,
+    "files": [
+      "names_elf_atoms.csv",
+      "names_elf_full.csv"
+    ]
+  },
+  "total_rows": 26877
+}
