@@ -40,6 +40,7 @@ PAGES = [
     "/chinese-girl-names/",
     "/chinese-boy-names/",
     "/japanese-last-names/",
+    "/japanese-names/",
     "/japanese-girl-names/",
     "/japanese-boy-names/",
     "/japanese-name-converter/",
@@ -438,6 +439,15 @@ for marker in ("史珍香", "字辈", "interest-form"):
         fail(f"9. /chinese-name-check/: missing {marker}")
 if "automatic homophone check" not in check_page:
     fail("9. /chinese-name-check/: the honesty note about automatic checks is gone")
+
+# The hub has to earn its place: a ranked surname table in the HTML, and links
+# out to the four Japanese pages, or it is a doorway with a headline.
+jhub = raw("/japanese-names/")
+if len(re.findall(r'<div class="row">', jhub)) < 20:
+    fail("9. /japanese-names/: the surname table is missing from the HTML")
+for target in ("japanese-last-names/", "japanese-girl-names/", "japanese-boy-names/"):
+    if target not in jhub:
+        fail(f"9. /japanese-names/: no link to {target}")
 
 # ------------------------------------------------------------------- report
 for w in warns:

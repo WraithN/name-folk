@@ -197,6 +197,24 @@ def converter_tool():
     )
 
 
+def top_surnames_ja_html(limit=20):
+    """The head of the Japanese surname list, inlined on the hub page.
+
+    The array is stored in frequency order, which is why this prints a position
+    rather than a claimed rank."""
+    rows = JA["surnames"][:limit]
+    head = ('<div class="row row-head"><span>Surname</span><span>Meaning</span>'
+            "<span>Order</span></div>")
+    body = "".join(
+        '<div class="row"><span class="cell"><span class="han">' + esc(x["kanji"])
+        + '</span><span class="py">' + esc(x["romaji"]) + "</span></span>"
+        + '<span class="gl">' + esc(x["meaning"]) + "</span>"
+        + '<span class="rk">#' + str(i) + "</span></div>"
+        for i, x in enumerate(rows, start=1)
+    )
+    return '<div class="listwrap">' + head + body + "</div>"
+
+
 def list_items(cfg):
     """The same ordered source app.js builds for list mode."""
     src = cfg.get("source")
@@ -581,7 +599,7 @@ def nav_html(page):
     return (
         '<nav class="topnav" aria-label="Sections">'
         + link("chinese-names/", "Chinese names", cur.startswith("/chinese"))
-        + link("japanese-name-generator/", "Japanese names", cur.startswith("/japanese"))
+        + link("japanese-names/", "Japanese names", cur.startswith("/japanese"))
         + link("elf-names/", "Elf names", cur.startswith("/elf"))
         + "</nav>"
     )
@@ -1050,6 +1068,67 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/japanese-names/",
+    "dir": "japanese-names",
+    "title": "Japanese Names and Meanings — How a Name Is Actually Built",
+    "desc": ("How a Japanese name works: surname then given name, why the reading cannot be guessed from the "
+             "kanji, the twenty most common surnames, and where the full lists are."),
+    "h1": "Japanese names and meanings",
+    "lead": ("Two characters for the surname, one or two for the given name, and a reading that the "
+             "characters do not tell you. Once those three facts are clear, every list on this site reads differently."),
+    "mode": "none",
+    "modecfg": {"mode": "none"},
+    "tool": "",
+    "sections": [
+        section("The shape of a Japanese name", """
+<p>Surname first, given name second: <strong>佐藤 蓮</strong> is Sato (surname) and Ren (given name). Written in English the order flips — <em>Ren Sato</em> — which is why the same person looks like two different names depending on the document. There is no middle name, and the two parts are usually separated by a space in romanisation and by nothing at all in Japanese.</p>
+<p>Two characters per surname is the norm (佐藤, 鈴木, 高橋) and one or two for the given name. That means a full Japanese name is typically four characters, and reading a Japanese document is mostly a matter of knowing where the surname stops — which is not always obvious, because some surnames are one character and some are three.</p>
+"""),
+        section("Surnames and given names are different problems", """
+<p>They behave differently, and mixing them up is the most common mistake in lists like this one.</p>
+<ul>
+<li><strong>Surnames</strong> are fixed by the family, comparatively few in number, and heavily concentrated: a small set covers most of the population. Their meanings are geography and occupation — 田 rice field, 山 mountain, 川 river, 木 tree.</li>
+<li><strong>Given names</strong> are chosen, unlimited in combination, and carry the meaning a family wanted. Their readings are the hard part, because names use <em>nanori</em> — readings that exist only in names.</li>
+</ul>
+<p>So a name generator that invents a surname is doing something different from one that invents a given name. The <a href="{{ROOT}}japanese-last-names/">surname list</a> is a closed set with meanings; the <a href="{{ROOT}}japanese-girl-names/">girl</a> and <a href="{{ROOT}}japanese-boy-names/">boy</a> name pages are the open side.</p>
+"""),
+        section("The twenty most common surnames", """
+<p>In frequency order. The full list — a hundred and fifteen, with romaji and the gloss of each character — is on the <a href="{{ROOT}}japanese-last-names/">Japanese last names</a> page.</p>
+""" + top_surnames_ja_html(20) ),
+        section("The reading is not in the characters", """
+<p>This is the fact that breaks every foreign approximation of Japanese naming. <strong>陽菜</strong> is usually read Hina — sun and greens — but the same characters can be Haruna, and neither reading is derivable from the kanji. <strong>東海林</strong> is read Shoji. <strong>一</strong> can be Hajime, Ichi or Kazu.</p>
+<p>Japanese naming uses <em>nanori</em>: readings that were coined for names and never appear in ordinary vocabulary. A dictionary tells you the character's everyday reading and is therefore wrong about the name roughly half the time. This is why every name on this site is printed with its reading next to it, and why a list of kanji alone is unusable.</p>
+"""),
+        section("What changes by generation", """
+<p>Given names date their bearer, and the pattern is audible.</p>
+<p><strong>Women:</strong> names ending in <em>-ko</em> (幸子, 京子, 恵子) belong to the pre-1980s; the 1980s–2000s dropped the ending for two-character names (美咲, 由美); the 2010s onward favour nature and light (陽菜, 結衣, 凛). <strong>Men:</strong> 一郎 and 太郎 are the numbered-son generation; 大輔, 健太 and 翔太 are the 1980s–2000s; 陽翔, 悠人, 颯太 and single-character names like 樹 or 湊 are current.</p>
+<p>For a character this is a shortcut to age. A 25-year-old called 幸子 needs an explanation; so does a 60-year-old called 陽翔.</p>
+"""),
+        section("Gender-neutral names", """
+<p>The list is short but real: 光 (Hikaru), 薫 (Kaoru), 樹 (Itsuki), 空 (Sora), 湊 (Minato), 蒼 (Ao), 誠 (Makoto), 春 (Haru), 葵 (Aoi). All are carried by both men and women, and none of them reads as a compromise — which is not true of most gendered names pushed into the middle.</p>
+<p>Note that neutrality lives in the <em>reading</em> as much as the characters. 光 is neutral as Hikaru; the same character read Hikari leans feminine in modern use.</p>
+"""),
+        section("Two tests before you commit", """
+<p><strong>Can it be read?</strong> Hand the name to a Japanese speaker without a reading written next to it. If they hesitate, the name costs its bearer a lifetime of corrections. This is the single most useful test, and it cannot be run by a non-speaker.</p>
+<p><strong>Can it be written?</strong> All the kanji used here are in common use, so a form will accept them. The inventive names of the 2000s sometimes cannot be typed at all — a real problem when the child reaches a bank counter.</p>
+"""),
+    ],
+    "faq": [
+        ("Is it surname first or given name first?", "Surname first in Japanese and on Japanese forms; given name first when the name is romanised into English. Ren Sato and 佐藤 蓮 are the same person."),
+        ("Why can't I guess the reading?", "Because Japanese names use nanori — readings coined for names that never appear in ordinary vocabulary. 陽菜 is usually Hina, 東海林 is Shoji, and no rule takes you from the characters to the reading."),
+        ("Do Japanese people have middle names?", "No. A Japanese name is a surname plus a given name, and a middle name only appears when someone takes a foreign name or a baptismal name, in which case it is usually written in katakana."),
+        ("Are there gender-neutral Japanese names?", "Yes, a small set: 光 Hikaru, 薫 Kaoru, 樹 Itsuki, 空 Sora, 湊 Minato, 蒼 Ao, 誠 Makoto, 春 Haru, 葵 Aoi. The reading matters as much as the characters."),
+        ("How many Japanese surnames are there?", "Over a hundred thousand are recorded, but a small set dominates daily life: the hundred or so most common surnames cover the majority of the population. This site carries 115 of them with meanings."),
+    ],
+    "related": [
+        ("Japanese last names", "115 surnames in frequency order", "/japanese-last-names/"),
+        ("Japanese girl names", "Given names with readings and meanings", "/japanese-girl-names/"),
+        ("Japanese boy names", "Given names with readings and meanings", "/japanese-boy-names/"),
+        ("Japanese name generator", "A full name with kanji and reading", "/japanese-name-generator/"),
+    ],
+})
+
+PAGES.append({
     "path": "/japanese-girl-names/",
     "dir": "japanese-girl-names",
     "title": "Japanese Girl Names — 165 Names With Kanji, Reading and Meaning",
@@ -1232,6 +1311,11 @@ PAGES.append({
         section("Regional flavour", """
 <p>Many surnames mark a region. 千葉 (Chiba), 宮崎 (Miyazaki) and 石川 (Ishikawa) are prefecture names used as surnames. 藤 (wisteria) appears in dozens of names — Fujiwara, Fujita, Fujimoto, Sato, Ito, Kato, Ando, Endo — because the Fujiwara clan was politically dominant for centuries and its name spread through branches and loyal retainers.</p>
 <p>The names at the bottom of the list — 星野 (star field), 月島 (moon island), 朝霧 (morning mist) — are real surnames but read as poetic, and a character with one of those is being characterised by it whether the author intended that or not.</p>
+"""),
+        section("Japanese family names — the same list, three names for it", """
+<p>Family name, surname and last name describe the same thing here. Japanese has one word for it — <strong>姓</strong> (sei) in the modern sense, or 名字 (myōji) in ordinary use — and the English alternatives are historical accidents, not distinctions.</p>
+<p>The confusion comes from the word "last": English learned to call it the last name because its own names put the family at the end, and Japanese does the opposite. A Japanese surname is the <em>first</em> thing written and the <em>last</em> thing said in a romanised form. Every entry on this page is all three at once.</p>
+<p>One more usage note worth knowing: Japanese women often keep their own surname after marriage rather than adopting the husband's, and in many contexts the family surname is a legal matter rather than a social one. 姓 is the right word on a form; 名字 is what people say out loud.</p>
 """),
     ],
     "faq": [
