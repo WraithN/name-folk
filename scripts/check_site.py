@@ -338,6 +338,15 @@ hd = open(os.path.join(SITE, "_headers"), encoding="utf-8").read()
 if "form-action 'self'" not in hd:
     fail("8. _headers blocks form submission (form-action must allow 'self')")
 
+# Long-cached assets must carry a content hash, or a corrected file keeps being
+# served from cache after a deploy (that is exactly how a visible honeypot field
+# survived one). Every css/js reference needs ?v=.
+for path in INTEREST_PAGES + OTHER_PAGES + ["/pricing/"]:
+    html = raw(path)
+    for ref in re.findall(r'(?:src|href)="([^"]*assets/(?:css|js)/[^"]*)"', html):
+        if "?v=" not in ref:
+            fail(f"8. {path}: asset without a version hash: {ref}")
+
 # ------------------------------------------------------------------- report
 for w in warns:
     print("warn:", w)

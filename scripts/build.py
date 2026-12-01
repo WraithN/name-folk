@@ -7,6 +7,7 @@ and writes the eight pages of the first batch plus sitemap.xml and robots.txt.
 Run:  python scripts/build.py
 """
 
+import hashlib
 import json
 import os
 import re
@@ -885,9 +886,9 @@ def headers_file():
         "  Strict-Transport-Security: max-age=31536000",
         "  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; upgrade-insecure-requests",
         "",
-        "# Filenames are not content-hashed, so this is a short cache, not immutable.",
+        "# Filenames never change, so the URL carries a content hash instead.",
         "/assets/*",
-        "  Cache-Control: public, max-age=3600",
+        "  Cache-Control: public, max-age=31536000",
         "",
         "/sitemap.xml",
         "  Cache-Control: public, max-age=3600",
@@ -930,7 +931,7 @@ def not_found_page():
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#faf7f0">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=__V__">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -990,6 +991,24 @@ def routes_file():
 
 # ---------------------------------------------------------------- assemble
 
+def asset_version():
+    """Short content hash of every file the pages load by a fixed name.
+
+    /assets/* is served with a long cache, and the filenames never change, so a
+    deploy that edits site.css or app.js would otherwise keep serving the old
+    bytes to anyone who visited within the cache window (that is how a corrected
+    form once shipped with a visible honeypot field). The hash goes in the query
+    string: new content, new URL, no cache to bust by hand.
+    """
+    h = hashlib.sha256()
+    for rel in ("assets/css/site.css", "assets/js/app.js", "assets/js/interest.js", "assets/js/db.js"):
+        path = os.path.join(SITE, *rel.split("/"))
+        if os.path.exists(path):
+            with open(path, "rb") as f:
+                h.update(f.read())
+    return h.hexdigest()[:10]
+
+
 def build():
     tpl = open(os.path.join(SRC, "templates", "page.html"), encoding="utf-8").read()
 
@@ -1000,6 +1019,8 @@ def build():
         f.write("window.NF_DB = ")
         f.write(json.dumps(db, ensure_ascii=False, separators=(",", ":")))
         f.write(";\n")
+
+    asset_v = asset_version()
 
     sitemap = []
     for page in PAGES:
@@ -1033,6 +1054,7 @@ def build():
             "{{UPDATED}}": "1 December 2026",
             "{{MODECFG}}": json.dumps(page["modecfg"], ensure_ascii=False),
             "{{ROOT}}": root,
+            "{{ASSET_V}}": asset_v,
         }
         for k, v in repl.items():
             html = html.replace(k, v)
@@ -1065,9 +1087,9 @@ def build():
                        ("_routes.json", routes_file()),
                        ("404.html", not_found_page())):
         with open(os.path.join(SITE, name), "w", encoding="utf-8", newline="\n") as f:
-            f.write(body)
+            f.write(body.replace("__V__", asset_v))
 
-    print(f"built {len(PAGES)} pages -> {SITE}")
+    print(f"built {len(PAGES)} pages -> {SITE} (assets v={asset_v})")
 
 
 if __name__ == "__main__":

@@ -19,7 +19,7 @@
 <meta name="twitter:image" content="{{OGIMAGE}}">
 <meta name="theme-color" content="#faf7f0">
 <link rel="icon" href="{{ROOT}}assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{{ROOT}}assets/css/site.css">
+<link rel="stylesheet" href="{{ROOT}}assets/css/site.css?v={{ASSET_V}}">
 {{JSONLD}}
 </head>
 <body>
@@ -79,9 +79,9 @@
   </div>
 </footer>
 
-<script src="{{ROOT}}assets/js/db.js"></script>
-<script src="{{ROOT}}assets/js/app.js"></script>
-<script src="{{ROOT}}assets/js/interest.js"></script>
+<script src="{{ROOT}}assets/js/db.js?v={{ASSET_V}}"></script>
+<script src="{{ROOT}}assets/js/app.js?v={{ASSET_V}}"></script>
+<script src="{{ROOT}}assets/js/interest.js?v={{ASSET_V}}"></script>
 <script>NF.init({{MODECFG}});</script>
 <script>
 /* Local preview fix: over file:// Chrome treats "dir/" as a real folder and

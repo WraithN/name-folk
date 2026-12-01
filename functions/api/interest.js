@@ -62,14 +62,19 @@ export async function onRequestPost({ request, env }) {
   if (!env.DB) return new Response(null, { status: 204 });
 
   try {
-    await env.DB.batch([
-      env.DB.prepare(
-        "INSERT OR IGNORE INTO leads (email, feature, day, path, name) VALUES (?, ?, date('now'), ?, ?)"
-      ).bind(email, feature, path, name || null),
-      env.DB.prepare(
+    // The address row decides whether this counts. A repeat submission for the
+    // same feature is ignored by the UNIQUE index, and must not add a second
+    // event either — otherwise "interest" drifts towards "clicks".
+    const lead = await env.DB.prepare(
+      "INSERT OR IGNORE INTO leads (email, feature, day, path, name) VALUES (?, ?, date('now'), ?, ?)"
+    ).bind(email, feature, path, name || null).run();
+
+    const inserted = lead && lead.meta && lead.meta.changes ? lead.meta.changes : 0;
+    if (inserted > 0) {
+      await env.DB.prepare(
         "INSERT INTO events (day, kind, path, name, culture) VALUES (date('now'), 'interest_submit', ?, ?, ?)"
-      ).bind(path, name || null, feature),
-    ]);
+      ).bind(path, name || null, feature).run();
+    }
   } catch (e) {
     return new Response(null, { status: 204 });
   }
