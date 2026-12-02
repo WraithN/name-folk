@@ -215,6 +215,56 @@ def top_surnames_ja_html(limit=20):
     return '<div class="listwrap">' + head + body + "</div>"
 
 
+SITE_INDEX = [
+    ("Chinese", [
+        ("/", "Chinese name generator"),
+        ("/chinese-names/", "Chinese names and meanings"),
+        ("/chinese-last-names/", "Chinese last names"),
+        ("/chinese-girl-names/", "Chinese girl names"),
+        ("/chinese-boy-names/", "Chinese boy names"),
+        ("/your-name-in-chinese/", "Your name in Chinese"),
+        ("/chinese-name-check/", "How to check a Chinese name"),
+    ]),
+    ("Japanese", [
+        ("/japanese-names/", "Japanese names and meanings"),
+        ("/japanese-last-names/", "Japanese last names"),
+        ("/japanese-girl-names/", "Japanese girl names"),
+        ("/japanese-boy-names/", "Japanese boy names"),
+        ("/japanese-name-generator/", "Japanese name generator"),
+        ("/japanese-name-converter/", "Your name in Japanese"),
+    ]),
+    ("Elf", [
+        ("/elf-names/", "Elf names"),
+        ("/elf-name-generator/", "Elf name generator"),
+        ("/high-elf-names/", "High elf names"),
+        ("/wood-elf-names/", "Wood elf names"),
+        ("/dark-elf-names/", "Dark elf names"),
+        ("/elf-on-the-shelf-names/", "Elf on the Shelf names"),
+    ]),
+    ("This site", [
+        ("/pricing/", "Pricing — nothing for sale yet"),
+    ]),
+]
+
+
+def site_index_html(current_path):
+    """A complete index on the home page.
+
+    Every page on the site is reachable from here in one hop. Without it, half
+    the pages were only reachable from their parent section, which means the
+    home page passed nothing to them and a crawler had to guess the shape of
+    the site from the sitemap alone.
+    """
+    groups = []
+    for title, links in SITE_INDEX:
+        items = "".join(
+            f'<li><a href="{ROOT_TOKEN}{href.lstrip("/")}">{esc(label)}</a></li>'
+            for href, label in links if href != current_path
+        )
+        groups.append('<div><p class="caps">' + esc(title) + "</p><ul>" + items + "</ul></div>")
+    return '<div class="index-grid">' + "".join(groups) + "</div>"
+
+
 def list_items(cfg):
     """The same ordered source app.js builds for list mode."""
     src = cfg.get("source")
@@ -668,6 +718,9 @@ PAGES.append({
 <p>Pinyin is written with tone marks in this library: <em>Lǐ</em> is the third tone, <em>Wáng</em> the second. Tones are not decoration — <em>mǎi</em> (buy) and <em>mài</em> (sell) differ only by tone.</p>
 <p>If you need the name without diacritics — for a passport, a form, an email signature — drop the marks and use <em>Li Yuxuan</em>. Do not drop the space: <em>Li</em> is the surname, <em>Yuxuan</em> the given name, and mashing them into <em>Liyuxuan</em> makes the surname ambiguous.</p>
 """),
+        section("Everything on this site", """
+<p>Every page, in one place. The three sections are independent — a Chinese name and an elf name are not variations of each other — but all of them share the same rule: no invented meanings, no model, and a reading printed next to every name.</p>
+""" + site_index_html("/") ),
     ],
     "faq": [
         ("Is this a real Chinese name?",
@@ -692,17 +745,18 @@ PAGES.append({
     "path": "/chinese-last-names/",
     "dir": "chinese-last-names",
     "title": "Chinese Last Names — 100+ Surnames With Pinyin and Meaning",
-    "desc": ("A browsable list of Chinese surnames with characters, pinyin, meaning and rough frequency rank. "
-             "Search by sound or meaning, or filter by first letter."),
+    "desc": ("A list of Chinese surnames — the same 109 Chinese last names, with characters, pinyin, meaning "
+             "and a rough frequency rank. Search by sound, or by what the characters mean."),
     "h1": "Chinese last names",
-    "lead": ("Every surname here is one people actually carry, with the characters, the reading and what the "
-             "characters mean — plus a rough frequency rank for the biggest ones."),
+    "lead": ("Every Chinese surname here is one people actually carry, with the characters, the reading and "
+             "what the characters mean — plus a rough frequency rank for the biggest ones."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "cn-surnames"},
     "tool": tool_list("cn-surnames"),
     "sections": [
         section("How Chinese surnames work", """
 <p>There are thousands of Chinese surnames, but the distribution is extremely top-heavy: the twenty most common ones cover roughly half the population, and the top hundred cover the large majority. That is why a name generator leaning on Wang, Li, Zhang, Liu and Chen feels realistic — it is.</p>
+<p>A Chinese surname is inherited rather than chosen, which is why the meaning column here glosses the character instead of explaining a choice nobody made. The Chinese last names on this page are ordered by how often they are carried, so the top of the list is the list you will actually meet.</p>
 <p>Three things trip up English speakers:</p>
 <ul>
 <li><strong>The surname is written first.</strong> 王小明 is surnamed Wang. Translators often flip it to Xiaoming Wang for English readers, which is a formatting choice, not a different name.</li>
@@ -933,6 +987,8 @@ PAGES.append({
         ("Chinese last names", "109 surnames, ranked, with meanings", "/chinese-last-names/"),
         ("Chinese girl names", "Given names with a feminine lean", "/chinese-girl-names/"),
         ("Chinese boy names", "Given names with a masculine lean", "/chinese-boy-names/"),
+        ("Your name in Chinese", "Standard transliterations, and when to pick a real name", "/your-name-in-chinese/"),
+        ("How to check a Chinese name", "The three tests before you commit", "/chinese-name-check/"),
     ],
 })
 
@@ -1062,8 +1118,9 @@ PAGES.append({
     "related": [
         ("Chinese names", "How the parts are built, and what meanings do", "/chinese-names/"),
         ("Chinese name generator", "Roll a name, then run the three tests on it", "/"),
-        ("Chinese boy names", "Given names with meanings and eras", "/chinese-boy-names/"),
+        ("Your name in Chinese", "If what you need is the transliteration, not a name", "/your-name-in-chinese/"),
         ("Chinese girl names", "Given names with meanings and eras", "/chinese-girl-names/"),
+        ("Chinese boy names", "Given names with meanings and eras", "/chinese-boy-names/"),
     ],
 })
 
@@ -1668,8 +1725,8 @@ PAGES.append({
     ],
     "related": [
         ("Elf names", "The full list, family by family", "/elf-names/"),
-        ("Japanese last names", "Real surnames with meanings", "/japanese-last-names/"),
-        ("Chinese name generator", "Chinese names with characters", "/"),
+        ("Elf on the Shelf names", "For the December doll, not the fantasy kind", "/elf-on-the-shelf-names/"),
+        ("High elf names", "Luminous three-syllable names", "/high-elf-names/"),
         ("Japanese name generator", "Japanese names with kanji", "/japanese-name-generator/"),
     ],
 })

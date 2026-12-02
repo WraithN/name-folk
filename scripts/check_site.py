@@ -449,6 +449,31 @@ for target in ("japanese-last-names/", "japanese-girl-names/", "japanese-boy-nam
     if target not in jhub:
         fail(f"9. /japanese-names/: no link to {target}")
 
+# 10 ----------------------------------------------------- inbound link floor
+# A page nobody links to exists only in the sitemap. Every page must be linked
+# from at least two others, counted from the built HTML — that is the whole
+# mechanism by which a new page inherits authority at all.
+all_pages = []
+for base, _dirs, files in os.walk(SITE):
+    if "index.html" in files:
+        all_pages.append(os.path.relpath(os.path.join(base, "index.html"), SITE).replace(os.sep, "/"))
+
+inbound = {rel: set() for rel in all_pages}
+for rel in all_pages:
+    page = Page()
+    page.feed(open(os.path.join(SITE, rel), encoding="utf-8").read())
+    for href in page.links:
+        kind, payload = resolve("/" + rel, href)
+        if kind not in ("internal", "self"):
+            continue
+        target = os.path.relpath(target_file(payload), SITE).replace(os.sep, "/")
+        if target in inbound and target != rel:
+            inbound[target].add(rel)
+
+for rel, sources in sorted(inbound.items()):
+    if len(sources) < 2:
+        fail(f"10. /{rel}: only {len(sources)} page(s) link to it (needs 2)")
+
 # ------------------------------------------------------------------- report
 for w in warns:
     print("warn:", w)

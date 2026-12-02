@@ -475,6 +475,19 @@ a:hover { color: var(--accent-dark); }
 .name-item .k { display: block; font-size: 19px; line-height: 1.35; }
 .name-item .l { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
 
+/* ---------- site index (home) ---------- */
+
+.index-grid {
+  display: grid; gap: var(--s24);
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  margin: var(--s16) 0 var(--s8);
+}
+.index-grid .caps { margin: 0 0 var(--s8); color: var(--accent-dark); }
+.index-grid ul { list-style: none; margin: 0; padding: 0; }
+.index-grid li { margin-bottom: var(--s8); font-size: 15px; line-height: 1.4; }
+.index-grid a { color: var(--ink-2); }
+.index-grid a:hover { color: var(--accent); }
+
 @media (max-width: 520px) {
   .convert-kana { font-size: 26px; }
   .name-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
