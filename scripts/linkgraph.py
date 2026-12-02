@@ -16,7 +16,7 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
-THRESHOLD = int(sys.argv[1]) if len(sys.argv) > 1 else 2
+THRESHOLD = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 
 
 def pages():

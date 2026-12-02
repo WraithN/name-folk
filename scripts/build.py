@@ -239,9 +239,10 @@ SITE_INDEX = [
         ("/high-elf-names/", "High elf names"),
         ("/wood-elf-names/", "Wood elf names"),
         ("/dark-elf-names/", "Dark elf names"),
-        ("/elf-on-the-shelf-names/", "Elf on the Shelf names"),
+        ("/elf-on-the-shelf-names/", "Elf on the Shelf names (the Christmas toy)"),
     ]),
     ("This site", [
+        ("/about/", "About Namefolk"),
         ("/pricing/", "Pricing — nothing for sale yet"),
     ]),
 ]
@@ -460,6 +461,16 @@ def jsonld_blocks(page):
             "url": page["canonical"],
             "numberOfItems": len(source_items),
             "itemListElement": entries,
+        })
+    if page["path"] == "/about/":
+        blocks.append({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Namefolk",
+            "url": BASE,
+            "description": ("Namefolk is a tool that generates Chinese names, Japanese names and elf names "
+                            "from checked libraries, with the reading and the meaning printed next to every name."),
+            "email": "support@namefolk.app",
         })
     if page["path"] == "/":
         blocks.append({
@@ -1151,8 +1162,7 @@ PAGES.append({
 """),
         section("The twenty most common surnames", """
 <p>In frequency order. The full list — a hundred and fifteen, with romaji and the gloss of each character — is on the <a href="{{ROOT}}japanese-last-names/">Japanese last names</a> page.</p>
-""" + top_surnames_ja_html(20) ),
-        section("The reading is not in the characters", """
+""" + top_surnames_ja_html(20) ),        section("The reading is not in the characters", """
 <p>This is the fact that breaks every foreign approximation of Japanese naming. <strong>陽菜</strong> is usually read Hina — sun and greens — but the same characters can be Haruna, and neither reading is derivable from the kanji. <strong>東海林</strong> is read Shoji. <strong>一</strong> can be Hajime, Ichi or Kazu.</p>
 <p>Japanese naming uses <em>nanori</em>: readings that were coined for names and never appear in ordinary vocabulary. A dictionary tells you the character's everyday reading and is therefore wrong about the name roughly half the time. This is why every name on this site is printed with its reading next to it, and why a list of kanji alone is unusable.</p>
 """),
@@ -1182,6 +1192,7 @@ PAGES.append({
         ("Japanese girl names", "Given names with readings and meanings", "/japanese-girl-names/"),
         ("Japanese boy names", "Given names with readings and meanings", "/japanese-boy-names/"),
         ("Japanese name generator", "A full name with kanji and reading", "/japanese-name-generator/"),
+        ("Your name in Japanese", "Katakana for a name that is not Japanese", "/japanese-name-converter/"),
     ],
 })
 
@@ -1450,7 +1461,7 @@ PAGES.append({
         ("Dark elf names", "Shadow, thorn and clipped endings", "/dark-elf-names/"),
         ("Wood elf names", "Greens, brooks and groves", "/wood-elf-names/"),
         ("High elf names", "Luminous three-syllable names", "/high-elf-names/"),
-        ("Elf on the Shelf names", "For the December doll", "/elf-on-the-shelf-names/"),
+        ("Elf on the Shelf names", "The Christmas toy, not the fantasy kind", "/elf-on-the-shelf-names/"),
     ],
 })
 
@@ -1607,8 +1618,9 @@ PAGES.append({
     "desc": ("A hundred and twenty names households actually give the Christmas elf, each with the sort of "
              "mischief it suits — boy, girl and either-way, plus how to pick one a child can shout."),
     "h1": "Elf on the Shelf names",
-    "lead": ("The doll arrives on the first of December and needs a name by breakfast. These are the ones "
-             "households actually use, each tagged with the sort of elf it fits — pick by behaviour, not by sound."),
+    "lead": ("The doll arrives on the first of December and needs a name by breakfast. This is the Christmas "
+             "toy — the scout elf that moves at night — not a fantasy elf, and the names below are the ones "
+             "households actually use, each tagged with the sort of elf it fits."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "shelf"},
     "tool": tool_shelf_list(),
@@ -1838,6 +1850,58 @@ PRICE_CARDS = """
 ]) + """
 <p class="price-caveat">No payment is connected, no price is set, and nothing on this page can be bought. The list above is a queue, not a catalogue.</p>
 """.strip()
+
+PAGES.append({
+    "path": "/about/",
+    "dir": "about",
+    "title": "About Namefolk — Name Generators With No Model Behind Them",
+    "desc": ("Namefolk is a tool that generates Chinese names, Japanese names and elf names from checked "
+             "libraries, with the reading and the meaning printed next to every name."),
+    "h1": "About Namefolk",
+    "lead": ("Namefolk is a tool that generates Chinese names, Japanese names and elf names. Every name comes "
+             "from a checked library, and every entry carries its reading and its meaning."),
+    "mode": "none",
+    "modecfg": {"mode": "none"},
+    "tool": "",
+    "sections": [
+        section("What this site is", """
+<p><strong>Namefolk is a name generator for Chinese names, Japanese names and elf names.</strong> It is one site rather than three because the three libraries are built the same way — a curated set of names, each with the characters, the reading a person actually uses, and a plain gloss of what those characters say.</p>
+<p>There are two kinds of page here. The <strong>generators</strong> roll names from the library: <a href="{{ROOT}}">Chinese</a>, <a href="{{ROOT}}japanese-name-generator/">Japanese</a>, and <a href="{{ROOT}}elf-name-generator/">elf</a>. The <strong>lists</strong> are reference pages you can read and search: surnames, given names, elf families. Both draw on the same data, so a name you see in a list is a name the generator can produce.</p>
+"""),
+        section("What it is not", """
+<p><strong>No language model is involved.</strong> Nothing here invents a name, a reading or a meaning at request time. That is a deliberate constraint: a model asked for Chinese names will produce three characters that look plausible and are wrong — an unusable name for a person, and a fabricated etymology for a writer.</p>
+<p><strong>Nothing is for sale.</strong> There is no account, no subscription, no price and no checkout. The pages that describe planned features say so in those words, and the only thing a visitor can submit is an email address against a feature they want.</p>
+<p><strong>No invented authority.</strong> The site does not claim to know every dialect, does not promise that a name is free of puns, and does not describe itself as a cultural authority. Where a judgement needs a native speaker, the page says so and stops.</p>
+"""),
+        section("How the libraries are built", """
+<p>Names are curated by hand and stored as data, not generated at runtime. Each entry holds the characters, the reading, a short gloss of the characters, a rarity and, where it is useful, an era tag — because a Chinese name from the 1960s and one from the 2010s are different signals, and a list that ignores that is only half useful.</p>
+<p>Readings are the part most name lists get wrong. Japanese given names use <em>nanori</em>, readings that exist only in names, so 陽菜 is Hina and not something derivable from the characters. Chinese surnames have several characters per sound — 张 and 章 are both Zhang. Printing a kanji or a character without its reading produces a list nobody can use, which is why every row on this site carries one.</p>
+"""),
+        section("Who it is for", """
+<p>Writers and game masters naming characters, parents and grandparents naming a child, people choosing a Chinese or Japanese name for themselves, and anyone who needs to know what a name actually means before using it.</p>
+<p>It is not built for bulk data buyers: there is no export, no API and no commercial licence yet. When those exist, they will be described on the <a href="{{ROOT}}pricing/">pricing page</a> before they are sold.</p>
+"""),
+        section("Corrections", """
+<p>If a reading is wrong, a meaning is misleading, or a name is not one people actually carry, say so: <a href="mailto:support@namefolk.app">support@namefolk.app</a>. Corrections are applied to the library and the page is rebuilt, so the fix reaches every list at once.</p>
+<p>The data is the product here, and a wrong entry costs more than a missing one.</p>
+"""),
+        section("How the site is built", """
+<p>Static HTML, generated from the libraries by a script, deployed to Cloudflare. Each list page ships its first hundred rows in the HTML rather than filling them in with JavaScript, so the names exist for a reader with scripts off and for a crawler. The only server-side code is a counter that records which pages produced a name and which features people asked for — no cookies, no IP, no account.</p>
+"""),
+    ],
+    "faq": [
+        ("Is Namefolk a single tool or three?", "One site with three libraries — Chinese, Japanese and elf — built the same way and sharing one design. A Chinese name and an elf name are not variations of each other, so the pages are separate even though the method is the same."),
+        ("Does it use AI to generate names?", "No. Names are stored, not generated by a model, and meanings are glosses of the characters rather than model output. This is the main reason the meanings can be trusted."),
+        ("Can I ask for a correction?", "Yes — email support@namefolk.app with the name and what is wrong. Corrections go into the library and every page that lists the name is rebuilt from it."),
+        ("Do you collect anything?", "Two things, both described on the pages that do it: an aggregate count of page views that produced a name (no cookies, no IP, no session), and any email address someone chooses to leave against a planned feature. Nothing else."),
+    ],
+    "related": [
+        ("Chinese names", "How a Chinese name is built, and what it means", "/chinese-names/"),
+        ("Japanese names", "Surnames, given names and the reading problem", "/japanese-names/"),
+        ("Elf names", "Four syllable families, fantasy rather than seasonal", "/elf-names/"),
+        ("Pricing", "What is free, and what is only planned", "/pricing/"),
+    ],
+})
 
 PAGES.append({
     "path": "/pricing/",

@@ -46,6 +46,7 @@ PAGES = [
     "/japanese-name-converter/",
     "/your-name-in-chinese/",
     "/chinese-name-check/",
+    "/about/",
     "/elf-names/",
     "/elf-name-generator/",
     "/japanese-name-generator/",
@@ -450,9 +451,9 @@ for target in ("japanese-last-names/", "japanese-girl-names/", "japanese-boy-nam
         fail(f"9. /japanese-names/: no link to {target}")
 
 # 10 ----------------------------------------------------- inbound link floor
-# A page nobody links to exists only in the sitemap. Every page must be linked
-# from at least two others, counted from the built HTML — that is the whole
-# mechanism by which a new page inherits authority at all.
+# A page nobody links to exists only in the sitemap, and the sitemap only tells a
+# crawler the page exists — it passes no authority. Every page must be linked
+# from at least three others, counted from the built HTML.
 all_pages = []
 for base, _dirs, files in os.walk(SITE):
     if "index.html" in files:
@@ -471,8 +472,8 @@ for rel in all_pages:
             inbound[target].add(rel)
 
 for rel, sources in sorted(inbound.items()):
-    if len(sources) < 2:
-        fail(f"10. /{rel}: only {len(sources)} page(s) link to it (needs 2)")
+    if len(sources) < 3:
+        fail(f"10. /{rel}: only {len(sources)} page(s) link to it (needs 3)")
 
 # ------------------------------------------------------------------- report
 for w in warns:
