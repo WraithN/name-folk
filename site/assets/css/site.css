@@ -475,6 +475,12 @@ a:hover { color: var(--accent-dark); }
 .name-item .k { display: block; font-size: 19px; line-height: 1.35; }
 .name-item .l { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
 
+/* On the Elf on the Shelf list the second line is a sentence, not a reading, so
+   it always sits under the name instead of wrapping beside it and making the
+   rows uneven. */
+.shelf-results .cell { flex-direction: column; gap: 2px; }
+.shelf-results .py { font-size: 13px; color: var(--muted); }
+
 /* ---------- site index (home) ---------- */
 
 .index-grid {

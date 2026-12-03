@@ -642,7 +642,7 @@ def tool_shelf_list():
         '<div class="tool-head"><p class="tool-status" id="tally"></p></div>'
         '<div class="listwrap">'
         '<div class="row row-head"><span>Name</span><span>What it suits</span><span>For</span></div>'
-        '<div id="results"></div>'
+        '<div id="results" class="shelf-results"></div>'
         "</div>"
         '<div class="tool-foot"><button class="btn btn-ghost" id="more" type="button" hidden>Show more</button></div>'
         '<p class="hint tool-note">Each row gives the name, where it comes from, and the sort of elf it suits. '
