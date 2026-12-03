@@ -17,7 +17,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
 SITE = os.path.join(ROOT, "site")
 BASE = "https://namefolk.app"
-TODAY = "2026-12-01"
+TODAY = "2026-12-03"
+
+# One source for the date: the sitemap lastmod and the footer must agree, or the
+# page claims an older update than the file that describes it.
+_UPDATED = date(*[int(x) for x in TODAY.split("-")])
+UPDATED_HUMAN = f"{_UPDATED.day} {_UPDATED.strftime('%B')} {_UPDATED.year}"
 
 # Internal links are page-relative, never absolute. BASE stays in canonical,
 # og:url, JSON-LD and sitemap; <a href> uses this token so the same build works
@@ -2276,7 +2281,7 @@ def build():
             "{{CRUMB}}": crumbs(trail, root),
             "{{OGIMAGE}}": BASE + "/assets/og.png",
             "{{YEAR}}": "2026",
-            "{{UPDATED}}": "1 December 2026",
+            "{{UPDATED}}": UPDATED_HUMAN,
             "{{MODECFG}}": json.dumps(page["modecfg"], ensure_ascii=False),
             "{{ROOT}}": root,
             "{{ASSET_V}}": asset_v,
