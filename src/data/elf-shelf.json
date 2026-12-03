@@ -1,125 +1,725 @@
 {
   "_note": "Names households actually give the Elf on the Shelf doll. Hand-curated, not scraped, and not affiliated with the brand.",
   "names": [
-    {"name": "Buddy", "vibe": "boy", "note": "the default, and it works because it is as much a verb as a name"},
-    {"name": "Sparky", "vibe": "boy", "note": "for the one that rearranged the cereal boxes"},
-    {"name": "Jasper", "vibe": "boy", "note": "old-fashioned and slightly sly"},
-    {"name": "Milo", "vibe": "boy", "note": "short and bright; survives a 6 a.m. shout"},
-    {"name": "Pip", "vibe": "boy", "note": "one syllable ending in a pop"},
-    {"name": "Finn", "vibe": "boy", "note": "quick, a little wild"},
-    {"name": "Ollie", "vibe": "boy", "note": "falling-off-the-shelf energy"},
-    {"name": "Toby", "vibe": "boy", "note": "steady; the elf that tidies up"},
-    {"name": "Ziggy", "vibe": "boy", "note": "for a zigzag trail of flour on the counter"},
-    {"name": "Cosmo", "vibe": "boy", "note": "grand, for a theatrical elf"},
-    {"name": "Chip", "vibe": "boy", "note": "small, cheerful, a bit chipped"},
-    {"name": "Rudy", "vibe": "boy", "note": "red-nosed, obviously"},
-    {"name": "Gus", "vibe": "boy", "note": "a big name for a nine-inch elf"},
-    {"name": "Max", "vibe": "boy", "note": "maximum mischief, minimum syllables"},
-    {"name": "Alfie", "vibe": "boy", "note": "cheeky without being rude"},
-    {"name": "Bruno", "vibe": "boy", "note": "for the one that always looks guilty"},
-    {"name": "Chester", "vibe": "boy", "note": "a little formal, which is funny on an elf"},
-    {"name": "Dex", "vibe": "boy", "note": "quick hands"},
-    {"name": "Eli", "vibe": "boy", "note": "quiet, neat, hides things well"},
-    {"name": "Felix", "vibe": "boy", "note": "means lucky; the irony is optional"},
-    {"name": "Hank", "vibe": "boy", "note": "leaves a mess and denies it"},
-    {"name": "Otis", "vibe": "boy", "note": "slow and deliberate"},
-    {"name": "Percy", "vibe": "boy", "note": "particular about the arrangements"},
-    {"name": "Quinn", "vibe": "boy", "note": "sharp, no-nonsense"},
-    {"name": "Rex", "vibe": "boy", "note": "king of the shelf"},
-    {"name": "Sam", "vibe": "boy", "note": "the human name that always works"},
-    {"name": "Theo", "vibe": "boy", "note": "warm, a bit bookish"},
-    {"name": "Wally", "vibe": "boy", "note": "fits the hiding-in-plain-sight bit"},
-    {"name": "Nix", "vibe": "boy", "note": "for the elf that fools nobody"},
-    {"name": "Rolo", "vibe": "boy", "note": "round and cheerful"},
-    {"name": "Sid", "vibe": "boy", "note": "sly, one syllable"},
-    {"name": "Bertie", "vibe": "boy", "note": "slightly elderly, which is the joke"},
-    {"name": "Casper", "vibe": "boy", "note": "ghost-adjacent, for a quiet elf"},
-    {"name": "Frankie", "vibe": "boy", "note": "friendly and a bit cheeky"},
-    {"name": "Gil", "vibe": "boy", "note": "short, old, underused"},
-    {"name": "Hugo", "vibe": "boy", "note": "the one who rearranges the tinsel"},
-    {"name": "Jonty", "vibe": "boy", "note": "silly in a very British way"},
-    {"name": "Klaus", "vibe": "boy", "note": "a nod to the boss"},
-    {"name": "Lenny", "vibe": "boy", "note": "for a long-limbed elf"},
-    {"name": "Monty", "vibe": "boy", "note": "grand gestures, small body"},
-    {"name": "Nico", "vibe": "boy", "note": "quick and friendly"},
-    {"name": "Ozzy", "vibe": "boy", "note": "chaotic and unbothered"},
-    {"name": "Pete", "vibe": "boy", "note": "the plainest name in the house"},
-    {"name": "Sonny", "vibe": "boy", "note": "bright and harmless"},
-    {"name": "Teddy", "vibe": "boy", "note": "soft, and a little cuddly"},
-    {"name": "Sparkle", "vibe": "girl", "note": "the one that ends up in a tutu"},
-    {"name": "Twinkle", "vibe": "girl", "note": "classic, and it fits the song"},
-    {"name": "Sugarplum", "vibe": "girl", "note": "theatrical; good on a card"},
-    {"name": "Holly", "vibe": "girl", "note": "festive without being a pun"},
-    {"name": "Ivy", "vibe": "girl", "note": "green, tidy, works all year"},
-    {"name": "Noelle", "vibe": "girl", "note": "the obvious one, still good"},
-    {"name": "Belle", "vibe": "girl", "note": "small and bright"},
-    {"name": "Clara", "vibe": "girl", "note": "from the ballet; a bit grand"},
-    {"name": "Maisie", "vibe": "girl", "note": "warm and easy"},
-    {"name": "Poppy", "vibe": "girl", "note": "loud colour, loud elf"},
-    {"name": "Ruby", "vibe": "girl", "note": "red, cheerful, no explanation needed"},
-    {"name": "Sadie", "vibe": "girl", "note": "steady and kind"},
-    {"name": "Tilly", "vibe": "girl", "note": "quick and playful"},
-    {"name": "Wren", "vibe": "girl", "note": "small-bird energy"},
-    {"name": "Zara", "vibe": "girl", "note": "sharp, modern, one line"},
-    {"name": "Clementine", "vibe": "girl", "note": "long, but a child will learn it"},
-    {"name": "Daisy", "vibe": "girl", "note": "simple and sunny"},
-    {"name": "Elsie", "vibe": "girl", "note": "old-fashioned charm"},
-    {"name": "Faye", "vibe": "girl", "note": "one syllable, a little magic"},
-    {"name": "Ginger", "vibe": "girl", "note": "warm, and a baking reference"},
-    {"name": "Hazel", "vibe": "girl", "note": "nut-brown and calm"},
-    {"name": "Iris", "vibe": "girl", "note": "clean, slightly formal"},
-    {"name": "Juniper", "vibe": "girl", "note": "woodsy, for the outdoor elf"},
-    {"name": "Lily", "vibe": "girl", "note": "quiet and unbothered"},
-    {"name": "Mabel", "vibe": "girl", "note": "grandmotherly, which is the funny part"},
-    {"name": "Nora", "vibe": "girl", "note": "short and solid"},
-    {"name": "Pearl", "vibe": "girl", "note": "for the one who likes shiny things"},
-    {"name": "Rosie", "vibe": "girl", "note": "cheerful and blunt"},
-    {"name": "Snow", "vibe": "girl", "note": "one syllable, very much on theme"},
-    {"name": "Trixie", "vibe": "girl", "note": "mischief in a name"},
-    {"name": "Willow", "vibe": "girl", "note": "soft and bendy"},
-    {"name": "Winter", "vibe": "girl", "note": "cool, and it survives past December"},
-    {"name": "Pixie", "vibe": "girl", "note": "fairy-adjacent, no further questions"},
-    {"name": "Pepper", "vibe": "girl", "note": "spiky and fun"},
-    {"name": "Pippa", "vibe": "girl", "note": "short, bright, impossible to mishear"},
-    {"name": "Winnie", "vibe": "girl", "note": "cosy"},
-    {"name": "Ada", "vibe": "girl", "note": "small and old"},
-    {"name": "Cleo", "vibe": "girl", "note": "confident"},
-    {"name": "Dot", "vibe": "girl", "note": "tiny, which is the joke"},
-    {"name": "Effie", "vibe": "girl", "note": "Victorian and silly"},
-    {"name": "Flo", "vibe": "girl", "note": "breezy"},
-    {"name": "Greta", "vibe": "girl", "note": "no-nonsense"},
-    {"name": "Hattie", "vibe": "girl", "note": "warm and homely"},
-    {"name": "Lottie", "vibe": "girl", "note": "playful"},
-    {"name": "Nell", "vibe": "girl", "note": "plain and kind"},
-    {"name": "Romy", "vibe": "girl", "note": "sophisticated, for an elf"},
-    {"name": "Snowflake", "vibe": "any", "note": "the default; nearly every house has had one"},
-    {"name": "Jingle", "vibe": "any", "note": "sound first, name second"},
-    {"name": "Tinsel", "vibe": "any", "note": "shiny and a bit much"},
-    {"name": "Coco", "vibe": "any", "note": "works either way, and so does the drink"},
-    {"name": "Cocoa", "vibe": "any", "note": "warm, and a second cup"},
-    {"name": "Frost", "vibe": "any", "note": "cool and clipped"},
-    {"name": "Glitter", "vibe": "any", "note": "for the one that leaves a trail"},
-    {"name": "Comet", "vibe": "any", "note": "fast, and slightly celestial"},
-    {"name": "Dash", "vibe": "any", "note": "movement in one syllable"},
-    {"name": "Patches", "vibe": "any", "note": "for the elf held together with tape"},
-    {"name": "Pickles", "vibe": "any", "note": "chaotic and beloved"},
-    {"name": "Pixel", "vibe": "any", "note": "modern; the elf that photobombs"},
-    {"name": "Sprinkles", "vibe": "any", "note": "plural, cheerful, impossible to say angrily"},
-    {"name": "Zigzag", "vibe": "any", "note": "leaves a trail and owns it"},
-    {"name": "Mittens", "vibe": "any", "note": "soft and cosy"},
-    {"name": "Noodle", "vibe": "any", "note": "silly and bendy"},
-    {"name": "Pudding", "vibe": "any", "note": "round and pleased with itself"},
-    {"name": "Gizmo", "vibe": "any", "note": "mechanical mischief"},
-    {"name": "Biscuit", "vibe": "any", "note": "warm and plain"},
-    {"name": "Cricket", "vibe": "any", "note": "small and noisy"},
-    {"name": "Pebble", "vibe": "any", "note": "quiet and round"},
-    {"name": "Twig", "vibe": "any", "note": "thin and woodsy"},
-    {"name": "Moss", "vibe": "any", "note": "green and slow"},
-    {"name": "Clove", "vibe": "any", "note": "a spice, and sharp with it"},
-    {"name": "Cedar", "vibe": "any", "note": "outdoorsy"},
-    {"name": "Fig", "vibe": "any", "note": "small and sweet"},
-    {"name": "Plum", "vibe": "any", "note": "round and cheerful"},
-    {"name": "Sage", "vibe": "any", "note": "calm, and also a herb"},
-    {"name": "Star", "vibe": "any", "note": "one word, on theme, done"}
+    {
+      "name": "Buddy",
+      "vibe": "boy",
+      "note": "the default, and it works because it is as much a verb as a name",
+      "origin": "from brother, in the old sense of a close friend"
+    },
+    {
+      "name": "Sparky",
+      "vibe": "boy",
+      "note": "for the one that rearranged the cereal boxes",
+      "origin": "from spark"
+    },
+    {
+      "name": "Jasper",
+      "vibe": "boy",
+      "note": "old-fashioned and slightly sly",
+      "origin": "a gemstone name"
+    },
+    {
+      "name": "Milo",
+      "vibe": "boy",
+      "note": "short and bright; survives a 6 a.m. shout",
+      "origin": "of uncertain origin; popular again since the 2000s"
+    },
+    {
+      "name": "Pip",
+      "vibe": "boy",
+      "note": "one syllable ending in a pop",
+      "origin": "from Philip, horse-lover"
+    },
+    {
+      "name": "Finn",
+      "vibe": "boy",
+      "note": "quick, a little wild",
+      "origin": "from Fionn, fair"
+    },
+    {
+      "name": "Ollie",
+      "vibe": "boy",
+      "note": "falling-off-the-shelf energy",
+      "origin": "from Oliver, olive tree"
+    },
+    {
+      "name": "Toby",
+      "vibe": "boy",
+      "note": "steady; the elf that tidies up",
+      "origin": "from Tobias"
+    },
+    {
+      "name": "Ziggy",
+      "vibe": "boy",
+      "note": "for a zigzag trail of flour on the counter",
+      "origin": "short for Sigmund"
+    },
+    {
+      "name": "Cosmo",
+      "vibe": "boy",
+      "note": "grand, for a theatrical elf",
+      "origin": "from kosmos, order"
+    },
+    {
+      "name": "Chip",
+      "vibe": "boy",
+      "note": "small, cheerful, a bit chipped",
+      "origin": "a chip of wood"
+    },
+    {
+      "name": "Rudy",
+      "vibe": "boy",
+      "note": "red-nosed, obviously",
+      "origin": "from Rudolf, famous wolf"
+    },
+    {
+      "name": "Gus",
+      "vibe": "boy",
+      "note": "a big name for a nine-inch elf",
+      "origin": "from Augustus, venerable"
+    },
+    {
+      "name": "Max",
+      "vibe": "boy",
+      "note": "maximum mischief, minimum syllables",
+      "origin": "from Maximus, greatest"
+    },
+    {
+      "name": "Alfie",
+      "vibe": "boy",
+      "note": "cheeky without being rude",
+      "origin": "from Alfred, elf counsel"
+    },
+    {
+      "name": "Bruno",
+      "vibe": "boy",
+      "note": "for the one that always looks guilty",
+      "origin": "brown"
+    },
+    {
+      "name": "Chester",
+      "vibe": "boy",
+      "note": "a little formal, which is funny on an elf",
+      "origin": "from the Roman fort"
+    },
+    {
+      "name": "Dex",
+      "vibe": "boy",
+      "note": "quick hands",
+      "origin": "from Dexter, right-handed"
+    },
+    {
+      "name": "Eli",
+      "vibe": "boy",
+      "note": "quiet, neat, hides things well",
+      "origin": "from Elijah, my God"
+    },
+    {
+      "name": "Felix",
+      "vibe": "boy",
+      "note": "means lucky; the irony is optional",
+      "origin": "lucky"
+    },
+    {
+      "name": "Hank",
+      "vibe": "boy",
+      "note": "leaves a mess and denies it",
+      "origin": "from Henry, home ruler"
+    },
+    {
+      "name": "Otis",
+      "vibe": "boy",
+      "note": "slow and deliberate",
+      "origin": "from Odo, wealth"
+    },
+    {
+      "name": "Percy",
+      "vibe": "boy",
+      "note": "particular about the arrangements",
+      "origin": "from Percival"
+    },
+    {
+      "name": "Quinn",
+      "vibe": "boy",
+      "note": "sharp, no-nonsense",
+      "origin": "Irish, descendant of Conn"
+    },
+    {
+      "name": "Rex",
+      "vibe": "boy",
+      "note": "king of the shelf",
+      "origin": "king"
+    },
+    {
+      "name": "Sam",
+      "vibe": "boy",
+      "note": "the human name that always works",
+      "origin": "from Samuel, heard by God"
+    },
+    {
+      "name": "Theo",
+      "vibe": "boy",
+      "note": "warm, a bit bookish",
+      "origin": "from Theodore, gift of God"
+    },
+    {
+      "name": "Wally",
+      "vibe": "boy",
+      "note": "fits the hiding-in-plain-sight bit",
+      "origin": "from Walter, army ruler"
+    },
+    {
+      "name": "Nix",
+      "vibe": "boy",
+      "note": "for the elf that fools nobody",
+      "origin": "German, nothing"
+    },
+    {
+      "name": "Rolo",
+      "vibe": "boy",
+      "note": "round and cheerful",
+      "origin": "a chocolate"
+    },
+    {
+      "name": "Sid",
+      "vibe": "boy",
+      "note": "sly, one syllable",
+      "origin": "from Sidney"
+    },
+    {
+      "name": "Bertie",
+      "vibe": "boy",
+      "note": "slightly elderly, which is the joke",
+      "origin": "from Albert, bright"
+    },
+    {
+      "name": "Casper",
+      "vibe": "boy",
+      "note": "ghost-adjacent, for a quiet elf",
+      "origin": "from Jasper, treasurer"
+    },
+    {
+      "name": "Frankie",
+      "vibe": "boy",
+      "note": "friendly and a bit cheeky",
+      "origin": "from Francis, Frenchman"
+    },
+    {
+      "name": "Gil",
+      "vibe": "boy",
+      "note": "short, old, underused",
+      "origin": "from Gilbert, bright pledge"
+    },
+    {
+      "name": "Hugo",
+      "vibe": "boy",
+      "note": "the one who rearranges the tinsel",
+      "origin": "from Hugh, mind"
+    },
+    {
+      "name": "Jonty",
+      "vibe": "boy",
+      "note": "silly in a very British way",
+      "origin": "from Jonathan"
+    },
+    {
+      "name": "Klaus",
+      "vibe": "boy",
+      "note": "a nod to the boss",
+      "origin": "from Nikolaus"
+    },
+    {
+      "name": "Lenny",
+      "vibe": "boy",
+      "note": "for a long-limbed elf",
+      "origin": "from Leonard, lion-bold"
+    },
+    {
+      "name": "Monty",
+      "vibe": "boy",
+      "note": "grand gestures, small body",
+      "origin": "from Montgomery"
+    },
+    {
+      "name": "Nico",
+      "vibe": "boy",
+      "note": "quick and friendly",
+      "origin": "from Nicholas, victory of the people"
+    },
+    {
+      "name": "Ozzy",
+      "vibe": "boy",
+      "note": "chaotic and unbothered",
+      "origin": "from Oswald, god-ruler"
+    },
+    {
+      "name": "Pete",
+      "vibe": "boy",
+      "note": "the plainest name in the house",
+      "origin": "from Peter, rock"
+    },
+    {
+      "name": "Sonny",
+      "vibe": "boy",
+      "note": "bright and harmless",
+      "origin": "simply a son"
+    },
+    {
+      "name": "Teddy",
+      "vibe": "boy",
+      "note": "soft, and a little cuddly",
+      "origin": "from Theodore, gift of God"
+    },
+    {
+      "name": "Sparkle",
+      "vibe": "girl",
+      "note": "the one that ends up in a tutu",
+      "origin": "to sparkle"
+    },
+    {
+      "name": "Twinkle",
+      "vibe": "girl",
+      "note": "classic, and it fits the song",
+      "origin": "to twinkle"
+    },
+    {
+      "name": "Sugarplum",
+      "vibe": "girl",
+      "note": "theatrical; good on a card",
+      "origin": "a sugar plum sweet"
+    },
+    {
+      "name": "Holly",
+      "vibe": "girl",
+      "note": "festive without being a pun",
+      "origin": "the holly plant"
+    },
+    {
+      "name": "Ivy",
+      "vibe": "girl",
+      "note": "green, tidy, works all year",
+      "origin": "the ivy plant"
+    },
+    {
+      "name": "Noelle",
+      "vibe": "girl",
+      "note": "the obvious one, still good",
+      "origin": "from natalis, birth"
+    },
+    {
+      "name": "Belle",
+      "vibe": "girl",
+      "note": "small and bright",
+      "origin": "beautiful"
+    },
+    {
+      "name": "Clara",
+      "vibe": "girl",
+      "note": "from the ballet; a bit grand",
+      "origin": "clear, bright"
+    },
+    {
+      "name": "Maisie",
+      "vibe": "girl",
+      "note": "warm and easy",
+      "origin": "from Margaret, pearl"
+    },
+    {
+      "name": "Poppy",
+      "vibe": "girl",
+      "note": "loud colour, loud elf",
+      "origin": "the poppy"
+    },
+    {
+      "name": "Ruby",
+      "vibe": "girl",
+      "note": "red, cheerful, no explanation needed",
+      "origin": "the red gem"
+    },
+    {
+      "name": "Sadie",
+      "vibe": "girl",
+      "note": "steady and kind",
+      "origin": "from Sarah, princess"
+    },
+    {
+      "name": "Tilly",
+      "vibe": "girl",
+      "note": "quick and playful",
+      "origin": "from Matilda, mighty in battle"
+    },
+    {
+      "name": "Wren",
+      "vibe": "girl",
+      "note": "small-bird energy",
+      "origin": "the bird"
+    },
+    {
+      "name": "Zara",
+      "vibe": "girl",
+      "note": "sharp, modern, one line",
+      "origin": "blooming, radiance"
+    },
+    {
+      "name": "Clementine",
+      "vibe": "girl",
+      "note": "long, but a child will learn it",
+      "origin": "mild, merciful"
+    },
+    {
+      "name": "Daisy",
+      "vibe": "girl",
+      "note": "simple and sunny",
+      "origin": "day's eye"
+    },
+    {
+      "name": "Elsie",
+      "vibe": "girl",
+      "note": "old-fashioned charm",
+      "origin": "from Elizabeth, God is abundance"
+    },
+    {
+      "name": "Faye",
+      "vibe": "girl",
+      "note": "one syllable, a little magic",
+      "origin": "faith"
+    },
+    {
+      "name": "Ginger",
+      "vibe": "girl",
+      "note": "warm, and a baking reference",
+      "origin": "the spice"
+    },
+    {
+      "name": "Hazel",
+      "vibe": "girl",
+      "note": "nut-brown and calm",
+      "origin": "the hazel tree"
+    },
+    {
+      "name": "Iris",
+      "vibe": "girl",
+      "note": "clean, slightly formal",
+      "origin": "rainbow"
+    },
+    {
+      "name": "Juniper",
+      "vibe": "girl",
+      "note": "woodsy, for the outdoor elf",
+      "origin": "the juniper tree"
+    },
+    {
+      "name": "Lily",
+      "vibe": "girl",
+      "note": "quiet and unbothered",
+      "origin": "the lily"
+    },
+    {
+      "name": "Mabel",
+      "vibe": "girl",
+      "note": "grandmotherly, which is the funny part",
+      "origin": "lovable"
+    },
+    {
+      "name": "Nora",
+      "vibe": "girl",
+      "note": "short and solid",
+      "origin": "honour"
+    },
+    {
+      "name": "Pearl",
+      "vibe": "girl",
+      "note": "for the one who likes shiny things",
+      "origin": "the gem"
+    },
+    {
+      "name": "Rosie",
+      "vibe": "girl",
+      "note": "cheerful and blunt",
+      "origin": "from Rose"
+    },
+    {
+      "name": "Snow",
+      "vibe": "girl",
+      "note": "one syllable, very much on theme",
+      "origin": "snow"
+    },
+    {
+      "name": "Trixie",
+      "vibe": "girl",
+      "note": "mischief in a name",
+      "origin": "from Beatrice, she who brings joy"
+    },
+    {
+      "name": "Willow",
+      "vibe": "girl",
+      "note": "soft and bendy",
+      "origin": "the willow tree"
+    },
+    {
+      "name": "Winter",
+      "vibe": "girl",
+      "note": "cool, and it survives past December",
+      "origin": "the season"
+    },
+    {
+      "name": "Pixie",
+      "vibe": "girl",
+      "note": "fairy-adjacent, no further questions",
+      "origin": "a pixie"
+    },
+    {
+      "name": "Pepper",
+      "vibe": "girl",
+      "note": "spiky and fun",
+      "origin": "the spice"
+    },
+    {
+      "name": "Pippa",
+      "vibe": "girl",
+      "note": "short, bright, impossible to mishear",
+      "origin": "from Philippa, horse-lover"
+    },
+    {
+      "name": "Winnie",
+      "vibe": "girl",
+      "note": "cosy",
+      "origin": "from Winifred, peace"
+    },
+    {
+      "name": "Ada",
+      "vibe": "girl",
+      "note": "small and old",
+      "origin": "noble"
+    },
+    {
+      "name": "Cleo",
+      "vibe": "girl",
+      "note": "confident",
+      "origin": "glory"
+    },
+    {
+      "name": "Dot",
+      "vibe": "girl",
+      "note": "tiny, which is the joke",
+      "origin": "from Dorothy, gift of God"
+    },
+    {
+      "name": "Effie",
+      "vibe": "girl",
+      "note": "Victorian and silly",
+      "origin": "from Euphemia, well-spoken"
+    },
+    {
+      "name": "Flo",
+      "vibe": "girl",
+      "note": "breezy",
+      "origin": "from Florence, flourishing"
+    },
+    {
+      "name": "Greta",
+      "vibe": "girl",
+      "note": "no-nonsense",
+      "origin": "from Margaret, pearl"
+    },
+    {
+      "name": "Hattie",
+      "vibe": "girl",
+      "note": "warm and homely",
+      "origin": "from Harriet, home ruler"
+    },
+    {
+      "name": "Lottie",
+      "vibe": "girl",
+      "note": "playful",
+      "origin": "from Charlotte, free man"
+    },
+    {
+      "name": "Nell",
+      "vibe": "girl",
+      "note": "plain and kind",
+      "origin": "from Eleanor, light"
+    },
+    {
+      "name": "Romy",
+      "vibe": "girl",
+      "note": "sophisticated, for an elf",
+      "origin": "from Rosemary"
+    },
+    {
+      "name": "Snowflake",
+      "vibe": "any",
+      "note": "the default; nearly every house has had one",
+      "origin": "a snowflake"
+    },
+    {
+      "name": "Jingle",
+      "vibe": "any",
+      "note": "sound first, name second",
+      "origin": "to jingle"
+    },
+    {
+      "name": "Tinsel",
+      "vibe": "any",
+      "note": "shiny and a bit much",
+      "origin": "the shiny trim"
+    },
+    {
+      "name": "Coco",
+      "vibe": "any",
+      "note": "works either way, and so does the drink",
+      "origin": "from cocoa"
+    },
+    {
+      "name": "Cocoa",
+      "vibe": "any",
+      "note": "warm, and a second cup",
+      "origin": "the drink"
+    },
+    {
+      "name": "Frost",
+      "vibe": "any",
+      "note": "cool and clipped",
+      "origin": "frost"
+    },
+    {
+      "name": "Glitter",
+      "vibe": "any",
+      "note": "for the one that leaves a trail",
+      "origin": "to glitter"
+    },
+    {
+      "name": "Comet",
+      "vibe": "any",
+      "note": "fast, and slightly celestial",
+      "origin": "a comet"
+    },
+    {
+      "name": "Dash",
+      "vibe": "any",
+      "note": "movement in one syllable",
+      "origin": "to dash"
+    },
+    {
+      "name": "Patches",
+      "vibe": "any",
+      "note": "for the elf held together with tape",
+      "origin": "patches"
+    },
+    {
+      "name": "Pickles",
+      "vibe": "any",
+      "note": "chaotic and beloved",
+      "origin": "pickles"
+    },
+    {
+      "name": "Pixel",
+      "vibe": "any",
+      "note": "modern; the elf that photobombs",
+      "origin": "a pixel"
+    },
+    {
+      "name": "Sprinkles",
+      "vibe": "any",
+      "note": "plural, cheerful, impossible to say angrily",
+      "origin": "sprinkles"
+    },
+    {
+      "name": "Zigzag",
+      "vibe": "any",
+      "note": "leaves a trail and owns it",
+      "origin": "a zigzag"
+    },
+    {
+      "name": "Mittens",
+      "vibe": "any",
+      "note": "soft and cosy",
+      "origin": "mittens"
+    },
+    {
+      "name": "Noodle",
+      "vibe": "any",
+      "note": "silly and bendy",
+      "origin": "a noodle"
+    },
+    {
+      "name": "Pudding",
+      "vibe": "any",
+      "note": "round and pleased with itself",
+      "origin": "the pudding"
+    },
+    {
+      "name": "Gizmo",
+      "vibe": "any",
+      "note": "mechanical mischief",
+      "origin": "a gadget"
+    },
+    {
+      "name": "Biscuit",
+      "vibe": "any",
+      "note": "warm and plain",
+      "origin": "a biscuit"
+    },
+    {
+      "name": "Cricket",
+      "vibe": "any",
+      "note": "small and noisy",
+      "origin": "the insect"
+    },
+    {
+      "name": "Pebble",
+      "vibe": "any",
+      "note": "quiet and round",
+      "origin": "a pebble"
+    },
+    {
+      "name": "Twig",
+      "vibe": "any",
+      "note": "thin and woodsy",
+      "origin": "a twig"
+    },
+    {
+      "name": "Moss",
+      "vibe": "any",
+      "note": "green and slow",
+      "origin": "moss"
+    },
+    {
+      "name": "Clove",
+      "vibe": "any",
+      "note": "a spice, and sharp with it",
+      "origin": "the spice"
+    },
+    {
+      "name": "Cedar",
+      "vibe": "any",
+      "note": "outdoorsy",
+      "origin": "the cedar tree"
+    },
+    {
+      "name": "Fig",
+      "vibe": "any",
+      "note": "small and sweet",
+      "origin": "the fruit"
+    },
+    {
+      "name": "Plum",
+      "vibe": "any",
+      "note": "round and cheerful",
+      "origin": "the fruit"
+    },
+    {
+      "name": "Sage",
+      "vibe": "any",
+      "note": "calm, and also a herb",
+      "origin": "the herb"
+    },
+    {
+      "name": "Star",
+      "vibe": "any",
+      "note": "one word, on theme, done",
+      "origin": "a star"
+    }
   ]
 }

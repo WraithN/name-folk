@@ -47,6 +47,8 @@ PAGES = [
     "/your-name-in-chinese/",
     "/chinese-name-check/",
     "/about/",
+    "/privacy/",
+    "/terms/",
     "/elf-names/",
     "/elf-name-generator/",
     "/japanese-name-generator/",

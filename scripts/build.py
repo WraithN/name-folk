@@ -116,8 +116,8 @@ def elf_items_multi(count):
 
 
 def shelf_items():
-    """Elf on the Shelf: a plain name, the sort of elf it suits, who it is for."""
-    return [{"hanzi": x["name"], "pinyin": "", "meaning": x["note"],
+    """Elf on the Shelf: the name, where it comes from, the sort of elf it suits."""
+    return [{"hanzi": x["name"], "pinyin": x.get("origin", ""), "meaning": x["note"],
              "rarity": x["vibe"], "rank": None} for x in SHELF["names"]]
 
 
@@ -244,6 +244,8 @@ SITE_INDEX = [
     ("This site", [
         ("/about/", "About Namefolk"),
         ("/pricing/", "Pricing — nothing for sale yet"),
+        ("/privacy/", "Privacy"),
+        ("/terms/", "Terms of use"),
     ]),
 ]
 
@@ -643,7 +645,8 @@ def tool_shelf_list():
         '<div id="results"></div>'
         "</div>"
         '<div class="tool-foot"><button class="btn btn-ghost" id="more" type="button" hidden>Show more</button></div>'
-        '<p class="hint tool-note">Every name carries a note on the sort of elf it fits. Pick by behaviour, not by sound.</p>'
+        '<p class="hint tool-note">Each row gives the name, where it comes from, and the sort of elf it suits. '
+        "Pick by behaviour, not by sound.</p>"
         "</section>"
     )
 
@@ -1614,9 +1617,9 @@ PAGES.append({
 PAGES.append({
     "path": "/elf-on-the-shelf-names/",
     "dir": "elf-on-the-shelf-names",
-    "title": "Elf on the Shelf Names — 120+ Ideas Sorted by Personality",
-    "desc": ("A hundred and twenty names households actually give the Christmas elf, each with the sort of "
-             "mischief it suits — boy, girl and either-way, plus how to pick one a child can shout."),
+    "title": "Elf on the Shelf Names — 120+ Ideas for Your Christmas Elf",
+    "desc": ("120+ Elf on the Shelf names for the Christmas scout elf, each with where the name comes from and "
+             "the sort of mischief it suits — boy, girl and either-way, plus how to pick one a child can shout."),
     "h1": "Elf on the Shelf names",
     "lead": ("The doll arrives on the first of December and needs a name by breakfast. This is the Christmas "
              "toy — the scout elf that moves at night — not a fantasy elf, and the names below are the ones "
@@ -1642,8 +1645,17 @@ PAGES.append({
 <li><strong>The one that brings tiny props</strong> — <em>Pixel</em>, <em>Gizmo</em>, <em>Tinsel</em>. Slightly mechanical, slightly too much.</li>
 </ul>
 """),
-        section("Names that backfire", """
-<p><strong>The joke name.</strong> <em>Elfis</em> is funny on day one and a chore by day ten, and the child will not let you retire it. If you want the joke, put it in the surname and give the elf an ordinary first name.</p>
+        section("Where these names actually come from", """
+<p>Almost every name on this list falls into one of four groups, and the group tells you what the name will sound like at breakfast.</p>
+<ul>
+<li><strong>Diminutives of ordinary names.</strong> Buddy, Ollie, Toby, Tilly, Winnie, Greta, Hattie, Lottie. These read as warm and lived-in, and they are the safest choice: nobody has ever been confused by an elf called Tilly.</li>
+<li><strong>Plants and nature.</strong> Holly, Ivy, Juniper, Hazel, Willow, Cedar, Fig, Plum, Moss, Twig. Seasonal without being a pun, and the ones that work in January as well as December.</li>
+<li><strong>Festive words.</strong> Noelle (from <em>natalis</em>, birth), Tinsel, Jingle, Frost, Snowflake, Comet, Star. The highest-risk group: the name announces the joke, and by the twenty-third you have said it forty times.</li>
+<li><strong>Ordinary objects, used deliberately.</strong> Pickles, Biscuit, Pudding, Mittens, Noodle, Pixel, Biscuit-grade silliness. This is where a child's sense of humour actually lives — and where an adult's patience runs out fastest.</li>
+</ul>
+<p>The origin line under each name is the real answer to "what does it mean". Most are word origins rather than meanings: Holly is the plant, Buddy is an old word for a brother, Noelle is a birth. None of them carry the family meaning a Chinese or Japanese name does, which is exactly why the notes on behaviour sit beside them.</p>
+"""),
+        section("Names that backfire", """<p><strong>The joke name.</strong> <em>Elfis</em> is funny on day one and a chore by day ten, and the child will not let you retire it. If you want the joke, put it in the surname and give the elf an ordinary first name.</p>
 <p><strong>A family member's name.</strong> Naming the elf after a sibling turns it into a comparison machine. The elf should be a character, not a stand-in.</p>
 <p><strong>Anything you cannot spell.</strong> You will write it on a card, on a note from the elf, and in a group chat. Twice a week.</p>
 """),
@@ -1900,6 +1912,99 @@ PAGES.append({
         ("Japanese names", "Surnames, given names and the reading problem", "/japanese-names/"),
         ("Elf names", "Four syllable families, fantasy rather than seasonal", "/elf-names/"),
         ("Pricing", "What is free, and what is only planned", "/pricing/"),
+    ],
+})
+
+PAGES.append({
+    "path": "/privacy/",
+    "dir": "privacy",
+    "title": "Privacy — What Namefolk Collects, in Plain English",
+    "desc": "Namefolk sets no cookies, runs no analytics script and keeps no accounts. Here is exactly what is "
+            "recorded when you use the site, where it goes, and how to have it deleted.",
+    "h1": "Privacy",
+    "lead": ("There is no account, no cookie and no analytics script here. Two things are recorded, both "
+             "described below in the order they happen."),
+    "mode": "none",
+    "modecfg": {"mode": "none"},
+    "tool": "",
+    "sections": [
+        section("1. A page view that produces a name is counted", """
+<p>When a page produces a name, one row is written with four values: the kind of event, the page path, the generated name, and which library it came from. That is how the site knows which pages are used and which features people ask for.</p>
+<p><strong>Not written:</strong> your IP address, your browser or device, the page you arrived from, any cookie, any session identifier, or anything else that could join two visits into one person. There is no identifier in the row at all, which means the rows cannot be traced back to you even in principle.</p>
+"""),
+        section("2. An email address, only if you type one", """
+<p>The site has one form. It asks for an address against a planned feature, so that you can be told if that feature gets built. If you submit it, three things are stored: the address, the feature you picked, and the day.</p>
+<p>An address is also used to send one notification email to the site's operator, so the request is actually seen. That email is relayed by Resend, which processes it as a service provider. Nothing is added to a mailing list, and nothing is sent to you unless the feature you asked for exists.</p>
+"""),
+        section("3. What is not here", """
+<p>No cookies. No Google Analytics, no Meta pixel, no advertising tag. No account, no login, no profile. No selling or sharing of anything with a data broker — there is nothing to sell, because the data is a counter and, if you typed it, an address.</p>
+"""),
+        section("4. Who processes it", """
+<ul>
+<li><strong>Cloudflare</strong> — hosting, DNS and the edge network that serves the pages.</li>
+<li><strong>Resend</strong> — relays the single notification email described above.</li>
+</ul>
+<p>Both are processors acting on the site's instructions. Neither is given data beyond what the paragraph above describes.</p>
+"""),
+        section("5. How long it is kept", """
+<p>Usage rows are kept for 90 days and then deleted — the site only needs a quarter to see a trend. An email address you submitted is kept until the feature ships or until you ask for it to be removed, whichever comes first.</p>
+"""),
+        section("6. Asking for it to be deleted", """
+<p>Email <a href="mailto:support@namefolk.app">support@namefolk.app</a> and say which address you used. It is deleted, along with any usage rows, and you get a reply confirming it. There is no account to close because there is no account.</p>
+<p>Because the usage rows contain no identifier, a deletion request can only cover an email address you actually submitted — the counters cannot be traced to a person by design.</p>
+"""),
+        section("7. Children", """
+<p>The site is written for adults choosing a name, and it has no accounts, no comments and no user-generated content. The Elf on the Shelf page is written for parents, not for children. If a child has submitted an address, email the address above and it will be removed.</p>
+"""),
+        section("8. Changes", """
+<p>If this page changes, the date at the bottom of the site changes with it. Anything that would meaningfully widen what is collected will be stated here before it happens, not after.</p>
+"""),
+    ],
+    "faq": [],
+    "related": [
+        ("About Namefolk", "What the site is, and what it is not", "/about/"),
+        ("Terms", "The short version of the rules", "/terms/"),
+        ("Pricing", "Nothing is for sale yet", "/pricing/"),
+    ],
+})
+
+PAGES.append({
+    "path": "/terms/",
+    "dir": "terms",
+    "title": "Terms of Use — Namefolk",
+    "desc": "The plain version: Namefolk is free, there is no account, nothing is sold, and the names are "
+            "suggestions rather than advice or a legal clearance.",
+    "h1": "Terms of use",
+    "lead": ("Short, because the site is small: it is free, there is nothing to sign up for, and nothing is "
+             "being sold to you."),
+    "mode": "none",
+    "modecfg": {"mode": "none"},
+    "tool": "",
+    "sections": [
+        section("1. What you are using", """
+<p>A free set of name generators and reference lists for Chinese names, Japanese names and elf names. There is no account, no subscription and no payment of any kind. The pages that describe planned features say so and sell nothing.</p>
+"""),
+        section("2. The names are suggestions, not advice", """
+<p>A name from this site is a plausible, defensible combination — not a registered name, not a cultural ruling, and not a legal clearance. Nothing here is trademark advice, and a name you build a brand around deserves its own search.</p>
+<p>Where a judgement needs a native speaker — homophones in a particular dialect, whether a character pair reads as a name — the pages say so rather than guessing. Take that seriously before you print anything permanent.</p>
+"""),
+        section("3. Using the names", """
+<p>The names themselves are ordinary combinations of real characters or invented syllables, and you are free to use one for a person, a character or a product name. What you may not do is copy the compiled library in bulk for redistribution or resale — the selection, readings and glosses are the work.</p>
+<p>Do not use the site in a way that degrades it for others: no scraping at a rate that costs the operator money, no automated abuse of the one form on the site.</p>
+"""),
+        section("4. Accuracy and corrections", """
+<p>The data is checked by hand and will still contain mistakes. If a reading is wrong or a meaning is misleading, email <a href="mailto:support@namefolk.app">support@namefolk.app</a> and it gets fixed in the library, which updates every page that lists it.</p>
+<p>The site is provided as it is, without warranty. It is not liable for a decision made on the basis of a name it suggested.</p>
+"""),
+        section("5. Changes", """
+<p>These terms may change as the site does. The date at the bottom of every page reflects the last change. If you need something more formal than this page — a signed agreement, a licence for bulk use — email the address above and ask.</p>
+"""),
+    ],
+    "faq": [],
+    "related": [
+        ("About Namefolk", "What the site is, and what it is not", "/about/"),
+        ("Privacy", "What is collected, and what is not", "/privacy/"),
+        ("Pricing", "Nothing is for sale yet", "/pricing/"),
     ],
 })
 
