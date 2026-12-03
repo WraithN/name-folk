@@ -388,8 +388,17 @@ for path in ["/dark-elf-names/", "/wood-elf-names/", "/high-elf-names/"]:
 shelf = raw("/elf-on-the-shelf-names/")
 if len(re.findall(r'<div class="row">', shelf)) < 100:
     fail("9. /elf-on-the-shelf-names/: fewer than 100 rows in the HTML")
+if len(re.findall(r'<span class="py">[^<]+</span>', shelf)) < 100:
+    fail("9. /elf-on-the-shelf-names/: the origin line is missing from the rows")
 if "not affiliated" not in shelf:
     fail("9. /elf-on-the-shelf-names/: the trademark note is missing")
+
+# The build-time rows and the JavaScript render must produce the same DOM, or the
+# first interaction silently strips whatever only the build knew (that is how the
+# origin line vanished: app.js mapped pinyin to "" while the HTML had it).
+_app_js = open(os.path.join(SITE, "assets", "js", "app.js"), encoding="utf-8").read()
+if "x.origin" not in _app_js:
+    fail("9. app.js: the shelf source drops the origin column that the HTML carries")
 
 for path in ["/", "/japanese-name-generator/", "/elf-name-generator/"]:
     if len(re.findall(r'<article class="namecard">', raw(path))) < 6:

@@ -294,7 +294,7 @@
       return { hanzi: x.kanji, pinyin: x.romaji, meaning: x.meaning, rarity: x.rarity, rank: null };
     });
     else if (cfg.source === "shelf") source = DB.shelf.map(function (x) {
-      return { hanzi: x.name, pinyin: "", meaning: x.note, rarity: x.vibe, rank: null };
+      return { hanzi: x.name, pinyin: x.origin || "", meaning: x.note, rarity: x.vibe, rank: null };
     });
     else source = DB.japanese.surnames.map(function (x) {
       return { hanzi: x.kanji, pinyin: x.romaji, meaning: x.meaning, rarity: x.rarity, rank: null };
