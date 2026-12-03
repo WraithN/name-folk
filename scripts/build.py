@@ -1525,6 +1525,7 @@ PAGES.append({
         ("High elf names", "Luminous, three syllables", "/high-elf-names/"),
         ("Wood elf names", "Greens, brooks and groves", "/wood-elf-names/"),
         ("Elf name generator", "Roll a new batch by family", "/elf-name-generator/"),
+        ("Elf on the Shelf names", "The Christmas toy, not the fantasy kind", "/elf-on-the-shelf-names/"),
     ],
 })
 
@@ -1568,6 +1569,7 @@ PAGES.append({
         ("Dark elf names", "Shadow, thorn and ash", "/dark-elf-names/"),
         ("High elf names", "Luminous, three syllables", "/high-elf-names/"),
         ("Elf name generator", "Roll a new batch by family", "/elf-name-generator/"),
+        ("Elf on the Shelf names", "The Christmas toy, not the fantasy kind", "/elf-on-the-shelf-names/"),
     ],
 })
 
@@ -1613,6 +1615,7 @@ PAGES.append({
         ("Dark elf names", "Shadow, thorn and ash", "/dark-elf-names/"),
         ("Wood elf names", "Greens, brooks and groves", "/wood-elf-names/"),
         ("Elf name generator", "Roll a new batch by family", "/elf-name-generator/"),
+        ("Elf on the Shelf names", "The Christmas toy, not the fantasy kind", "/elf-on-the-shelf-names/"),
     ],
 })
 
