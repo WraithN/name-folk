@@ -801,6 +801,10 @@ PAGES.append({
 <p>The meaning column here glosses the character as it is used today. 王 is "king" because that is what the character means and what the title meant — not because every Wang descends from royalty, which would be both unlikely and untraceable after three thousand years. 马 is "horse". 牛 is "ox". A surname built from an animal is a common pattern across many cultures and is not an insult in Chinese.</p>
 <p>What the gloss is <em>not</em> is an etymology of your family. Chinese surnames are old enough that most claimed origins are clan legend; the character's meaning is the only part that can be checked.</p>
 """),
+        section("The table is also published as open data", """
+<p>The same 109 surnames are on GitHub as CSV and JSON — the characters, the pinyin with and without tone marks, the gloss, the frequency rank and the rarity tag — under CC BY 4.0.</p>
+<p><a href="https://github.com/WraithN/chinese-surnames">github.com/WraithN/chinese-surnames</a>. Take it if it saves you the transcription, credit the source, and open an issue if a reading is wrong so the fix lands in both places rather than one.</p>
+"""),
     ],
     "faq": [
         ("Is a surname the same as a last name or family name?",
