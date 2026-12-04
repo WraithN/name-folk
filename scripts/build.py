@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
 SITE = os.path.join(ROOT, "site")
 BASE = "https://namefolk.app"
-TODAY = "2026-12-03"
+TODAY = "2026-12-04"
 
 # One source for the date: the sitemap lastmod and the footer must agree, or the
 # page claims an older update than the file that describes it.
