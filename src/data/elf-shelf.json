@@ -720,6 +720,186 @@
       "vibe": "any",
       "note": "one word, on theme, done",
       "origin": "a star"
+    },
+    {
+      "name": "Arlo",
+      "vibe": "boy",
+      "note": "for the elf that guards the biscuit tin",
+      "origin": "from Irish, a fortified hill"
+    },
+    {
+      "name": "Baxter",
+      "vibe": "boy",
+      "note": "leaves flour trails and denies it",
+      "origin": "the old word for a baker"
+    },
+    {
+      "name": "Cedric",
+      "vibe": "boy",
+      "note": "the polite one, which makes it funnier",
+      "origin": "from Old English, kindly and loved"
+    },
+    {
+      "name": "Clive",
+      "vibe": "boy",
+      "note": "spends the month on the highest shelf",
+      "origin": "from the Old English for cliff"
+    },
+    {
+      "name": "Huxley",
+      "vibe": "boy",
+      "note": "modern and slightly too cool for the decor",
+      "origin": "from Old English, Hugh's clearing"
+    },
+    {
+      "name": "Ivan",
+      "vibe": "boy",
+      "note": "the one with the tiny borrowed props",
+      "origin": "from John, God is gracious"
+    },
+    {
+      "name": "Jarvis",
+      "vibe": "boy",
+      "note": "official-sounding; reads like staff",
+      "origin": "from Old French, spear servant"
+    },
+    {
+      "name": "Lionel",
+      "vibe": "boy",
+      "note": "grand name for a nine-inch animal",
+      "origin": "from Latin, little lion"
+    },
+    {
+      "name": "Silas",
+      "vibe": "boy",
+      "note": "quiet and woodsy",
+      "origin": "from Latin, of the forest"
+    },
+    {
+      "name": "Winston",
+      "vibe": "boy",
+      "note": "statesmanlike, which is the joke",
+      "origin": "from Old English, joy stone"
+    },
+    {
+      "name": "Bex",
+      "vibe": "girl",
+      "note": "clipped, one syllable, hard to mishear",
+      "origin": "short for Rebecca"
+    },
+    {
+      "name": "Elodie",
+      "vibe": "girl",
+      "note": "the fanciest name on this list",
+      "origin": "from Greek, foreign riches"
+    },
+    {
+      "name": "Esme",
+      "vibe": "girl",
+      "note": "short and a little old-fashioned",
+      "origin": "from French, esteemed"
+    },
+    {
+      "name": "Flora",
+      "vibe": "girl",
+      "note": "green-fingered and tidy",
+      "origin": "the Roman goddess of flowers"
+    },
+    {
+      "name": "Goldie",
+      "vibe": "girl",
+      "note": "for the one wrapped in tinsel",
+      "origin": "simply golden"
+    },
+    {
+      "name": "Kitty",
+      "vibe": "girl",
+      "note": "small, quick, slightly mischievous",
+      "origin": "from Katherine, pure"
+    },
+    {
+      "name": "Lulu",
+      "vibe": "girl",
+      "note": "two syllables a toddler can shout",
+      "origin": "a diminutive, of uncertain root"
+    },
+    {
+      "name": "Marigold",
+      "vibe": "girl",
+      "note": "long, glamorous, and impossible to shorten badly",
+      "origin": "the flower"
+    },
+    {
+      "name": "Peggy",
+      "vibe": "girl",
+      "note": "warm and unstoppable",
+      "origin": "from Margaret, pearl"
+    },
+    {
+      "name": "Verity",
+      "vibe": "girl",
+      "note": "the one that never quite tells it",
+      "origin": "truth"
+    },
+    {
+      "name": "Bubbles",
+      "vibe": "any",
+      "note": "chaos in a name; adults tire of it first",
+      "origin": "bubbles"
+    },
+    {
+      "name": "Custard",
+      "vibe": "any",
+      "note": "for the elf that ends up in the fridge",
+      "origin": "the pudding"
+    },
+    {
+      "name": "Figgy",
+      "vibe": "any",
+      "note": "food-adjacent without being a meal",
+      "origin": "from fig, as in figgy pudding"
+    },
+    {
+      "name": "Nutmeg",
+      "vibe": "any",
+      "note": "a warm, kitchen-shelf word",
+      "origin": "the spice"
+    },
+    {
+      "name": "Pippin",
+      "vibe": "any",
+      "note": "cheerful and slightly literary",
+      "origin": "an apple variety, and a Hobbit"
+    },
+    {
+      "name": "Sprocket",
+      "vibe": "any",
+      "note": "mechanical mischief",
+      "origin": "a gear tooth"
+    },
+    {
+      "name": "Toffee",
+      "vibe": "any",
+      "note": "sticky, which fits most elves",
+      "origin": "the sweet"
+    },
+    {
+      "name": "Waffle",
+      "vibe": "any",
+      "note": "works for a dawdling elf",
+      "origin": "the food, and the verb"
+    },
+    {
+      "name": "Nibbles",
+      "vibe": "any",
+      "note": "plural, so it survives being said crossly",
+      "origin": "to nibble"
+    },
+    {
+      "name": "Truffle",
+      "vibe": "any",
+      "note": "fancy and slightly ridiculous",
+      "origin": "the fungus, and the chocolate"
     }
   ]
 }

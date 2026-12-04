@@ -47,13 +47,20 @@ def rows():
 
 README = """# Chinese surnames — 109 surnames with pinyin, meaning and frequency rank
 
-Open data for the Chinese surname list published at
-[Namefolk]({list_page}).
+**[Searchable version, with the same table plus a name generator →]({list_page})**
 
-One row per surname: the characters, the reading in Hanyu Pinyin (tone marks
-included, plus a plain-ASCII column for search and matching), a gloss of the
-characters as they are used today, and a frequency rank for the surnames whose
-position is well established.
+![The surname table on Namefolk, showing rank, characters, pinyin and meaning](screenshot.jpg)
+
+Open data for the Chinese surname list published at
+[Namefolk]({list_page}). One row per surname: the characters, the reading in
+Hanyu Pinyin (tone marks included, plus a plain-ASCII column for search and
+matching), a gloss of the characters as they are used today, and a frequency
+rank for the surnames whose position is well established.
+
+The site is the readable half — search by meaning or first letter, filter by
+initial, and pair a surname with a given name — and this repository is the
+machine-readable half. Both are generated from the same library, so a
+correction made in one place lands in the other.
 
 ## Files
 

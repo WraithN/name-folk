@@ -300,7 +300,7 @@
       return { hanzi: x.kanji, pinyin: x.romaji, meaning: x.meaning, rarity: x.rarity, rank: null };
     });
 
-    var view = { q: "", initial: "any", limit: 60 };
+    var view = { q: "", initial: "any", vibe: "all", sort: "rank", limit: 60 };
 
     /* The build already wrote the first slice into the HTML. Start the view at
        that length so the first render reproduces it instead of collapsing the
@@ -310,9 +310,17 @@
 
     function render() {
       var items = source.filter(function (x) {
+        if (view.vibe !== "all" && x.rarity !== view.vibe) return false;
         if (view.initial !== "any" && initialOf(x.pinyin) !== view.initial) return false;
         return matches(x, view.q);
       });
+      if (view.sort === "pinyin") {
+        // Tone marks are ignored for ordering: Wáng and Wāng sit together, as
+        // they do in a Chinese dictionary index.
+        items = items.slice().sort(function (a, b) {
+          return stripped(a.pinyin).toLowerCase() < stripped(b.pinyin).toLowerCase() ? -1 : 1;
+        });
+      }
       var shown = items.slice(0, view.limit);
       fillResults(box, shown, listRow);
       var more = document.getElementById("more");
@@ -337,6 +345,21 @@
     chipGroup("initial", [{ value: "any", label: "All" }].concat(letters.map(function (l) {
       return { value: l, label: l };
     })), "any", function (v) { view.initial = v; view.limit = 60; render(); });
+
+    /* Only the Elf on the Shelf list has a meaningful "who is it for" split;
+       the letter row above is pointless there, so the page ships one or the
+       other and this wires whichever exists. */
+    chipGroup("vibe", [
+      { value: "all", label: "All" },
+      { value: "boy", label: "Boy" },
+      { value: "girl", label: "Girl" },
+      { value: "any", label: "Either" }
+    ], "all", function (v) { view.vibe = v; view.limit = 60; render(); });
+
+    chipGroup("sort", [
+      { value: "rank", label: "By frequency" },
+      { value: "pinyin", label: "By pinyin" }
+    ], "rank", function (v) { view.sort = v; view.limit = 60; render(); });
 
     var more = document.getElementById("more");
     if (more) more.addEventListener("click", function () { view.limit += 60; render(); });

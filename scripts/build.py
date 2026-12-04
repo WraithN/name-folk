@@ -623,9 +623,13 @@ def tool_list(source, gender=None):
         f'{chips("initial", [("All", "any")] + [(l, l) for l in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"], "any")}'
         "</div>"
     )
+    sort_field = (
+        '<div class="field"><span class="field-label">Order</span>'
+        '<div class="chips" data-chips="sort"></div></div>'
+    )
     return (
         '<section class="tool">'
-        f'<div class="tool-bar tool-bar-stack">{search}{letter_field}</div>'
+        f'<div class="tool-bar tool-bar-stack">{search}{letter_field}{sort_field}</div>'
         '<div class="tool-head"><p class="tool-status" id="tally"></p></div>'
         '<div class="listwrap">'
         '<div class="row row-head"><span>Name</span><span>Meaning</span><span>Frequency</span></div>'
@@ -643,6 +647,8 @@ def tool_shelf_list():
         '<div class="tool-bar tool-bar-stack">'
         '<div class="field"><label class="field-label" for="q">Search a name, or the sort of elf</label>'
         '<input class="search" id="q" type="search" placeholder="sparkle, mischief, quiet" autocomplete="off"></div>'
+        '<div class="field field-wide"><span class="field-label">Who it is for</span>'
+        '<div class="chips" data-chips="vibe"></div></div>'
         "</div>"
         '<div class="tool-head"><p class="tool-status" id="tally"></p></div>'
         '<div class="listwrap">'
@@ -805,6 +811,25 @@ PAGES.append({
 <p>The same 109 surnames are on GitHub as CSV and JSON — the characters, the pinyin with and without tone marks, the gloss, the frequency rank and the rarity tag — under CC BY 4.0.</p>
 <p><a href="https://github.com/WraithN/chinese-surnames">github.com/WraithN/chinese-surnames</a>. Take it if it saves you the transcription, credit the source, and open an issue if a reading is wrong so the fix lands in both places rather than one.</p>
 """),
+        section("The Hundred Family Surnames, and why the classic order looks wrong", """
+<p>For a thousand years the standard introduction to surnames was a primer called <strong>百家姓</strong> (Bǎijiāxìng), "the hundred family surnames": four characters to a line, rhymed, so a child could chant it. It first appears in the Song dynasty, and its opening line gives the date away — <strong>赵 钱 孙 李</strong>, the surname of the imperial house followed by those of the court around it.</p>
+<p>The received text carries roughly five hundred surnames, most of them single-character, with around sixty compound names (欧阳, 司马, 上官, 诸葛) at the end. So "hundred" in the title was never a count — it meant "the standard set", the way "the hundred" is used for the people who matter.</p>
+<p>That is why the classic order looks arbitrary next to this page. 百家姓 is ordered by politics and by rhyme, not by how many people carry each surname. This list is the opposite: frequency first, so the top of the page is what you will actually meet.</p>
+"""),
+        section("Three orders, and which one you want", """
+<p>A list of Chinese surnames can be sorted three ways, and they answer different questions.</p>
+<ul>
+<li><strong>By frequency</strong> — this page's default. Answers "what will I actually meet?". The top twenty cover roughly half the population.</li>
+<li><strong>By pinyin</strong> — the dictionary order used in indexes, registries and forms. Answers "where do I find this surname on a list?". The <em>Order</em> control above switches to it; tone marks are ignored for sorting, so Wáng and Wāng sit together the way they do in a printed index.</li>
+<li><strong>By 百家姓 order</strong> — historical and pedagogical, not useful for lookup, but it is the order a grandparent may expect.</li>
+</ul>
+<p>If you are building anything that a Chinese reader will search, sort by pinyin. If you are writing or choosing, sort by frequency.</p>
+"""),
+        section("Where the surnames cluster", """
+<p>Chinese surnames are not spread evenly across the country, and the pattern is old enough to be a useful clue when a character's home province matters.</p>
+<p>Broadly: <strong>王, 李, 张, 刘, 赵</strong> dominate the north and centre; <strong>陈, 林, 黄, 吴</strong> are strongest in Fujian, Guangdong and Taiwan; <strong>梁, 韦, 罗</strong> are more common in the south-west; <strong>马, 韩, 杨</strong> in the north-west. A surname rare nationally can be the most common one in a single county, because a family that settled somewhere stayed there for centuries.</p>
+<p>These are broad patterns rather than statistics — the exact percentages move with every census and differ between the mainland, Taiwan and the diaspora. Treat them as a hint, not a fact about any individual.</p>
+"""),
     ],
     "faq": [
         ("Is a surname the same as a last name or family name?",
@@ -927,6 +952,21 @@ PAGES.append({
 <p>The English phrasings vary — <em>Chinese boy names</em>, <em>Chinese male names</em>, <em>names for boys</em>, <em>first names for males</em> — but Chinese has one word, 男名 (nánmíng), and one convention. Nothing in the grammar marks a name as male; what marks it is the character set a generation reaches for.</p>
 <p><strong>The warrior characters</strong> are a real cluster, and the search that finds this page usually wants them. 武 (wǔ) military, 勇 (yǒng) brave, 毅 (yì) resolute, 刚 (gāng) firm, 锋 (fēng) blade edge, 勋 (xūn) merit, 战 (zhàn) battle, 戈 (gē) halberd.</p>
 <p>Use them with restraint. A name is a claim the child has to carry: 战 (battle) is a strong word to hand someone who turns out to be a quiet child, while 毅 (resolute) describes a quality rather than a weapon and ages far better. The pattern that works is one hard character plus one softening one — 毅 + 文, 锋 + 宁 — rather than two from the list above.</p>
+"""),
+        section("The characters that read male", """
+<p>Male given names cluster around a smaller set of characters than people expect, and the set is stable enough to be a signal.</p>
+<ul>
+<li><strong>Scale and strength</strong> — 伟 (great), 强 (strong), 刚 (firm), 力 (force), 峰 (peak), 涛 (great wave).</li>
+<li><strong>Aspiration</strong> — 鹏 (the roc, a bird of enormous wingspan), 浩 (vast), 宇 (universe), 航 (to sail), 翔 (to soar).</li>
+<li><strong>Virtue</strong> — 毅 (resolute), 诚 (sincere), 谦 (modest), 信 (trustworthy).</li>
+<li><strong>Scholarship</strong> — 文 (letters), 博 (learned), 学 (study), 智 (wisdom).</li>
+</ul>
+<p>Two of those characters together is a name: 伟强, 浩然, 宇轩, 鹏飞. Three is a slogan. The failure mode in male Chinese names is stacking — 刚强伟 reads less like a name than a list of requirements, and the child carries all of it.</p>
+"""),
+        section("Picking for the adult, not for the baby", """
+<p>A Chinese name is fixed for life and appears on a diploma, a business card and a passport. That changes what "a nice name" means.</p>
+<p><strong>Names that age well</strong> tend to be one strong character and one neutral one — 志远, 明轩, 若川 — because the strong half does the characterising and the neutral half keeps it sayable at forty. <strong>Names that date</strong> are the ones that were fashionable in a single decade: 建国 and 卫东 read 1960s the way 子轩 and 浩然 read 2010s. Neither is wrong; both are a birth certificate for the era.</p>
+<p>If you want a name that reads timeless rather than young, avoid the character currently at the top of the popularity chart and check the pair against a person in their fifties: 志远 works at 8 and at 58; some of the prettiest modern pairs do not.</p>
 """),
     ],
     "faq": [
@@ -1263,12 +1303,12 @@ PAGES.append({
 PAGES.append({
     "path": "/japanese-boy-names/",
     "dir": "japanese-boy-names",
-    "title": "Japanese Boy Names — 166 Names With Kanji, Reading and Meaning",
-    "desc": ("Japanese boy names with kanji, the reading people actually use, and the meaning of each "
-             "character — from -ro and -ta classics to the 2010s 陽翔, 悠人 and 颯太 generation."),
-    "h1": "Japanese boy names",
-    "lead": ("Kanji, reading and meaning for names people actually carry — plus the endings that date a "
-             "name, which matter more here than in most naming traditions."),
+    "title": "Japanese Boy Names — 166 Male and Masculine Names With Kanji",
+    "desc": ("Masculine Japanese names and male given names with kanji, the reading people actually use and "
+             "the meaning of each character — from -ro and -ta classics to the 2010s 陽翔, 悠人 and 颯太 generation."),
+    "h1": "Japanese boy names — male and masculine names",
+    "lead": ("Masculine Japanese names, male given names, boys' names: the same list, and the same problem — "
+             "kanji you can read but cannot pronounce, and endings that date the bearer."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "jp-given", "gender": "male"},
     "tool": tool_list("jp-given", "male"),
@@ -1285,8 +1325,17 @@ PAGES.append({
 </ul>
 <p>For a character, the era is the fastest way to signal age without stating it. A 20-year-old called 和夫 needs an explanation; a 60-year-old called 陽翔 needs a different one.</p>
 """),
-        section("The warrior characters, and when not to use them", """
-<p>勇 (courage), 武 (martial), 剛 (firm), 毅 (resolute) and 駿 (a fast horse) are the cluster people search for when they want a masculine name, and they are real: 武 and 勇 both appear in ordinary names of the pre-war and post-war generations.</p>
+        section("Masculine, male, or just boys' names", """
+<p>English searchers reach for three phrases — <em>masculine Japanese names</em>, <em>male Japanese names</em>, <em>Japanese boy names</em> — and Japanese has one word, 男名 (nanamei), for a male given name. Nothing in the grammar marks a name as male; the marking is in the characters a generation favours and in the endings below.</p>
+<p>What actually makes a Japanese given name read as masculine, in order of strength:</p>
+<ul>
+<li><strong>Endings.</strong> <em>-ta</em> (太), <em>-to</em> (人, 斗), <em>-suke</em> (介, 助) and the older <em>-ro</em> (郎, son) are overwhelmingly male. A name ending in 子 is overwhelmingly female, which is the single clearest signal in the language.</li>
+<li><strong>Character clusters.</strong> 剛, 健, 駿, 拓, 翔, 颯, 陽 appear in male names and rarely in female ones. The clusters move by decade — 翔 and 颯 are 2010s, 剛 and 健 are mid-century.</li>
+<li><strong>Length.</strong> Weakly. One-kanji names (樹, 湊, 蒼, 駿) now read masculine-leaning but are used for both.</li>
+</ul>
+<p>The practical consequence is the same as everywhere on this site: a name can be masculine without containing a single "strong" character, and a name full of them can still read as a costume. The era tag on each row tells you which generation the combination belongs to.</p>
+"""),
+        section("The warrior characters, and when not to use them", """<p>勇 (courage), 武 (martial), 剛 (firm), 毅 (resolute) and 駿 (a fast horse) are the cluster people search for when they want a masculine name, and they are real: 武 and 勇 both appear in ordinary names of the pre-war and post-war generations.</p>
 <p>They are also heavy. 武 reads as a claim about the person, and a quiet child carries it awkwardly. The names that age best combine one strong character with a neutral one — 勇 + 人, 剛 + 太 — rather than stacking two from the list.</p>
 """),
         section("Reading and paperwork", """
@@ -1418,9 +1467,9 @@ PAGES.append({
 
 ELF_TEXT = """
 <p>Want names rolled on demand instead of reading a list? The <a href="{{ROOT}}elf-name-generator/">elf name generator</a> does that, filtered by family.</p>
+<p>Looking for the December toy instead? Those are the <a href="{{ROOT}}elf-on-the-shelf-names/">Elf on the Shelf names</a> — a scout elf on a shelf, not a fantasy elf, and a completely separate list.</p>
 <p>There is no registry of elf names, so anything claiming to be authoritative is inventing its own authority. What a usable elf-name tool needs instead is a consistent sound system: a small set of syllables, each with a meaning, combined by rule.</p>
-<p>This library has four families — High, Wood, Dark and Sea — and each has its own syllables:</p>
-<ul>
+<p>This library has four families — High, Wood, Dark and Sea — and each has its own syllables:</p><ul>
 <li><strong>High elf:</strong> long vowels and luminous starts. <em>Ael</em> light, <em>Cael</em> sky, <em>Ith</em> silver, <em>Syl</em> moon.</li>
 <li><strong>Wood elf:</strong> soft consonants and short vowels. <em>Fen</em> leaf, <em>Thal</em> green, <em>Nim</em> brook, <em>Mae</em> blossom.</li>
 <li><strong>Dark elf:</strong> sibilants and clipped endings. <em>Vae</em> shadow, <em>Zin</em> thorn, <em>Mor</em> night, <em>Cyr</em> raven.</li>
@@ -1629,8 +1678,8 @@ PAGES.append({
 PAGES.append({
     "path": "/elf-on-the-shelf-names/",
     "dir": "elf-on-the-shelf-names",
-    "title": "Elf on the Shelf Names — 120+ Ideas for Your Christmas Elf",
-    "desc": ("120+ Elf on the Shelf names for the Christmas scout elf, each with where the name comes from and "
+    "title": "Elf on the Shelf Names — 150+ Ideas for Your Christmas Elf",
+    "desc": ("150+ Elf on the Shelf names for the Christmas scout elf, each with where the name comes from and "
              "the sort of mischief it suits — boy, girl and either-way, plus how to pick one a child can shout."),
     "h1": "Elf on the Shelf names",
     "lead": ("The doll arrives on the first of December and needs a name by breakfast. This is the Christmas "
@@ -1814,10 +1863,19 @@ PAGES.append({
 <li><strong>Final -e and -o are not silent.</strong> <em>Misaki</em>, <em>Tomoko</em>, <em>Kaede</em> all end on a sounded vowel.</li>
 </ul>
 """ ),
+        section("What a Japanese name generator can and cannot do", """
+<p>A <strong>Japanese name generator</strong> has one honest job: pick a surname and a given name from data and show both with their readings. That is what this page does, and it is why every result carries kanji, romaji and the gloss of the given-name characters rather than a name on its own.</p>
+<p>What a <strong>Japanese name generator</strong> cannot do is invent kanji combinations and call them names. Japanese given names use <em>nanori</em> — readings that exist only in names — so a pair of pretty characters with an invented reading produces something no native reader recognises. The library here is curated for that reason, and the generator only draws from it.</p>
+<p>If you came for a different job, three of them live next door: <a href="{{ROOT}}japanese-name-converter/">turn your own name into katakana</a>, <a href="{{ROOT}}japanese-last-names/">read the surname list</a>, or <a href="{{ROOT}}japanese-names/">start with how a Japanese name is built</a>.</p>
+"""),
     ],
     "faq": [
         ("Is this a real Japanese name?",
          "The surname is real and common, and the given name is one people carry. It is a plausible combination rather than a registered name for a specific person — there is no claim that anyone on earth has exactly this name plus this spelling."),
+        ("What does this Japanese name generator actually do?",
+         "It draws a real surname from a list of 115 ranked by frequency, draws a given name from the male, female or combined pool, and shows the result in kanji with Hepburn romaji and the meaning of the given-name characters. It does not invent kanji or meanings."),
+        ("Is there a Japanese name maker or converter as well?",
+         "Those are the same job seen from two angles. A generator builds a Japanese name from the library, which is this page. A converter spells a name you already have — a foreign one — in katakana, and that is the separately linked page."),
         ("Why is the given name sometimes one kanji and sometimes two?",
          "Both are normal. Two-kanji given names (陽翔, 美咲) are common and read as modern; one-kanji names (蓮, 誠, 翼) are equally real and often read as slightly more classical or more assertive."),
         ("Can the surname and given name I get be combined differently?",
@@ -1826,10 +1884,11 @@ PAGES.append({
          "Given name first, surname second — Ren Sato — unless the document is a Japanese form or an official record, which keeps the surname first. Do not hyphenate, and do not abbreviate the given name to an initial."),
     ],
     "related": [
-        ("Japanese last names", "The full surname list with meanings", "/japanese-last-names/"),
+        ("Japanese names", "How the surname and given name fit together", "/japanese-names/"),
+        ("Japanese last names", "115 surnames in frequency order", "/japanese-last-names/"),
+        ("Japanese girl names", "Given names with readings and meanings", "/japanese-girl-names/"),
+        ("Japanese boy names", "Male and masculine given names", "/japanese-boy-names/"),
         ("Your name in Japanese", "Katakana spelling of your own name", "/japanese-name-converter/"),
-        ("Chinese name generator", "Chinese names with characters and pinyin", "/"),
-        ("Elf name generator", "For fantasy characters", "/elf-name-generator/"),
     ],
 })
 
