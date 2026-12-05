@@ -798,7 +798,7 @@ PAGES.append({
          "Yes. Generating names, reading the meanings and copying a shortlist costs nothing and needs no account."),
     ],
     "related": [
-        ("Chinese last names", "The surname list, with pinyin and meaning", "/chinese-last-names/"),
+        ("Chinese surnames", "The surname list, with pinyin and meaning", "/chinese-last-names/"),
         ("Chinese girl names", "Given names with a feminine lean", "/chinese-girl-names/"),
         ("Chinese boy names", "Given names with a masculine lean", "/chinese-boy-names/"),
         ("Japanese name generator", "The same approach, for Japanese names", "/japanese-name-generator/"),
@@ -1103,7 +1103,7 @@ PAGES.append({
     ],
     "related": [
         ("Chinese name generator", "Surname plus given name, with readings", "/"),
-        ("Chinese last names", "109 surnames, ranked, with meanings", "/chinese-last-names/"),
+        ("Chinese surnames", "109 surnames, ranked, with meanings", "/chinese-last-names/"),
         ("Chinese girl names", "Given names with a feminine lean", "/chinese-girl-names/"),
         ("Chinese boy names", "Given names with a masculine lean", "/chinese-boy-names/"),
         ("Your name in Chinese", "Standard transliterations, and when to pick a real name", "/your-name-in-chinese/"),
@@ -1171,7 +1171,7 @@ PAGES.append({
     "related": [
         ("Chinese names", "How a Chinese name is built, and what it means", "/chinese-names/"),
         ("Chinese name generator", "A real name from the surname and given-name library", "/"),
-        ("Chinese last names", "109 surnames, ranked, with meanings", "/chinese-last-names/"),
+        ("Chinese surnames", "109 surnames, ranked, with meanings", "/chinese-last-names/"),
         ("How to check a Chinese name", "The three tests before you commit", "/chinese-name-check/"),
     ],
 })
@@ -1515,7 +1515,7 @@ PAGES.append({
     ],
     "related": [
         ("Japanese name generator", "Combine a surname with a given name", "/japanese-name-generator/"),
-        ("Chinese last names", "The Chinese surname list, same format", "/chinese-last-names/"),
+        ("Chinese surnames", "The Chinese surname list, same format", "/chinese-last-names/"),
         ("Elf names", "Fantasy names built from syllables", "/elf-names/"),
         ("Chinese name generator", "Start from the Chinese side", "/"),
     ],
