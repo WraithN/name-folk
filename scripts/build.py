@@ -220,8 +220,48 @@ def top_surnames_ja_html(limit=20):
     return '<div class="listwrap">' + head + body + "</div>"
 
 
-SITE_INDEX = [
-    ("Chinese", [
+# The same surname under the systems an English reader actually meets: Mandarin
+# pinyin (mainland, the standard), Wade-Giles (older, still used in Taiwan),
+# Cantonese (Hong Kong and many overseas families), Hokkien (Singapore,
+# Malaysia). Only variants that are well established are listed — a guessed
+# romanisation is worse than none.
+SURNAME_VARIANTS = [
+    ("王", "Wáng", "Wong (Cantonese), Ong (Hokkien)"),
+    ("李", "Lǐ", "Lee (Cantonese, and the usual spelling abroad)"),
+    ("张", "Zhāng", "Chang (Wade-Giles), Cheung (Cantonese)"),
+    ("刘", "Liú", "Lau (Cantonese)"),
+    ("陈", "Chén", "Chan (Cantonese), Tan (Hokkien)"),
+    ("杨", "Yáng", "Yeung (Cantonese), Yong (Hokkien)"),
+    ("黄", "Huáng", "Wong (Cantonese)"),
+    ("赵", "Zhào", "Chiu (Cantonese), Chao (Wade-Giles)"),
+    ("吴", "Wú", "Ng (Cantonese), Goh (Hokkien)"),
+    ("周", "Zhōu", "Chow (Cantonese), Chou (Wade-Giles)"),
+    ("徐", "Xú", "Hsu (Wade-Giles), Tsui (Cantonese)"),
+    ("孙", "Sūn", "Suen (Cantonese)"),
+    ("马", "Mǎ", "Mah (Cantonese)"),
+    ("朱", "Zhū", "Chu (Wade-Giles)"),
+    ("胡", "Hú", "Woo (Cantonese)"),
+    ("郭", "Guō", "Kwok (Cantonese), Kuo (Wade-Giles)"),
+    ("何", "Hé", "Ho (Cantonese)"),
+    ("高", "Gāo", "Ko (Cantonese), Kao (Wade-Giles)"),
+    ("林", "Lín", "Lam (Cantonese), Lim (Hokkien)"),
+    ("罗", "Luó", "Lo (Cantonese), Law (Cantonese)"),
+    ("郑", "Zhèng", "Cheng (Wade-Giles)"),
+    ("梁", "Liáng", "Leung (Cantonese)"),
+    ("谢", "Xiè", "Tse (Cantonese), Hsieh (Wade-Giles)"),
+    ("蔡", "Cài", "Choi (Cantonese), Tsai (Wade-Giles)"),
+    ("叶", "Yè", "Yip (Cantonese), Yeh (Wade-Giles)"),
+]
+
+
+def variant_list_html():
+    items = "".join(
+        f'<li><strong>{esc(h)} {esc(p)}</strong> — {esc(v)}</li>' for h, p, v in SURNAME_VARIANTS
+    )
+    return '<ul>' + items + "</ul>"
+
+
+SITE_INDEX = [    ("Chinese", [
         ("/", "Chinese name generator"),
         ("/chinese-names/", "Chinese names and meanings"),
         ("/chinese-last-names/", "Chinese last names"),
@@ -769,10 +809,10 @@ PAGES.append({
 PAGES.append({
     "path": "/chinese-last-names/",
     "dir": "chinese-last-names",
-    "title": "Chinese Last Names — 100+ Surnames With Pinyin and Meaning",
-    "desc": ("A list of Chinese surnames — the same 109 Chinese last names, with characters, pinyin, meaning "
-             "and a rough frequency rank. Search by sound, or by what the characters mean."),
-    "h1": "Chinese last names",
+    "title": "Chinese Surnames and Last Names — 109 With Pinyin and Meaning",
+    "desc": ("The 109 most common Chinese surnames — the same list as Chinese last names — with pinyin, "
+             "meaning, frequency rank, and the English spellings people actually meet (Lee, Chang, Wong)."),
+    "h1": "Chinese surnames and last names",
     "lead": ("Every Chinese surname here is one people actually carry, with the characters, the reading and "
              "what the characters mean — plus a rough frequency rank for the biggest ones."),
     "mode": "list",
@@ -811,6 +851,16 @@ PAGES.append({
 <p>The same 109 surnames are on GitHub as CSV and JSON — the characters, the pinyin with and without tone marks, the gloss, the frequency rank and the rarity tag — under CC BY 4.0.</p>
 <p><a href="https://github.com/WraithN/chinese-surnames">github.com/WraithN/chinese-surnames</a>. Take it if it saves you the transcription, credit the source, and open an issue if a reading is wrong so the fix lands in both places rather than one.</p>
 """),
+        section("Why one surname has three English spellings", """
+<p>The name on the immigration record, the name on the passport and the name on the restaurant sign can all belong to the same family. Four romanisation systems are in use, and which one a family ended up with usually depends on where the paperwork was filed and when.</p>
+<ul>
+<li><strong>Hanyu Pinyin</strong> — the mainland standard since 1958, and what this page uses: Zhang, Li, Chen, Huang.</li>
+<li><strong>Wade-Giles</strong> — the older system, still visible in Taiwan and in anything printed before 1980: Chang, Hsu, Tsai, Hsieh.</li>
+<li><strong>Cantonese</strong> — Hong Kong and many overseas families: Wong, Chan, Lee, Ng, Cheung.</li>
+<li><strong>Hokkien and other southern systems</strong> — Singapore, Malaysia, the Chinese diaspora in Southeast Asia: Tan for 陈, Lim for 林, Ong for 王.</li>
+</ul>
+<p>So "Lee" and "Li" are the same surname, "Chang" and "Zhang" are the same surname, and "Wong" and "Huang" are the same surname. If you are searching for a family, search all of them.</p>
+""" + variant_list_html() ),
         section("The Hundred Family Surnames, and why the classic order looks wrong", """
 <p>For a thousand years the standard introduction to surnames was a primer called <strong>百家姓</strong> (Bǎijiāxìng), "the hundred family surnames": four characters to a line, rhymed, so a child could chant it. It first appears in the Song dynasty, and its opening line gives the date away — <strong>赵 钱 孙 李</strong>, the surname of the imperial house followed by those of the court around it.</p>
 <p>The received text carries roughly five hundred surnames, most of them single-character, with around sixty compound names (欧阳, 司马, 上官, 诸葛) at the end. So "hundred" in the title was never a count — it meant "the standard set", the way "the hundred" is used for the people who matter.</p>
@@ -832,6 +882,12 @@ PAGES.append({
 """),
     ],
     "faq": [
+        ("What is the most common Chinese surname?",
+         "王 (Wáng), carried by roughly 7% of the population — close to a hundred million people. 李 (Lǐ) is second and 张 (Zhāng) third. Together the top three cover about one person in five, which is why a name generator leaning on them feels realistic."),
+        ("Why is the same Chinese surname spelled differently in English?",
+         "Because four romanisation systems are in use. Hanyu Pinyin is the mainland standard (Zhang, Li, Huang), Wade-Giles is older and still common in Taiwan (Chang, Hsu, Tsai), Cantonese spellings dominate Hong Kong and many overseas families (Cheung, Lee, Wong), and Hokkien appears in Singapore and Malaysia (Tan, Lim). Lee and Li are one surname; so are Chang and Zhang, and Wong and Huang."),
+        ("What are uncommon Chinese last names?",
+         "Any surname outside the top few hundred. The rarity column on this page marks common, mid and rare, and those sums it up better than a list could: a surname rare in the national table can still be the most common one in a single county, because a family that settled somewhere stayed for centuries."),
         ("Is a surname the same as a last name or family name?",
          "Yes. All three describe 姓 (xìng), the inherited part of a Chinese name. English uses three words because its own naming history is messier; Chinese has one, and it always comes first."),
         ("How many Chinese surnames are there?",
