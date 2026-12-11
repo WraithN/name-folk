@@ -422,8 +422,11 @@ def esc(s):
             .replace('"', "&quot;"))
 
 
-def section(title, body_html, h_level=2):
-    return f"<section><h{h_level}>{esc(title)}</h{h_level}>{body_html}</section>"
+def section(title, body_html, h_level=2, wide=False):
+    """A numbered section. `wide` opts out of the two-column text flow: anything
+    holding a table, a price grid or the interest form needs the full measure."""
+    cls = ' class="sec-wide"' if wide else ""
+    return f"<section{cls}><h{h_level}>{esc(title)}</h{h_level}><div class=\"sec-body\">{body_html}</div></section>"
 
 
 def p(text):
@@ -437,7 +440,7 @@ def faq_block(items):
         f"<details><summary>{esc(q)}</summary><p>{a}</p></details>"
         for q, a in items
     )
-    return f'<section class="faq"><h2>Questions</h2>{rows}</section>'
+    return f'<section class="faq"><h2>Questions</h2><div class="faq-body">{rows}</div></section>'
 
 
 def related_block(links):
@@ -1085,7 +1088,7 @@ PAGES.append({
 """),
         section("The twenty most common surnames", """
 <p>Ranked by how often the surname is carried today. The full list — a hundred and nine, with the reading and the character gloss for each — is on the <a href="{{ROOT}}chinese-last-names/">Chinese last names</a> page.</p>
-""" + top_surnames_html(20) ),
+""" + top_surnames_html(20), wide=True ),
         section("Where the meaning comes from", """
 <p>Two layers, and it is worth keeping them apart.</p>
 <p><strong>The character's own gloss.</strong> 浩 is "vast", 然 is "so, thus" — a dictionary meaning that exists before any name does. The lists on this site carry that gloss, because it is the part you can check.</p>
@@ -1237,7 +1240,7 @@ PAGES.append({
 """),
         section("If you want someone to run them for you", """
 <p>This site does not sell a checker, and there is no automatic one here — an automatic homophone check would need every dialect and would still miss the pair-reading that matters most. What is planned is a review: one name, checked against these three tests by a person, with the dialect limits stated rather than hidden.</p>
-""" + interest_box("name-review") ),
+""" + interest_box("name-review"), wide=True ),
     ],
     "faq": [
         ("Can I check a Chinese name myself?", "Two of the three tests, yes — family fit and use. The sound test needs a native speaker, because homophones depend on tone and dialect, and no written rule covers both."),
@@ -1282,7 +1285,8 @@ PAGES.append({
 """),
         section("The twenty most common surnames", """
 <p>In frequency order. The full list — a hundred and fifteen, with romaji and the gloss of each character — is on the <a href="{{ROOT}}japanese-last-names/">Japanese last names</a> page.</p>
-""" + top_surnames_ja_html(20) ),        section("The reading is not in the characters", """
+""" + top_surnames_ja_html(20), wide=True ),
+        section("The reading is not in the characters", """
 <p>This is the fact that breaks every foreign approximation of Japanese naming. <strong>陽菜</strong> is usually read Hina — sun and greens — but the same characters can be Haruna, and neither reading is derivable from the kanji. <strong>東海林</strong> is read Shoji. <strong>一</strong> can be Hajime, Ichi or Kazu.</p>
 <p>Japanese naming uses <em>nanori</em>: readings that were coined for names and never appear in ordinary vocabulary. A dictionary tells you the character's everyday reading and is therefore wrong about the name roughly half the time. This is why every name on this site is printed with its reading next to it, and why a list of kanji alone is unusable.</p>
 """),
@@ -2160,7 +2164,7 @@ PAGES.append({
     "modecfg": {"mode": "none"},
     "tool": "",
     "sections": [
-        section("What is free, and what is planned", PRICING_INTRO + PRICE_CARDS),
+        section("What is free, and what is planned", PRICING_INTRO + PRICE_CARDS, wide=True),
         section("Why nothing is for sale yet", """
 <p>It is easy to put a price on a page and call the page a product. It is harder to find out whether anyone wants the thing before it exists. So the order here is reversed: ask first, build second, price third.</p>
 <p>The free generators are not a trial and will not be taken away. Rolling names and reading their meanings costs almost nothing to serve, which is why it can stay free forever. The planned features cost real work — a file built to your columns, a batch cleared for commercial use, a person reading one name against a family — and each one gets built when the addresses asking for it justify the work.</p>

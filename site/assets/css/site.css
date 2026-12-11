@@ -398,17 +398,49 @@ a:hover { color: var(--accent-dark); }
 
 /* ---------- faq ---------- */
 
-.faq { max-width: 720px; margin-top: var(--s48); }
-.faq h2 { font-family: var(--serif); font-size: 25px; font-weight: 600; margin: 0 0 var(--s12); }
-.faq details { border-bottom: 1px solid var(--line); padding: var(--s16) 0; }
+/* Questions as a numbered index: a rule per entry, a small numeral in the
+   margin, the marker at the right, the answer indented under its question. */
+.faq { margin-top: var(--s48); }
+.faq h2 { font-family: var(--serif); font-size: 25px; font-weight: 600; margin: 0 0 var(--s16); }
+.faq-body { counter-reset: faq; }
+
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+
 .faq summary {
-  cursor: pointer; font-weight: 600; font-size: 16px; line-height: 1.4; list-style: none;
-  display: flex; justify-content: space-between; gap: var(--s16); align-items: baseline;
+  cursor: pointer; list-style: none;
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) 20px;
+  gap: var(--s16); align-items: baseline;
+  padding: var(--s16) 0;
+  font-weight: 600; font-size: 16px; line-height: 1.4;
 }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 18px; }
-.faq details[open] summary::after { content: "–"; }
-.faq details p { margin: var(--s12) 0 2px; color: var(--ink-2); font-size: 16px; line-height: 1.6; }
+.faq summary::before {
+  counter-increment: faq; content: counter(faq, decimal-leading-zero);
+  font-family: var(--sans); font-size: 11px; letter-spacing: var(--track-caps);
+  color: var(--muted); font-weight: 500;
+}
+/* A drawn plus that turns into a cross: two hairlines, one of them rotated, so
+   the state change can be animated instead of swapping a character. */
+.faq summary::after {
+  content: ""; justify-self: end; align-self: center;
+  width: 10px; height: 10px; color: var(--muted);
+  background:
+    linear-gradient(currentColor, currentColor) center / 10px 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 10px no-repeat;
+  transition: transform .22s ease, color .18s ease;
+}
+.faq summary:hover::after { color: var(--ink); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p {
+  margin: 0 0 var(--s16); padding-left: 60px;
+  color: var(--ink-2); font-size: 16px; line-height: 1.6; max-width: 64ch;
+}
+
+@media (min-width: 1100px) {
+  .faq { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: var(--s64); align-items: start; }
+  .faq h2 { position: sticky; top: 96px; margin: 0; }
+}
 
 /* ---------- related ---------- */
 
@@ -599,8 +631,73 @@ a:hover { color: var(--accent-dark); }
   padding: var(--s16) 0 var(--s24); margin: 0;
 }
 
+/* ---------- motion ----------
+
+   Every rule here animates transform, colour or opacity — never a layout
+   property — so nothing shifts after paint (no CLS) and nothing is hidden until
+   JavaScript runs, which is what keeps this invisible to a crawler. The whole
+   block is behind prefers-reduced-motion, which the rule at the end of this file
+   also forces off. */
+
+@media (prefers-reduced-motion: no-preference) {
+  a, .btn, .chip, .linkbtn, .copy { transition: color .18s ease, background-color .18s ease, border-color .18s ease; }
+
+  /* Links in running text draw their underline from the left. */
+  .prose a, .lead a, .interest a {
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat;
+    transition: background-size .24s ease, color .18s ease;
+  }
+  .prose a:hover, .lead a:hover, .interest a:hover { background-size: 100% 1px; }
+
+  /* Specimen cells: the hairline above the name darkens and the cell lifts a
+     hair — the same gesture as a finger on a printed sheet. */
+  .namecard { transition: transform .18s ease, border-color .18s ease; }
+  .namecard:hover { transform: translateY(-2px); border-top-color: var(--ink); }
+  .namecard .copy { transition: opacity .16s ease, color .16s ease, border-color .16s ease; }
+
+  /* The panel plate: its rail labels settle in on hover rather than jump. */
+  .rel { transition: color .18s ease, border-color .18s ease; }
+  .rel:hover { border-top-color: var(--ink); }
+
+  .btn:active { transform: translateY(1px); }
+
+  /* One entrance, transform and opacity only, on the head of every page. */
+  .pagehead h1 { animation: rise .46s cubic-bezier(.22, .68, .3, 1) both; }
+  .pagehead .lead { animation: rise .46s cubic-bezier(.22, .68, .3, 1) .05s both; }
+  .pagehead .trust { animation: rise .46s cubic-bezier(.22, .68, .3, 1) .1s both; }
+
+  @keyframes rise {
+    from { transform: translateY(8px); opacity: .5; }
+    to { transform: none; opacity: 1; }
+  }
+}
 /* ---------- responsive ---------- */
 
+/* Document layout on a wide screen: the section number and heading hold a left
+   rail, the text flows in two columns beside it. A single 720px column pinned
+   to the left of a 1480px page is what left the right half empty; two columns
+   keep the measure near 50 characters and use the width. */
+@media (min-width: 1100px) {
+  .prose { max-width: none; }
+  .prose > section {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    column-gap: var(--s64);
+    align-items: start;
+    padding: var(--s32) 0;
+    border-top: 1px solid var(--line);
+  }
+  .prose > section:first-child { border-top: 0; padding-top: 0; }
+  .prose > section > h2 {
+    position: sticky; top: 96px;
+    margin: 0; font-size: 21px; line-height: 1.28;
+  }
+  .prose > section:not(.sec-wide) .sec-body { column-count: 2; column-gap: var(--s56); }
+  .prose > section:not(.sec-wide) .sec-body > * { break-inside: avoid-column; }
+  .prose > section.sec-wide .sec-body { column-count: 1; }
+}
 @media (max-width: 900px) {
   .tool { grid-template-columns: 1fr; padding: var(--s24); }
   .pagehead { grid-template-columns: 1fr; row-gap: var(--s16); align-items: start; }
