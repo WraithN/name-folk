@@ -52,6 +52,8 @@ PAGES = [
     "/korean-names/",
     "/korean-male-names/",
     "/korean-female-names/",
+    "/korean-name-generator/",
+    "/your-name-in-korean/",
     "/elf-names/",
     "/elf-name-generator/",
     "/japanese-name-generator/",

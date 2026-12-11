@@ -208,6 +208,33 @@
     return out;
   }
 
+  function koreanFull(cfg) {
+    var ko = DB.korean;
+    var rarity = cfg.rarity || "any";
+    var gender = cfg.gender || "any";
+    var givenPool = gender === "female" ? ko.female : gender === "male" ? ko.male : ko.female.concat(ko.male);
+    var givens = givenPool.filter(function (x) { return rarity === "any" || x.rarity === rarity; });
+    var surnames = ko.surnames;
+    var pool = givens.length ? givens : givenPool;
+    var out = [], seen = {}, max = cfg.count || 12;
+    while (out.length < max && Object.keys(seen).length < 400) {
+      var s = surnames[Math.floor(Math.random() * surnames.length)];
+      var g = pool[Math.floor(Math.random() * pool.length)];
+      var full = s.hangul + g.hangul;
+      if (seen[full]) continue;
+      seen[full] = 1;
+      out.push({
+        name: full,
+        roman: s.roman + " " + g.roman,
+        meaning: g.meaning,
+        tags: (g.tags || []).slice(0, 3),
+        copy: full + " (" + s.roman + " " + g.roman + ")",
+        rarity: g.rarity
+      });
+    }
+    return out;
+  }
+
   function japaneseFull(cfg) {
     var ja = DB.japanese;
     var rarity = cfg.rarity || "any";
@@ -377,13 +404,15 @@
     var box = document.getElementById("results");
     if (!box) return;
 
-    if (cfg.mode === "cn-full" || cfg.mode === "jp-full" || cfg.mode === "elf-gen") {
+    if (cfg.mode === "cn-full" || cfg.mode === "jp-full" || cfg.mode === "kr-full" || cfg.mode === "elf-gen") {
       state.cfg = { gender: "any", rarity: "any", family: "high", count: cfg.count || 12 };
 
+      // Korean searches use male and female; Chinese and Japanese use girl and boy.
+      var gendered = cfg.mode === "kr-full";
       chipGroup("gender", [
         { value: "any", label: "Any" },
-        { value: "female", label: "Girl" },
-        { value: "male", label: "Boy" }
+        { value: "female", label: gendered ? "Female" : "Girl" },
+        { value: "male", label: gendered ? "Male" : "Boy" }
       ], "any", function (v) { state.cfg.gender = v; run(); });
 
       if (cfg.mode !== "elf-gen") {
@@ -413,12 +442,13 @@
         var list;
         if (cfg.mode === "cn-full") list = chineseFull(state.cfg);
         else if (cfg.mode === "jp-full") list = japaneseFull(state.cfg);
+        else if (cfg.mode === "kr-full") list = koreanFull(state.cfg);
         else list = elfBatch(state.cfg);
         state.last = list;
         fillResults(box, list, nameCard);
         var st = document.getElementById("status");
         if (st) st.textContent = list.length + " names · drawn from the local library";
-        announce(list, cfg.mode === "cn-full" ? "zh" : cfg.mode === "jp-full" ? "ja" : "elf");
+        announce(list, cfg.mode === "cn-full" ? "zh" : cfg.mode === "jp-full" ? "ja" : cfg.mode === "kr-full" ? "ko" : "elf");
       }
 
       var seeded = initialItems();

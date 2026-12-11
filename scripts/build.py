@@ -52,6 +52,7 @@ SHELF = load("elf-shelf.json")
 KANA = load("katakana.json")["names"]
 TRANSLIT = load("chinese-translit.json")["names"]
 KOREAN = load("korean.json")
+KOREAN_TRANSLIT = load("korean-translit.json")["names"]
 
 
 # ------------------------------------------------- server-rendered results
@@ -292,6 +293,8 @@ SITE_INDEX = [    ("Chinese", [
         ("/korean-names/", "Korean names and meanings"),
         ("/korean-male-names/", "Korean male names"),
         ("/korean-female-names/", "Korean female names"),
+        ("/korean-name-generator/", "Korean name generator"),
+        ("/your-name-in-korean/", "Your name in Korean"),
     ]),
     ("This site", [
         ("/about/", "About Namefolk"),
@@ -395,6 +398,18 @@ def gen_items(cfg, count=12):
     mode = cfg.get("mode")
     if mode == "elf-gen":
         return elf_items(count)
+    if mode == "kr-full":
+        surnames, givens = KOREAN["surnames"], KOREAN["female"] + KOREAN["male"]
+        out = []
+        for i in range(count):
+            s = surnames[i % len(surnames)]
+            g = givens[(i * 13) % len(givens)]
+            out.append({"name": s["hangul"] + g["hangul"],
+                        "roman": s["roman"] + " " + g["roman"],
+                        "meaning": g["meaning"], "tags": (g.get("tags") or [])[:3],
+                        "copy": s["hangul"] + g["hangul"] + " (" + s["roman"] + " " + g["roman"] + ")",
+                        "rarity": g.get("rarity", "common")})
+        return out
     if mode == "jp-full":
         surnames, givens = JA["surnames"], JA["female"] + JA["male"]
         out = []
@@ -2317,6 +2332,8 @@ PAGES.append({
     "related": [
         ("Korean male names", "69 names with hangul, romanisation and meaning", "/korean-male-names/"),
         ("Korean female names", "74 names with hangul, romanisation and meaning", "/korean-female-names/"),
+        ("Korean name generator", "Roll a full name in hangul", "/korean-name-generator/"),
+        ("Your name in Korean", "Spell a foreign name in hangul", "/your-name-in-korean/"),
         ("Chinese names", "The three-character neighbour", "/chinese-names/"),
         ("Japanese names", "Surnames, given names and the reading problem", "/japanese-names/"),
     ],
@@ -2364,6 +2381,7 @@ PAGES.append({
         ("Korean female names", "The other half of the same library", "/korean-female-names/"),
         ("Chinese boy names", "Given names with characters and meanings", "/chinese-boy-names/"),
         ("Japanese boy names", "Male and masculine Japanese given names", "/japanese-boy-names/"),
+        ("Korean name generator", "Roll a full name in hangul", "/korean-name-generator/"),
     ],
 })
 
@@ -2417,6 +2435,127 @@ PAGES.append({
         ("Korean male names", "The other half of the same library", "/korean-male-names/"),
         ("Chinese girl names", "Given names with characters and meanings", "/chinese-girl-names/"),
         ("Japanese girl names", "Given names with readings and meanings", "/japanese-girl-names/"),
+    ],
+})
+
+PAGES.append({
+    "path": "/korean-name-generator/",
+    "dir": "korean-name-generator",
+    "title": "Korean Name Generator — Full Names in Hangul and Romanization",
+    "desc": ("Roll a full Korean name: one of the twenty most common surnames plus a given name, shown in "
+             "hangul, Revised Romanization, and what the syllables carry."),
+    "h1": "Korean name generator",
+    "lead": ("A surname people actually carry plus a given name, written in hangul and romanised twice over — "
+             "the official form and the one you will see on a passport."),
+    "mode": "kr-full",
+    "modecfg": {"mode": "kr-full", "count": 12},
+    "tool": tool_generate(
+        "kr-full", 12,
+        extra_fields=(
+            '<div class="field"><span class="field-label">Given name for</span>'
+            f'{chips("gender", [("Any", "any"), ("Male", "male"), ("Female", "female")], "any")}</div>'
+            '<div class="field"><span class="field-label">How common</span>'
+            f'{chips("rarity", [("Any", "any"), ("Common", "common"), ("Rare", "rare")], "any")}</div>'
+        ),
+        note="Surnames come from the twenty most common, so a result looks like a name you would meet rather than a pair of syllables.",
+    ),
+    "sections": [
+        section("What you get, and why it is ordered that way", """
+<p>Surname first, given name second, no space in Korean and a space in romanisation: <strong>김민준</strong> is Kim Minjun. That ordering is not a style choice — Korean writes the family before the individual, and every form in Korea expects it.</p>
+<p>Each result carries the hangul, the given name's syllables and what they carry, and two romanisations are worth knowing: the official Revised Romanization (Gim Minjun) and the form families actually use (Kim Minjun). The generator shows the familiar spelling, because that is what a reader will meet.</p>
+"""),
+        section("Why the surname is drawn from twenty, not invented", """
+<p>Roughly half of South Korea carries one of five surnames — 김, 이, 박, 최, 정 — and the top twenty cover the great majority. An invented surname next to a real given name is the single clearest sign that a name was made by someone who does not know Korean naming: it reads the way "John Smithington" would read in English.</p>
+<p>So the surname pool here is the real frequency list, and the given names are real given names. The combination is plausible rather than registered — a name you could meet, not a claim about a person.</p>
+"""),
+        section("Reading it out loud", """
+<p>Two vowels decide whether the name is pronounceable by a non-Korean. <strong>ㅓ</strong> is written <em>eo</em> — Seo, Jeong, Hyeon — and sounds closer to "uh" than "ee-oh". <strong>ㅡ</strong> is written <em>eu</em> — Eun, Seung — and has no English equivalent; "oo" with the lips unrounded is the usual approximation.</p>
+<p>The consonants are easier: ㄱ sits between k and g, ㅂ between p and b, and ㄹ between r and l. That is why the same surname can be written Kim or Gim without either being wrong.</p>
+"""),
+        section("What the generator will not do", """
+<p>It will not invent hanja. A Korean name's meaning comes from the characters behind the syllables, and those are chosen by the family — 민 can be 民 (people) or 旻 (autumn sky). The gloss here gives the common syllable sense, and a family naming a child should fix the characters, not the sound alone.</p>
+<p>It also will not translate a Western name. If that is what you need, the <a href="{{ROOT}}your-name-in-korean/">name-in-Korean page</a> spells foreign names in hangul — a different job, and not a Korean name.</p>
+"""),
+    ],
+    "faq": [
+        ("Are these real Korean names?", "The surnames are the twenty most common in South Korea and the given names are names people carry. The pairing is a plausible combination rather than a registered person's exact name."),
+        ("Should I use Kim or Gim?", "Both are correct in different systems. Revised Romanization, official since 2000, writes 김 as Gim; families and passports kept the older Kim. Match whichever the person or document already uses."),
+        ("Why is there no hanja in the output?", "Because the characters are the family's choice, not the generator's. The output gives the syllables and their common sense; a real name fixes specific characters at birth."),
+        ("Can I use a generated name for a character?", "Yes. Pair it with a real surname — which the generator already does — and check the romanisation reads the way you want it pronounced."),
+    ],
+    "related": [
+        ("Korean names", "How the surname and given name fit together", "/korean-names/"),
+        ("Korean male names", "69 given names with meanings", "/korean-male-names/"),
+        ("Korean female names", "74 given names with meanings", "/korean-female-names/"),
+        ("Your name in Korean", "Spell a foreign name in hangul", "/your-name-in-korean/"),
+    ],
+})
+
+PAGES.append({
+    "path": "/your-name-in-korean/",
+    "dir": "your-name-in-korean",
+    "title": "Your Name in Korean — 140 Hangul Spellings",
+    "desc": ("How Western names are written in Korean: the standard hangul spelling for 140 common names, "
+             "the sounds Korean does not have, and why a transliteration is not a Korean name."),
+    "h1": "Your name in Korean",
+    "lead": ("Michael is 마이클. Korean writes foreign names in hangul, syllable by syllable, and the result "
+             "follows rules rather than letters — which is why the spelling looks nothing like the English."),
+    "mode": "none",
+    "modecfg": {"mode": "none"},
+    "tool": (
+        '<section class="tool">'
+        '<div class="tool-rail">'
+        '<div class="tool-bar tool-bar-stack">'
+        '<div class="field"><label class="field-label" for="name-filter">Find your name</label>'
+        '<input class="search" id="name-filter" data-filter="kokana" type="search" '
+        'placeholder="Michael, Smith, 메리" autocomplete="off"></div>'
+        "</div>"
+        '<div class="tool-head"><p class="tool-status" id="kokana-tally"></p></div>'
+        "</div>"
+        '<div class="tool-main">'
+        + name_grid([{"big": e["hangul"], "latin": e["latin"], "small": e["kind"]} for e in KOREAN_TRANSLIT],
+                    filter_key="kokana")
+        + "</div>"
+        "</section>"
+    ),
+    "extra_js": '<script src="' + ROOT_TOKEN + 'assets/js/filter.js?v={{ASSET_V}}"></script>',
+    "itemlist_items": [{"name": e["hangul"] + " — " + e["latin"]} for e in KOREAN_TRANSLIT[:120]],
+    "sections": [
+        section("How Korean writes a name from another language", """
+<p>Hangul is a syllabary: every block is a consonant and a vowel (and sometimes a final consonant), so a foreign name is rebuilt syllable by syllable. <strong>Michael</strong> becomes <strong>마이클</strong> — ma-i-keul — which is three blocks standing in for two English syllables.</p>
+<p>The rules are published by the National Institute of Korean Language and they are consistent: a foreign name gets one standard spelling, and Korean media, passports and textbooks use it. You do not choose the spelling so much as adopt it.</p>
+"""),
+        section("The sounds Korean does not have", """
+<p>This is why the hangul looks so different from the English letters.</p>
+<ul>
+<li><strong>F</strong> becomes ㅍ: Paul → 폴, Smith → 스미스. There is no f, so the nearest stop is used.</li>
+<li><strong>V</strong> becomes ㅂ: David → 데이비드, Victoria → 빅토리아.</li>
+<li><strong>R and L</strong> are one consonant, ㄹ, sitting between the two: Laura and Raura are the same block sequence.</li>
+<li><strong>Final consonants vanish or move.</strong> Smith ends in a "th" that Korean cannot close, so it becomes 스미스 — "seu-mi-seu".</li>
+<li><strong>Clusters get vowels.</strong> Street would open with a vowel sound, because 스트 cannot start a word.</li>
+</ul>
+"""),
+        section("A transliteration is not a Korean name", """
+<p>마이클 is how you write Michael in Korean script. It is not a Korean name: it has no hanja, no family choice behind it, and no meaning beyond the sound — which is exactly why Korean uses it for foreigners and never for itself.</p>
+<p>If you live or work in Korea, most people end up with both: the hangul spelling for paperwork, and a Korean name for daily use. That second one comes from the same library as everything else on this site — <a href="{{ROOT}}korean-male-names/">male</a> and <a href="{{ROOT}}korean-female-names/">female</a> given names, with the surname rules on <a href="{{ROOT}}korean-names/">the Korean names page</a>.</p>
+"""),
+        section("Where the spelling has to be consistent", """
+<p>For anything official — an alien registration card, a bank account, a lease — one hangul spelling carried across every document saves a counter argument. Korean clerks match names by characters, not by sound, so a variant spelling is a mismatch.</p>
+<p>Two notes worth having. Korean does not put a space inside the given name, so 마이클 리 is written with the space only between family and given name. And the surname comes first in Korean, the reverse of the English order, which is why Michael Lee becomes 리 마이클 in a Korean document.</p>
+"""),
+    ],
+    "faq": [
+        ("Is this my real name in Korean?", "It is your name written in Korean script. It carries no meaning and no family history, which is what a transliteration is and why Korean uses it for foreign names."),
+        ("Why does my name have extra vowels?", "Korean syllables need a vowel, so consonant clusters get one inserted: Smith becomes 스미스, five blocks for five letters."),
+        ("Should I use hangul or romanised Korean?", "Hangul for anything inside Korea; romanisation only when the form is in Latin script. The official romanisation and the hangul spelling are two renderings of the same sound."),
+        ("Can I get a Korean name instead?", "Yes, and if you live in Korea you probably will. A Korean name has a surname, hanja and a family's choice behind it — that is a different thing from transliterating your existing name."),
+        ("Is the surname written first or last?", "First in Korean: 리 마이클, not 마이클 리. English order applies only when the whole name is romanised."),
+    ],
+    "related": [
+        ("Korean names", "How a Korean name is built", "/korean-names/"),
+        ("Korean male names", "Given names with hangul and meaning", "/korean-male-names/"),
+        ("Korean female names", "Given names with hangul and meaning", "/korean-female-names/"),
+        ("Your name in Chinese", "The same job for a language with characters", "/your-name-in-chinese/"),
     ],
 })
 
