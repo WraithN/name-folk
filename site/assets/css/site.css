@@ -22,6 +22,23 @@
    Spacing scale (only multiples of 4): 4 8 12 16 24 32 48 56 64
 */
 
+/* Self-hosted display serif. Latin only, so every Han character falls through
+   to the CJK serif in the stack below - a web font with CJK would be megabytes.
+   Files are served from /assets, which the CSP already allows as 'self'. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-latin-500-v1.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-latin-600-v1.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --paper: #fbf8f2;
   --paper-2: #f2ecdf;
@@ -34,7 +51,7 @@
   --accent: #a8412c;
   --accent-dark: #83301f;
   --accent-soft: #f1e0d9;
-  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Songti SC", Georgia, serif;
+  --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto,
           "Helvetica Neue", "PingFang SC", Arial, sans-serif;
   /* A printed reference has square corners and no float: the radius and shadow
