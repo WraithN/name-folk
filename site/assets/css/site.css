@@ -1,6 +1,10 @@
 /* Namefolk — site stylesheet
-   Editorial warm-neutral palette, one vermilion accent.
-   Serif is reserved for names and headlines; everything interactive is a grotesque.
+
+   The subject is lists of names in three scripts, so the visual language is a
+   printed reference: square corners, hairline rules instead of boxes, numbered
+   sections, and one seal-red accent used as a mark (the wordmark, section
+   numbers, an active rule) rather than as decoration. No shadows, no floating
+   cards, no pill controls — the grid of rules is the structure.
 
    Type scale (only these sizes are allowed, no half-pixels):
      11  micro caps (labels, tags, meta caps)
@@ -20,21 +24,23 @@
 
 :root {
   --paper: #fbf8f2;
-  --paper-2: #f3eee3;
-  --card: #fffefa;
-  --ink: #191713;
-  --ink-2: #3f3930;
-  --muted: #6b6355;
-  --line: #e3dccb;
-  --line-2: #cdc3ae;
+  --paper-2: #f2ecdf;
+  --card: #fbf8f2;
+  --ink: #17150f;
+  --ink-2: #3d372c;
+  --muted: #6a6152;
+  --line: #e2dac7;
+  --line-2: #c7bca3;
   --accent: #a8412c;
-  --accent-dark: #8b3523;
-  --accent-soft: #f2e2dc;
+  --accent-dark: #83301f;
+  --accent-soft: #f1e0d9;
   --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Songti SC", Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto,
           "Helvetica Neue", "PingFang SC", Arial, sans-serif;
-  --radius: 10px;
-  --shadow: 0 1px 2px rgba(25, 23, 19, .04), 0 10px 28px -22px rgba(25, 23, 19, .35);
+  /* A printed reference has square corners and no float: the radius and shadow
+     tokens stay so components keep one vocabulary, but they resolve to nothing. */
+  --radius: 0px;
+  --shadow: none;
 
   --s4: 4px;
   --s8: 8px;
@@ -46,7 +52,7 @@
   --s56: 56px;
   --s64: 64px;
 
-  --track-caps: .1em;
+  --track-caps: .14em;
 }
 
 * { box-sizing: border-box; }
@@ -90,9 +96,8 @@ a:hover { color: var(--accent-dark); }
 
 .topbar {
   position: sticky; top: 0; z-index: 5;
-  background: rgba(251, 248, 242, .93);
-  backdrop-filter: saturate(150%) blur(10px);
-  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line-2);
 }
 
 .topbar-in {
@@ -104,18 +109,18 @@ a:hover { color: var(--accent-dark); }
 
 .brand-mark {
   display: inline-grid; place-items: center;
-  width: 30px; height: 30px; border-radius: 8px;
-  background: var(--ink); color: var(--paper);
-  font-family: var(--serif); font-size: 17px; line-height: 1;
+  width: 30px; height: 30px; border-radius: 0;
+  background: var(--accent); color: var(--paper);
+  font-family: var(--serif); font-size: 18px; line-height: 1;
   padding-bottom: 1px;
 }
 
-.brand-name { font-family: var(--serif); font-size: 20px; letter-spacing: .01em; }
+.brand-name { font-family: var(--serif); font-size: 21px; letter-spacing: -.01em; }
 
-.topnav { display: flex; gap: var(--s24); font-size: 14px; }
-.topnav a { color: var(--muted); text-decoration: none; padding-bottom: 4px; border-bottom: 1.5px solid transparent; }
-.topnav a:hover { color: var(--ink); }
-.topnav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.topnav { display: flex; gap: var(--s24); font-size: 13px; letter-spacing: .02em; }
+.topnav a { color: var(--muted); text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid transparent; }
+.topnav a:hover { color: var(--ink); border-bottom-color: var(--line-2); }
+.topnav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
 
 /* ---------- page head ---------- */
 
@@ -148,12 +153,12 @@ a:hover { color: var(--accent-dark); }
 /* ---------- tool ---------- */
 
 .tool {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  padding: var(--s24);
-  margin: var(--s8) 0 var(--s56);
+  background: var(--paper-2);
+  border: 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line-2);
+  padding: var(--s24) 0 var(--s32);
+  margin: var(--s16) 0 var(--s56);
 }
 
 .tool-bar { display: flex; flex-wrap: wrap; gap: var(--s24); align-items: flex-end; }
@@ -165,41 +170,44 @@ a:hover { color: var(--accent-dark); }
 .field-wide { flex: 1 1 380px; }
 .field-label {
   font-size: 11px; letter-spacing: var(--track-caps); text-transform: uppercase;
-  color: var(--muted); font-weight: 500;
+  color: var(--muted); font-weight: 600;
 }
 
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 0 var(--s16); }
 
+/* A filter row in a printed index is text, not a pill. */
 .chip {
-  appearance: none; border: 1px solid var(--line-2); background: var(--paper);
-  color: var(--ink-2); border-radius: 999px; padding: 6px 12px;
-  font: inherit; font-size: 14px; line-height: 1.3; cursor: pointer;
+  appearance: none; border: 0; background: transparent;
+  color: var(--muted); border-radius: 0; padding: 4px 0 3px;
+  border-bottom: 1px solid transparent;
+  font: inherit; font-size: 13px; line-height: 1.3; cursor: pointer;
 }
-.chip:hover { border-color: var(--ink-2); color: var(--ink); }
-.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chip:hover { color: var(--ink); border-bottom-color: var(--line-2); }
+.chip[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 .chip:focus-visible, .btn:focus-visible, .linkbtn:focus-visible, .copy:focus-visible {
   outline: 2px solid var(--accent); outline-offset: 2px;
 }
 
 .search {
   border: 1px solid var(--line-2); background: var(--paper); color: var(--ink);
-  border-radius: 8px; padding: 9px 12px; font: inherit; font-size: 15px; min-width: 190px;
+  border-radius: 0; padding: 9px 12px; font: inherit; font-size: 15px; min-width: 190px;
 }
 .search::placeholder { color: #a89f8d; }
 
 .btn {
-  appearance: none; border: 0; border-radius: 9px; cursor: pointer;
-  background: var(--accent); color: #fff;
-  padding: 12px 20px; font: inherit; font-size: 15px; font-weight: 600;
-  letter-spacing: .01em; margin-left: auto;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, .10);
+  appearance: none; border: 0; border-radius: 0; cursor: pointer;
+  background: var(--ink); color: var(--paper);
+  padding: 13px 22px; font: inherit; font-size: 14px; font-weight: 600;
+  letter-spacing: .04em; text-transform: uppercase; margin-left: auto;
+  box-shadow: none;
 }
-.btn:hover { background: var(--accent-dark); }
+.btn:hover { background: var(--accent); }
+.btn:active { transform: translateY(1px); }
 .btn-ghost {
   background: transparent; color: var(--ink); border: 1px solid var(--line-2);
-  box-shadow: none; font-weight: 500; margin-left: 0;
+  box-shadow: none; font-weight: 500; margin-left: 0; text-transform: none; letter-spacing: 0;
 }
-.btn-ghost:hover { border-color: var(--ink-2); color: var(--ink); background: var(--paper-2); }
+.btn-ghost:hover { border-color: var(--ink); color: var(--ink); background: transparent; }
 
 /* the hairline + status row: every tool has exactly one, always 24 above / 16 below */
 .tool-head {
@@ -235,24 +243,21 @@ a:hover { color: var(--accent-dark); }
 /* ---------- name cards ---------- */
 
 .results {
-  display: grid; gap: var(--s12);
+  display: grid; gap: 0 var(--s24);
   grid-template-columns: repeat(auto-fill, minmax(218px, 1fr));
-  /* min height belongs on the track, not the card: a min-height on the card
-     overflows the row and swallows the gap. */
   grid-auto-rows: minmax(128px, auto);
 }
 
+/* Specimen cells: a rule, a name, its reading. No box, no shadow — the grid of
+   hairlines is the structure, the way a printed type sheet works. */
 .namecard {
   position: relative;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: var(--s16) var(--s16) var(--s12) var(--s24);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line-2);
+  border-radius: 0;
+  padding: var(--s16) 0 var(--s12);
   display: flex; flex-direction: column;
-}
-.namecard::before {
-  content: ""; position: absolute; left: 0; top: var(--s16); bottom: var(--s16);
-  width: 2px; background: var(--accent-soft); border-radius: 2px;
 }
 .namecard .nm {
   font-family: var(--serif); font-size: 27px; line-height: 1.15; letter-spacing: .02em;
@@ -266,21 +271,21 @@ a:hover { color: var(--accent-dark); }
   font-size: 14px; color: var(--muted); line-height: 1.5; margin-top: var(--s8);
 }
 .namecard .tags {
-  display: flex; flex-wrap: wrap; gap: 6px;
+  display: flex; flex-wrap: wrap; gap: 0 var(--s12);
   margin-top: auto; padding-top: var(--s12);
 }
 .namecard .tag {
-  font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px;
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); border: 0; border-radius: 0; padding: 0;
 }
 .copy {
-  position: absolute; top: 10px; right: 10px;
-  appearance: none; border: 1px solid transparent; background: transparent;
-  color: var(--muted); border-radius: 6px; padding: 4px 8px;
-  font: inherit; font-size: 12px; letter-spacing: .04em; cursor: pointer; opacity: .62;
+  position: absolute; top: var(--s16); right: 0;
+  appearance: none; border: 0; border-bottom: 1px solid transparent; background: transparent;
+  color: var(--muted); border-radius: 0; padding: 0 0 1px;
+  font: inherit; font-size: 12px; letter-spacing: .04em; cursor: pointer; opacity: .6;
 }
 .namecard:hover .copy, .copy:focus-visible { opacity: 1; }
-.copy:hover { border-color: var(--line); color: var(--ink); }
+.copy:hover { border-bottom-color: var(--ink); color: var(--ink); }
 
 /* ---------- list ---------- */
 
@@ -311,6 +316,18 @@ a:hover { color: var(--accent-dark); }
 
 .empty { padding: var(--s24) 0; color: var(--muted); font-size: 15px; }
 
+/* Numbered sections: a reference book numbers its chapters, and the counter is
+   the only structural device on the page that is not a rule. */
+.prose { counter-reset: sec; }
+.prose > section { counter-increment: sec; }
+.prose > section > h2::before {
+  content: counter(sec, decimal-leading-zero);
+  display: block;
+  font-family: var(--sans);
+  font-size: 11px; letter-spacing: var(--track-caps); font-weight: 600;
+  color: var(--accent); text-transform: none;
+  margin-bottom: var(--s8);
+}
 /* ---------- content sections ---------- */
 
 .prose { max-width: 720px; }
@@ -325,10 +342,10 @@ a:hover { color: var(--accent-dark); }
 .prose li { margin-bottom: var(--s8); }
 
 .note {
-  border-left: 2px solid var(--accent-soft);
-  background: var(--paper-2);
-  border-radius: 0 8px 8px 0;
-  padding: var(--s16) var(--s16) var(--s16) var(--s24);
+  border-left: 2px solid var(--accent);
+  background: transparent;
+  border-radius: 0;
+  padding: var(--s4) 0 var(--s4) var(--s16);
   margin: var(--s24) 0 var(--s24);
   font-size: 15px; color: var(--ink-2);
 }
@@ -338,7 +355,7 @@ a:hover { color: var(--accent-dark); }
   grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
   margin: var(--s24) 0 var(--s8);
 }
-.spec div { border: 1px solid var(--line); border-radius: 9px; padding: var(--s12) var(--s16); background: var(--paper); }
+.spec div { border: 0; border-top: 1px solid var(--line-2); border-radius: 0; padding: var(--s12) 0; background: transparent; }
 .spec dt {
   font-size: 11px; text-transform: uppercase; letter-spacing: var(--track-caps);
   color: var(--muted); margin-bottom: var(--s4); font-weight: 500;
@@ -363,15 +380,14 @@ a:hover { color: var(--accent-dark); }
 
 .related { margin: var(--s56) 0; }
 .related h2 { font-family: var(--serif); font-size: 20px; font-weight: 600; margin: 0 0 var(--s16); }
-.related-grid { display: grid; gap: var(--s12); grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); }
+.related-grid { display: grid; gap: 0 var(--s24); grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); }
 .rel {
-  display: block; border: 1px solid var(--line); border-radius: 10px;
-  padding: var(--s16); background: var(--card); text-decoration: none; color: var(--ink);
+  display: block; border: 0; border-top: 1px solid var(--line-2); border-radius: 0;
+  padding: var(--s16) 0; background: transparent; text-decoration: none; color: var(--ink);
 }
-.rel:hover { border-color: var(--line-2); box-shadow: var(--shadow); color: var(--ink); }
+.rel:hover { color: var(--accent); }
 /* Both are spans inside a block link: without display:block the title and the
-   description run together on one line ("Chinese name generatorCombine a
-   surname…") and the margin-top below has no effect. */
+   description run together on one line and the margin-top below has no effect. */
 .rel .t { display: block; font-size: 15px; font-weight: 600; line-height: 1.35; }
 .rel .d { display: block; font-size: 13px; color: var(--muted); margin-top: var(--s8); line-height: 1.5; }
 
@@ -379,10 +395,11 @@ a:hover { color: var(--accent-dark); }
 
 .pitch {
   margin: var(--s16) 0 var(--s48);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--paper-2);
-  padding: var(--s16) var(--s24);
+  border: 0;
+  border-left: 2px solid var(--accent);
+  border-radius: 0;
+  background: transparent;
+  padding: var(--s4) 0 var(--s4) var(--s16);
   display: flex; align-items: center; justify-content: space-between;
   gap: var(--s16) var(--s24); flex-wrap: wrap;
 }
@@ -398,11 +415,11 @@ a:hover { color: var(--accent-dark); }
 
 .interest {
   margin: var(--s24) 0 0;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 12px 12px 0;
-  background: var(--card);
-  padding: var(--s24);
+  border: 0;
+  border-left: 2px solid var(--accent);
+  border-radius: 0;
+  background: transparent;
+  padding: var(--s8) 0 var(--s8) var(--s24);
 }
 .interest-kicker {
   margin: 0 0 var(--s8); font-size: 11px; text-transform: uppercase;
@@ -439,7 +456,7 @@ a:hover { color: var(--accent-dark); }
 .interest-row { display: flex; gap: var(--s12); flex-wrap: wrap; align-items: center; }
 .interest-input, .interest-select {
   appearance: none; font: inherit; font-size: 15px; color: var(--ink);
-  background: var(--paper); border: 1px solid var(--line-2); border-radius: 9px;
+  background: var(--paper); border: 1px solid var(--line-2); border-radius: 0;
   padding: 11px 14px; min-width: 0; flex: 1 1 260px; max-width: 100%;
 }
 .interest-input:focus, .interest-select:focus {
@@ -454,7 +471,7 @@ a:hover { color: var(--accent-dark); }
 /* ---------- katakana converter ---------- */
 
 .convert-out {
-  border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2);
+  border: 1px solid var(--line-2); border-radius: 0; background: transparent;
   padding: var(--s24); min-height: 96px; display: flex; align-items: center;
   justify-content: center; margin-bottom: var(--s8);
 }
@@ -469,8 +486,8 @@ a:hover { color: var(--accent-dark); }
   margin: var(--s16) 0 var(--s8);
 }
 .name-item {
-  border: 1px solid var(--line); border-radius: 10px;
-  padding: var(--s12) var(--s16); background: var(--card);
+  border: 0; border-top: 1px solid var(--line);
+  padding: var(--s12) 0; background: transparent;
 }
 .name-item .k { display: block; font-size: 19px; line-height: 1.35; }
 .name-item .l { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
@@ -509,10 +526,10 @@ a:hover { color: var(--accent-dark); }
 }
 .price-card {
   display: flex; flex-direction: column;
-  border: 1px solid var(--line); border-radius: 12px;
-  background: var(--paper); padding: var(--s16) var(--s16) var(--s16) var(--s24);
+  border: 0; border-top: 2px solid var(--ink); border-radius: 0;
+  background: transparent; padding: var(--s16) 0 var(--s16);
 }
-.price-card-lead { background: var(--card); border-color: var(--line-2); box-shadow: var(--shadow); }
+.price-card-lead { border-top-color: var(--accent); }
 .prose .price-card .amount { font-family: var(--serif); font-size: 34px; line-height: 1.1; margin: var(--s8) 0 0; }
 .prose .once {
   font-family: var(--sans); font-size: 11px; letter-spacing: var(--track-caps);
