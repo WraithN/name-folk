@@ -62,6 +62,7 @@ PAGES = [
     "/high-elf-names/",
     "/night-elf-names/",
     "/elf-on-the-shelf-names/",
+    "/ai-name-generator/",
     "/pricing/",
 ]
 
@@ -450,6 +451,39 @@ if len(re.findall(r'class="name-item"', tr)) < 140:
     fail("9. /your-name-in-chinese/: the transliteration table is missing")
 if "filter.js" not in tr:
     fail("9. /your-name-in-chinese/: filter.js is not loaded")
+
+# The AI studio is the one tool that talks to a model. If the form, the library
+# URL or the script disappears, the page is a heading with a dead panel; if the
+# library file itself disappears, every request answers 503 and the fallback has
+# nothing to fall back to.
+ai = raw("/ai-name-generator/")
+for marker in ("data-ai-form", "api/name", "assets/js/ai.js",
+               "data-library=", "assets/data/library.json?v="):
+    if marker not in ai:
+        fail(f"9. /ai-name-generator/: missing {marker}")
+
+lib_path = os.path.join(SITE, "assets", "data", "library.json")
+if not os.path.exists(lib_path):
+    fail("9. /assets/data/library.json: the AI library is missing")
+else:
+    try:
+        lib = json.load(open(lib_path, encoding="utf-8"))
+        cultures = lib.get("cultures", {})
+        if sorted(cultures) != ["chinese", "elf", "japanese", "korean"]:
+            fail(f"9. library.json: cultures are {sorted(cultures)}")
+        total = sum(len(c.get("given", [])) for c in cultures.values())
+        if total < 400:
+            fail(f"9. library.json: only {total} given names — the AI would pick from a stub")
+        if len(lib.get("tags", [])) < 8:
+            fail("9. library.json: the tag vocabulary is missing")
+        for cid, c in cultures.items():
+            if cid == "elf":
+                if len(c.get("families", [])) < 4:
+                    fail("9. library.json: elf families are missing")
+            elif not c.get("surnames") or not c.get("given"):
+                fail(f"9. library.json: {cid} has no surnames or given names")
+    except json.JSONDecodeError as e:
+        fail(f"9. library.json is not valid JSON ({e})")
 
 check_page = raw("/chinese-name-check/")
 for marker in ("史珍香", "字辈", "interest-form"):

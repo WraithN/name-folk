@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Name Generator — Describe the Name, Get Five Picks</title>
+<meta name="description" content="Describe the person, the sound and the feeling. A model reads the brief and picks five names from the checked library, with a reason for each — it never invents a character, a reading or a meaning.">
+<link rel="canonical" href="https://namefolk.app/ai-name-generator/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Namefolk">
+<meta property="og:title" content="AI Name Generator — Describe the Name, Get Five Picks">
+<meta property="og:description" content="Describe the person, the sound and the feeling. A model reads the brief and picks five names from the checked library, with a reason for each — it never invents a character, a reading or a meaning.">
+<meta property="og:url" content="https://namefolk.app/ai-name-generator/">
+<meta property="og:image" content="https://namefolk.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://namefolk.app/assets/og.png">
+<meta name="theme-color" content="#faf7f0">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css?v=9a3c4f8ebf">
+<link rel="preload" href="../assets/fonts/fraunces-latin-600-v1.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://namefolk.app/"}, {"@type": "ListItem", "position": 2, "name": "AI name generator", "item": "https://namefolk.app/ai-name-generator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the AI invent names?", "acceptedAnswer": {"@type": "Answer", "text": "No. It receives a numbered list of names from the library and answers with numbers, plus a reason. The name, the reading and the meaning are rebuilt from the library on the server, so an invented character cannot come back out."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and there is no account. The endpoint allows 12 requests per network per day, which is enough to try several briefs and not enough to run a farm on someone else's key."}}, {"@type": "Question", "name": "What happens to my name and my brief?", "acceptedAnswer": {"@type": "Answer", "text": "They are sent to the model provider to be read, and this site stores neither — the only row written is a salted counter for the daily limit. The provider's own terms apply to the request. The privacy page spells that out."}}, {"@type": "Question", "name": "Which model does it use?", "acceptedAnswer": {"@type": "Answer", "text": "Whatever the deployment is configured with, through an OpenAI-compatible endpoint — by default gpt-4o-mini. The site owner sets the key; the page tells you when one is not set, and falls back to a library picker."}}, {"@type": "Question", "name": "Can I use a result for a baby?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with one check: the gloss describes the characters, and a family naming a child usually fixes the hanja or kanji themselves. Take the shortlist to a native speaker before it goes on a form."}}, {"@type": "Question", "name": "Why only five names?", "acceptedAnswer": {"@type": "Answer", "text": "Because a shortlist is usable and fifty names are not. Five with reasons lets you compare, and 'try again' with a different brief is one click."}}, {"@type": "Question", "name": "Can it find a name meaning “otter”?", "acceptedAnswer": {"@type": "Answer", "text": "Only if the library has one, and it usually does not. The model will say so in the note and offer the closest thing it can see, rather than inventing a character that means otter."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-name">Namefolk</span>
+    </a>
+    <nav class="topnav" aria-label="Sections"><a href="../chinese-names/">Chinese names</a><a href="../japanese-names/">Japanese names</a><a href="../korean-names/">Korean names</a><a href="../elf-names/">Elf names</a><a href="../ai-name-generator/" aria-current="page">AI names</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a><span class="sep">/</span><span>AI name generator</span></nav>
+
+    <header class="pagehead">
+      <h1>AI name generator</h1>
+      <p class="lead">Write the brief once: who the name is for, what you want it to sound like, how it should feel. Five names come back from the library, each with the reason it was chosen. The model reads the brief; it does not write the name.</p>
+      <ul class="trust">
+        <li>Free</li>
+        <li>No sign-up</li>
+        <li>Every name explained</li>
+      </ul>
+    </header>
+
+<section class="tool tool-ai"><div class="tool-rail"><noscript><p class="hint">This panel needs JavaScript: the brief is answered by the server and rendered here. The <a href="../ai-name-generator/">generator pages</a> work without it.</p></noscript><form class="ai-form" data-ai-form action="../api/name" method="post" data-library="../assets/data/library.json?v=9a3c4f8ebf"><div class="field"><label class="field-label" for="ai-name">Your own name (optional)</label><input class="search" id="ai-name" name="name" type="text" maxlength="40" placeholder="Michael — or leave it blank" autocomplete="off"></div><div class="field"><label class="field-label" for="ai-culture">Names from</label><select class="search" id="ai-culture" name="culture"><option value="chinese">Chinese</option><option value="japanese">Japanese</option><option value="korean">Korean</option><option value="elf">Elf</option></select></div><div class="field"><span class="field-label">Given name for</span><div class="chips" data-chips="ai-gender"><button class="chip" type="button" data-value="any" aria-pressed="true">Any</button><button class="chip" type="button" data-value="male" aria-pressed="false">Male</button><button class="chip" type="button" data-value="female" aria-pressed="false">Female</button></div></div><div class="field"><span class="field-label">What it should feel like</span><div class="chips chips-wrap" data-ai-tags><button class="chip" type="button" data-ai-tag="classic" aria-pressed="false">Classic</button><button class="chip" type="button" data-ai-tag="modern" aria-pressed="false">Modern</button><button class="chip" type="button" data-ai-tag="nature" aria-pressed="false">Nature</button><button class="chip" type="button" data-ai-tag="literary" aria-pressed="false">Literary</button><button class="chip" type="button" data-ai-tag="virtue" aria-pressed="false">Virtue</button><button class="chip" type="button" data-ai-tag="gentle" aria-pressed="false">Gentle</button><button class="chip" type="button" data-ai-tag="light" aria-pressed="false">Light</button><button class="chip" type="button" data-ai-tag="rare" aria-pressed="false">Rare</button><button class="chip" type="button" data-ai-tag="native" aria-pressed="false">Native Korean</button><button class="chip" type="button" data-ai-tag="short" aria-pressed="false">Short</button></div></div><div class="field"><label class="field-label" for="ai-brief">Anything else</label><textarea class="search" id="ai-brief" name="brief" rows="3" maxlength="400" placeholder="Born in winter, surname Li if possible, nothing my cousin already has"></textarea></div><input class="ai-honey" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Find five names</button><p class="hint">One request, five names. Nothing is stored.</p></form><div class="tool-head"><p class="tool-status" id="ai-status" aria-live="polite">Ready</p></div></div><div class="tool-main"><div id="ai-results" class="ai-results"><div class="ai-example"><p class="caps">Example output</p><article class="namecard namecard-ai"><span class="nm">王浩然</span><span class="rm">Wáng Hàorán</span><span class="mn">vast and upright, from Mencius</span><span class="why">The 浩然 pair is Mencian — breadth that stays upright. It answers the classical brief without reading as archaic, which is the part a list cannot judge.</span></article><p class="hint">The name, the reading and the meaning come from the library. The reason is the part the model writes.</p></div></div></div></section>
+
+
+
+
+
+<div class="prose"><section><h2>What the model is allowed to do</h2><div class="sec-body">
+<p><strong>It picks; it does not write.</strong> Your brief, the culture and the tags are turned into a candidate list from this site's library — real names, each with its reading and its meaning. The model receives that list numbered and answers with numbers: <em>pick 12 with surname 3, because…</em>. The name, the reading and the meaning in the result are then rebuilt from the library on the server, not from what the model typed.</p>
+<p>That constraint is the whole point. A model asked for a Chinese name will happily produce three characters that look plausible, a reading that is not how they are said, and an etymology it made up. Every one of those is worse than useless if the name is for a person, and a fabricated meaning is worse than useless for a writer. Here the only thing the model can get wrong is the choice — and a choice you can see, in a list, with its reason.</p>
+<p>What it adds over the plain generator is the part a list cannot do: reading a requirement. "Born in winter, nothing my cousin has, surname stays Li" is not a filter — it is a judgement, and that is what the model is for.</p>
+</div></section><section><h2>How to write a brief that gets a good answer</h2><div class="sec-body">
+<p>The brief is read by a model, so the usual rules apply: say what matters, and say what to avoid.</p>
+<ul>
+<li><strong>Say who it is for.</strong> "A girl born in December" beats "a nice name" — it gives the model something to weigh.</li>
+<li><strong>Name the constraint that cannot move.</strong> A surname, a character already used in the family, a sound you cannot have. Those are the parts a list cannot infer.</li>
+<li><strong>Say the feeling, not the category.</strong> "Quiet and a bit old-fashioned" is usable. "Poetic" alone is a tag, and the tags are already there.</li>
+<li><strong>Leave it short.</strong> Three hundred characters is the limit; two sentences usually do better than ten.</li>
+</ul>
+<p>If nothing in the library answers it, the answer says so in the note under the results instead of pretending. That is deliberate: a made-up match is worse than an honest miss.</p>
+</div></section><section><h2>What happens to what you type</h2><div class="sec-body">
+<p>The name you type and the brief are sent to the model provider to be read, and they are not written to any store on this site: no copy of the brief, no copy of the name, no log line. The only thing recorded is a counter — one row per network per day — so the endpoint cannot be used to run up a bill, and that row is a salted hash rather than an address.</p>
+<p>What the provider does with a request is governed by the provider's own terms, not by this site. If the brief is something you would not paste into a chat window, do not put it here. The <a href="../privacy/">privacy page</a> describes the whole data map, including this route.</p>
+</div></section><section><h2>When the model is not switched on</h2><div class="sec-body">
+<p>This feature needs a model key configured on the deployment. Without one, the page does not pretend: the request comes back as unavailable, the panel says so, and the same filters are applied by a small picker in the browser using the same library file. You get names and reasons, without the model reading the brief.</p>
+<p>That fallback is not a degraded lie — it is the same library, the same readings and the same meanings, sorted by tag instead of by judgement. The label above the results says which one you are looking at.</p>
+</div></section><section><h2>Why not just ask a chatbot</h2><div class="sec-body">
+<p>You can, and for a first draft you probably will. The differences that matter here are narrow and practical:</p>
+<ul>
+<li><strong>The reading is checked.</strong> Pinyin and romaji come from the library entry, not from the same model that chose the name.</li>
+<li><strong>The characters exist.</strong> Nothing is invented, so nothing has to be checked against a dictionary afterwards.</li>
+<li><strong>The meaning is the site's gloss</strong>, written once, for the characters that are actually in the name.</li>
+<li><strong>It is a shortlist, not a conversation.</strong> Five names with five reasons, and a button to try again with a different brief.</li>
+</ul>
+</div></section></div>
+
+<section class="faq"><h2>Questions</h2><div class="faq-body"><details><summary>Does the AI invent names?</summary><p>No. It receives a numbered list of names from the library and answers with numbers, plus a reason. The name, the reading and the meaning are rebuilt from the library on the server, so an invented character cannot come back out.</p></details><details><summary>Is it free?</summary><p>Yes, and there is no account. The endpoint allows 12 requests per network per day, which is enough to try several briefs and not enough to run a farm on someone else's key.</p></details><details><summary>What happens to my name and my brief?</summary><p>They are sent to the model provider to be read, and this site stores neither — the only row written is a salted counter for the daily limit. The provider's own terms apply to the request. The privacy page spells that out.</p></details><details><summary>Which model does it use?</summary><p>Whatever the deployment is configured with, through an OpenAI-compatible endpoint — by default gpt-4o-mini. The site owner sets the key; the page tells you when one is not set, and falls back to a library picker.</p></details><details><summary>Can I use a result for a baby?</summary><p>Yes, with one check: the gloss describes the characters, and a family naming a child usually fixes the hanja or kanji themselves. Take the shortlist to a native speaker before it goes on a form.</p></details><details><summary>Why only five names?</summary><p>Because a shortlist is usable and fifty names are not. Five with reasons lets you compare, and 'try again' with a different brief is one click.</p></details><details><summary>Can it find a name meaning “otter”?</summary><p>Only if the library has one, and it usually does not. The model will say so in the note and offer the closest thing it can see, rather than inventing a character that means otter.</p></details></div></section>
+
+<section class="related"><h2>Go deeper</h2><div class="related-grid"><a class="rel" href="../chinese-names/"><span class="t">Chinese names</span><span class="d">How a Chinese name is built, and what it means</span></a><a class="rel" href="../japanese-names/"><span class="t">Japanese names</span><span class="d">Surnames, given names and the reading problem</span></a><a class="rel" href="../korean-names/"><span class="t">Korean names</span><span class="d">The three-syllable shape and the romanisation trap</span></a><a class="rel" href="../elf-names/"><span class="t">Elf names</span><span class="d">Four syllable families, assembled rather than borrowed</span></a></div></section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <p class="foot-brand">Namefolk</p>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="../chinese-names/">Chinese names</a>
+        <a href="../chinese-last-names/">Chinese last names</a>
+        <a href="../japanese-names/">Japanese names</a>
+        <a href="../japanese-last-names/">Japanese last names</a>
+        <a href="../korean-names/">Korean names</a>
+        <a href="../ai-name-generator/">AI name generator</a>
+        <a href="../elf-names/">Elf names</a>
+        <a href="../elf-name-generator/">Elf name generator</a>
+        <a href="../about/">About</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../terms/">Terms</a>
+        <a href="../pricing/">Pricing</a>
+      </nav>
+    </div>
+    <p class="foot-note">Namefolk generates Chinese names, Japanese names and elf names — from checked libraries, with the reading and the meaning printed next to every name.</p>
+    <p class="foot-note">Meanings here gloss the characters or the syllables. They are not statements about any real person, family or clan.</p>
+    <p class="foot-meta">© 2026 Namefolk &nbsp;·&nbsp; Last updated 4 December 2026</p>
+  </div>
+</footer>
+
+<script src="../assets/js/db.js?v=9a3c4f8ebf"></script>
+<script src="../assets/js/app.js?v=9a3c4f8ebf"></script>
+<script src="../assets/js/interest.js?v=9a3c4f8ebf"></script>
+<script src="../assets/js/ai.js?v=9a3c4f8ebf"></script>
+<script>NF.init({"mode": "none"});</script>
+<script>
+/* Local preview fix: over file:// Chrome treats "dir/" as a real folder and
+   shows a directory listing instead of dir/index.html. Production is untouched.
+   Every link is page-relative now, so nothing else needs rewriting. */
+(function () {
+  if (location.protocol !== 'file:') return;
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var h = a.getAttribute('href');
+    if (h && !/^(https?:|mailto:|#|javascript:)/i.test(h) && h.slice(-1) === '/') {
+      a.setAttribute('href', h + 'index.html');
+    }
+  });
+})();
+</script>
+</body>
+</html>

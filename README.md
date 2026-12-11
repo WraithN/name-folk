@@ -1,6 +1,6 @@
 # Namefolk
 
-`namefolk.app` 的第一批站点：一个不调用模型的取名工具 + 一套名字库地基。
+`namefolk.app` 的第一批站点：名字全部来自校验过的库；AI 只读需求、从库里挑，不写名字。
 
 ## 直接打开
 
@@ -15,15 +15,21 @@ site/index.html          ← 双击即可，纯静态，file:// 下所有功能�
 ```
 src/data/          名字种子库（人工整理，带 gloss）：chinese.json / japanese.json / elf.json
 src/templates/     页面模板（单文件，token 替换）
-scripts/build.py   生成 9 个页面 + sitemap.xml + robots.txt + db.js + 404.html + _headers + _redirects + _routes.json + 审名回执页
-scripts/check_site.py      上线门禁：死链、绝对内链、资源、head、JSON-LD、sitemap、部署文件、审名块接线
+scripts/build.py   生成 30 个页面 + sitemap.xml + robots.txt + db.js + library.json + 404.html + _headers + _redirects + _routes.json + 审名回执页
+scripts/check_site.py      上线门禁：死链、绝对内链、资源、head、JSON-LD、sitemap、部署文件、审名块接线、AI 面板与库文件
+scripts/test-ai.mjs        /api/name 的测试（node --test，不需要 key）
+scripts/pinyin.py          拼音音节切分 + 英文重拼（/your-name-in-chinese/ 用）
 scripts/expand_library.py  把种子库展开成可入库的 CSV（26,877 行）
 functions/api/event.js     POST /api/event：漏斗计数（generate / interest_submit，无 cookie 无 IP）
 functions/api/interest.js  POST /api/interest：收邮箱 + 他想要哪个功能（唯一接受访客写入的接口）
+functions/api/name.js      POST /api/name：AI 取名（模型只返回库内下标 + 理由）
 functions/api/stats.js     GET /api/stats?token=…：聚合 + leads 明细
 db/d1-events.sql           D1 建表语句（events + leads）
 db/d1-002-interest.sql     迁移：把旧的 review_click 口径换成 interest_submit，并加 leads 表
+db/d1-003-ai-calls.sql     AI 每日限额表（可选；不装则退化为内存限额）
 site/              构建产物，这就是要上传的东西
+site/assets/data/library.json  AI 与本地兜底共用的裁剪库（build 生成，勿手改）
+site/assets/js/ai.js        AI 面板：请求成功用服务端结果，失败退回本地按标签挑
 db/schema.sql      名字库表结构 + pick_names() 加权抽样函数（PostgreSQL）
 docs/名字库设计.md  字段规范、三层成本结构、到 10–20 万的算式
 data/expanded/     展开后的 CSV，列名与 names 表一一对应
@@ -53,7 +59,7 @@ data/expanded/     展开后的 CSV，列名与 names 表一一对应
 1. **中文性别两页的搜索量还没核**。原调研里这两行是 0 且只到 2026-09，量不可用。页面已经做出来了，但「值不值得投外链」要等补查之后才能定。
 2. **名字库现在是 26,877 行，不是 10–20 万**。缺口是「姓 × 名」的算术，扩池子就能到，算式写在 `docs/名字库设计.md` 第 3 节。种子库我按质量优先整理，没有为了凑数生造名字。
 3. **付费没接**。付费点设计是「一次性 $3.99–4.99 解锁批量 100 个 + CSV 导出 + 去广告」，表结构（`entitlements`）已经留好，前端只有免费层，没有任何按钮假装能付款。
-4. **限额只在库里**。匿名 3 次/天、登录 10 次/天记在 `usage_quotas`，但这批页面是纯静态，没有后端，所以限额还没生效——目前只限制 AI 兜底层，而 AI 兜底层也还没接。
+4. **限额分两层**。普通取名仍然不限次数（纯静态，没有后端）；AI 面板是 12 次/网络/天，进程内计数，装了 `d1-003-ai-calls.sql` 并绑定 DB 后才变成跨 isolate 的每日计数。真抗滥用要靠 Cloudflare 的 rate limiting rule。
 5. **没有广告位**。免费层挂广告是原方案，但静态站没接任何联盟代码，避免上线初期空版位。
 6. **日文名的读音不做校验**。romaji 是固定列表里的值，不会因为姓和名组合而重新判定读音——真实日语里同一汉字可能有多种读法，这一点页面正文已经写明。
 
@@ -150,6 +156,40 @@ wrangler d1 execute namefolk-events --remote --file db/d1-events.sql
 ```
 
 90 天前的数据可以直接删（漏斗只关心一个季度）：`DELETE FROM events WHERE day < date('now','-90 day');`
+
+## AI 取名：/ai-name-generator/ + POST /api/name
+
+一句话：**模型只挑，不写。** 它收到的是「编号 + 名字 + 读音 + 释义」的候选清单，返回的是 `{"given": 12, "surname": 3, "why": "..."}`。服务端拿到下标后，**用 library.json 重新组装**名字、读音、释义——模型输出的任何名字文本都不会被采信。所以不可能出现编造的汉字、错的拼音、假的词源。
+
+- 前端：`site/assets/js/ai.js`。成功 → 渲染服务端结果；`503 / 429 / 404 / 502` → 用同一个 library.json 在浏览器里按标签挑 5 个，并在面板顶部**明说**「这些是按标签的库内挑选，模型没读你的需求」。
+- 页面本身是静态的：表单、示例结果、五节说明和 FAQ 都在 HTML 里，关掉 JS 也有内容可读。
+- 硬约束：`/api/name` 只接受同源请求；body ≤ 4KB；culture / gender / tag 全部白名单；蜜罐字段；12 次/网络/天；上游超时 25s；上游错误信息不外泄。
+
+环境变量（Pages 项目 → Settings → Variables）：
+
+| 变量 | 必填 | 说明 |
+|---|---|---|
+| `OPENAI_API_KEY` | 是（否则 503，页面自动退回库内挑选） | secret_text，保存后不可再读 |
+| `OPENAI_BASE_URL` | 否 | 默认 `https://api.openai.com/v1`，任何 OpenAI 兼容端点都可以 |
+| `OPENAI_MODEL` | 否 | 默认 `gpt-4o-mini` |
+| `AI_SALT` | 建议 | 限额哈希的 pepper；不设也能跑，设了更干净 |
+
+**限额**：没有 D1 时是**进程内**的 Map，跨 isolate 不共享，只能挡住随手刷。要真正的每日全站上限，跑一次迁移并绑定 DB：
+
+```
+wrangler d1 execute namefolk-events --remote --file db/d1-003-ai-calls.sql
+```
+
+有 DB 时按 `(day, ip_hash)` 计数，行里**没有 IP、没有名字、没有需求**，只有加盐哈希。真正的抗滥用还是 Cloudflare 面板上的 Rate limiting rule（对 `/api/name` 限速），代码只能兜底。
+
+**测**：
+
+```
+python scripts/build.py && python scripts/check_site.py
+node --test scripts/test-ai.mjs        # 12 个用例：无 key、跨域、越界下标、重复、elf 音节、限流、上游 500
+```
+
+没有真 key 时，`wrangler pages dev site` 能跑通整条链路（返回 503 → 页面走兜底）。真实调用要等 Pages 上配了 `OPENAI_API_KEY`；在那之前，**不要**在页面或 README 里声称模型已经跑通。
 
 ## 部署
 

@@ -30,11 +30,18 @@ jobs:
         with:
           python-version: "3.12"
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Build the site
         run: python scripts/build.py
 
       - name: Deploy gate
         run: python scripts/check_site.py
+
+      - name: API tests
+        run: node --test scripts/test-ai.mjs
 
       - name: Committed site/ must match a fresh build
         run: |

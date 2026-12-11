@@ -338,6 +338,50 @@ a:hover { color: var(--accent-dark); }
 .namecard:hover .copy, .copy:focus-visible { opacity: 1; }
 .copy:hover { border-bottom-color: var(--ink); color: var(--ink); }
 
+/* ---------- AI studio ----------
+   The form is a rail, the answer is a shortlist of specimen cards. The reason
+   line is the only thing on these cards a model wrote, so it gets its own
+   style: smaller than the meaning, indented off a rule, never competing with
+   the name. */
+.ai-form { display: flex; flex-direction: column; gap: var(--s16); }
+@media (min-width: 901px) {
+  /* The brief is the input that matters, so this rail is wider than the filter
+     rails: 264px turns a two-sentence brief into a scrollable slot. */
+  .tool-ai { grid-template-columns: 340px minmax(0, 1fr); }
+}
+.ai-form .search { width: 100%; max-width: none; }
+.ai-form select.search { appearance: none; cursor: pointer; }
+.ai-form textarea.search {
+  resize: vertical; min-height: 88px; line-height: 1.5; font-family: inherit;
+}
+.ai-form .btn { width: 100%; margin-left: 0; }
+.ai-honey {
+  position: absolute !important; left: -9999px; width: 1px; height: 1px;
+  opacity: 0; pointer-events: none;
+}
+.chips-wrap { gap: var(--s8) var(--s16); }
+.chip[data-ai-tag][aria-pressed="true"] {
+  color: var(--ink); border-bottom-color: var(--accent);
+}
+.ai-results { display: grid; gap: 0; }
+.ai-example > .caps { margin: 0 0 var(--s8); }
+.namecard-ai .why {
+  display: block; margin-top: var(--s12); padding-left: var(--s12);
+  border-left: 2px solid var(--accent-soft);
+  font-size: 14px; line-height: 1.6; color: var(--ink-2); max-width: 64ch;
+}
+.ai-banner {
+  margin: 0 0 var(--s16); padding: var(--s12) var(--s16);
+  background: var(--accent-soft); color: var(--accent-dark);
+  font-size: 13px; line-height: 1.5;
+}
+.ai-note {
+  margin: var(--s16) 0 0; padding-left: var(--s12); border-left: 2px solid var(--line-2);
+  font-size: 14px; line-height: 1.6; color: var(--ink-2);
+}
+.ai-actions { display: flex; gap: var(--s16); align-items: center; margin-top: var(--s16); flex-wrap: wrap; }
+.ai-spin { color: var(--muted); font-size: 13px; }
+
 /* ---------- list ---------- */
 
 .listwrap { margin-top: 0; }
