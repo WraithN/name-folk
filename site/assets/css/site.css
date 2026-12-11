@@ -575,6 +575,41 @@ a:hover { color: var(--accent-dark); }
 .name-item .k { display: block; font-size: 19px; line-height: 1.35; }
 .name-item .l { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
 
+/* ---------- the name lookup: type it, read it ----------
+   The card is the answer; the table underneath is the reference. Someone who
+   typed their name should not have to find it in 143 cells to read the pinyin,
+   and someone who did not find it should be told that plainly rather than left
+   scrolling. */
+.lookup-card {
+  border-top: 2px solid var(--ink);
+  padding: var(--s24) 0 0;
+  min-height: 240px;
+}
+.lookup-kicker {
+  margin: 0 0 var(--s16); font-size: 11px; letter-spacing: var(--track-caps);
+  text-transform: uppercase; color: var(--accent-dark); font-weight: 600;
+}
+.lookup-hanzi {
+  margin: 0 0 var(--s16); font-family: var(--serif); font-weight: 600;
+  font-size: clamp(42px, 6vw, 76px); line-height: 1.08; letter-spacing: .06em;
+}
+.lookup-line { margin: 0 0 var(--s4); font-size: 14px; color: var(--muted); }
+.lookup-line b { color: var(--ink); font-weight: 600; letter-spacing: .02em; }
+.lookup-line b[data-field="reading"] { font-family: var(--serif); font-style: italic; }
+.lookup-meta {
+  margin: var(--s16) 0 0; padding-top: var(--s12); border-top: 1px solid var(--line);
+  font-size: 12px; letter-spacing: .04em; color: var(--muted); text-transform: uppercase;
+}
+.lookup-miss-line { margin: 0 0 var(--s12); font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 52ch; }
+
+/* The sound table: three columns, because a sound without an example is a
+   definition nobody can use. */
+.soundwrap .row { grid-template-columns: minmax(0, 130px) minmax(0, 1fr) minmax(0, 180px); }
+.soundwrap .row-head span:last-child { text-align: left; }
+.soundwrap .row .han { font-size: 17px; }
+.soundwrap .ex { font-size: 14px; color: var(--ink-2); }
+.soundwrap .ex .py { font-size: 13px; color: var(--muted); }
+
 /* On the Elf on the Shelf list the second line is a sentence, not a reading, so
    it always sits under the name instead of wrapping beside it and making the
    rows uneven. */
@@ -735,6 +770,10 @@ a:hover { color: var(--accent-dark); }
   .row .gl { grid-column: 1 / -1; font-size: 14px; }
   .row-head span:nth-child(2) { display: none; }
   .row-head { grid-template-columns: 1fr auto; }
+  .soundwrap .row { grid-template-columns: minmax(0, 88px) minmax(0, 1fr); }
+  .soundwrap .ex { grid-column: 1 / -1; }
+  .soundwrap .row-head span:nth-child(2) { display: block; }
+  .soundwrap .row-head span:last-child { display: none; }
   .namecard .nm { font-size: 24px; }
   .results { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 }

@@ -11,7 +11,11 @@ import hashlib
 import json
 import os
 import re
+import sys
 from datetime import date
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pinyin  # noqa: E402  (scripts/pinyin.py — syllable split + respelling)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
@@ -166,10 +170,97 @@ def kana_grid(entries):
 
 
 def translit_grid(entries):
-    return name_grid(
-        [{"big": e["hanzi"], "latin": e["latin"], "small": e["pinyin"]} for e in entries],
-        filter_key="translit",
+    """The checked transliterations, with the pinyin already divided into
+    syllables and a plain-English reading beside it.
+
+    The divisions are not decoration: where the syllable boundary falls is the
+    thing an English reader gets wrong, and a list that prints only "Màikè'ěr"
+    leaves them to guess. The data-* attributes are what the lookup card reads
+    when someone types a name, so the card and the table can never disagree."""
+    cells = []
+    for e in entries:
+        syl = pinyin.split(e["pinyin"])
+        divided = "-".join(syl)
+        read = pinyin.reading_of(e["pinyin"])
+        cells.append(
+            '<div class="name-item" data-hanzi="' + esc(e["hanzi"]) + '"'
+            ' data-pinyin="' + esc(divided) + '"'
+            ' data-reading="' + esc(read) + '"'
+            ' data-latin="' + esc(e["latin"]) + '"'
+            ' data-kind="' + esc("Surname" if e["kind"] == "surname" else "Given name") + '"'
+            ' data-syllables="' + str(len(syl)) + '">'
+            '<span class="k">' + esc(e["hanzi"]) + "</span>"
+            '<span class="l">' + esc(divided) + " · " + esc(read) + "</span></div>"
+        )
+    return '<div class="name-grid" data-filter-list="translit">' + "".join(cells) + "</div>"
+
+
+def lookup_card(entry):
+    """The result panel above the table: what a visitor came for, in one place.
+
+    Server-rendered with a real example so the page has content with JavaScript
+    off; filter.js swaps the same four fields when a name matches."""
+    syl = pinyin.split(entry["pinyin"])
+    return (
+        '<div class="lookup-card" id="translit-lookup" aria-live="polite">'
+        '<div class="lookup-hit" data-lookup-hit>'
+        '<p class="lookup-kicker">Standard transliteration</p>'
+        '<p class="lookup-hanzi" lang="zh-Hans" data-field="hanzi">' + esc(entry["hanzi"]) + "</p>"
+        '<p class="lookup-line">Pinyin <b data-field="pinyin">' + esc("-".join(syl)) + "</b></p>"
+        '<p class="lookup-line">Say it <b data-field="reading">' + esc(pinyin.reading_of(entry["pinyin"]))
+        + "</b></p>"
+        '<p class="lookup-meta"><span data-field="latin">' + esc(entry["latin"]) + "</span> · "
+        '<span data-field="kind">' + esc("Surname" if entry["kind"] == "surname" else "Given name")
+        + "</span> · <span data-field=\"syllables\">" + str(len(syl))
+        + (" syllable" if len(syl) == 1 else " syllables") + "</span></p>"
+        "</div>"
+        '<div class="lookup-miss" data-lookup-miss hidden>'
+        '<p class="lookup-kicker">Not in the checked list</p>'
+        '<p class="lookup-miss-line">That spelling is not one of the 143 forms here. '
+        "The table below still has every checked transliteration, and a name that is not "
+        "in it is not a name you should invent — the characters were fixed by convention.</p>"
+        '<p class="lookup-miss-line">If you need a name rather than a sound, '
+        '<a href="{{ROOT}}">build a real Chinese name</a> from the surname and given-name '
+        "library, or read <a href=\"{{ROOT}}chinese-names/\">how a Chinese name is built</a>.</p>"
+        "</div></div>"
     )
+
+
+def pinyin_sounds_html():
+    """The letters that do not sound the way an English reader expects.
+
+    A table, not prose: this is the reference part of the page, and the same
+    sound appears in dozens of the names above it."""
+    rows = [
+        ("x", "“sh” with the lips spread and the tongue forward", "Xī 希", "shee"),
+        ("q", "“ch”, but lighter — never “kw”", "Qiáo 乔", "chyow"),
+        ("j", "“j” as in jeep", "Jié 杰", "jyeh"),
+        ("zh", "“j” with the tongue curled back", "Zhān 詹", "jahn"),
+        ("ch", "“ch” with the tongue curled back", "Chá 查", "chah"),
+        ("sh", "“sh” with the tongue curled back", "Shǐ 史", "shir"),
+        ("c", "“ts” as in cats", "Cí 茨", "tsuh"),
+        ("z", "“ds” as in kids", "Zī 兹", "dzuh"),
+        ("r", "between English r and the zh above", "Ruì 瑞", "rway"),
+        ("ü", "“ee” with the lips rounded", "Lǜ 吕", "lyoo"),
+        ("e", "“uh” as in the", "Kè 克", "kuh"),
+        ("-i after z c s", "not “ee” — a flat “uh”", "Sī 斯", "suh"),
+        ("ao", "“ow” as in now", "Bǎo 保", "bow"),
+        ("ai", "“eye”", "Mài 迈", "my"),
+        ("ou", "“oh”", "Lóu 娄", "loh"),
+        ("ian", "“yen”", "Lián 连", "lyen"),
+        ("iong", "“yong”", "Qióng 琼", "chyong"),
+        ("er", "“ar” as in car", "Ěr 尔", "ar"),
+    ]
+    body = "".join(
+        '<div class="row"><span class="cell"><span class="han">' + esc(letter) + "</span></span>"
+        '<span class="gl">' + esc(sound) + "</span>"
+        '<span class="ex"><span class="han">' + esc(word) + '</span> <span class="py">'
+        + esc(say) + "</span></span></div>"
+        for letter, sound, word, say in rows
+    )
+    head = ('<div class="row row-head"><span>Written</span><span>Sounds like</span>'
+            "<span>Example</span></div>")
+    return '<div class="listwrap soundwrap">' + head + body + "</div>"
 
 
 def kana_payload():
@@ -269,7 +360,7 @@ SITE_INDEX = [    ("Chinese", [
         ("/chinese-last-names/", "Chinese last names"),
         ("/chinese-girl-names/", "Chinese girl names"),
         ("/chinese-boy-names/", "Chinese boy names"),
-        ("/your-name-in-chinese/", "Your name in Chinese"),
+        ("/your-name-in-chinese/", "My name in Chinese"),
         ("/chinese-name-check/", "How to check a Chinese name"),
     ]),
     ("Japanese", [
@@ -992,6 +1083,8 @@ PAGES.append({
          "Same Chinese surname, different romanization systems. 李 is Li in pinyin and Lee in older Cantonese or Wade-Giles transliterations, which is why the same family name appears under several spellings outside mainland China."),
         ("Which surname should I use for a character?",
          "Pick by how ordinary you want the character to read. Wang, Li, Zhang, Liu, Chen are the equivalent of Smith and Johnson — no comment invited. A compound surname like Ouyang or Simu announces itself as aristocratic or historical."),
+        ("Do Chinese women take their husband's surname?",
+         "No — by law a Chinese woman keeps her own surname on marriage, and the couple's children usually take the father's. A married couple with two different surnames is normal in mainland China, Hong Kong and Taiwan; the practice of a wife taking her husband's name belongs to Western usage, not Chinese. The only common exception is a child informally using the mother's surname where the family has no son, which is a family arrangement rather than a rule of law."),
         ("Why do some rows have a rank and others not?",
          "Rank is only shown for the surnames whose position in the frequency table is well established. For the rest, the rarity tag tells you whether the name is common, mid-frequency or rare."),
     ],
@@ -1210,31 +1303,47 @@ PAGES.append({
 PAGES.append({
     "path": "/your-name-in-chinese/",
     "dir": "your-name-in-chinese",
-    "title": "Your Name in Chinese — 140+ Standard Transliterations",
-    "desc": ("How Western names are written in Chinese: the standard transliteration for 140 common names, "
-             "why those characters carry no meaning, and when to choose a real Chinese name instead."),
-    "h1": "Your name in Chinese",
-    "lead": ("Michael is 迈克尔. Those three characters were chosen for their sound and nothing else — that is "
-             "what a transliteration is. Below are the standard forms, and what they do and do not give you."),
+    "title": "My Name in Chinese — Type It, Get Characters and Pinyin",
+    "desc": ("Type your name and get the standard Chinese transliteration: characters, pinyin split into "
+             "syllables, and a plain-English reading for 143 checked names, plus how to say each sound."),
+    "h1": "My name in Chinese",
+    "lead": ("Type your name and read it straight back: the characters, the pinyin divided into syllables, "
+             "and how each one is said. Every form here is the standard transliteration, the same one a "
+             "Chinese document would use, so there is nothing to choose — only something to look up."),
     "mode": "none",
     "modecfg": {"mode": "none"},
     "tool": (
         '<section class="tool">'
+        '<div class="tool-rail">'
         '<div class="tool-bar tool-bar-stack">'
-        '<div class="field"><label class="field-label" for="name-filter">Find your name</label>'
+        '<div class="field"><label class="field-label" for="name-filter">Type your name</label>'
         '<input class="search" id="name-filter" data-filter="translit" type="search" '
-        'placeholder="Michael, Smith, 玛丽" autocomplete="off"></div>'
+        'placeholder="Michael, Sarah, Smith…" autocomplete="off" spellcheck="false" '
+        'aria-describedby="name-filter-hint">'
+        '<p class="hint" id="name-filter-hint">The characters, the pinyin and a reading appear as soon as '
+        'the name matches one of the 143 checked forms.</p></div>'
         "</div>"
-        '<div class="tool-head"><p class="tool-status" id="translit-tally"></p></div>'
+        '<div class="tool-head"><p class="tool-status" id="translit-tally">'
+        + str(len(TRANSLIT)) + " names</p></div>"
+        "</div>"
+        '<div class="tool-main">' + lookup_card(TRANSLIT[0]) + "</div>"
         "</section>"
     ),
     "extra_js": '<script src="' + ROOT_TOKEN + 'assets/js/filter.js?v={{ASSET_V}}"></script>',
     "itemlist_items": [{"name": e["hanzi"] + " — " + e["latin"]} for e in TRANSLIT],
     "sections": [
-        section("音译: the characters are chosen for sound", """
-<p>A transliteration picks characters that approximate the sounds of your name. <strong>Michael</strong> becomes <strong>迈克尔</strong> (Mài-kè-ěr): three characters standing in for three beats. <strong>Smith</strong> becomes <strong>史密斯</strong> (Shǐ-mì-sī). Nothing in that choice is about what the characters mean — 迈 is "to stride", 尔 is a literary "you", 姆 is "nurse", and strung together they mean nothing at all.</p>
-<p>That is not a flaw. It is the only honest way to carry a name that has no Chinese meaning: you are writing the sound, so you pick the sound.</p>
+        section("Type your name, read it back", """
+<p>Michael is <strong>迈克尔</strong>, said <em>Mài-kè-ěr</em> — my-kuh-ar. Three characters standing in for three beats. Smith is <strong>史密斯</strong>, <em>Shǐ-mì-sī</em> — shir-mee-suh. The characters were chosen for their sound and nothing else: 迈 means "to stride", 尔 is a literary "you", 姆 is "nurse", and strung together they mean nothing at all.</p>
+<p>That is not a flaw. It is the only honest way to carry a name that has no Chinese meaning: you are writing the sound, so you pick the sound. And the form was fixed once, by convention, then reused by everyone with your name — which is why "what is my name in Chinese?" has an answer to look up rather than a choice to make.</p>
+<p>Say it the way the syllables are divided: surname or given name in one breath, one beat per character, no stress on any of them.</p>
 """ + translit_grid(TRANSLIT) ),
+        section("How to pronounce a Chinese name", """
+<p><strong>Chinese name pronunciation</strong> comes down to two things English does not have: a tone inside every syllable, and a syllable boundary in a place you would not guess. That is why the pinyin above is divided — <strong>Mài-kè-ěr</strong>, not <em>Màikè'ěr</em> — and why the reading sits beside it.</p>
+<p>Chinese has no stress and no consonant cluster at the end of a syllable: each character is one syllable, given roughly equal time, and the movement happens inside it.</p>
+<p><strong>Tone is pitch, not emphasis.</strong> The mark on the vowel is one of four: mā (high and flat), má (rising), mǎ (dips, then rises), mà (falls). 迈 is mài, fourth tone — a short, decided fall, close to a curt "my!". A wrong tone still leaves the name recognisable; a wrong syllable boundary does not.</p>
+<p>Four letters carry most of the confusion. <strong>x</strong> is "sh" with the lips spread, <strong>q</strong> is "ch", <strong>j</strong> is "j", and <strong>zh / ch / sh</strong> are those same sounds with the tongue curled further back. After z, c and s the letter i is not "ee" at all — it is the flat "uh" of Sī 斯.</p>
+<p>The rest of the inventory, with a name it appears in:</p>
+""" + pinyin_sounds_html(), wide=True ),
         section("Why it looks strange to a Chinese speaker", """
 <p>Because transliteration draws on a small set of characters that are almost never used in real names. 迈, 尔, 姆, 斯, 特, 弗 appear constantly in foreign names and hardly ever in a Chinese one. A Chinese reader sees 迈克尔 and immediately knows the bearer is foreign — the same way an English reader sees "Zhang Wei" and knows the bearer is not.</p>
 <p>Compare a name built for a person: 浩 (vast), 静 (still), 毅 (resolute), 欣 (glad). Those characters carry meaning, they are common in names, and they are chosen by families. A transliteration is chosen by convention, once, and then reused by everyone with your name.</p>
@@ -1257,6 +1366,9 @@ PAGES.append({
 """),
     ],
     "faq": [
+        ("What is my name in Chinese?", "It is the standard transliteration of your name — 迈克尔 for Michael, 史密斯 for Smith — and it is in the table above if it is one of the 143 checked forms. The question gets asked three ways (what is my name in Chinese, what is my Chinese name, what is your name in Chinese) and has one answer. It is not a Chinese name: it carries the sound of your name and no meaning, which is exactly what it is for."),
+        ("How do I say “my name is…” in Chinese?", "我叫 (wǒ jiào) plus your name: 我叫迈克尔 is “my name is Michael”, literally “I am called”. 我 is “I”, 叫 is “to be called”, and the name follows with no article. The polite written form introduces the surname instead — 免贵姓 plus the surname — but for a first meeting 我叫 is what people say."),
+        ("How do you pronounce Chinese names?", "One syllable per character, at an even pace, with the tone carried inside the syllable. Fix two things first: x, q and j are not the English letters, and the syllable division is not obvious — 迈克尔 is Mài-kè-ěr, three beats, not “my-keer”."),
         ("Is 迈克尔 my name in Chinese?", "It is your name written with Chinese characters for its sound. It carries no meaning and no family history, which is exactly what a transliteration is for."),
         ("Do Chinese people use these transliterations for themselves?", "No. They are used for foreign people and for translated works. A Chinese person's own name is chosen by the family, has meaning, and is normally written in characters they were given at birth."),
         ("Why is John 约翰 instead of something closer?", "Because the form was fixed by convention long before anyone tried for phonetic accuracy, and changing it now would break every document that already uses it. Established transliterations are habits, not calculations."),
