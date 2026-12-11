@@ -556,12 +556,14 @@ def chips(name, options, current):
 def tool_generate(mode, count, extra_fields="", note="", results_class="results"):
     return (
         '<section class="tool">'
+        '<div class="tool-rail">'
         f'<div class="tool-bar">{extra_fields}'
         f'<button class="btn" id="go" type="button">Generate {count} names</button>'
         "</div>"
         '<div class="tool-head"><p class="tool-status" id="status"></p>'
         '<button class="linkbtn" id="copyall" type="button">Copy all</button></div>'
-        f'<div id="results" class="{results_class}"></div>'
+        "</div>"
+        f'<div class="tool-main"><div id="results" class="{results_class}"></div></div>'
         f'<p class="hint tool-note">{note}</p>'
         "</section>"
     )
@@ -669,13 +671,17 @@ def tool_list(source, gender=None):
     )
     return (
         '<section class="tool">'
+        '<div class="tool-rail">'
         f'<div class="tool-bar tool-bar-stack">{search}{letter_field}{sort_field}</div>'
         '<div class="tool-head"><p class="tool-status" id="tally"></p></div>'
+        "</div>"
+        '<div class="tool-main">'
         '<div class="listwrap">'
         '<div class="row row-head"><span>Name</span><span>Meaning</span><span>Frequency</span></div>'
         '<div id="results"></div>'
         "</div>"
         '<div class="tool-foot"><button class="btn btn-ghost" id="more" type="button" hidden>Show more</button></div>'
+        "</div>"
         '<p class="hint tool-note">Every row shows the characters, the romanized reading, and what the characters mean.</p>'
         "</section>"
     )
@@ -684,6 +690,7 @@ def tool_list(source, gender=None):
 def tool_shelf_list():
     return (
         '<section class="tool">'
+        '<div class="tool-rail">'
         '<div class="tool-bar tool-bar-stack">'
         '<div class="field"><label class="field-label" for="q">Search a name, or the sort of elf</label>'
         '<input class="search" id="q" type="search" placeholder="sparkle, mischief, quiet" autocomplete="off"></div>'
@@ -691,11 +698,14 @@ def tool_shelf_list():
         '<div class="chips" data-chips="vibe"></div></div>'
         "</div>"
         '<div class="tool-head"><p class="tool-status" id="tally"></p></div>'
+        "</div>"
+        '<div class="tool-main">'
         '<div class="listwrap">'
         '<div class="row row-head"><span>Name</span><span>What it suits</span><span>For</span></div>'
         '<div id="results" class="shelf-results"></div>'
         "</div>"
         '<div class="tool-foot"><button class="btn btn-ghost" id="more" type="button" hidden>Show more</button></div>'
+        "</div>"
         '<p class="hint tool-note">Each row gives the name, where it comes from, and the sort of elf it suits. '
         "Pick by behaviour, not by sound.</p>"
         "</section>"
@@ -724,11 +734,13 @@ def tool_elf_list():
     fams = [("All families", "all")] + [(f["label"], f["id"]) for f in ELF["families"]]
     return (
         '<section class="tool">'
+        '<div class="tool-rail">'
         f'<div class="tool-bar"><div class="field"><span class="field-label">Family</span>'
         f'{chips("family", fams, "all")}</div></div>'
         '<div class="tool-head"><p class="tool-status" id="status"></p>'
         '<button class="linkbtn" id="copyall" type="button">Copy all</button></div>'
-        '<div id="results" class="results"></div>'
+        "</div>"
+        '<div class="tool-main"><div id="results" class="results"></div></div>'
         '<p class="hint tool-note">Each name is built from two syllables; the line under it reads the two parts.</p>'
         "</section>"
     )

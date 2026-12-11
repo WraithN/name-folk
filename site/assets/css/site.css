@@ -87,7 +87,7 @@ body {
 }
 .skip:focus { left: 8px; top: 8px; }
 
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: 1480px; margin: 0 auto; padding: 0 32px; }
 
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--accent-dark); }
@@ -129,11 +129,25 @@ a:hover { color: var(--accent-dark); }
 .crumb a:hover { color: var(--accent); }
 .crumb span.sep { padding: 0 var(--s8); opacity: .55; }
 
-.pagehead { padding: var(--s16) 0 var(--s32); max-width: 780px; }
+/* Editorial head: the name on the left, the description and the three facts on
+   the right, sitting on one baseline. It uses the width instead of stacking
+   everything into a 780px column in the middle of a 1480px page. */
+.pagehead {
+  padding: var(--s24) 0 var(--s40);
+  border-bottom: 1px solid var(--line-2);
+  margin-bottom: var(--s32);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  column-gap: var(--s48);
+  align-items: end;
+}
+.pagehead h1 { grid-column: 1; margin: 0; }
+.pagehead .lead { grid-column: 2; margin: 0; }
+.pagehead .trust { grid-column: 2; margin: var(--s16) 0 0; }
 
 .pagehead h1 {
   font-family: var(--serif);
-  font-size: clamp(30px, 4.2vw, 46px);
+  font-size: clamp(32px, 3.4vw, 60px);
   line-height: 1.12;
   font-weight: 600;
   letter-spacing: -.015em;
@@ -152,14 +166,34 @@ a:hover { color: var(--accent-dark); }
 
 /* ---------- tool ---------- */
 
+/* The tool is a panel with a rail: filters and counts on the left, names filling
+   everything to the right. On a wide screen that is four or five columns of
+   names instead of two and a half, and it is the layout a reference book uses
+   for an index page. */
 .tool {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  column-gap: var(--s48);
+  row-gap: var(--s24);
   background: var(--paper-2);
   border: 0;
   border-top: 2px solid var(--ink);
   border-bottom: 1px solid var(--line-2);
-  padding: var(--s24) 0 var(--s32);
+  padding: var(--s32) var(--s32) var(--s24);
   margin: var(--s16) 0 var(--s56);
+  /* Full-bleed: the panel spans the viewport while its content stays on the
+     wrap lines. A tinted band reads as a plate in a reference book; a rounded
+     box floating in the middle of a wide screen reads as a dashboard. */
+  margin-inline: calc((100% - 100vw) / 2);
+  padding-inline: calc((100vw - 100%) / 2);
 }
+
+.tool-rail { display: flex; flex-direction: column; gap: var(--s24); min-width: 0; }
+.tool-rail > .tool-bar { flex-direction: column; align-items: stretch; gap: var(--s16); }
+.tool-rail .btn { margin-left: 0; width: 100%; }
+.tool-rail .tool-head { margin-top: 0; flex-direction: column; align-items: flex-start; gap: var(--s8); }
+.tool-main { min-width: 0; }
+.tool-note { grid-column: 1 / -1; margin: 0; padding-top: var(--s16); border-top: 1px solid var(--line); }
 
 .tool-bar { display: flex; flex-wrap: wrap; gap: var(--s24); align-items: flex-end; }
 .tool-bar-stack { flex-direction: column; align-items: stretch; gap: var(--s16); }
@@ -567,6 +601,11 @@ a:hover { color: var(--accent-dark); }
 
 /* ---------- responsive ---------- */
 
+@media (max-width: 900px) {
+  .tool { grid-template-columns: 1fr; padding: var(--s24); }
+  .pagehead { grid-template-columns: 1fr; row-gap: var(--s16); align-items: start; }
+  .pagehead h1, .pagehead .lead, .pagehead .trust { grid-column: 1; }
+}
 @media (max-width: 860px) {
   .field-wide { flex: 1 1 100%; }
   .btn { margin-left: 0; }
