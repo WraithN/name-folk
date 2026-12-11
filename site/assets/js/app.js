@@ -293,6 +293,9 @@
     else if (cfg.source === "jp-given") source = DB.japanese[cfg.gender === "male" ? "male" : "female"].map(function (x) {
       return { hanzi: x.kanji, pinyin: x.romaji, meaning: x.meaning, rarity: x.rarity, rank: null };
     });
+    else if (cfg.source === "kr-given") source = DB.korean[cfg.gender === "male" ? "male" : "female"].map(function (x) {
+      return { hanzi: x.hangul, pinyin: x.roman, meaning: x.meaning, rarity: x.rarity, rank: null };
+    });
     else if (cfg.source === "shelf") source = DB.shelf.map(function (x) {
       return { hanzi: x.name, pinyin: x.origin || "", meaning: x.note, rarity: x.vibe, rank: null };
     });

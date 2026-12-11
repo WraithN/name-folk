@@ -51,6 +51,7 @@ ELF = load("elf.json")
 SHELF = load("elf-shelf.json")
 KANA = load("katakana.json")["names"]
 TRANSLIT = load("chinese-translit.json")["names"]
+KOREAN = load("korean.json")
 
 
 # ------------------------------------------------- server-rendered results
@@ -284,7 +285,13 @@ SITE_INDEX = [    ("Chinese", [
         ("/high-elf-names/", "High elf names"),
         ("/wood-elf-names/", "Wood elf names"),
         ("/dark-elf-names/", "Dark elf names"),
+        ("/night-elf-names/", "Night elf names"),
         ("/elf-on-the-shelf-names/", "Elf on the Shelf names (the Christmas toy)"),
+    ]),
+    ("Korean", [
+        ("/korean-names/", "Korean names and meanings"),
+        ("/korean-male-names/", "Korean male names"),
+        ("/korean-female-names/", "Korean female names"),
     ]),
     ("This site", [
         ("/about/", "About Namefolk"),
@@ -313,6 +320,46 @@ def site_index_html(current_path):
     return '<div class="index-grid">' + "".join(groups) + "</div>"
 
 
+def night_items(count=100):
+    """Night elf names: a night or moonlit opening taken from the dark and high
+    sets, closed with a star, radiance or tide ending.
+
+    A cross rather than a copy of an existing family, so this page does not
+    repeat the dark elf list — the whole point is that night and dark elves are
+    different traditions and should not read the same."""
+    fams = {f["id"]: f for f in ELF["families"]}
+    openings = ([(fams["dark"], p) for p in fams["dark"]["prefixes"]]
+                + [(fams["high"], p) for p in fams["high"]["prefixes"]])
+    endings = fams["high"]["suffixes"] + fams["sea"]["suffixes"]
+    out, seen = [], set()
+    for pf, pre in openings:
+        for suf in endings:
+            name = elf_name(pf, pre, suf)
+            if name in seen:
+                continue
+            seen.add(name)
+            out.append({"name": name, "roman": "Night elf",
+                        "meaning": pre["gloss"] + " · " + suf["gloss"],
+                        "tags": [], "copy": name, "rarity": "common"})
+            if len(out) >= count:
+                return out
+    return out
+
+
+def top_surnames_ko_html(limit=20):
+    """The twenty surnames you will actually meet, in frequency order."""
+    rows = KOREAN["surnames"][:limit]
+    head = ('<div class="row row-head"><span>Surname</span><span>Meaning</span><span>Rank</span></div>')
+    body = "".join(
+        '<div class="row"><span class="cell"><span class="han">' + esc(x["hangul"])
+        + '</span><span class="py">' + esc(x["roman"]) + "</span></span>"
+        + '<span class="gl">' + esc(x["meaning"]) + "</span>"
+        + '<span class="rk">#' + str(x.get("rank", "")) + "</span></div>"
+        for x in rows
+    )
+    return '<div class="listwrap">' + head + body + "</div>"
+
+
 def list_items(cfg):
     """The same ordered source app.js builds for list mode."""
     src = cfg.get("source")
@@ -325,6 +372,10 @@ def list_items(cfg):
     if src == "cn-given":
         pool = CH["male"] if cfg.get("gender") == "male" else CH["female"]
         return [{"hanzi": x["hanzi"], "pinyin": x["pinyin"], "meaning": x["meaning"],
+                 "rarity": x.get("rarity", "common"), "rank": None} for x in pool]
+    if src == "kr-given":
+        pool = KOREAN["male"] if cfg.get("gender") == "male" else KOREAN["female"]
+        return [{"hanzi": x["hangul"], "pinyin": x["roman"], "meaning": x["meaning"],
                  "rarity": x.get("rarity", "common"), "rank": None} for x in pool]
     if src == "jp-given":
         pool = JA["male"] if cfg.get("gender") == "male" else JA["female"]
@@ -658,10 +709,10 @@ def interest_block(culture):
     )
 
 
-def tool_list(source, gender=None):
+def tool_list(source, gender=None, placeholder="moon, jade, Yǔ…"):
     search = (
         '<div class="field"><label class="field-label" for="q">Search by meaning or sound</label>'
-        '<input class="search" id="q" type="search" placeholder="moon, jade, Yǔ…" autocomplete="off"></div>'
+        f'<input class="search" id="q" type="search" placeholder="{placeholder}" autocomplete="off"></div>'
     )
     letter_field = (
         '<div class="field field-wide"><span class="field-label">First letter</span>'
@@ -728,8 +779,22 @@ def nav_html(page):
         '<nav class="topnav" aria-label="Sections">'
         + link("chinese-names/", "Chinese names", cur.startswith("/chinese"))
         + link("japanese-names/", "Japanese names", cur.startswith("/japanese"))
+        + link("korean-names/", "Korean names", cur.startswith("/korean"))
         + link("elf-names/", "Elf names", cur.startswith("/elf"))
         + "</nav>"
+    )
+
+
+def tool_elf_night():
+    return (
+        '<section class="tool">'
+        '<div class="tool-rail">'
+        '<div class="tool-head"><p class="tool-status" id="status"></p>'
+        '<button class="linkbtn" id="copyall" type="button">Copy all</button></div>'
+        "</div>"
+        '<div class="tool-main"><div id="results" class="results"></div></div>'
+        '<p class="hint tool-note">Each name pairs a nocturnal opening with a luminous ending; the line under it reads both parts.</p>'
+        "</section>"
     )
 
 
@@ -828,13 +893,14 @@ PAGES.append({
     "desc": ("The 109 most common Chinese surnames — the same list as Chinese last names — with pinyin, "
              "meaning, frequency rank, and the English spellings people actually meet (Lee, Chang, Wong)."),
     "h1": "Chinese surnames and last names",
-    "lead": ("Every Chinese surname here is one people actually carry, with the characters, the reading and "
-             "what the characters mean — plus a rough frequency rank for the biggest ones."),
+    "lead": ("A Chinese surname is one character, inherited, and the same family turns up as Lee and Li, Chang "
+             "and Zhang, Wong and Huang — one name, four romanisation systems. Here are 109, with the "
+             "characters, the reading and the meaning."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "cn-surnames"},
     "tool": tool_list("cn-surnames"),
     "sections": [
-        section("How Chinese surnames work", """
+        section("What a Chinese surname is, and why it is also Lee, Chang and Wong", """
 <p>There are thousands of Chinese surnames, but the distribution is extremely top-heavy: the twenty most common ones cover roughly half the population, and the top hundred cover the large majority. That is why a name generator leaning on Wang, Li, Zhang, Liu and Chen feels realistic — it is.</p>
 <p>A Chinese surname is inherited rather than chosen, which is why the meaning column here glosses the character instead of explaining a choice nobody made. The Chinese last names on this page are ordered by how often they are carried, so the top of the list is the list you will actually meet.</p>
 <p>Three things trip up English speakers:</p>
@@ -1432,7 +1498,7 @@ PAGES.append({
 PAGES.append({
     "path": "/japanese-name-converter/",
     "dir": "japanese-name-converter",
-    "title": "Japanese Name Converter — Your Name in Katakana",
+    "title": "Your Name in Japanese — Katakana Converter, 150 Checked Names",
     "desc": ("Type your name and get the katakana Japanese actually uses for it, from a checked list of "
              "150 names, with the five rules that decide the spelling and what the result is not."),
     "h1": "Your name in Japanese",
@@ -1592,6 +1658,7 @@ PAGES.append({
     "related": [
         ("Elf name generator", "Roll names on demand with filters", "/elf-name-generator/"),
         ("Dark elf names", "Shadow, thorn and clipped endings", "/dark-elf-names/"),
+        ("Night elf names", "Moonlight openings, luminous endings", "/night-elf-names/"),
         ("Wood elf names", "Greens, brooks and groves", "/wood-elf-names/"),
         ("High elf names", "Luminous three-syllable names", "/high-elf-names/"),
         ("Elf on the Shelf names", "The Christmas toy, not the fantasy kind", "/elf-on-the-shelf-names/"),
@@ -1748,6 +1815,51 @@ PAGES.append({
 # ---------------------------------------------------------------- elf on the shelf
 
 PAGES.append({
+    "path": "/night-elf-names/",
+    "dir": "night-elf-names",
+    "title": "Night Elf Names — 100+ Moonlit Names With Meanings",
+    "desc": ("Night elf names built from moonlight: night, moon, silver and dusk openings with endings for "
+             "stars, radiance and tide. A hundred names with meanings, and why they are not dark elf names."),
+    "h1": "Night elf names",
+    "lead": ("Night elf names are the moonlit half of the syllable set: night, moon, silver and dusk openings, "
+             "closed with endings for stars, radiance or tide. Not the same tradition as dark elves — that is the "
+             "point of the page."),
+    "mode": "elf-list",
+    "modecfg": {"mode": "elf-list", "count": 100, "source": "night"},
+    "tool": tool_elf_night(),
+    "sections": [
+        section("What makes a name read as night elf", """
+<p>Two things, and they pull in opposite directions on purpose. The <strong>opening</strong> is cold or nocturnal — <em>Mor</em> night, <em>Vae</em> shadow, <em>Nae</em> void, <em>Xan</em> dusk, <em>Syl</em> moon, <em>Ith</em> silver, <em>El</em> star — and the <strong>ending</strong> is luminous: <em>-thil</em> of the stars, <em>-ria</em> crown, <em>-ael</em> radiance, <em>-essa</em> blessing, or, from the sea set, <em>-yll</em> tide and <em>-ena</em> foam.</p>
+<p>That combination is the whole trick. A name that ends on ash or silence is dark elf; a name that ends on stars or radiance while opening in the dark is night elf. <em>Mordith</em> is a veil over the night. <em>Morthil</em> is the stars through it.</p>
+"""),
+        section("Night elf is not dark elf", """
+<p>The two get mixed constantly and they should not be. Dark elves in most settings are subterranean and severe — D&amp;D's drow, Skyrim's Dunmer — and their names are clipped and hard. Night elves are moon-and-forest creatures whose names are long and luminous even when the meaning is shadow.</p>
+<p>Practically: if a name sounds like a warning, it is dark elf. If it sounds like a prayer said outdoors at midnight, it is night elf. The syllable table makes the difference explicit, and the two pages on this site share no names — the night list draws its openings from the dark set and its endings from the high and sea sets, so the result belongs to neither.</p>
+"""),
+        section("Where these names fit", """
+<p>Night elves are most familiar from Warcraft, where the kaldorei convention pairs a nature word with a long, soft ending — the shape of Malfurion, Tyrande or Illidan without any of their letters. Those are Blizzard's characters; the names on this page are original combinations of invented syllables, built to sit in the same register without borrowing from a setting.</p>
+<p>They also work outside it: any world where elves are nocturnal, druidic, or bound to a moon rather than a throne. If the setting has a moon cult, a night list reads more native than the high elf one.</p>
+"""),
+        section("Picking one for a character", """
+<p>Start from what the character does at night. <strong>A sentinel or ranger</strong> takes a short two-syllable name ending in a tide or foam sound — it carries across a dark forest when shouted. <strong>A druid or priestess</strong> takes the long ending, stars or radiance, because the name is spoken in ritual and should sound like it. <strong>An exile</strong> takes a void or dusk opening with a luminous ending: the contrast does the work, and the reader hears the fall without being told about it.</p>
+"""),
+    ],
+    "faq": [
+        ("Are these night elf names from Warcraft?", "No. They are original combinations from a syllable system that pairs nocturnal openings with luminous endings. Warcraft's kaldorei names have their own sound and are Blizzard's — this page borrows the register, not the names."),
+        ("What is the difference between night elf and dark elf names?", "The ending decides it. Dark elf names close on ash, silence or a blade; night elf names close on stars, radiance or tide even when they open in darkness. The two lists here share no names."),
+        ("Can I use these in a novel or a game?", "Yes — they are ordinary combinations of invented syllables. Nothing here is a trademark clearance, and a name you build a brand around deserves its own search."),
+        ("Why do night elf names sound longer?", "Because the endings are luminous and vowel-heavy, and the bridge consonant rule keeps them pronounceable. Two syllables is the minimum; three is where they start to sound like a tradition rather than a label."),
+        ("Do night elves have surnames?", "In most settings they use a house or lineage name, often a second syllable pair. This library generates given names; a surname can be built the same way from another pair."),
+    ],
+    "related": [
+        ("Elf names", "All four families in one list", "/elf-names/"),
+        ("Dark elf names", "Shadow, thorn and ash — the colder cousin", "/dark-elf-names/"),
+        ("High elf names", "Luminous, three syllables", "/high-elf-names/"),
+        ("Elf name generator", "Roll a new batch by family", "/elf-name-generator/"),
+    ],
+})
+
+PAGES.append({
     "path": "/elf-on-the-shelf-names/",
     "dir": "elf-on-the-shelf-names",
     "title": "Elf on the Shelf Names — 150+ Ideas for Your Christmas Elf",
@@ -1884,6 +1996,7 @@ PAGES.append({
         ("Elf names", "The full list, family by family", "/elf-names/"),
         ("Elf on the Shelf names", "For the December doll, not the fantasy kind", "/elf-on-the-shelf-names/"),
         ("High elf names", "Luminous three-syllable names", "/high-elf-names/"),
+        ("Night elf names", "Moonlight openings, luminous endings", "/night-elf-names/"),
         ("Japanese name generator", "Japanese names with kanji", "/japanese-name-generator/"),
     ],
 })
@@ -2152,6 +2265,162 @@ PAGES.append({
 })
 
 PAGES.append({
+    "path": "/korean-names/",
+    "dir": "korean-names",
+    "title": "Korean Names and Meanings — How a Name Is Built",
+    "desc": ("How a Korean name works: one syllable for the surname, two for the given name, and an English "
+             "spelling that is usually not the official romanisation (Kim, Lee, Park). The twenty surnames, and where the lists are."),
+    "h1": "Korean names and meanings",
+    "lead": ("One syllable for the surname, two for the given name, no middle name — and an English spelling "
+             "that usually predates the official system. Those two facts explain most of what surprises people."),
+    "mode": "none",
+    "modecfg": {"mode": "none"},
+    "tool": "",
+    "sections": [
+        section("The shape of a Korean name", """
+<p>Surname first, one syllable; given name second, almost always two. <strong>홍길동</strong> is Hong (surname) plus Gildong (given name) — three syllables, written with no space in Korean and with a space in romanisation. There is no middle name: the two syllables of the given name are one unit, the way 浩然 is one Chinese given name.</p>
+<p>So a full Korean name is short. That is why Korean given names carry so much weight: two syllables have to do the work that three or four would elsewhere, and the choice of hanja behind them is where the meaning lives.</p>
+"""),
+        section("The English spelling is usually not the official one", """
+<p>This is the single most confusing thing about Korean names, and every list that ignores it is less useful than it looks.</p>
+<p>The official system since 2000 is <strong>Revised Romanization</strong>, which writes 김 as <em>Gim</em>, 이 as <em>I</em>, 박 as <em>Bak</em> and 최 as <em>Choe</em>. Almost nobody uses those spellings. Families keep the forms their documents already had, which come from the older <strong>McCune-Reischauer</strong> system or from habit: <em>Kim</em>, <em>Lee</em>, <em>Park</em>, <em>Choi</em>.</p>
+<p>Both are "correct" in their own context, which is why a Korean surname can appear three ways in three places. If you are searching for a family, search all of them — <em>Lee</em> and <em>I</em> are the same surname, so are <em>Park</em> and <em>Bak</em>.</p>
+"""),
+        section("The twenty surnames you will meet", """
+<p>In frequency order. Roughly half of South Korea carries one of the top five, which is why a name list leaning on 김, 이, 박 feels realistic — it is.</p>
+""" + top_surnames_ko_html(20), wide=True ),
+        section("What a given name is made of", """
+<p>Traditionally two hanja, chosen by the family, and read as a pair rather than as two separate words. Siblings and cousins often share one syllable — the <strong>돌림자</strong> (dollimja), a generation character — exactly as Chinese families use a 字辈. If a family has one, a name without it reads as a break with the family, however good the syllables are.</p>
+<p>The other half of the picture is native Korean: names with no hanja at all, taken from ordinary words. 하늘 (sky), 슬기 (wisdom), 봄 (spring), 별 (star), 미소 (smile), 가온 (the centre). These have grown steadily since the 1990s and now sit comfortably beside hanja names.</p>
+"""),
+        section("Male names, female names, and where they overlap", """
+<p>Korean given names are gendered by convention, not by grammar, and the conventions are audible in the syllables.</p>
+<ul>
+<li><strong>Male</strong> names cluster on 준, 민, 호, 현, 성, 재, 태. The register is aspiration and accomplishment.</li>
+<li><strong>Female</strong> names cluster on 서, 연, 은, 지, 아, 윤. The register is light and grace.</li>
+<li><strong>Both</strong> — 지우, 지민, 유진, 지안, 하늘 and the native-word names — are unisex and common for either.</li>
+</ul>
+<p>English searches for Korean names use <em>male</em> and <em>female</em>; "boy names" and "girl names" are almost never typed for Korean, unlike Chinese and Japanese. The two lists here are built around that.</p>
+""" ),
+        section("Two tests before you commit", """
+<p><strong>Can it be read aloud?</strong> Korean romanisation has real ambiguities — <em>ㅓ</em> becomes <em>eo</em>, <em>ㅡ</em> becomes <em>eu</em>, and a non-Korean reader will guess wrong on both. Write the name the way you want it pronounced and check that a Korean speaker reads it that way.</p>
+<p><strong>Do the hanja agree?</strong> If the name has hanja, the pair is what a Korean reader will look up. Two respectful characters can still form an unfortunate word when read together — the test is the same as for a Chinese name, and it needs a native ear rather than a dictionary.</p>
+"""),
+    ],
+    "faq": [
+        ("Why is Kim sometimes written Gim?", "Because two romanisation systems are in use. Revised Romanization, official in South Korea since 2000, writes 김 as Gim; the older McCune-Reischauer form Kim is what families and passports kept. Both describe the same surname."),
+        ("Do Korean names have middle names?", "No. A Korean name is a one-syllable surname plus a two-syllable given name, and the given name is a single unit. When a middle name appears, it is usually a Western or baptismal name."),
+        ("What is a dollimja?", "A generation syllable shared by siblings and cousins — the Korean equivalent of the Chinese 字辈. One syllable of the given name is fixed by the family and the other is chosen."),
+        ("Are native Korean names common?", "Increasingly. Names with no hanja, taken from ordinary words — 하늘 (sky), 슬기 (wisdom), 봄 (spring) — have grown since the 1990s, especially for girls."),
+        ("Do Korean names have meanings like Chinese ones?", "Only if they have hanja. The meaning lives in the characters, not in the sound, so a native-word name means what the word means and a hanja name means what the pair of characters says."),
+    ],
+    "related": [
+        ("Korean male names", "69 names with hangul, romanisation and meaning", "/korean-male-names/"),
+        ("Korean female names", "74 names with hangul, romanisation and meaning", "/korean-female-names/"),
+        ("Chinese names", "The three-character neighbour", "/chinese-names/"),
+        ("Japanese names", "Surnames, given names and the reading problem", "/japanese-names/"),
+    ],
+})
+
+PAGES.append({
+    "path": "/korean-male-names/",
+    "dir": "korean-male-names",
+    "title": "Korean Male Names — 69 With Hangul, Romanization and Meaning",
+    "desc": ("Korean male names with hangul, Revised Romanization and the sense of each syllable — the 준, 민, 호 "
+             "and 현 clusters, why the English spelling differs, and how to read one aloud."),
+    "h1": "Korean male names",
+    "lead": ("Male Korean given names cluster on a small set of syllables — 준, 민, 호, 현, 성, 재. Here are 69 of "
+             "them, with the hangul, the romanisation and what each syllable carries."),
+    "mode": "list",
+    "modecfg": {"mode": "list", "source": "kr-given", "gender": "male"},
+    "tool": tool_list("kr-given", "male", placeholder="Minjun, wisdom, sky"),
+    "sections": [
+        section("How a Korean male name is built", """
+<p>Two syllables, chosen as a pair. 민준, 서준, 도윤, 지호: the first syllable sets the register and the second completes it. Families read the pair as a unit, which is why the meaning column here glosses both halves rather than pretending the whole has a single definition.</p>
+<p>The male clusters are consistent enough to be a signal. <strong>준</strong> (talented, handsome) appears in an enormous share of modern boys' names, <strong>민</strong> (people) and <strong>현</strong> (wise) in the generation above, and <strong>호</strong> (vast) in the 1970s–90s cohort. A name ending in 호 reads slightly older than one ending in 준.</p>
+"""),
+        section("Why the English spelling looks wrong", """
+<p>Korean romanisation has two systems and the surnames kept the older one. Inside given names the official system (Revised Romanization, 2000) is more often followed — so you will see <em>Minjun</em> rather than <em>Min-chun</em> — but the surname in front of it may still be <em>Kim</em> instead of <em>Gim</em>, and <em>Lee</em> instead of <em>I</em>.</p>
+<p>Two letters to watch: <strong>ㅓ</strong> is written <em>eo</em> (Seo, Jeong, Hyeon) and <strong>ㅡ</strong> as <em>eu</em> (Eun, Seung). An English reader who guesses will say "ee-oh" and "you"; neither is close.</p>
+"""),
+        section("The meaning depends on the hanja", """
+<p>Most male names are written with hanja, and the same syllable can carry different characters: 민 can be 民 (people) or 旻 (autumn sky); 현 can be 賢 (wise) or 玄 (dark, profound). The gloss on this page gives the most common sense, not a claim about a specific family's characters.</p>
+<p>That is also why two names that romanise identically can mean different things. For a real child, the hanja is the part the family decides and records.</p>
+"""),
+        section("Reading it before you choose", """
+<p>Say the romanised form the way an English speaker would, then check it against what a Korean speaker hears. Names ending in <em>-eon</em>, <em>-eok</em> and <em>-eol</em> are the usual casualties: <em>Hyeon</em> comes out as "hee-on" and <em>Seok</em> as "see-ok".</p>
+<p>The second test is the household: a generation syllable shared with cousins, and characters already used by an older relative, are the two reasons a name gets rejected after the fact.</p>
+"""),
+    ],
+    "faq": [
+        ("Are these real Korean names?", "Yes — real given names with the hangul and the romanisation people use. Paired with a surname they are plausible combinations rather than a registered person's exact name."),
+        ("Why do so many end in -jun?", "준 (talented, handsome) has been the dominant male second syllable for two decades. It is the Korean equivalent of a name ending in -son in English: common enough to be neutral."),
+        ("Should I write Min-jun or Minjun?", "Both appear. Revised Romanization does not hyphenate given names, so Minjun is the official form; older documents and sports coverage often hyphenate."),
+        ("Do Korean men have hanja in their names?", "Most do, though native-Korean names without hanja are increasing. The hanja is recorded at birth and is what the name means."),
+        ("Can I use these for a character?", "Yes — they are ordinary names. Pair them with a real surname from the Korean names page; an invented surname next to a real given name is what makes a name look wrong to a Korean reader."),
+    ],
+    "related": [
+        ("Korean names", "How the surname and given name fit together", "/korean-names/"),
+        ("Korean female names", "The other half of the same library", "/korean-female-names/"),
+        ("Chinese boy names", "Given names with characters and meanings", "/chinese-boy-names/"),
+        ("Japanese boy names", "Male and masculine Japanese given names", "/japanese-boy-names/"),
+    ],
+})
+
+PAGES.append({
+    "path": "/korean-female-names/",
+    "dir": "korean-female-names",
+    "title": "Korean Female Names — 74 Names, Hangul and Romanization",
+    "desc": ("Korean female names with hangul, Revised Romanization and the sense of each syllable — the 서, 연, "
+             "은 and 지 clusters, the native-word names, and why the romanisation confuses English readers."),
+    "h1": "Korean female names",
+    "lead": ("Female Korean given names cluster on 서, 연, 은, 지, 아 — light, open syllables. Here are 74, with "
+             "the hangul, the romanisation, and what each half carries."),
+    "mode": "list",
+    "modecfg": {"mode": "list", "source": "kr-given", "gender": "female"},
+    "tool": tool_list("kr-given", "female", placeholder="Seoyeon, grace, star"),
+    "sections": [
+        section("What a Korean female name sounds like", """
+<p>Open syllables and soft endings. 서연, 하은, 민서, 지아: the second syllable usually opens rather than closes, which is what makes the register read as light. Compare the male cluster — 준, 현, 성 are closed and harder — and you have the whole difference.</p>
+<p>The top of the list is remarkably stable: 서연, 하은, 민서, 서윤 and 지민 have sat near the top for years. If you want a name that sounds current, those are the ones a Korean reader will place as "born in the 2010s".</p>
+"""),
+        section("The native-word names", """
+<p>Not every Korean name has hanja. A steady share of female names is native Korean — ordinary words used as names:</p>
+<ul>
+<li><strong>하늘</strong> Haneul — the sky</li>
+<li><strong>슬기</strong> Seulgi — wisdom</li>
+<li><strong>봄</strong> Bom — spring</li>
+<li><strong>별</strong> Byeol — a star</li>
+<li><strong>미소</strong> Miso — a smile</li>
+<li><strong>가온</strong> Gaon — the centre</li>
+</ul>
+<p>These carry their meaning directly, with no hanja to look up, which is exactly why they became popular: the name says what it means.</p>
+"""),
+        section("Romanisation: the same traps as the male list", """
+<p><strong>ㅓ</strong> is <em>eo</em> (Seoyeon, Jeong), <strong>ㅡ</strong> is <em>eu</em> (Eun), and <strong>ㅕ</strong> is <em>yeo</em>. An English reader will produce "see-oh-yon" for 서연 and "ee-uhn" for 은; both are wrong in ways that matter when the name is spoken aloud.</p>
+<p>Surnames keep the older spellings: Lee rather than I, Kim rather than Gim, Park rather than Bak. A Korean woman's full name therefore often mixes two systems — an old surname spelling and a new given-name one.</p>
+"""),
+        section("Choosing one", """
+<p>Read the romanised form aloud and check that a Korean speaker would recognise it. Then check the household: a generation syllable (돌림자) if the family uses one, and characters already carried by an older relative.</p>
+<p>If you are naming a character, the native-word names are the easiest to use well — 하늘 and 별 need no explanation, while a hanja pair invites a reader to look up characters you may not have chosen deliberately.</p>
+"""),
+    ],
+    "faq": [
+        ("Are these real Korean names?", "Yes — real given names with hangul and the romanisation in use. With a surname they are plausible combinations, not the registered name of a specific person."),
+        ("Why is 서연 spelled Seoyeon and not Seo-yeon?", "Revised Romanization does not hyphenate given names, so Seoyeon is the official form; older documents often write Seo-yeon."),
+        ("What are native Korean names?", "Names with no hanja, taken from ordinary words — 하늘 (sky), 슬기 (wisdom), 봄 (spring). They have grown steadily since the 1990s, especially for girls."),
+        ("Do Korean women change their surname on marriage?", "By law a woman keeps her own surname; children usually take the father's. A couple's surnames staying different is normal and not a statement."),
+        ("Can I use one for a character?", "Yes. Pair it with a real surname — an invented surname next to a real given name is what reads as a mistake."),
+    ],
+    "related": [
+        ("Korean names", "How the surname and given name fit together", "/korean-names/"),
+        ("Korean male names", "The other half of the same library", "/korean-male-names/"),
+        ("Chinese girl names", "Given names with characters and meanings", "/chinese-girl-names/"),
+        ("Japanese girl names", "Given names with readings and meanings", "/japanese-girl-names/"),
+    ],
+})
+
+PAGES.append({
     "path": "/pricing/",
     "dir": "pricing",
     "title": "Pricing — The Generators Are Free, the Rest Is a Queue",
@@ -2357,7 +2626,7 @@ def build():
     tpl = open(os.path.join(SRC, "templates", "page.html"), encoding="utf-8").read()
 
     # db.js
-    db = {"chinese": CH, "japanese": JA, "elf": ELF, "shelf": SHELF["names"]}
+    db = {"chinese": CH, "japanese": JA, "elf": ELF, "shelf": SHELF["names"], "korean": KOREAN}
     with open(os.path.join(SITE, "assets", "js", "db.js"), "w", encoding="utf-8", newline="\n") as f:
         f.write("/* generated by scripts/build.py — edit src/data/*.json instead */\n")
         f.write("window.NF_DB = ")
@@ -2392,7 +2661,12 @@ def build():
             elif mode == "elf-list":
                 fam = page["modecfg"].get("family")
                 n = page["modecfg"].get("count", 48)
-                ssr_items = elf_items(n, fam) if fam else elf_items_multi(n)
+                if page["modecfg"].get("source") == "night":
+                    ssr_items = night_items(n)
+                elif fam:
+                    ssr_items = elf_items(n, fam)
+                else:
+                    ssr_items = elf_items_multi(n)
                 ssr_html, ssr_kind = ssr_cards(ssr_items), "cards"
         page["ssr_items"], page["ssr_kind"] = ssr_items, ssr_kind
         page["itemlist"] = page["mode"] in ("list", "elf-list") or bool(page.get("itemlist_items"))
