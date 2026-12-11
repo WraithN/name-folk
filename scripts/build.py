@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import sys
 from datetime import date
 
@@ -22,6 +23,14 @@ SRC = os.path.join(ROOT, "src")
 SITE = os.path.join(ROOT, "site")
 BASE = "https://namefolk.app"
 TODAY = "2026-12-04"
+
+# The AI studio is built but not published. One switch: it removes the page, the
+# nav item, the footer link, the home-page index entry, its related links, its
+# place in the sitemap, and the copy on /about/ and /terms/ that points at it —
+# so nothing public mentions a feature that is not there. Flip it to True when
+# the studio is finished; scripts/check_site.py carries the same flag and the
+# deployment gate fails loudly if the two disagree.
+AI_STUDIO = False
 
 # One source for the date: the sitemap lastmod and the footer must agree, or the
 # page claims an older update than the file that describes it.
@@ -433,10 +442,14 @@ def site_index_html(current_path):
     """
     groups = []
     for title, links in SITE_INDEX:
+        links = [(href, label) for href, label in links
+                 if AI_STUDIO or href != "/ai-name-generator/"]
         items = "".join(
             f'<li><a href="{ROOT_TOKEN}{href.lstrip("/")}">{esc(label)}</a></li>'
             for href, label in links if href != current_path
         )
+        if not items:
+            continue
         groups.append('<div><p class="caps">' + esc(title) + "</p><ul>" + items + "</ul></div>")
     return '<div class="index-grid">' + "".join(groups) + "</div>"
 
@@ -970,7 +983,7 @@ def nav_html(page):
         + link("japanese-names/", "Japanese names", cur.startswith("/japanese"))
         + link("korean-names/", "Korean names", cur.startswith("/korean"))
         + link("elf-names/", "Elf names", cur.startswith("/elf"))
-        + link("ai-name-generator/", "AI names", cur.startswith("/ai"))
+        + (link("ai-name-generator/", "AI names", cur.startswith("/ai")) if AI_STUDIO else "")
         + "</nav>"
     )
 
@@ -2352,11 +2365,11 @@ PAGES.append({
 <p><strong>Nothing is for sale.</strong> There is no account, no subscription, no price and no checkout. The pages that describe planned features say so in those words, and the only thing a visitor can submit is an email address against a feature they want.</p>
 <p><strong>No invented authority.</strong> The site does not claim to know every dialect, does not promise that a name is free of puns, and does not describe itself as a cultural authority. Where a judgement needs a native speaker, the page says so and stops.</p>
 """),
-        section("The one place a model is involved", """
+        *([section("The one place a model is involved", """
 <p>The <a href="{{ROOT}}ai-name-generator/">AI studio</a> sends a brief to a language model. The constraint above still holds, because the model is given a numbered list of library entries and answers with numbers and a reason — it never types a name. The name, the reading and the meaning in the result are rebuilt from the library, so the only thing the model can get wrong is the choice, and the choice is printed next to its reason where you can judge it.</p>
 <p>It exists because a filter cannot read a sentence. "Born in winter, nothing my cousin already has, surname stays Li" is a judgement, and a shortlist with reasons is more useful than a hundred names sorted by tag. Without a model configured the same page falls back to the tag picker and says so.</p>
 <p>What it sends: your optional name and the brief, to the model provider. What this site keeps: a salted counter for the daily limit, and nothing else. The <a href="{{ROOT}}privacy/">privacy page</a> has the detail.</p>
-"""),
+""")] if AI_STUDIO else []),
         section("How the libraries are built", """
 <p>Names are curated by hand and stored as data, not generated at runtime. Each entry holds the characters, the reading, a short gloss of the characters, a rarity and, where it is useful, an era tag — because a Chinese name from the 1960s and one from the 2010s are different signals, and a list that ignores that is only half useful.</p>
 <p>Readings are the part most name lists get wrong. Japanese given names use <em>nanori</em>, readings that exist only in names, so 陽菜 is Hina and not something derivable from the characters. Chinese surnames have several characters per sound — 张 and 章 are both Zhang. Printing a kanji or a character without its reading produces a list nobody can use, which is why every row on this site carries one.</p>
@@ -2370,14 +2383,20 @@ PAGES.append({
 <p>The data is the product here, and a wrong entry costs more than a missing one.</p>
 """),
         section("How the site is built", """
-<p>Static HTML, generated from the libraries by a script, deployed to Cloudflare. Each list page ships its first hundred rows in the HTML rather than filling them in with JavaScript, so the names exist for a reader with scripts off and for a crawler. The server-side code is three small routes: a counter, the interest form, and the AI studio — the first two store no IP and no cookie, and the third stores a salted hash only to enforce a daily limit.</p>
+<p>Static HTML, generated from the libraries by a script, deployed to Cloudflare. Each list page ships its first hundred rows in the HTML rather than filling them in with JavaScript, so the names exist for a reader with scripts off and for a crawler. The server-side code is a counter and the interest form — neither stores an IP or sets a cookie.""" + (" A third route serves the AI studio and writes a salted hash only to enforce a daily limit." if AI_STUDIO else "") + """</p>
 """),
     ],
     "faq": [
         ("Is Namefolk a single tool or three?", "One site with four libraries — Chinese, Japanese, Korean and elf — built the same way and sharing one design. A Chinese name and an elf name are not variations of each other, so the pages are separate even though the method is the same."),
-        ("Does it use AI to generate names?", "Not to write them. One page sends your brief to a model so it can pick five entries from the library and explain why; the name, the reading and the meaning always come from the library. The other pages involve no model at all."),
+        ("Does it use AI to generate names?",
+         "Not to write them. One page sends your brief to a model so it can pick five entries from the library and explain why; the name, the reading and the meaning always come from the library. The other pages involve no model at all."
+         if AI_STUDIO else
+         "No. Names are stored, not generated by a model, and meanings are glosses of the characters rather than model output. This is the main reason the meanings can be trusted."),
         ("Can I ask for a correction?", "Yes — email support@namefolk.app with the name and what is wrong. Corrections go into the library and every page that lists the name is rebuilt from it."),
-        ("Do you collect anything?", "The AI studio sends the name and brief you type to the model provider and stores neither. Beyond that: an aggregate count of page views that produced a name (no cookies, no IP, no session), a salted per-day counter for the AI limit, and any email address someone chooses to leave against a planned feature."),
+        ("Do you collect anything?",
+         "The AI studio sends the name and brief you type to the model provider and stores neither. Beyond that: an aggregate count of page views that produced a name (no cookies, no IP, no session), a salted per-day counter for the AI limit, and any email address someone chooses to leave against a planned feature."
+         if AI_STUDIO else
+         "Two things, both described on the pages that do it: an aggregate count of page views that produced a name (no cookies, no IP, no session), and any email address someone chooses to leave against a planned feature. Nothing else."),
     ],
     "related": [
         ("AI name generator", "A brief in, five library names out, with reasons", "/ai-name-generator/"),
@@ -2394,48 +2413,51 @@ PAGES.append({
     "desc": "Namefolk sets no cookies, runs no analytics script and keeps no accounts. Here is exactly what is "
             "recorded when you use the site, where it goes, and how to have it deleted.",
     "h1": "Privacy",
-    "lead": ("There is no account, no cookie and no analytics script here. Three things get recorded — a "
-             "page-view counter, an email address if you type one, and a salted row for the AI studio's "
-             "daily limit — each described below in the order it happens."),
+    "lead": ("There is no account, no cookie and no analytics script here. "
+             + ("Three things get recorded — a page-view counter, an email address if you type one, and a "
+                "salted row for the AI studio's daily limit — each described below in the order it happens."
+                if AI_STUDIO else
+                "Two things get recorded — a page-view counter, and an email address if you type one — "
+                "each described below in the order it happens.")),
     "mode": "none",
     "modecfg": {"mode": "none"},
     "tool": "",
     "sections": [
-        section("1. A page view that produces a name is counted", """
+        section("A page view that produces a name is counted", """
 <p>When a page produces a name, one row is written with four values: the kind of event, the page path, the generated name, and which library it came from. That is how the site knows which pages are used and which features people ask for.</p>
 <p><strong>Not written:</strong> your IP address, your browser or device, the page you arrived from, any cookie, any session identifier, or anything else that could join two visits into one person. There is no identifier in the row at all, which means the rows cannot be traced back to you even in principle.</p>
 """),
-        section("2. An email address, only if you type one", """
+        section("An email address, only if you type one", """
 <p>The site has one form. It asks for an address against a planned feature, so that you can be told if that feature gets built. If you submit it, three things are stored: the address, the feature you picked, and the day.</p>
 <p>An address is also used to send one notification email to the site's operator, so the request is actually seen. That email is relayed by Resend, which processes it as a service provider. Nothing is added to a mailing list, and nothing is sent to you unless the feature you asked for exists.</p>
 """),
-        section("3. The AI studio", """
+        *([section("The AI studio", """
 <p>One page sends what you type to a language model: the name you optionally give, the culture, the gender lean, the tags and the brief. That request goes to the model provider configured on this deployment so it can return a shortlist. Nothing else on the site calls a model.</p>
 <p><strong>Not stored by this site:</strong> the name, the brief, the tags, or the model's reply. They exist for the length of the request and are not logged. One row per request is written with a salted hash of your network and the day, only to enforce a daily limit — the salt is a deployment secret, so the row cannot be turned back into an address from the database alone.</p>
 <p><strong>The provider's terms apply to the request itself.</strong> If you would not paste something into a chat window, do not put it in the brief. When no model is configured the page falls back to a picker that runs in your browser against the same public library file, and that path sends nothing anywhere.</p>
+""")] if AI_STUDIO else []),
+        section("What is not here", """
+<p>No cookies. No Google Analytics, no Meta pixel, no advertising tag. No account, no login, no profile. No selling or sharing of anything with a data broker — there is nothing to sell, because the data is a counter""" + (", a salted limit row," if AI_STUDIO else "") + """ and, if you typed it, an address.</p>
 """),
-        section("4. What is not here", """
-<p>No cookies. No Google Analytics, no Meta pixel, no advertising tag. No account, no login, no profile. No selling or sharing of anything with a data broker — there is nothing to sell, because the data is a counter, a salted limit row, and, if you typed it, an address.</p>
-"""),
-        section("5. Who processes it", """
+        section("Who processes it", """
 <ul>
 <li><strong>Cloudflare</strong> — hosting, DNS and the edge network that serves the pages.</li>
-<li><strong>Resend</strong> — relays the single notification email described above.</li>
-<li><strong>The model provider</strong> — receives the brief for the AI studio request, and nothing else. It is named on the request, not here, because the deployment can point the endpoint at any compatible provider.</li>
+<li><strong>Resend</strong> — relays the single notification email described above.</li>""" + ("""
+<li><strong>The model provider</strong> — receives the brief for the AI studio request, and nothing else. It is named on the request, not here, because the deployment can point the endpoint at any compatible provider.</li>""" if AI_STUDIO else "") + """
 </ul>
-<p>All three are processors acting on the site's instructions. None is given data beyond what the paragraphs above describe.</p>
+<p>""" + ("All three are processors acting on the site's instructions." if AI_STUDIO else "Both are processors acting on the site's instructions.") + """ None is given data beyond what the paragraphs above describe.</p>
 """),
-        section("6. How long it is kept", """
-<p>Usage rows are kept for 90 days and then deleted — the site only needs a quarter to see a trend. An email address you submitted is kept until the feature ships or until you ask for it to be removed, whichever comes first. The AI limit rows are kept for the same 90 days and contain no name, brief or address.</p>
+        section("How long it is kept", """
+<p>Usage rows are kept for 90 days and then deleted — the site only needs a quarter to see a trend. An email address you submitted is kept until the feature ships or until you ask for it to be removed, whichever comes first.""" + (" The AI limit rows are kept for the same 90 days and contain no name, brief or address." if AI_STUDIO else "") + """</p>
 """),
-        section("7. Asking for it to be deleted", """
+        section("Asking for it to be deleted", """
 <p>Email <a href="mailto:support@namefolk.app">support@namefolk.app</a> and say which address you used. It is deleted, along with any usage rows, and you get a reply confirming it. There is no account to close because there is no account.</p>
 <p>Because the usage rows contain no identifier, a deletion request can only cover an email address you actually submitted — the counters cannot be traced to a person by design.</p>
 """),
-        section("8. Children", """
+        section("Children", """
 <p>The site is written for adults choosing a name, and it has no accounts, no comments and no user-generated content. The Elf on the Shelf page is written for parents, not for children. If a child has submitted an address, email the address above and it will be removed.</p>
 """),
-        section("9. Changes", """
+        section("Changes", """
 <p>If this page changes, the date at the bottom of the site changes with it. Anything that would meaningfully widen what is collected will be stated here before it happens, not after.</p>
 """),
     ],
@@ -2460,23 +2482,25 @@ PAGES.append({
     "modecfg": {"mode": "none"},
     "tool": "",
     "sections": [
-        section("1. What you are using", """
+        section("What you are using", """
 <p>A free set of name generators and reference lists for Chinese names, Japanese names and elf names. There is no account, no subscription and no payment of any kind. The pages that describe planned features say so and sell nothing.</p>
 """),
-        section("2. The names are suggestions, not advice", """
+        section("The names are suggestions, not advice", """
 <p>A name from this site is a plausible, defensible combination — not a registered name, not a cultural ruling, and not a legal clearance. Nothing here is trademark advice, and a name you build a brand around deserves its own search.</p>
+""" + ("""
 <p>The <a href="{{ROOT}}ai-name-generator/">AI studio</a> ranks the same library by reading a brief. The ranking is a suggestion about your text, not a judgement about a person, and the characters, readings and meanings still come from the library rather than from the model.</p>
+""" if AI_STUDIO else "") + """
 <p>Where a judgement needs a native speaker — homophones in a particular dialect, whether a character pair reads as a name — the pages say so rather than guessing. Take that seriously before you print anything permanent.</p>
 """),
-        section("3. Using the names", """
+        section("Using the names", """
 <p>The names themselves are ordinary combinations of real characters or invented syllables, and you are free to use one for a person, a character or a product name. What you may not do is copy the compiled library in bulk for redistribution or resale — the selection, readings and glosses are the work.</p>
 <p>Do not use the site in a way that degrades it for others: no scraping at a rate that costs the operator money, no automated abuse of the one form on the site.</p>
 """),
-        section("4. Accuracy and corrections", """
+        section("Accuracy and corrections", """
 <p>The data is checked by hand and will still contain mistakes. If a reading is wrong or a meaning is misleading, email <a href="mailto:support@namefolk.app">support@namefolk.app</a> and it gets fixed in the library, which updates every page that lists it.</p>
 <p>The site is provided as it is, without warranty. It is not liable for a decision made on the basis of a name it suggested.</p>
 """),
-        section("5. Changes", """
+        section("Changes", """
 <p>These terms may change as the site does. The date at the bottom of every page reflects the last change. If you need something more formal than this page — a signed agreement, a licence for bulk use — email the address above and ask.</p>
 """),
     ],
@@ -3102,8 +3126,28 @@ def asset_version():
     return h.hexdigest()[:10]
 
 
+# The switch: with the studio off, the page is not built and nothing links to
+# it. Related blocks are filtered here rather than in every page dict, so a page
+# cannot keep a link to a page that no longer exists (which the deploy gate would
+# catch as a dead link, but only after the mistake).
+if not AI_STUDIO:
+    PAGES = [p for p in PAGES if p["path"] != "/ai-name-generator/"]
+    for _p in PAGES:
+        _p["related"] = [r for r in _p["related"] if r[2] != "/ai-name-generator/"]
+
+
 def build():
     tpl = open(os.path.join(SRC, "templates", "page.html"), encoding="utf-8").read()
+
+    if not AI_STUDIO:
+        # The footer is one static template, so the switch has to reach it here.
+        tpl = re.sub(r'\s*<a href="\{\{ROOT\}\}ai-name-generator/">AI name generator</a>', "", tpl)
+        # A flipped switch must also delete the page it used to write. Without
+        # this the old file survives the build and the deploy keeps serving it,
+        # which is exactly the opposite of hiding it.
+        stale = os.path.join(SITE, "ai-name-generator")
+        if os.path.isdir(stale):
+            shutil.rmtree(stale)
 
     # db.js
     db = {"chinese": CH, "japanese": JA, "elf": ELF, "shelf": SHELF["names"], "korean": KOREAN}

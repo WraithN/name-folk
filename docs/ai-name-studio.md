@@ -4,6 +4,22 @@
 deployment, not for visitors — the page says the visitor-facing half in plain
 English.
 
+## Status: built, not published
+
+`scripts/build.py` starts with `AI_STUDIO = False`, and `scripts/check_site.py`
+carries the same constant. With it false:
+
+- `/ai-name-generator/` is not built and any previous copy is deleted from `site/`
+- the nav item, the footer link, the home-page index entry and every related
+  block are removed
+- the sitemap lists 29 pages, not 30
+- `/about/`, `/privacy/` and `/terms/` drop the paragraphs that mention the
+  studio, so no public page describes a feature that is not there
+
+The route stays deployed and answers `503 ai_unconfigured` because no key is
+configured; it cannot spend money in that state. To publish, see the launch
+checklist at the end of this file.
+
 ## The one rule
 
 **The model selects; it does not write.** It gets a numbered candidate list
@@ -95,3 +111,18 @@ npx wrangler pages dev site --binding OPENAI_API_KEY=<key>
 
 With no key it answers 503 and the page falls back — that path is worth testing
 too, because it is the one every visitor sees until a key is configured.
+
+## Launch checklist
+
+1. `scripts/build.py`: `AI_STUDIO = False` → `True`
+2. `scripts/check_site.py`: the same change (the gate fails if they disagree)
+3. Pages → Settings → Variables: `OPENAI_API_KEY` (secret), plus `OPENAI_MODEL`
+   / `OPENAI_BASE_URL` / `AI_SALT` if wanted
+4. `python scripts/build.py && python scripts/check_site.py && node --test scripts/test-ai.mjs`
+5. Commit and push. Environment variables apply to a deployment, so 3 and 5 go
+   together — setting the key without redeploying changes nothing.
+6. Send one real request from the live page and confirm 200, not 503.
+
+Local preview without publishing: flip the flag, build, and serve `site/` — the
+page falls back to the library picker because `/api/name` is not there, which is
+the exact state the fallback copy was written for.

@@ -15,7 +15,7 @@ site/index.html          ← 双击即可，纯静态，file:// 下所有功能�
 ```
 src/data/          名字种子库（人工整理，带 gloss）：chinese.json / japanese.json / elf.json
 src/templates/     页面模板（单文件，token 替换）
-scripts/build.py   生成 30 个页面 + sitemap.xml + robots.txt + db.js + library.json + 404.html + _headers + _redirects + _routes.json + 审名回执页
+scripts/build.py   生成 29 个页面（AI_STUDIO=True 时 30）+ sitemap.xml + robots.txt + db.js + library.json + 404.html + _headers + _redirects + _routes.json + 审名回执页
 scripts/check_site.py      上线门禁：死链、绝对内链、资源、head、JSON-LD、sitemap、部署文件、审名块接线、AI 面板与库文件
 scripts/test-ai.mjs        /api/name 的测试（node --test，不需要 key）
 scripts/pinyin.py          拼音音节切分 + 英文重拼（/your-name-in-chinese/ 用）
@@ -159,6 +159,8 @@ wrangler d1 execute namefolk-events --remote --file db/d1-events.sql
 
 ## AI 取名：/ai-name-generator/ + POST /api/name
 
+> **状态：已隐藏（2026-12-11）。** `scripts/build.py` 顶部的 `AI_STUDIO = False` 是唯一开关：它不构建页面、不加导航、不加页脚、不进 sitemap、不进首页索引，`/about/` 与 `/terms/` 里指向它的段落也一起消失。线上现在没有任何地方提到 AI，`/ai-name-generator/` 返回 404。`functions/api/name.js` 仍部署着，但没有 key 时只回 503，不会产生费用。
+
 一句话：**模型只挑，不写。** 它收到的是「编号 + 名字 + 读音 + 释义」的候选清单，返回的是 `{"given": 12, "surname": 3, "why": "..."}`。服务端拿到下标后，**用 library.json 重新组装**名字、读音、释义——模型输出的任何名字文本都不会被采信。所以不可能出现编造的汉字、错的拼音、假的词源。
 
 - 前端：`site/assets/js/ai.js`。成功 → 渲染服务端结果；`503 / 429 / 404 / 502` → 用同一个 library.json 在浏览器里按标签挑 5 个，并在面板顶部**明说**「这些是按标签的库内挑选，模型没读你的需求」。
@@ -190,6 +192,19 @@ node --test scripts/test-ai.mjs        # 12 个用例：无 key、跨域、越�
 ```
 
 没有真 key 时，`wrangler pages dev site` 能跑通整条链路（返回 503 → 页面走兜底）。真实调用要等 Pages 上配了 `OPENAI_API_KEY`；在那之前，**不要**在页面或 README 里声称模型已经跑通。
+
+### 上线清单（做完之后）
+
+```
+1. scripts/build.py 顶部：AI_STUDIO = False  →  True
+2. scripts/check_site.py 顶部：AI_STUDIO = False  →  True   （两处必须一致，门禁会报错）
+3. Pages → Settings → Variables：加 OPENAI_API_KEY（可选 OPENAI_MODEL / OPENAI_BASE_URL / AI_SALT）
+4. python scripts/build.py && python scripts/check_site.py && node --test scripts/test-ai.mjs
+5. 提交并 push。环境变量只对新部署生效，所以第 3 步和第 5 步必须一起做
+6. 上线后立刻发一次真实请求，确认返回的是 200 而不是 503
+```
+
+**本地预览**（不上线）：把 `AI_STUDIO` 改成 `True` → `python scripts/build.py` → 用本地静态服务打开 `site/ai-name-generator/`。没有 `/api/name` 时会自动走库内兜底，正好能看那条路径的文案；要看真实调用用 `npx wrangler pages dev site`。
 
 ## 部署
 

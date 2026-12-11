@@ -33,6 +33,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 BASE = "https://namefolk.app"
 
+# Must match AI_STUDIO in scripts/build.py. The gate fails loudly if they drift:
+# the page list below names /ai-name-generator/ while the build refuses to write
+# it, so a half-flipped switch cannot reach production.
+AI_STUDIO = False
+
 PAGES = [
     "/",
     "/chinese-names/",
@@ -62,9 +67,11 @@ PAGES = [
     "/high-elf-names/",
     "/night-elf-names/",
     "/elf-on-the-shelf-names/",
-    "/ai-name-generator/",
     "/pricing/",
 ]
+
+if AI_STUDIO:
+    PAGES.insert(PAGES.index("/pricing/"), "/ai-name-generator/")
 
 
 class Page(HTMLParser):
@@ -455,12 +462,13 @@ if "filter.js" not in tr:
 # The AI studio is the one tool that talks to a model. If the form, the library
 # URL or the script disappears, the page is a heading with a dead panel; if the
 # library file itself disappears, every request answers 503 and the fallback has
-# nothing to fall back to.
-ai = raw("/ai-name-generator/")
-for marker in ("data-ai-form", "api/name", "assets/js/ai.js",
-               "data-library=", "assets/data/library.json?v="):
-    if marker not in ai:
-        fail(f"9. /ai-name-generator/: missing {marker}")
+# nothing to fall back to. Only checked while the studio is published.
+if AI_STUDIO:
+    ai = raw("/ai-name-generator/")
+    for marker in ("data-ai-form", "api/name", "assets/js/ai.js",
+                   "data-library=", "assets/data/library.json?v="):
+        if marker not in ai:
+            fail(f"9. /ai-name-generator/: missing {marker}")
 
 lib_path = os.path.join(SITE, "assets", "data", "library.json")
 if not os.path.exists(lib_path):
