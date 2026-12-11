@@ -29,6 +29,14 @@ let nextStatus = 200;
 
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, init) => {
+  // The library fallback path fetches the same file over HTTP; serve it here so
+  // a test can run without env.ASSETS.
+  if (String(url).includes("library.json")) {
+    return new Response(JSON.stringify(library), {
+      status: 200,
+      headers: { "content-type": "application/json" },
+    });
+  }
   calls += 1;
   lastBody = init && init.body ? JSON.parse(init.body) : null;
   if (nextStatus !== 200) {
@@ -104,7 +112,14 @@ test("an unknown culture is a bad request", async () => {
   assert.equal(res.data.error, "bad_request");
 });
 
+test("the library can come over HTTP when env.ASSETS is not exposed", async () => {
+  nextReply = { picks: [{ given: 0, surname: 0, why: "ok" }], note: "" };
+  const res = await call(BRIEF, { env: { OPENAI_API_KEY: "test-key" }, ip: "203.0.113.92" });
+  assert.equal(res.status, 200);
+  assert.equal(res.data.names.length, 1);
+});
 test("the brief reaches the model, with numbered library candidates", async () => {
+  calls = 0;
   nextReply = { picks: [{ given: 0, surname: 0, why: "Classical and upright." }], note: "" };
   const res = await call(BRIEF);
   assert.equal(res.status, 200);
@@ -183,6 +198,7 @@ test("elf names are validated against the syllable tables", async () => {
   assert.equal(got.name.toLowerCase(), good.toLowerCase());
   assert.equal(got.meaning, fam.prefixes[0].gloss + " · " + fam.suffixes[0].gloss);
 });
+
 
 test("an upstream failure is opaque, and a 500 is not leaked as a name", async () => {
   nextStatus = 500;

@@ -50,8 +50,11 @@ let libraryPromise = null;
 function loadLibrary(env, url) {
   if (!libraryPromise) {
     libraryPromise = (async () => {
-      if (!env.ASSETS) throw new Error("library_unavailable");
-      const res = await env.ASSETS.fetch(new URL("/assets/data/library.json", url));
+      const target = new URL("/assets/data/library.json", url);
+      // env.ASSETS is the documented way and costs no subrequest. The plain
+      // fetch is the belt: a Pages environment that does not expose ASSETS to
+      // this route would otherwise fail closed on every request.
+      const res = env.ASSETS ? await env.ASSETS.fetch(target) : await fetch(target);
       if (!res.ok) throw new Error("library_unavailable");
       return res.json();
     })().catch((e) => {
