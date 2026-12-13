@@ -1410,6 +1410,7 @@ PAGES.append({
         section("The twenty most common", """
 <p>The first twenty entries in the list above carry a rank, taken from the current frequency table for the People's Republic of China. Rank is a rough ordering, not an exact count: the top few names are separated by fractions of a percent, and the ordering shifts slowly between censuses.</p>
 <p>Ranking matters for one practical reason. If you are picking a surname for a character, a common one reads as an ordinary person and a rare one reads as a deliberate choice. If you are transliterating your own name into a Chinese surname, the most common characters are also the easiest for others to write from memory.</p>
+<p>Once you have a surname, the <a href="{{ROOT}}">Chinese name generator</a> pairs it with a given name from the same library and prints the character, the reading and the meaning together.</p>
 """),
         section("Choosing between characters", """
 <p>When two surnames share a reading, the choice is usually fixed by family, not preference. The exceptions are people who changed their surname, or who chose a Chinese name for themselves — there, pick the character whose meaning you can defend, because someone will ask.</p>
@@ -1524,6 +1525,7 @@ PAGES.append({
         section("Check the sound before you commit", """
 <p>The single most common mistake is choosing characters one at a time and never saying the pair aloud. Homophone traps are real and memorable: 诗婷 read quickly can sound like 尸停, and any name ending in 香 invites jokes about 屎香.</p>
 <p>The safe procedure is short. Write the pinyin with tones, say it three times at conversation speed, then ask a Chinese speaker whether it resembles any everyday word. If it does, swap one character — usually the second one — and repeat.</p>
+<p>If you would rather see finished pairs than assemble one, the <a href="{{ROOT}}">Chinese name generator</a> rolls a full name and shows the pinyin with tones.</p>
 <div class="note">This list deliberately excludes combinations with known homophone problems. That is also why some pretty character pairs you might expect are missing.</div>
 """),
         section("Chinese female names, women's names, names for girls", """
@@ -1602,6 +1604,7 @@ PAGES.append({
 <p>A Chinese name is fixed for life and appears on a diploma, a business card and a passport. That changes what "a nice name" means.</p>
 <p><strong>Names that age well</strong> tend to be one strong character and one neutral one — 志远, 明轩, 若川 — because the strong half does the characterising and the neutral half keeps it sayable at forty. <strong>Names that date</strong> are the ones that were fashionable in a single decade: 建国 and 卫东 read 1960s the way 子轩 and 浩然 read 2010s. Neither is wrong; both are a birth certificate for the era.</p>
 <p>If you want a name that reads timeless rather than young, avoid the character currently at the top of the popularity chart and check the pair against a person in their fifties: 志远 works at 8 and at 58; some of the prettiest modern pairs do not.</p>
+<p>If you want to see either kind on a full name, the <a href="{{ROOT}}">Chinese name generator</a> builds one from this library and writes the character meanings underneath.</p>
 """),
     ],
     "faq": [
@@ -1640,6 +1643,7 @@ PAGES.append({
 <p>Surname first, given name second, no space. <strong>王浩然</strong> is 王 (Wáng) plus 浩然 (Hàorán) — the surname is one character, the given name is two, and together they are three. Nothing goes between them, and there is no middle name in the English sense: 浩然 is one name, not a first name plus something else.</p>
 <p>Single-character given names exist (王伟) but they have been the minority since the 1980s, and a two-character given name is now the default. That is worth knowing before you pick: a name that looks elegant in a list of three-character names will read as older or more formal if you shorten it.</p>
 <p>Written in English the order flips — <em>Haoran Wang</em>, given name first — which is why the romanized form of the same person looks like two different names depending on who wrote it down.</p>
+<p>To see the three parts assembled, the <a href="{{ROOT}}">Chinese name generator</a> prints a surname and a given name together, in that order, with both readings.</p>
 """),
         section("What the word for “name” actually is", """
 <p>If you came here asking how to say <em>name</em> in Chinese, the answer is three different words doing three different jobs:</p>
@@ -1822,6 +1826,7 @@ PAGES.append({
 <p><strong>Dialect.</strong> The sound test above is a Mandarin test. A name that is clean in Beijing can be a joke in Guangzhou or Xiamen, where Cantonese, Hokkien and Hakka have different homophones. If your family speaks one of those, the check has to be run in that language too — and that needs a speaker of it, not a dictionary.</p>
 <p><strong>Era.</strong> A name reads as a birth year. 建国 reads 1960s; 梓涵 reads 2010s. Whether that matters depends on whether you want the name to sound current, and no rule decides it for you.</p>
 <p><strong>Two characters chosen separately.</strong> A pair can pass every individual check and still not read as a name, because names are recognised as units. That judgement is the one thing that genuinely needs a person who has heard thousands of them.</p>
+<p>If you have not chosen a name yet, start from the <a href="{{ROOT}}">Chinese name generator</a>, then run the three tests above on what it gives you.</p>
 """),
         section("If you want someone to run them for you", """
 <p>This site does not sell a checker, and there is no automatic one here — an automatic homophone check would need every dialect and would still miss the pair-reading that matters most. What is planned is a review: one name, checked against these three tests by a person, with the dialect limits stated rather than hidden.</p>
@@ -2213,6 +2218,7 @@ PAGES.append({
         section("Where these names fit, and where they do not", """
 <p>Three settings own this corner of the genre and they do not agree with each other. Dungeons &amp; Dragons drow names lean on apostrophes and doubled consonants. Skyrim's Dunmer use short, blunt, almost Japanese-sounding forms. World of Warcraft blood elves go ornate and melodic, closer to high elf than to dark.</p>
 <p>The names on this page are original combinations from one syllable system — not from any of those settings, and not lifted from their characters. That is deliberate: a borrowed name arrives with its setting's lore attached, and you spend the rest of the campaign explaining why your elf is called that.</p>
+<p>Where these names do not fit: the December scout elf. That tradition has its own list, <a href="{{ROOT}}elf-on-the-shelf-names/">Elf on the Shelf names</a>, where a name has to survive being shouted across a room by a five-year-old.</p>
 """),
         section("The two mistakes everyone makes", """
 <p><strong>Apostrophe soup.</strong> Two apostrophes in one name is a genre joke at this point. One is a rhythm mark; three is a keyboard accident. These names use none, and they still read dark.</p>
@@ -2263,6 +2269,7 @@ PAGES.append({
 """),
         section("Where these names fit", """
 <p>D&amp;D wood elves, Skyrim's Bosmer, and any setting where elves live close to the ground rather than in towers. The names here are original — built from the syllable table, not taken from a published setting — so they can be dropped into any world without dragging a license or a backstory along.</p>
+<p>If you came here looking for the Christmas toy rather than a fantasy wood elf, the list you want is <a href="{{ROOT}}elf-on-the-shelf-names/">Elf on the Shelf names</a>.</p>
 """),
         section("The mistake that flattens this family", """
 <p>Soft endings are the point, and soft endings everywhere make every name sound the same. If a roster of six wood elves all end in <em>-eth</em> and <em>-del</em>, they read as one character with six names. Mix in one hard consonant — <em>Dorrin</em>, <em>Thalk</em> — and the soft ones start working again.</p>
@@ -2308,6 +2315,7 @@ PAGES.append({
 """),
         section("Where these names fit", """
 <p>D&amp;D high elves, Skyrim's Altmer, and any setting where the elves are older, richer and colder than the people around them. These names are original combinations rather than Tolkien's Elvish or a setting's canon, which means no lore arrives with them and no explanation is owed.</p>
+<p>For the December scout elf, none of this applies — the names for that tradition are in <a href="{{ROOT}}elf-on-the-shelf-names/">Elf on the Shelf names</a>.</p>
 """),
         section("Two ways this family goes wrong", """
 <p><strong>Everything ends in -iel.</strong> Or <em>-wen</em>, or <em>-ria</em>. One ending repeated across a cast turns six characters into one. Vary the ending before you vary anything else.</p>
