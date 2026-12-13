@@ -3747,7 +3747,7 @@ def headers_file():
         "  Permissions-Policy: camera=(), microphone=(), geolocation=()",
         "  Strict-Transport-Security: max-age=31536000",
         # img-src allows the two partner-badge hosts (footer badges); keep everything else same-origin.
-        "  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https://findaifor.me https://mydentify.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; upgrade-insecure-requests",
+        "  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https://findaifor.me https://mydentify.com https://thesaasdir.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; upgrade-insecure-requests",
         "",
         "# Filenames never change, so the URL carries a content hash instead.",
         "/assets/*",
