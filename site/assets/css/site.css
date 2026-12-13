@@ -994,7 +994,7 @@ a:hover { color: var(--accent-dark); }
 }
 .partner-badge { display: inline-flex; align-items: center; opacity: .72; transition: opacity .15s; }
 .partner-badge:hover { opacity: 1; }
-.partner-badge img { display: block; height: 42px; width: auto; }
+.partner-badge img { display: block; max-height: 42px; height: auto; width: auto; }
 .foot-meta {
   font-size: 12px; letter-spacing: .04em; color: var(--muted);
   padding: var(--s16) 0 var(--s24); margin: 0;
