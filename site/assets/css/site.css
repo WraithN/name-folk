@@ -988,6 +988,13 @@ a:hover { color: var(--accent-dark); }
   font-size: 13px; color: var(--muted); padding: var(--s8) 0 0; margin: 0;
   max-width: 68ch; line-height: 1.55;
 }
+.foot-badges {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--s16);
+  padding: var(--s16) 0 0;
+}
+.partner-badge { display: inline-flex; align-items: center; opacity: .72; transition: opacity .15s; }
+.partner-badge:hover { opacity: 1; }
+.partner-badge img { display: block; height: 42px; width: auto; }
 .foot-meta {
   font-size: 12px; letter-spacing: .04em; color: var(--muted);
   padding: var(--s16) 0 var(--s24); margin: 0;
