@@ -1,0 +1,19 @@
+# Copy to .dev.vars (git-ignored) and fill in to run the AI studio locally:
+#
+#   cp .dev.vars.example .dev.vars
+#   npx wrangler pages dev site
+#
+# Then open http://127.0.0.1:8788/ai-name-generator/ and the panel uses the
+# real model instead of the library fallback. Without these, the route answers
+# 503 and the page says so — which is the correct local state when no key
+# exists.
+
+OPENAI_API_KEY=sk-your-key-here
+OPENAI_MODEL=gpt-4o-mini
+OPENAI_BASE_URL=https://api.openai.com/v1
+AI_SALT=change-me
+
+# Tencent Cloud TTS, for scripts/tts-preview.py (audio previews only).
+# BOTH halves are required: the API signs every call with the SecretKey.
+TENCENT_SECRET_ID=AKID-your-id-here
+TENCENT_SECRET_KEY=your-secret-key-here

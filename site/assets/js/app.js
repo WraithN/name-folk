@@ -64,6 +64,33 @@
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
+  /* Must match speak_svg()/speak_button() in build.py byte for byte, so a
+     server-rendered row or card keeps identical markup when JS re-renders it. */
+  var SPEAK_SVG =
+    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">' +
+    '<path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>' +
+    '<path d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
+  function speakBtn(urls, name) {
+    if (!urls || !urls.length) return "";
+    return '<button class="speak" type="button" aria-label="Play pronunciation of ' +
+      esc(name) + '" data-speak="' + esc(urls.join("|")) + '">' + SPEAK_SVG + "</button>";
+  }
+
+  /* Must match GENDER_CLASS / gender_span() in build.py byte for byte. */
+  var GENDER_CLASS = {
+    Female: "gender-female",
+    Male: "gender-male",
+    Unisex: "gender-unisex",
+    Nonbinary: "gender-nonbinary"
+  };
+
+  function genderSpan(label) {
+    if (!label) return "";
+    return '<span class="gender ' + GENDER_CLASS[label] + '">' + esc(label) + "</span>";
+  }
+
   function copyText(text, btn) {
     var done = function () {
       var old = btn.textContent;
@@ -95,10 +122,11 @@
     }).join("");
     var node = el(
       '<article class="namecard">' +
+        genderSpan(o.gender) +
         '<button class="copy" type="button" aria-label="Copy name" data-copy="' +
           esc(o.copy || o.name) + '">Copy</button>' +
         '<span class="nm">' + esc(o.name) + "</span>" +
-        '<span class="rm">' + esc(o.roman) + "</span>" +
+        '<span class="rm">' + speakBtn(o.speak, o.name) + esc(o.roman) + "</span>" +
         '<span class="mn">' + esc(o.meaning) + "</span>" +
         '<span class="tags">' + tags + "</span>" +
       "</article>"
@@ -134,9 +162,27 @@
     return el(
       '<div class="row">' +
         '<span class="cell"><span class="han">' + esc(o.hanzi) + "</span>" +
-        '<span class="py">' + esc(o.pinyin) + "</span></span>" +
+        '<span class="py">' + esc(o.pinyin) + "</span>" +
+        speakBtn(o.au ? [o.au] : null, o.hanzi) +
+        genderSpan(o.gender) + "</span>" +
         '<span class="gl">' + esc(o.meaning) + "</span>" +
         '<span class="rk">' + (o.rank ? "#" + o.rank : esc(o.rarity || "")) + "</span>" +
+      "</div>"
+    );
+  }
+
+  /* The nonbinary list carries two extra fields, so its row differs from the
+     CJK rows: the usage class sits beside the reading, and the third column
+     holds the lean above the commonness. Must match nb_rows() in build.py. */
+  function nbRow(o) {
+    return el(
+      '<div class="row row-nb">' +
+        '<span class="cell"><span class="han">' + esc(o.hanzi) + "</span>" +
+        '<span class="py">' + esc(o.pinyin) + " · " + esc(o.style) + "</span>" +
+        genderSpan(o.gender) + "</span>" +
+        '<span class="gl">' + esc(o.meaning) + "</span>" +
+        '<span class="rk"><span class="rk-lean">' + esc(o.lean) + "</span>" +
+        '<span class="rk-n">' + esc(o.common) + "</span></span>" +
       "</div>"
     );
   }
@@ -202,7 +248,9 @@
         meaning: g.meaning,
         tags: (g.tags || []).slice(0, 3),
         copy: full + " (" + s.pinyin + " " + g.pinyin + ")",
-        rarity: g.rarity
+        rarity: g.rarity,
+        gender: g.gender,
+        speak: [s.au, g.au].filter(Boolean)
       });
     }
     return out;
@@ -229,7 +277,9 @@
         meaning: g.meaning,
         tags: (g.tags || []).slice(0, 3),
         copy: full + " (" + s.roman + " " + g.roman + ")",
-        rarity: g.rarity
+        rarity: g.rarity,
+        gender: g.gender,
+        speak: [s.au, g.au].filter(Boolean)
       });
     }
     return out;
@@ -255,7 +305,9 @@
         meaning: g.meaning,
         tags: (g.tags || []).slice(0, 3),
         copy: s.kanji + g.kanji + " (" + romaji + ")",
-        rarity: g.rarity
+        rarity: g.rarity,
+        gender: g.gender,
+        speak: [s.au, g.au].filter(Boolean)
       });
     }
     return out;
@@ -312,36 +364,45 @@
   function listMode(cfg, box) {
     var source;
     if (cfg.source === "cn-surnames") source = DB.chinese.surnames.map(function (x) {
-      return { hanzi: x.hanzi, pinyin: x.pinyin, meaning: x.meaning, rarity: x.rarity, rank: x.rank };
+      return { hanzi: x.hanzi, pinyin: x.pinyin, meaning: x.meaning, rarity: x.rarity, rank: x.rank, au: x.au };
     });
     else if (cfg.source === "cn-given") source = DB.chinese[cfg.gender === "male" ? "male" : "female"].map(function (x) {
-      return { hanzi: x.hanzi, pinyin: x.pinyin, meaning: x.meaning, rarity: x.rarity, rank: null };
+      return { hanzi: x.hanzi, pinyin: x.pinyin, meaning: x.meaning, rarity: x.rarity, rank: null, au: x.au, gender: x.gender };
     });
     else if (cfg.source === "jp-given") source = DB.japanese[cfg.gender === "male" ? "male" : "female"].map(function (x) {
-      return { hanzi: x.kanji, pinyin: x.romaji, meaning: x.meaning, rarity: x.rarity, rank: null };
+      return { hanzi: x.kanji, pinyin: x.romaji, meaning: x.meaning, rarity: x.rarity, rank: null, au: x.au, gender: x.gender };
     });
     else if (cfg.source === "kr-given") source = DB.korean[cfg.gender === "male" ? "male" : "female"].map(function (x) {
-      return { hanzi: x.hangul, pinyin: x.roman, meaning: x.meaning, rarity: x.rarity, rank: null };
+      return { hanzi: x.hangul, pinyin: x.roman, meaning: x.meaning, rarity: x.rarity, rank: null, au: x.au, gender: x.gender };
+    });
+    else if (cfg.source === "nb") source = DB.nb.map(function (x) {
+      return { hanzi: x.name, pinyin: x.say, meaning: x.meaning + " — " + x.origin,
+               lean: x.lean, style: x.style, common: x.common, gender: x.gender,
+               initial: x.name.charAt(0).toUpperCase() };
     });
     else if (cfg.source === "shelf") source = DB.shelf.map(function (x) {
       return { hanzi: x.name, pinyin: x.origin || "", meaning: x.note, rarity: x.vibe, rank: null };
     });
     else source = DB.japanese.surnames.map(function (x) {
-      return { hanzi: x.kanji, pinyin: x.romaji, meaning: x.meaning, rarity: x.rarity, rank: null };
+      return { hanzi: x.kanji, pinyin: x.romaji, meaning: x.meaning, rarity: x.rarity, rank: null, au: x.au };
     });
 
-    var view = { q: "", initial: "any", vibe: "all", sort: "rank", limit: 60 };
+    var view = { q: "", initial: "any", lean: "all", vibe: "all", sort: "rank", limit: 60 };
 
     /* The build already wrote the first slice into the HTML. Start the view at
        that length so the first render reproduces it instead of collapsing the
        list under the reader. */
     var ssr = parseInt(box.getAttribute("data-ssr") || "0", 10);
     if (ssr > 0) view.limit = ssr;
+    /* The English list ships every row, so a filter must not silently drop ten
+       of them behind "Show more"; the other lists keep their 60-row page. */
+    var resetLimit = cfg.source === "nb" ? source.length : 60;
 
     function render() {
       var items = source.filter(function (x) {
+        if (view.lean !== "all" && x.lean !== view.lean) return false;
         if (view.vibe !== "all" && x.rarity !== view.vibe) return false;
-        if (view.initial !== "any" && initialOf(x.pinyin) !== view.initial) return false;
+        if (view.initial !== "any" && (x.initial || initialOf(x.pinyin)) !== view.initial) return false;
         return matches(x, view.q);
       });
       if (view.sort === "pinyin") {
@@ -352,7 +413,7 @@
         });
       }
       var shown = items.slice(0, view.limit);
-      fillResults(box, shown, listRow);
+      fillResults(box, shown, cfg.source === "nb" ? nbRow : listRow);
       var more = document.getElementById("more");
       if (more) {
         more.hidden = items.length <= view.limit;
@@ -366,7 +427,7 @@
     if (search) {
       search.addEventListener("input", function () {
         view.q = search.value.trim();
-        view.limit = 60;
+        view.limit = resetLimit;
         render();
       });
     }
@@ -374,7 +435,7 @@
     var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     chipGroup("initial", [{ value: "any", label: "All" }].concat(letters.map(function (l) {
       return { value: l, label: l };
-    })), "any", function (v) { view.initial = v; view.limit = 60; render(); });
+    })), "any", function (v) { view.initial = v; view.limit = resetLimit; render(); });
 
     /* Only the Elf on the Shelf list has a meaningful "who is it for" split;
        the letter row above is pointless there, so the page ships one or the
@@ -384,12 +445,19 @@
       { value: "boy", label: "Boy" },
       { value: "girl", label: "Girl" },
       { value: "any", label: "Either" }
-    ], "all", function (v) { view.vibe = v; view.limit = 60; render(); });
+    ], "all", function (v) { view.vibe = v; view.limit = resetLimit; render(); });
+
+    chipGroup("lean", [
+      { value: "all", label: "All" },
+      { value: "neutral", label: "Neutral" },
+      { value: "masculine", label: "Masculine" },
+      { value: "feminine", label: "Feminine" }
+    ], "all", function (v) { view.lean = v; view.limit = resetLimit; render(); });
 
     chipGroup("sort", [
       { value: "rank", label: "By frequency" },
       { value: "pinyin", label: "By pinyin" }
-    ], "rank", function (v) { view.sort = v; view.limit = 60; render(); });
+    ], "rank", function (v) { view.sort = v; view.limit = resetLimit; render(); });
 
     var more = document.getElementById("more");
     if (more) more.addEventListener("click", function () { view.limit += 60; render(); });
@@ -405,7 +473,10 @@
     if (!box) return;
 
     if (cfg.mode === "cn-full" || cfg.mode === "jp-full" || cfg.mode === "kr-full" || cfg.mode === "elf-gen") {
-      state.cfg = { gender: "any", rarity: "any", family: "high", count: cfg.count || 12 };
+      // A gendered generator page (e.g. /japanese-girl-name-generator/) passes a
+      // preset in modecfg; the main generators leave it undefined and start on Any.
+      var presetGender = cfg.gender || "any";
+      state.cfg = { gender: presetGender, rarity: "any", family: "high", count: cfg.count || 12 };
 
       // Korean searches use male and female; Chinese and Japanese use girl and boy.
       var gendered = cfg.mode === "kr-full";
@@ -413,7 +484,7 @@
         { value: "any", label: "Any" },
         { value: "female", label: gendered ? "Female" : "Girl" },
         { value: "male", label: gendered ? "Male" : "Boy" }
-      ], "any", function (v) { state.cfg.gender = v; run(); });
+      ], presetGender, function (v) { state.cfg.gender = v; run(); });
 
       if (cfg.mode !== "elf-gen") {
         chipGroup("rarity", [
@@ -431,12 +502,6 @@
 
       var go = document.getElementById("go");
       if (go) go.addEventListener("click", run);
-
-      var copyAll = document.getElementById("copyall");
-      if (copyAll) copyAll.addEventListener("click", function () {
-        var names = (state.last || []).map(function (o) { return o.name; }).join(", ");
-        if (names) copyText(names, copyAll);
-      });
 
       function run() {
         var list;
@@ -503,12 +568,6 @@
         announce(list, "elf");
       }
 
-      var copyAllElf = document.getElementById("copyall");
-      if (copyAllElf) copyAllElf.addEventListener("click", function () {
-        var names = (state.last || []).map(function (o) { return o.name; }).join(", ");
-        if (names) copyText(names, copyAllElf);
-      });
-
       var seededElf = initialItems();
       if (seededElf) {
         state.last = seededElf;
@@ -522,6 +581,86 @@
       }
     }
   }
+
+  /* ---------- pronunciation audio ----------
+     One delegated listener covers build-time rows/cards and anything generated
+     later, so no per-node binding is needed. A generated full name is two clips
+     (surname, then given): both preload in parallel and chain on `ended`, which
+     keeps the join close to gapless. The pinyin text stays the no-JS reading. */
+  (function () {
+    var currentBtn = null;
+    var tracks = [];
+
+    function reset() {
+      tracks.forEach(function (a) {
+        a.onended = null; a.onerror = null;
+        a.pause(); a.src = "";
+      });
+      tracks = [];
+      if (currentBtn) {
+        currentBtn.classList.remove("is-playing");
+        currentBtn.removeAttribute("aria-pressed");
+        currentBtn = null;
+      }
+    }
+
+    function play(btn, urls) {
+      reset();
+      currentBtn = btn;
+      btn.classList.add("is-playing");
+      btn.setAttribute("aria-pressed", "true");
+      tracks = urls.map(function (u) {
+        var a = new Audio(u);
+        a.preload = "auto";
+        return a;
+      });
+      var finished = false;
+      function done() {
+        if (finished) return;
+        finished = true;
+        if (currentBtn === btn) reset();
+      }
+      tracks.forEach(function (a, i) {
+        a.addEventListener("ended", function () {
+          if (i + 1 < tracks.length) tracks[i + 1].play().catch(done);
+          else done();
+        });
+        a.addEventListener("error", done);
+      });
+      tracks[0].play().catch(done);
+    }
+
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      var btn = t && t.closest ? t.closest(".speak") : null;
+      if (!btn) return;
+      var urls = (btn.getAttribute("data-speak") || "").split("|").filter(Boolean);
+      if (!urls.length) return;
+      if (currentBtn === btn) { reset(); return; }
+      play(btn, urls);
+    });
+  })();
+
+  /* Top-nav disclosures. The <details> elements are fully functional without
+     this script; it only adds the desktop niceties: one menu open at a time,
+     close on outside click and close on Escape. Nothing here builds content. */
+  (function () {
+    var nav = document.querySelector(".topnav");
+    if (!nav) return;
+    var drops = Array.prototype.slice.call(nav.querySelectorAll(".nav-drop"));
+    if (!drops.length) return;
+    drops.forEach(function (d) {
+      d.addEventListener("toggle", function () {
+        if (d.open) drops.forEach(function (other) { if (other !== d) other.open = false; });
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (!nav.contains(e.target)) drops.forEach(function (d) { d.open = false; });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" || e.key === "Esc") drops.forEach(function (d) { d.open = false; });
+    });
+  })();
 
   window.NF = { init: init };
 })();

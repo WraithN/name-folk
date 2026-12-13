@@ -66,23 +66,175 @@ KANA = load("katakana.json")["names"]
 TRANSLIT = load("chinese-translit.json")["names"]
 KOREAN = load("korean.json")
 KOREAN_TRANSLIT = load("korean-translit.json")["names"]
+NB = load("nonbinary.json")
 
-# The tag vocabulary the AI studio offers. Data tags differ per culture
-# (Japanese has top10/top20/…, Korean has native), so each chip carries the
-# data tags it stands for; the API matches on those, never on the chip id.
-AI_TAGS = [
-    ("classic", "Classic", ["classic", "top10", "top20", "top30", "top40", "top50"]),
-    ("modern", "Modern", ["modern"]),
-    ("nature", "Nature", ["nature", "water", "sky", "flower", "season", "weather",
-                          "moon", "stars", "animal"]),
-    ("literary", "Literary", ["literary", "poetic"]),
-    ("virtue", "Virtue", ["virtue", "blessing", "peace"]),
-    ("gentle", "Gentle", ["gentle", "beauty", "feeling"]),
-    ("light", "Light", ["light", "stars", "moon"]),
-    ("rare", "Rare", []),
-    ("native", "Native Korean", ["native"]),
-    ("short", "Short", []),
-]
+# ---------------------------------------------------------------- gender labels
+# A given name's classification is derived from the pool it lives in. Four
+# Japanese readings appear in BOTH pools, so they are Unisex rather than being
+# labelled by whichever pool is currently drawn — the rule is pure data and is
+# mirrored in app.js, which reads the same gender field out of db.js.
+GENDER_CULTURES = (
+    ("zh", CH, "hanzi"),
+    ("ja", JA, "romaji"),
+    ("ko", KOREAN, "roman"),
+)
+UNISEX_KEYS = {
+    lang: ({x[kf] for x in data["female"]} & {x[kf] for x in data["male"]})
+    for lang, data, kf in GENDER_CULTURES
+}
+_FEMALE_KEYS = {
+    lang: {x[kf] for x in data["female"]}
+    for lang, data, kf in GENDER_CULTURES
+}
+
+
+def entry_gender(lang, keyfield, entry):
+    """The one gender label for a given-name entry. Surnames are never passed
+    here — family names carry no gender."""
+    key = entry[keyfield]
+    if key in UNISEX_KEYS[lang]:
+        return "Unisex"
+    return "Female" if key in _FEMALE_KEYS[lang] else "Male"
+
+
+# Class hook must match GENDER_CLASS in app.js exactly, or a client re-render
+# changes the markup a no-JS reader and the SSR HTML agreed on.
+GENDER_CLASS = {
+    "Female": "gender-female",
+    "Male": "gender-male",
+    "Unisex": "gender-unisex",
+    "Nonbinary": "gender-nonbinary",
+}
+
+
+def gender_span(label):
+    if not label:
+        return ""
+    return ('<span class="gender ' + GENDER_CLASS[label] + '">'
+            + esc(label) + "</span>")
+
+# Pronunciation audio is built by scripts/tts_build.py against the Tencent TTS
+# API and committed under site/assets/audio, because CI has no API key. build.py
+# only reads the manifest; when it is absent the pages render without speaker
+# buttons, so a fresh checkout still builds end to end.
+def load_audio_manifest():
+    path = os.path.join(SITE, "assets", "data", "audio-manifest.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f).get("items", {})
+
+
+AUDIO = load_audio_manifest()
+
+
+def clip_url(lang, kind, key):
+    """Manifest lookup for any culture. kind is 's' (surname) or 'g' (given)."""
+    return AUDIO.get(f"{lang}:{kind}:{key}", "")
+
+
+def audio_url(kind, hanzi):
+    """Chinese lookup, kept as a thin wrapper so the call sites read the same."""
+    return clip_url("zh", kind, hanzi)
+
+
+def _with_audio(data, lang, keyfield):
+    """Shallow-copy a culture library and attach each entry's clip URL ('' when
+    the manifest has none), so app.js never needs a second fetch. The logical
+    key uses the stable romanised identity, which also de-duplicates shared
+    readings (e.g. two kanji spelled the same way share one Japanese clip).
+
+    Given names additionally carry their gender label; surnames stay ungendered.
+    """
+    def tag(kind, items):
+        out = []
+        for x in items:
+            y = dict(x)
+            y["au"] = clip_url(lang, kind, x[keyfield])
+            if kind == "g":
+                y["gender"] = entry_gender(lang, keyfield, x)
+            out.append(y)
+        return out
+    return {"surnames": tag("s", data["surnames"]),
+            "female": tag("g", data["female"]),
+            "male": tag("g", data["male"])}
+
+
+def chinese_with_audio():
+    return _with_audio(CH, "zh", "hanzi")
+
+
+def japanese_with_audio():
+    return _with_audio(JA, "ja", "romaji")
+
+
+def korean_with_audio():
+    return _with_audio(KOREAN, "ko", "roman")
+
+
+def speak_svg():
+    # Inline SVG only: the CSP allows no icon font or image host.
+    return ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" '
+            'focusable="false">'
+            '<path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>'
+            '<path d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" '
+            'stroke-width="1.8" stroke-linecap="round"/>'
+            '<path d="M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" '
+            'stroke-width="1.8" stroke-linecap="round"/></svg>')
+
+
+def speak_button(urls, label_name):
+    """One button for one or more clips (a generated full name plays surname
+    then given name). data-speak carries root-absolute URLs joined by '|'."""
+    return ('<button class="speak" type="button" aria-label="Play pronunciation of '
+            + esc(label_name) + '" data-speak="' + esc("|".join(urls)) + '">'
+            + speak_svg() + "</button>")
+
+# The tag vocabulary the AI studio offers, per culture. A single list was wrong:
+# "Native Korean" is meaningless under Japanese, "Warrior" has no Chinese entries
+# and "Jewel" has no Japanese ones, so the chips promised filters the data could
+# not answer. Each chip carries the data tags it stands for (the API matches on
+# those, never on the chip id) and only appears under the culture it belongs to.
+AI_TAGS = {
+    "chinese": [
+        ("classic", "Classic", ["classic"]),
+        ("modern", "Modern", ["modern"]),
+        ("nature", "Nature", ["nature", "water", "sky", "season", "moon", "stars"]),
+        ("literary", "Literary", ["literary", "poetic", "myth", "dream"]),
+        ("virtue", "Virtue", ["virtue", "peace", "blessing", "family"]),
+        ("jewel", "Jewel", ["jewel", "color", "beauty"]),
+        ("gentle", "Gentle", ["gentle", "joy"]),
+        ("rare", "Rare", []),
+        ("short", "Short", []),
+    ],
+    "japanese": [
+        ("classic", "Classic", ["classic"]),
+        ("modern", "Modern", ["modern"]),
+        ("nature", "Nature", ["nature", "season", "weather", "water", "sky"]),
+        ("flower", "Flower", ["flower"]),
+        ("warrior", "Warrior", ["warrior"]),
+        ("poetic", "Poetic", ["poetic", "literary", "feeling"]),
+        ("light", "Light", ["light", "stars", "moon"]),
+        ("rare", "Rare", []),
+        ("short", "Short", []),
+    ],
+    "korean": [
+        ("modern", "Modern", ["modern"]),
+        ("classic", "Classic", ["classic"]),
+        ("native", "Native Korean", ["native"]),
+        ("unisex", "Unisex", ["unisex"]),
+        ("rare", "Rare", []),
+        ("short", "Short", []),
+    ],
+    # Elf has no given-name tags; its chips are the syllable families, which is
+    # the only choice the generator actually makes.
+    "elf": [
+        ("high", "High elf", ["high"]),
+        ("wood", "Wood elf", ["wood"]),
+        ("dark", "Dark elf", ["dark"]),
+        ("sea", "Sea elf", ["sea"]),
+    ],
+}
 
 AI_CULTURES = [
     ("chinese", "Chinese", "One syllable of surname, one or two of given name"),
@@ -350,7 +502,7 @@ def top_surnames_ja_html(limit=20):
 # pinyin (mainland, the standard), Wade-Giles (older, still used in Taiwan),
 # Cantonese (Hong Kong and many overseas families), Hokkien (Singapore,
 # Malaysia). Only variants that are well established are listed — a guessed
-# romanisation is worse than none.
+# romanization is worse than none.
 SURNAME_VARIANTS = [
     ("王", "Wáng", "Wong (Cantonese), Ong (Hokkien)"),
     ("李", "Lǐ", "Lee (Cantonese, and the usual spelling abroad)"),
@@ -405,6 +557,7 @@ SITE_INDEX = [    ("AI", [
         ("/japanese-girl-names/", "Japanese girl names"),
         ("/japanese-boy-names/", "Japanese boy names"),
         ("/japanese-name-generator/", "Japanese name generator"),
+        ("/japanese-girl-name-generator/", "Japanese girl name generator"),
         ("/japanese-name-converter/", "Your name in Japanese"),
     ]),
     ("Elf", [
@@ -421,7 +574,12 @@ SITE_INDEX = [    ("AI", [
         ("/korean-male-names/", "Korean male names"),
         ("/korean-female-names/", "Korean female names"),
         ("/korean-name-generator/", "Korean name generator"),
+        ("/korean-male-name-generator/", "Korean male name generator"),
+        ("/korean-female-name-generator/", "Korean female name generator"),
         ("/your-name-in-korean/", "Your name in Korean"),
+    ]),
+    ("Nonbinary", [
+        ("/nonbinary-names/", "Nonbinary names"),
     ]),
     ("This site", [
         ("/about/", "About Namefolk"),
@@ -497,26 +655,51 @@ def top_surnames_ko_html(limit=20):
 def list_items(cfg):
     """The same ordered source app.js builds for list mode."""
     src = cfg.get("source")
+    if src == "nb":
+        return [{"name": x["name"], "say": x["say"],
+                 "meaning": x["meaning"] + " — " + x["origin"],
+                 "lean": x["lean"], "style": x["style"],
+                 "common": x["common"], "gender": "Nonbinary"} for x in NB["names"]]
     if src == "shelf":
         return shelf_items()
     if src == "cn-surnames":
         return [{"hanzi": x["hanzi"], "pinyin": x["pinyin"], "meaning": x["meaning"],
-                 "rarity": x.get("rarity", "common"), "rank": x.get("rank")}
+                 "rarity": x.get("rarity", "common"), "rank": x.get("rank"),
+                 "au": audio_url("s", x["hanzi"])}
                 for x in CH["surnames"]]
     if src == "cn-given":
         pool = CH["male"] if cfg.get("gender") == "male" else CH["female"]
         return [{"hanzi": x["hanzi"], "pinyin": x["pinyin"], "meaning": x["meaning"],
-                 "rarity": x.get("rarity", "common"), "rank": None} for x in pool]
+                 "rarity": x.get("rarity", "common"), "rank": None,
+                 "au": audio_url("g", x["hanzi"]),
+                 "gender": entry_gender("zh", "hanzi", x)} for x in pool]
     if src == "kr-given":
         pool = KOREAN["male"] if cfg.get("gender") == "male" else KOREAN["female"]
         return [{"hanzi": x["hangul"], "pinyin": x["roman"], "meaning": x["meaning"],
-                 "rarity": x.get("rarity", "common"), "rank": None} for x in pool]
+                 "rarity": x.get("rarity", "common"), "rank": None,
+                 "au": clip_url("ko", "g", x["roman"]),
+                 "gender": entry_gender("ko", "roman", x)} for x in pool]
     if src == "jp-given":
         pool = JA["male"] if cfg.get("gender") == "male" else JA["female"]
         return [{"hanzi": x["kanji"], "pinyin": x["romaji"], "meaning": x["meaning"],
-                 "rarity": x.get("rarity", "common"), "rank": None} for x in pool]
+                 "rarity": x.get("rarity", "common"), "rank": None,
+                 "au": clip_url("ja", "g", x["romaji"]),
+                 "gender": entry_gender("ja", "romaji", x)} for x in pool]
     return [{"hanzi": x["kanji"], "pinyin": x["romaji"], "meaning": x["meaning"],
-             "rarity": x.get("rarity", "common"), "rank": None} for x in JA["surnames"]]
+             "rarity": x.get("rarity", "common"), "rank": None,
+             "au": clip_url("ja", "s", x["romaji"])} for x in JA["surnames"]]
+
+
+def gender_pool(cfg, female, male):
+    """Mirror the client's givenPool selection exactly, so the SSR seed batch
+    and the first client roll draw from the same pool. 'any' (the default on
+    the main generators) keeps both; a gendered generator page presets one."""
+    gender = (cfg.get("gender") or "any")
+    if gender == "female":
+        return female
+    if gender == "male":
+        return male
+    return female + male
 
 
 def gen_items(cfg, count=12):
@@ -530,48 +713,79 @@ def gen_items(cfg, count=12):
     if mode == "elf-gen":
         return elf_items(count)
     if mode == "kr-full":
-        surnames, givens = KOREAN["surnames"], KOREAN["female"] + KOREAN["male"]
+        surnames, givens = KOREAN["surnames"], gender_pool(cfg, KOREAN["female"], KOREAN["male"])
         out = []
         for i in range(count):
             s = surnames[i % len(surnames)]
             g = givens[(i * 13) % len(givens)]
+            speak = [u for u in (clip_url("ko", "s", s["roman"]),
+                                 clip_url("ko", "g", g["roman"])) if u]
             out.append({"name": s["hangul"] + g["hangul"],
                         "roman": s["roman"] + " " + g["roman"],
                         "meaning": g["meaning"], "tags": (g.get("tags") or [])[:3],
                         "copy": s["hangul"] + g["hangul"] + " (" + s["roman"] + " " + g["roman"] + ")",
-                        "rarity": g.get("rarity", "common")})
+                        "rarity": g.get("rarity", "common"),
+                        "gender": entry_gender("ko", "roman", g),
+                        "speak": speak})
         return out
     if mode == "jp-full":
-        surnames, givens = JA["surnames"], JA["female"] + JA["male"]
+        surnames, givens = JA["surnames"], gender_pool(cfg, JA["female"], JA["male"])
         out = []
         for i in range(count):
             s = surnames[i % len(surnames)]
             g = givens[(i * 13) % len(givens)]
+            speak = [u for u in (clip_url("ja", "s", s["romaji"]),
+                                 clip_url("ja", "g", g["romaji"])) if u]
             out.append({"name": s["kanji"] + g["kanji"],
                         "roman": s["romaji"] + " " + g["romaji"],
                         "meaning": g["meaning"], "tags": (g.get("tags") or [])[:3],
                         "copy": s["kanji"] + g["kanji"] + " (" + s["romaji"] + " " + g["romaji"] + ")",
-                        "rarity": g.get("rarity", "common")})
+                        "rarity": g.get("rarity", "common"),
+                        "gender": entry_gender("ja", "romaji", g),
+                        "speak": speak})
         return out
     surnames = CH["surnames"] if mode == "cn-full" else None
-    givens = CH["female"] + CH["male"]
+    givens = gender_pool(cfg, CH["female"], CH["male"])
     out = []
     for i in range(count):
         s = surnames[i % len(surnames)]
         g = givens[(i * 13) % len(givens)]
+        speak = [u for u in (audio_url("s", s["hanzi"]),
+                             audio_url("g", g["hanzi"])) if u]
         out.append({"name": s["hanzi"] + g["hanzi"],
                     "roman": s["pinyin"] + " " + g["pinyin"],
                     "meaning": g["meaning"], "tags": (g.get("tags") or [])[:3],
                     "copy": s["hanzi"] + g["hanzi"] + " (" + s["pinyin"] + " " + g["pinyin"] + ")",
-                    "rarity": g.get("rarity", "common")})
+                    "rarity": g.get("rarity", "common"),
+                    "gender": entry_gender("zh", "hanzi", g),
+                    "speak": speak})
     return out
+
+
+def nb_rows(items):
+    """The nonbinary list's row: name, say + usage class, meaning + origin, then
+    the reading and the commonness in the third column.
+
+    The JS builder (nbRow in app.js) must produce byte-identical markup or the
+    first filter interaction silently reflows the list."""
+    return "".join(
+        '<div class="row row-nb"><span class="cell"><span class="han">' + esc(o["name"])
+        + '</span><span class="py">' + esc(o["say"]) + " · " + esc(o["style"])
+        + "</span>" + gender_span(o.get("gender"))
+        + '</span><span class="gl">' + esc(o["meaning"])
+        + '</span><span class="rk"><span class="rk-lean">' + esc(o["lean"])
+        + '</span><span class="rk-n">' + esc(o["common"]) + "</span></span></div>"
+        for o in items
+    )
 
 
 def ssr_rows(items):
     return "".join(
         '<div class="row"><span class="cell"><span class="han">' + esc(o["hanzi"])
-        + '</span><span class="py">' + esc(o["pinyin"]) + "</span></span>"
-        + '<span class="gl">' + esc(o["meaning"]) + "</span>"
+        + '</span><span class="py">' + esc(o["pinyin"]) + "</span>"
+        + (speak_button([o["au"]], o["hanzi"]) if o.get("au") else "")
+        + gender_span(o.get("gender"))
+        + '</span><span class="gl">' + esc(o["meaning"]) + "</span>"
         + '<span class="rk">' + ("#" + str(o["rank"]) if o.get("rank") else esc(o.get("rarity", ""))) + "</span></div>"
         for o in items
     )
@@ -583,10 +797,13 @@ def ssr_cards(items):
         tags = "".join('<span class="tag">' + esc(t) + "</span>" for t in (o.get("tags") or [])[:3])
         out.append(
             '<article class="namecard">'
-            '<button class="copy" type="button" aria-label="Copy name" data-copy="'
+            + gender_span(o.get("gender"))
+            + '<button class="copy" type="button" aria-label="Copy name" data-copy="'
             + esc(o.get("copy") or o["name"]) + '">Copy</button>'
             '<span class="nm">' + esc(o["name"]) + "</span>"
-            '<span class="rm">' + esc(o["roman"]) + "</span>"
+            '<span class="rm">'
+            + (speak_button(o["speak"], o["name"]) if o.get("speak") else "")
+            + esc(o["roman"]) + "</span>"
             '<span class="mn">' + esc(o["meaning"]) + "</span>"
             '<span class="tags">' + tags + "</span></article>"
         )
@@ -616,7 +833,8 @@ def ai_library():
         "note": ("Generated by scripts/build.py from src/data/*.json. Every name here is a "
                  "library entry with its own reading and meaning; the model selects, it does "
                  "not write."),
-        "tags": [{"id": i, "label": l, "matches": m} for i, l, m in AI_TAGS],
+        "tags": {cid: [{"id": i, "label": l, "matches": m} for i, l, m in tags]
+                 for cid, tags in AI_TAGS.items()},
         "cultures": {
             "chinese": {
                 "label": "Chinese",
@@ -650,7 +868,8 @@ def ai_library():
 
 
 def ssr_payload(items):
-    """The same batch as JSON, so `Copy all` works before anything is generated."""
+    """The seed batch as JSON, so the client rehydrates the exact cards the
+    server rendered instead of drawing a different first batch."""
     if not items:
         return ""
     data = json.dumps(items, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
@@ -771,7 +990,7 @@ def jsonld_blocks(page):
             "@type": "Organization",
             "name": "Namefolk",
             "url": BASE,
-            "description": ("Namefolk is a tool that generates Chinese names, Japanese names and elf names "
+            "description": ("Namefolk is a tool that generates Chinese names, Japanese names, Korean names and elf names "
                             "from checked libraries, with the reading and the meaning printed next to every name."),
             "email": "support@namefolk.app",
         })
@@ -816,8 +1035,7 @@ def tool_generate(mode, count, extra_fields="", note="", results_class="results"
         f'<div class="tool-bar">{extra_fields}'
         f'<button class="btn" id="go" type="button">Generate {count} names</button>'
         "</div>"
-        '<div class="tool-head"><p class="tool-status" id="status"></p>'
-        '<button class="linkbtn" id="copyall" type="button">Copy all</button></div>'
+        '<div class="tool-head"><p class="tool-status" id="status"></p></div>'
         "</div>"
         f'<div class="tool-main"><div id="results" class="{results_class}"></div></div>'
         f'<p class="hint tool-note">{note}</p>'
@@ -897,7 +1115,7 @@ def interest_block(culture):
         "for, and none of them exist yet:</p>"
         '<ul class="interest-list">'
         "<li><strong>Homophones.</strong> The obvious Mandarin collisions, and — for a child growing up "
-        "abroad — how the romanised name sounds said out loud in English.</li>"
+        "abroad — how the romanized name sounds said out loud in English.</li>"
         "<li><strong>Family fit.</strong> 字辈 characters, sibling pairs, characters the family already "
         "uses, and names already taken in the household.</li>"
         "<li><strong>Use.</strong> A person, a character in a book, a brand: the same name is judged "
@@ -911,34 +1129,47 @@ def interest_block(culture):
     )
 
 
-def tool_list(source, gender=None, placeholder="moon, jade, Yǔ…"):
+def tool_list(source, gender=None, placeholder="moon, jade, Yǔ…", lean=False,
+              note=None, head=None, sort_field=True):
     search = (
         '<div class="field"><label class="field-label" for="q">Search by meaning or sound</label>'
         f'<input class="search" id="q" type="search" placeholder="{placeholder}" autocomplete="off"></div>'
     )
+    lean_field = ""
+    if lean:
+        lean_field = (
+            '<div class="field field-wide"><span class="field-label">Reads as</span>'
+            + chips("lean", [("All", "all"), ("Neutral", "neutral"),
+                             ("Masculine", "masculine"), ("Feminine", "feminine")], "all")
+            + "</div>"
+        )
     letter_field = (
         '<div class="field field-wide"><span class="field-label">First letter</span>'
         f'{chips("initial", [("All", "any")] + [(l, l) for l in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"], "any")}'
         "</div>"
     )
-    sort_field = (
+    sort_html = (
         '<div class="field"><span class="field-label">Order</span>'
         '<div class="chips" data-chips="sort"></div></div>'
-    )
+    ) if sort_field else ""
     return (
         '<section class="tool">'
         '<div class="tool-rail">'
-        f'<div class="tool-bar tool-bar-stack">{search}{letter_field}{sort_field}</div>'
+        f'<div class="tool-bar tool-bar-stack">{search}{lean_field}{letter_field}{sort_html}</div>'
         '<div class="tool-head"><p class="tool-status" id="tally"></p></div>'
         "</div>"
         '<div class="tool-main">'
         '<div class="listwrap">'
-        '<div class="row row-head"><span>Name</span><span>Meaning</span><span>Frequency</span></div>'
+        '<div class="row row-head' + (" row-nb" if lean else "") + '"><span>Name</span><span>'
+        + (head or "Meaning") + "</span><span>"
+        + ("Reads as<br>common" if lean else "Frequency") + "</span></div>"
         '<div id="results"></div>'
         "</div>"
         '<div class="tool-foot"><button class="btn btn-ghost" id="more" type="button" hidden>Show more</button></div>'
         "</div>"
-        '<p class="hint tool-note">Every row shows the characters, the romanized reading, and what the characters mean.</p>'
+        '<p class="hint tool-note">'
+        + (note or "Every row shows the characters, the romanized reading, and what the characters mean.")
+        + "</p>"
         "</section>"
     )
 
@@ -963,37 +1194,99 @@ def tool_shelf_list():
         '<div class="tool-foot"><button class="btn btn-ghost" id="more" type="button" hidden>Show more</button></div>'
         "</div>"
         '<p class="hint tool-note">Each row gives the name, where it comes from, and the sort of elf it suits. '
-        "Pick by behaviour, not by sound.</p>"
+        "Pick by behavior, not by sound.</p>"
         "</section>"
     )
+
+
+# Top-nav IA. Each culture is a disclosure: the summary names the culture, the
+# panel lists its generator first (the entry people actually look for) then the
+# hub and the lists. Everything is server-rendered <details> markup, so the
+# whole menu works with JavaScript disabled; app.js only adds single-open and
+# outside-click/Escape behavior on top.
+NAV_TREE = [
+    ("Chinese names", "Chinese", "/chinese", [
+        ("/", "Chinese name generator"),
+        ("/chinese-names/", "Chinese names overview"),
+        ("/chinese-last-names/", "Chinese last names"),
+        ("/chinese-girl-names/", "Chinese girl names"),
+        ("/chinese-boy-names/", "Chinese boy names"),
+        ("/your-name-in-chinese/", "Your name in Chinese"),
+        ("/chinese-name-check/", "Check a Chinese name"),
+    ]),
+    ("Japanese names", "Japanese", "/japanese", [
+        ("/japanese-name-generator/", "Japanese name generator"),
+        ("/japanese-girl-name-generator/", "Japanese girl name generator"),
+        ("/japanese-names/", "Japanese names overview"),
+        ("/japanese-last-names/", "Japanese last names"),
+        ("/japanese-girl-names/", "Japanese girl names"),
+        ("/japanese-boy-names/", "Japanese boy names"),
+        ("/japanese-name-converter/", "Your name in Japanese"),
+    ]),
+    ("Korean names", "Korean", "/korean", [
+        ("/korean-name-generator/", "Korean name generator"),
+        ("/korean-male-name-generator/", "Korean male name generator"),
+        ("/korean-female-name-generator/", "Korean female name generator"),
+        ("/korean-names/", "Korean names overview"),
+        ("/korean-male-names/", "Korean male names"),
+        ("/korean-female-names/", "Korean female names"),
+        ("/your-name-in-korean/", "Your name in Korean"),
+    ]),
+    ("Elf names", "Elf", "/elf", [
+        ("/elf-name-generator/", "Elf name generator"),
+        ("/elf-names/", "Elf names overview"),
+        ("/high-elf-names/", "High elf names"),
+        ("/wood-elf-names/", "Wood elf names"),
+        ("/dark-elf-names/", "Dark elf names"),
+        ("/night-elf-names/", "Night elf names"),
+        ("/elf-on-the-shelf-names/", "Elf on the Shelf names"),
+    ]),
+]
+
+CHEVRON_SVG = (
+    '<svg class="chev" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false">'
+    '<path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" '
+    'stroke-linecap="round" stroke-linejoin="round"/></svg>'
+)
 
 
 def nav_html(page):
     root = "" if page["dir"] == "" else "../"
     cur = page["path"]
 
-    def link(href, label, active):
-        mark = ' aria-current="page"' if active else ""
-        target = (root + href) if href else (root or "./")
-        return f'<a href="{target}"{mark}>{label}</a>'
+    def href_to(href):
+        return (root or "./") if href == "/" else root + href.lstrip("/")
 
-    return (
-        '<nav class="topnav" aria-label="Sections">'
-        + link("chinese-names/", "Chinese names", cur.startswith("/chinese"))
-        + link("japanese-names/", "Japanese names", cur.startswith("/japanese"))
-        + link("korean-names/", "Korean names", cur.startswith("/korean"))
-        + link("elf-names/", "Elf names", cur.startswith("/elf"))
-        + (link("ai-name-generator/", "AI names", cur.startswith("/ai")) if AI_STUDIO else "")
-        + "</nav>"
-    )
+    parts = ['<nav class="topnav" aria-label="Sections">']
+    for label, short, prefix, children in NAV_TREE:
+        # The home page is itself the Chinese generator, so it highlights the
+        # Chinese disclosure even though its path is "/".
+        active = cur.startswith(prefix) or (prefix == "/chinese" and cur == "/")
+        links = "".join(
+            "<li>"
+            f'<a href="{href_to(href)}"{" aria-current=\"page\"" if href == cur else ""}>'
+            f"{esc(text)}</a></li>"
+            for href, text in children
+        )
+        parts.append(
+            f'<details class="nav-drop{" is-active" if active else ""}">'
+            f'<summary class="nav-sum"><span class="nav-long">{esc(label)}</span>'
+            f'<span class="nav-short">{esc(short)}</span>{CHEVRON_SVG}</summary>'
+            f'<div class="nav-panel"><ul>{links}</ul></div>'
+            "</details>"
+        )
+    if AI_STUDIO:
+        mark = ' aria-current="page"' if cur.startswith("/ai") else ""
+        parts.append(f'<a class="nav-plain" href="{root}ai-name-generator/"{mark}>AI names</a>')
+    parts.append("</nav>")
+    return "".join(parts)
 
 
 def tool_elf_night():
     return (
         '<section class="tool">'
         '<div class="tool-rail">'
-        '<div class="tool-head"><p class="tool-status" id="status"></p>'
-        '<button class="linkbtn" id="copyall" type="button">Copy all</button></div>'
+        '<div class="tool-head"><p class="tool-status" id="status"></p></div>'
         "</div>"
         '<div class="tool-main"><div id="results" class="results"></div></div>'
         '<p class="hint tool-note">Each name pairs a nocturnal opening with a luminous ending; the line under it reads both parts.</p>'
@@ -1008,8 +1301,7 @@ def tool_elf_list():
         '<div class="tool-rail">'
         f'<div class="tool-bar"><div class="field"><span class="field-label">Family</span>'
         f'{chips("family", fams, "all")}</div></div>'
-        '<div class="tool-head"><p class="tool-status" id="status"></p>'
-        '<button class="linkbtn" id="copyall" type="button">Copy all</button></div>'
+        '<div class="tool-head"><p class="tool-status" id="status"></p></div>'
         "</div>"
         '<div class="tool-main"><div id="results" class="results"></div></div>'
         '<p class="hint tool-note">Each name is built from two syllables; the line under it reads the two parts.</p>'
@@ -1097,7 +1389,7 @@ PAGES.append({
              "meaning, frequency rank, and the English spellings people actually meet (Lee, Chang, Wong)."),
     "h1": "Chinese surnames and last names",
     "lead": ("A Chinese surname is one character, inherited, and the same family turns up as Lee and Li, Chang "
-             "and Zhang, Wong and Huang — one name, four romanisation systems. Here are 109, with the "
+             "and Zhang, Wong and Huang — one name, four romanization systems. Here are 109, with the "
              "characters, the reading and the meaning."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "cn-surnames"},
@@ -1120,7 +1412,7 @@ PAGES.append({
 """),
         section("Choosing between characters", """
 <p>When two surnames share a reading, the choice is usually fixed by family, not preference. The exceptions are people who changed their surname, or who chose a Chinese name for themselves — there, pick the character whose meaning you can defend, because someone will ask.</p>
-<p>王 for 'king', 文 for 'literary', 高 for 'tall', 康 for 'health', 安 for 'calm' — these read as deliberate. 朱 is vermilion, 黄 is yellow, 白 is white; colour surnames are common and unremarkable, not poetic.</p>
+<p>王 for 'king', 文 for 'literary', 高 for 'tall', 康 for 'health', 安 for 'calm' — these read as deliberate. 朱 is vermilion, 黄 is yellow, 白 is white; color surnames are common and unremarkable, not poetic.</p>
 """),
         section("Chinese family names — the same list, three names for it", """
 <p>Surname, last name and family name are not three things. They are three English words for one Chinese word: <strong>姓</strong> (xìng). The only difference is which tradition you learned the naming vocabulary in — <em>last name</em> comes from the western habit of writing the family name second, which is exactly why it is called "last" and exactly what Chinese does not do.</p>
@@ -1136,7 +1428,7 @@ PAGES.append({
 <p><a href="https://github.com/WraithN/chinese-surnames">github.com/WraithN/chinese-surnames</a>. Take it if it saves you the transcription, credit the source, and open an issue if a reading is wrong so the fix lands in both places rather than one.</p>
 """),
         section("Why one surname has three English spellings", """
-<p>The name on the immigration record, the name on the passport and the name on the restaurant sign can all belong to the same family. Four romanisation systems are in use, and which one a family ended up with usually depends on where the paperwork was filed and when.</p>
+<p>The name on the immigration record, the name on the passport and the name on the restaurant sign can all belong to the same family. Four romanization systems are in use, and which one a family ended up with usually depends on where the paperwork was filed and when.</p>
 <ul>
 <li><strong>Hanyu Pinyin</strong> — the mainland standard since 1958, and what this page uses: Zhang, Li, Chen, Huang.</li>
 <li><strong>Wade-Giles</strong> — the older system, still visible in Taiwan and in anything printed before 1980: Chang, Hsu, Tsai, Hsieh.</li>
@@ -1161,7 +1453,7 @@ PAGES.append({
 """),
         section("Where the surnames cluster", """
 <p>Chinese surnames are not spread evenly across the country, and the pattern is old enough to be a useful clue when a character's home province matters.</p>
-<p>Broadly: <strong>王, 李, 张, 刘, 赵</strong> dominate the north and centre; <strong>陈, 林, 黄, 吴</strong> are strongest in Fujian, Guangdong and Taiwan; <strong>梁, 韦, 罗</strong> are more common in the south-west; <strong>马, 韩, 杨</strong> in the north-west. A surname rare nationally can be the most common one in a single county, because a family that settled somewhere stayed there for centuries.</p>
+<p>Broadly: <strong>王, 李, 张, 刘, 赵</strong> dominate the north and center; <strong>陈, 林, 黄, 吴</strong> are strongest in Fujian, Guangdong and Taiwan; <strong>梁, 韦, 罗</strong> are more common in the south-west; <strong>马, 韩, 杨</strong> in the north-west. A surname rare nationally can be the most common one in a single county, because a family that settled somewhere stayed there for centuries.</p>
 <p>These are broad patterns rather than statistics — the exact percentages move with every census and differ between the mainland, Taiwan and the diaspora. Treat them as a hint, not a fact about any individual.</p>
 """),
     ],
@@ -1169,7 +1461,7 @@ PAGES.append({
         ("What is the most common Chinese surname?",
          "王 (Wáng), carried by roughly 7% of the population — close to a hundred million people. 李 (Lǐ) is second and 张 (Zhāng) third. Together the top three cover about one person in five, which is why a name generator leaning on them feels realistic."),
         ("Why is the same Chinese surname spelled differently in English?",
-         "Because four romanisation systems are in use. Hanyu Pinyin is the mainland standard (Zhang, Li, Huang), Wade-Giles is older and still common in Taiwan (Chang, Hsu, Tsai), Cantonese spellings dominate Hong Kong and many overseas families (Cheung, Lee, Wong), and Hokkien appears in Singapore and Malaysia (Tan, Lim). Lee and Li are one surname; so are Chang and Zhang, and Wong and Huang."),
+         "Because four romanization systems are in use. Hanyu Pinyin is the mainland standard (Zhang, Li, Huang), Wade-Giles is older and still common in Taiwan (Chang, Hsu, Tsai), Cantonese spellings dominate Hong Kong and many overseas families (Cheung, Lee, Wong), and Hokkien appears in Singapore and Malaysia (Tan, Lim). Lee and Li are one surname; so are Chang and Zhang, and Wong and Huang."),
         ("What are uncommon Chinese last names?",
          "Any surname outside the top few hundred. The rarity column on this page marks common, mid and rare, and those sums it up better than a list could: a surname rare in the national table can still be the most common one in a single county, because a family that settled somewhere stayed for centuries."),
         ("Is a surname the same as a last name or family name?",
@@ -1346,7 +1638,7 @@ PAGES.append({
         section("The shape of a Chinese name", """
 <p>Surname first, given name second, no space. <strong>王浩然</strong> is 王 (Wáng) plus 浩然 (Hàorán) — the surname is one character, the given name is two, and together they are three. Nothing goes between them, and there is no middle name in the English sense: 浩然 is one name, not a first name plus something else.</p>
 <p>Single-character given names exist (王伟) but they have been the minority since the 1980s, and a two-character given name is now the default. That is worth knowing before you pick: a name that looks elegant in a list of three-character names will read as older or more formal if you shorten it.</p>
-<p>Written in English the order flips — <em>Haoran Wang</em>, given name first — which is why the romanised form of the same person looks like two different names depending on who wrote it down.</p>
+<p>Written in English the order flips — <em>Haoran Wang</em>, given name first — which is why the romanized form of the same person looks like two different names depending on who wrote it down.</p>
 """),
         section("What the word for “name” actually is", """
 <p>If you came here asking how to say <em>name</em> in Chinese, the answer is three different words doing three different jobs:</p>
@@ -1383,7 +1675,7 @@ PAGES.append({
     "faq": [
         ("Is a Chinese name one word or three?", "Three characters, usually: one surname plus a two-character given name. Chinese writes them with no space, which is why a name looks like one long word in a list and like three separate characters in a dictionary."),
         ("Do Chinese people have middle names?", "No. A Chinese name is a surname plus a one- or two-character given name, and the given name is a single unit. 浩然 is one name, not two."),
-        ("Why does the surname come first?", "Because Chinese writes the family before the individual — the opposite of the English convention, which is why 王浩然 becomes Haoran Wang when it is romanised. Both orders describe the same person."),
+        ("Why does the surname come first?", "Because Chinese writes the family before the individual — the opposite of the English convention, which is why 王浩然 becomes Haoran Wang when it is romanized. Both orders describe the same person."),
         ("How do you say “name” in Chinese?", "名字 (míngzi) for the everyday word, 姓名 (xìngmíng) on forms, 姓 (xìng) for the surname alone. “My name is…” is 我叫… (wǒ jiào…)."),
         ("Can I choose a Chinese name for myself?", "People do, and it is common among learners and for professional use. The three checks above still apply, and the surname is the part to be most careful with: taking a rare or famous surname reads as a claim about your family."),
     ],
@@ -1562,7 +1854,7 @@ PAGES.append({
     "tool": "",
     "sections": [
         section("The shape of a Japanese name", """
-<p>Surname first, given name second: <strong>佐藤 蓮</strong> is Sato (surname) and Ren (given name). Written in English the order flips — <em>Ren Sato</em> — which is why the same person looks like two different names depending on the document. There is no middle name, and the two parts are usually separated by a space in romanisation and by nothing at all in Japanese.</p>
+<p>Surname first, given name second: <strong>佐藤 蓮</strong> is Sato (surname) and Ren (given name). Written in English the order flips — <em>Ren Sato</em> — which is why the same person looks like two different names depending on the document. There is no middle name, and the two parts are usually separated by a space in romanization and by nothing at all in Japanese.</p>
 <p>Two characters per surname is the norm (佐藤, 鈴木, 高橋) and one or two for the given name. That means a full Japanese name is typically four characters, and reading a Japanese document is mostly a matter of knowing where the surname stops — which is not always obvious, because some surnames are one character and some are three.</p>
 """),
         section("Surnames and given names are different problems", """
@@ -1595,7 +1887,7 @@ PAGES.append({
 """),
     ],
     "faq": [
-        ("Is it surname first or given name first?", "Surname first in Japanese and on Japanese forms; given name first when the name is romanised into English. Ren Sato and 佐藤 蓮 are the same person."),
+        ("Is it surname first or given name first?", "Surname first in Japanese and on Japanese forms; given name first when the name is romanized into English. Ren Sato and 佐藤 蓮 are the same person."),
         ("Why can't I guess the reading?", "Because Japanese names use nanori — readings coined for names that never appear in ordinary vocabulary. 陽菜 is usually Hina, 東海林 is Shoji, and no rule takes you from the characters to the reading."),
         ("Do Japanese people have middle names?", "No. A Japanese name is a surname plus a given name, and a middle name only appears when someone takes a foreign name or a baptismal name, in which case it is usually written in katakana."),
         ("Are there gender-neutral Japanese names?", "Yes, a small set: 光 Hikaru, 薫 Kaoru, 樹 Itsuki, 空 Sora, 湊 Minato, 蒼 Ao, 誠 Makoto, 春 Haru, 葵 Aoi. The reading matters as much as the characters."),
@@ -1656,6 +1948,7 @@ PAGES.append({
     ],
     "related": [
         ("Japanese boy names", "The other half of the same library", "/japanese-boy-names/"),
+        ("Japanese girl name generator", "Roll these names into full names", "/japanese-girl-name-generator/"),
         ("Japanese last names", "115 surnames with romaji and meaning", "/japanese-last-names/"),
         ("Japanese name generator", "Roll a full name with kanji", "/japanese-name-generator/"),
         ("Your name in Japanese", "Katakana spelling of a foreign name", "/japanese-name-converter/"),
@@ -1805,7 +2098,7 @@ PAGES.append({
 """),
         section("Japanese family names — the same list, three names for it", """
 <p>Family name, surname and last name describe the same thing here. Japanese has one word for it — <strong>姓</strong> (sei) in the modern sense, or 名字 (myōji) in ordinary use — and the English alternatives are historical accidents, not distinctions.</p>
-<p>The confusion comes from the word "last": English learned to call it the last name because its own names put the family at the end, and Japanese does the opposite. A Japanese surname is the <em>first</em> thing written and the <em>last</em> thing said in a romanised form. Every entry on this page is all three at once.</p>
+<p>The confusion comes from the word "last": English learned to call it the last name because its own names put the family at the end, and Japanese does the opposite. A Japanese surname is the <em>first</em> thing written and the <em>last</em> thing said in a romanized form. Every entry on this page is all three at once.</p>
 <p>One more usage note worth knowing: Japanese women often keep their own surname after marriage rather than adopting the husband's, and in many contexts the family surname is a legal matter rather than a social one. 姓 is the right word on a form; 名字 is what people say out loud.</p>
 """),
     ],
@@ -1966,7 +2259,7 @@ PAGES.append({
 <p>It also makes the names easier to keep apart in a party or a chapter. If two wood elves in the same story both end in <em>-eth</em>, the reader will merge them by page four.</p>
 """),
         section("Where these names fit", """
-<p>D&amp;D wood elves, Skyrim's Bosmer, and any setting where elves live close to the ground rather than in towers. The names here are original — built from the syllable table, not taken from a published setting — so they can be dropped into any world without dragging a licence or a backstory along.</p>
+<p>D&amp;D wood elves, Skyrim's Bosmer, and any setting where elves live close to the ground rather than in towers. The names here are original — built from the syllable table, not taken from a published setting — so they can be dropped into any world without dragging a license or a backstory along.</p>
 """),
         section("The mistake that flattens this family", """
 <p>Soft endings are the point, and soft endings everywhere make every name sound the same. If a roster of six wood elves all end in <em>-eth</em> and <em>-del</em>, they read as one character with six names. Mix in one hard consonant — <em>Dorrin</em>, <em>Thalk</em> — and the soft ones start working again.</p>
@@ -2106,7 +2399,7 @@ PAGES.append({
 </ul>
 """),
         section("Match the name to the mischief", """
-<p>Every note in the list above is about behaviour, because that is what a name is for here. Some patterns:</p>
+<p>Every note in the list above is about behavior, because that is what a name is for here. Some patterns:</p>
 <ul>
 <li><strong>The tidy elf</strong> — <em>Toby</em>, <em>Eli</em>, <em>Hazel</em>. Gets the gentle names, and the gentle jokes.</li>
 <li><strong>The destructive one</strong> — <em>Ozzy</em>, <em>Fathead</em>-grade syllables, <em>Pickles</em>, <em>Zigzag</em>. Plurals and hard consonants help: <em>Sprinkles</em> is impossible to say angrily.</li>
@@ -2122,7 +2415,7 @@ PAGES.append({
 <li><strong>Festive words.</strong> Noelle (from <em>natalis</em>, birth), Tinsel, Jingle, Frost, Snowflake, Comet, Star. The highest-risk group: the name announces the joke, and by the twenty-third you have said it forty times.</li>
 <li><strong>Ordinary objects, used deliberately.</strong> Pickles, Biscuit, Pudding, Mittens, Noodle, Pixel, Biscuit-grade silliness. This is where a child's sense of humour actually lives — and where an adult's patience runs out fastest.</li>
 </ul>
-<p>The origin line under each name is the real answer to "what does it mean". Most are word origins rather than meanings: Holly is the plant, Buddy is an old word for a brother, Noelle is a birth. None of them carry the family meaning a Chinese or Japanese name does, which is exactly why the notes on behaviour sit beside them.</p>
+<p>The origin line under each name is the real answer to "what does it mean". Most are word origins rather than meanings: Holly is the plant, Buddy is an old word for a brother, Noelle is a birth. None of them carry the family meaning a Chinese or Japanese name does, which is exactly why the notes on behavior sit beside them.</p>
 """),
         section("Names that backfire", """<p><strong>The joke name.</strong> <em>Elfis</em> is funny on day one and a chore by day ten, and the child will not let you retire it. If you want the joke, put it in the surname and give the elf an ordinary first name.</p>
 <p><strong>A family member's name.</strong> Naming the elf after a sibling turns it into a comparison machine. The elf should be a character, not a stand-in.</p>
@@ -2291,13 +2584,85 @@ PAGES.append({
          "Yes, if it is your character. The surname is fixed by the family, but the given name kanji are a free choice — as long as the pairing forms a name a native reader recognises. Random kanji pairs read as a mistake."),
         ("How do I write a Japanese name in English?",
          "Given name first, surname second — Ren Sato — unless the document is a Japanese form or an official record, which keeps the surname first. Do not hyphenate, and do not abbreviate the given name to an initial."),
+        ("Is this a random Japanese name generator?",
+         "Yes. Each roll randomly draws a real surname and a real given name from the library, with no repeat inside a batch, so a Japanese names generator that produces fresh combinations on every click is exactly what this is. The entries are curated even though the pairing is random; no kanji or reading is invented."),
+        ("Does every generated Japanese name show its meaning?",
+         "It does — this is a Japanese name generator with meanings built in. Each result prints the kanji, the Hepburn romaji and the gloss of the given-name characters together, rather than a name on its own, so you can judge whether the meaning fits the person or character."),
     ],
     "related": [
         ("Japanese names", "How the surname and given name fit together", "/japanese-names/"),
+        ("Japanese girl name generator", "The same tool, preset to feminine names", "/japanese-girl-name-generator/"),
         ("Japanese last names", "115 surnames in frequency order", "/japanese-last-names/"),
         ("Japanese girl names", "Given names with readings and meanings", "/japanese-girl-names/"),
         ("Japanese boy names", "Male and masculine given names", "/japanese-boy-names/"),
         ("Your name in Japanese", "Katakana spelling of your own name", "/japanese-name-converter/"),
+    ],
+})
+
+
+PAGES.append({
+    "path": "/japanese-girl-name-generator/",
+    "dir": "japanese-girl-name-generator",
+    "title": "Japanese Girl Name Generator — Female Names in Kanji with Meanings",
+    "desc": ("Generate a Japanese girl's name: a real surname plus a feminine given name from a curated "
+             "female pool, shown in kanji and Hepburn romaji, with the meaning of every name."),
+    "h1": "Japanese girl name generator",
+    "lead": ("A surname people actually carry and a feminine given name that goes with it, rolled together "
+             "and shown in kanji, romaji and meaning. The Girl pool is selected by default; the chip above "
+             "lets you widen it."),
+    "mode": "jp-full",
+    "modecfg": {"mode": "jp-full", "count": 12, "gender": "female"},
+    "interest": "ja",
+    "tool": tool_generate(
+        "jp-full", 12,
+        extra_fields=(
+            '<div class="field"><span class="field-label">Given name for</span>'
+            f'{chips("gender", [("Any", "any"), ("Girl", "female"), ("Boy", "male")], "female")}</div>'
+            '<div class="field"><span class="field-label">How common</span>'
+            f'{chips("rarity", [("Any", "any"), ("Common", "common"), ("Rare", "rare")], "any")}</div>'
+        ),
+        note="The Girl pool is 165 curated feminine given names; surnames stay real and frequency-ordered.",
+    ),
+    "sections": [
+        section("What makes a Japanese given name read as feminine", """
+<p>Japanese names are not grammatically gendered the way many European names are, so a name signals feminine through convention rather than a rule. Three patterns carry most of the signal, and every name in the Girl pool follows at least one of them.</p>
+<ul>
+<li><strong>Feminine endings.</strong> <em>-ko</em> (子, child) in 花子 and 莉子, <em>-mi</em> (美, beauty) in 美咲 and 絵美, <em>-ka</em> (花/香, flower or fragrance) in 百花, and <em>-na</em> in 陽菜. The endings are tendencies, not laws — 蓮 can be used for any gender — but they are how a reader guesses.</li>
+<li><strong>Nature kanji read as gentle.</strong> 桜 cherry blossom, 葵 hollyhock, 楓 maple, 咲 blossom, 雛 the young bird. The same characters appear in masculine names with different readings, which is why the curated reading matters more than the character alone.</li>
+<li><strong>Sound-first modern names.</strong> Parents increasingly choose a soft spoken form — Hina, Yua, Himari — and then fit kanji to it. Two different kanji sets can share one sound, so the generator always prints the kanji and the romaji together rather than a sound on its own.</li>
+</ul>
+<p>None of this is a verdict about who may use a name. It describes how the name is read in present-day Japanese usage, which is the information a writer or a parent actually needs.</p>
+"""),
+        section("How this generator builds a girl's name", """
+<p>Every roll does the same two draws, in order. First a surname from the 115-name frequency list, so the result looks like a name you could meet rather than an invented family. Then a given name from the feminine pool of 165 curated entries, never assembled character by character.</p>
+<p>The result is printed three ways at once: the kanji as it appears on a document (佐藤 陽菜), the Hepburn romaji a non-Japanese reader can say (Sato Hina), and the meaning of the given-name kanji. The kanji is not predictable from the sound because of <em>nanori</em>, the name-only readings, so a generator that invented pretty characters with guessed readings would produce something no native reader recognises — this one only draws names people carry.</p>
+<p>It is a <strong>random Japanese girl name generator</strong> in the honest sense: each roll is a fresh random pairing from the library, and no combination is repeated inside one batch. Switch the chip to Any to draw from the combined male and female pools, or to Boy to compare.</p>
+"""),
+        section("Surname first, then the given name", """
+<p>The output keeps Japanese order — <em>Sato Hina</em> has the family name first. For an English-language document the convention is usually reversed to <em>Hina Sato</em>; both are correct, but pick one order and hold it across the whole piece rather than mixing them.</p>
+<p>Hepburn romaji here omits macrons, so long vowels are written plainly (Yūto becomes Yuto). When you say the name, every vowel is sounded, consonants are short, and a final -e or -o is never silent: <em>Hina</em> is hi-na, two even beats with no stress accent.</p>
+"""),
+    ],
+    "faq": [
+        ("Does every name come with its meaning?",
+         "Yes. Each result shows the kanji, the Hepburn romaji and the meaning of the given-name characters together, so this is a Japanese girl name generator with meanings printed next to the name rather than a list of sounds."),
+        ("Are these real Japanese girl names?",
+         "The surnames are real and frequency-ranked, and the given names are 165 feminine names people carry. The pairing of the two is a plausible combination, not the registered name of one specific person."),
+        ("Is this a random generator?",
+         "It is. Every roll randomly draws one surname and one feminine given name from the library, with no repeat inside a batch of twelve. Nothing is invented — random here means a fresh combination of real entries."),
+        ("Can I generate a boy's name or a gender-neutral one here?",
+         "Use the chip above the results. Girl is selected by default on this page; Any draws from the combined 331-name pool and Boy from the masculine one. The main Japanese name generator starts on Any."),
+        ("Why can the same kanji mean different things in different names?",
+         "Japanese given names use nanori readings that exist only in names, so a character's dictionary reading is not always its name reading. The library fixes the reading per entry, which is why the romaji is shown with the kanji instead of being guessed."),
+        ("How do I write the name in English?",
+         "Given name first, surname second — Hina Sato — unless you are filling a Japanese form, which keeps the surname first. Do not hyphenate it or shorten the given name to an initial."),
+    ],
+    "related": [
+        ("Japanese name generator", "The main generator, starting on Any gender", "/japanese-name-generator/"),
+        ("Japanese girl names", "Read and search the 165-name feminine list", "/japanese-girl-names/"),
+        ("Japanese boy names", "The masculine half of the same library", "/japanese-boy-names/"),
+        ("Japanese last names", "115 surnames in frequency order", "/japanese-last-names/"),
+        ("Your name in Japanese", "Katakana spelling of a non-Japanese name", "/japanese-name-converter/"),
     ],
 })
 
@@ -2350,14 +2715,14 @@ PAGES.append({
     "desc": ("Namefolk generates Chinese names, Japanese names, Korean names and elf names from checked "
              "libraries, with the reading and the meaning printed next to every name."),
     "h1": "About Namefolk",
-    "lead": ("Namefolk is a tool that generates Chinese names, Japanese names and elf names. Every name comes "
+    "lead": ("Namefolk is a tool that generates Chinese names, Japanese names, Korean names and elf names. Every name comes "
              "from a checked library, and every entry carries its reading and its meaning."),
     "mode": "none",
     "modecfg": {"mode": "none"},
     "tool": "",
     "sections": [
         section("What this site is", """
-<p><strong>Namefolk is a name generator for Chinese names, Japanese names and elf names.</strong> It is one site rather than three because the three libraries are built the same way — a curated set of names, each with the characters, the reading a person actually uses, and a plain gloss of what those characters say.</p>
+<p><strong>Namefolk is a name generator for Chinese names, Japanese names, Korean names and elf names.</strong> It is one site rather than four because the four libraries are built the same way — a curated set of names, each with the characters, the reading a person actually uses, and a plain gloss of what those characters say.</p>
 <p>There are two kinds of page here. The <strong>generators</strong> roll names from the library: <a href="{{ROOT}}">Chinese</a>, <a href="{{ROOT}}japanese-name-generator/">Japanese</a>, and <a href="{{ROOT}}elf-name-generator/">elf</a>. The <strong>lists</strong> are reference pages you can read and search: surnames, given names, elf families. Both draw on the same data, so a name you see in a list is a name the generator can produce.</p>
 """),
         section("What it is not", """
@@ -2376,7 +2741,7 @@ PAGES.append({
 """),
         section("Who it is for", """
 <p>Writers and game masters naming characters, parents and grandparents naming a child, people choosing a Chinese or Japanese name for themselves, and anyone who needs to know what a name actually means before using it.</p>
-<p>It is not built for bulk data buyers: there is no export, no API and no commercial licence yet. When those exist, they will be described on the <a href="{{ROOT}}pricing/">pricing page</a> before they are sold.</p>
+<p>It is not built for bulk data buyers: there is no export, no API and no commercial license yet. When those exist, they will be described on the <a href="{{ROOT}}pricing/">pricing page</a> before they are sold.</p>
 """),
         section("Corrections", """
 <p>If a reading is wrong, a meaning is misleading, or a name is not one people actually carry, say so: <a href="mailto:support@namefolk.app">support@namefolk.app</a>. Corrections are applied to the library and the page is rebuilt, so the fix reaches every list at once.</p>
@@ -2387,9 +2752,9 @@ PAGES.append({
 """),
     ],
     "faq": [
-        ("Is Namefolk a single tool or three?", "One site with four libraries — Chinese, Japanese, Korean and elf — built the same way and sharing one design. A Chinese name and an elf name are not variations of each other, so the pages are separate even though the method is the same."),
+        ("Is Namefolk a single tool or four?", "One site with four libraries — Chinese, Japanese, Korean and elf — built the same way and sharing one design. A Chinese name and an elf name are not variations of each other, so the pages are separate even though the method is the same."),
         ("Does it use AI to generate names?",
-         "Not to write them. One page sends your brief to a model so it can pick five entries from the library and explain why; the name, the reading and the meaning always come from the library. The other pages involve no model at all."
+         "Not to write them. One page sends your brief to a model so it can pick three entries from the library and explain why; the name, the reading and the meaning always come from the library. The other pages involve no model at all."
          if AI_STUDIO else
          "No. Names are stored, not generated by a model, and meanings are glosses of the characters rather than model output. This is the main reason the meanings can be trusted."),
         ("Can I ask for a correction?", "Yes — email support@namefolk.app with the name and what is wrong. Corrections go into the library and every page that lists the name is rebuilt from it."),
@@ -2399,7 +2764,7 @@ PAGES.append({
          "Two things, both described on the pages that do it: an aggregate count of page views that produced a name (no cookies, no IP, no session), and any email address someone chooses to leave against a planned feature. Nothing else."),
     ],
     "related": [
-        ("AI name generator", "A brief in, five library names out, with reasons", "/ai-name-generator/"),
+        ("AI name generator", "A brief in, three library names out, with reasons", "/ai-name-generator/"),
         ("Chinese names", "How a Chinese name is built, and what it means", "/chinese-names/"),
         ("Japanese names", "Surnames, given names and the reading problem", "/japanese-names/"),
         ("Pricing", "What is free, and what is only planned", "/pricing/"),
@@ -2483,7 +2848,7 @@ PAGES.append({
     "tool": "",
     "sections": [
         section("What you are using", """
-<p>A free set of name generators and reference lists for Chinese names, Japanese names and elf names. There is no account, no subscription and no payment of any kind. The pages that describe planned features say so and sell nothing.</p>
+<p>A free set of name generators and reference lists for Chinese names, Japanese names, Korean names and elf names. There is no account, no subscription and no payment of any kind. The pages that describe planned features say so and sell nothing.</p>
 """),
         section("The names are suggestions, not advice", """
 <p>A name from this site is a plausible, defensible combination — not a registered name, not a cultural ruling, and not a legal clearance. Nothing here is trademark advice, and a name you build a brand around deserves its own search.</p>
@@ -2501,7 +2866,7 @@ PAGES.append({
 <p>The site is provided as it is, without warranty. It is not liable for a decision made on the basis of a name it suggested.</p>
 """),
         section("Changes", """
-<p>These terms may change as the site does. The date at the bottom of every page reflects the last change. If you need something more formal than this page — a signed agreement, a licence for bulk use — email the address above and ask.</p>
+<p>These terms may change as the site does. The date at the bottom of every page reflects the last change. If you need something more formal than this page — a signed agreement, a license for bulk use — email the address above and ask.</p>
 """),
     ],
     "faq": [],
@@ -2517,7 +2882,7 @@ PAGES.append({
     "dir": "korean-names",
     "title": "Korean Names and Meanings — How a Name Is Built",
     "desc": ("How a Korean name works: one syllable for the surname, two for the given name, and an English "
-             "spelling that is usually not the official romanisation (Kim, Lee, Park). The twenty surnames, and where the lists are."),
+             "spelling that is usually not the official romanization (Kim, Lee, Park). The twenty surnames, and where the lists are."),
     "h1": "Korean names and meanings",
     "lead": ("One syllable for the surname, two for the given name, no middle name — and an English spelling "
              "that usually predates the official system. Those two facts explain most of what surprises people."),
@@ -2526,7 +2891,7 @@ PAGES.append({
     "tool": "",
     "sections": [
         section("The shape of a Korean name", """
-<p>Surname first, one syllable; given name second, almost always two. <strong>홍길동</strong> is Hong (surname) plus Gildong (given name) — three syllables, written with no space in Korean and with a space in romanisation. There is no middle name: the two syllables of the given name are one unit, the way 浩然 is one Chinese given name.</p>
+<p>Surname first, one syllable; given name second, almost always two. <strong>홍길동</strong> is Hong (surname) plus Gildong (given name) — three syllables, written with no space in Korean and with a space in romanization. There is no middle name: the two syllables of the given name are one unit, the way 浩然 is one Chinese given name.</p>
 <p>So a full Korean name is short. That is why Korean given names carry so much weight: two syllables have to do the work that three or four would elsewhere, and the choice of hanja behind them is where the meaning lives.</p>
 """),
         section("The English spelling is usually not the official one", """
@@ -2539,7 +2904,7 @@ PAGES.append({
 """ + top_surnames_ko_html(20), wide=True ),
         section("What a given name is made of", """
 <p>Traditionally two hanja, chosen by the family, and read as a pair rather than as two separate words. Siblings and cousins often share one syllable — the <strong>돌림자</strong> (dollimja), a generation character — exactly as Chinese families use a 字辈. If a family has one, a name without it reads as a break with the family, however good the syllables are.</p>
-<p>The other half of the picture is native Korean: names with no hanja at all, taken from ordinary words. 하늘 (sky), 슬기 (wisdom), 봄 (spring), 별 (star), 미소 (smile), 가온 (the centre). These have grown steadily since the 1990s and now sit comfortably beside hanja names.</p>
+<p>The other half of the picture is native Korean: names with no hanja at all, taken from ordinary words. 하늘 (sky), 슬기 (wisdom), 봄 (spring), 별 (star), 미소 (smile), 가온 (the center). These have grown steadily since the 1990s and now sit comfortably beside hanja names.</p>
 """),
         section("Male names, female names, and where they overlap", """
 <p>Korean given names are gendered by convention, not by grammar, and the conventions are audible in the syllables.</p>
@@ -2551,20 +2916,20 @@ PAGES.append({
 <p>English searches for Korean names use <em>male</em> and <em>female</em>; "boy names" and "girl names" are almost never typed for Korean, unlike Chinese and Japanese. The two lists here are built around that.</p>
 """ ),
         section("Two tests before you commit", """
-<p><strong>Can it be read aloud?</strong> Korean romanisation has real ambiguities — <em>ㅓ</em> becomes <em>eo</em>, <em>ㅡ</em> becomes <em>eu</em>, and a non-Korean reader will guess wrong on both. Write the name the way you want it pronounced and check that a Korean speaker reads it that way.</p>
+<p><strong>Can it be read aloud?</strong> Korean romanization has real ambiguities — <em>ㅓ</em> becomes <em>eo</em>, <em>ㅡ</em> becomes <em>eu</em>, and a non-Korean reader will guess wrong on both. Write the name the way you want it pronounced and check that a Korean speaker reads it that way.</p>
 <p><strong>Do the hanja agree?</strong> If the name has hanja, the pair is what a Korean reader will look up. Two respectful characters can still form an unfortunate word when read together — the test is the same as for a Chinese name, and it needs a native ear rather than a dictionary.</p>
 """),
     ],
     "faq": [
-        ("Why is Kim sometimes written Gim?", "Because two romanisation systems are in use. Revised Romanization, official in South Korea since 2000, writes 김 as Gim; the older McCune-Reischauer form Kim is what families and passports kept. Both describe the same surname."),
+        ("Why is Kim sometimes written Gim?", "Because two romanization systems are in use. Revised Romanization, official in South Korea since 2000, writes 김 as Gim; the older McCune-Reischauer form Kim is what families and passports kept. Both describe the same surname."),
         ("Do Korean names have middle names?", "No. A Korean name is a one-syllable surname plus a two-syllable given name, and the given name is a single unit. When a middle name appears, it is usually a Western or baptismal name."),
         ("What is a dollimja?", "A generation syllable shared by siblings and cousins — the Korean equivalent of the Chinese 字辈. One syllable of the given name is fixed by the family and the other is chosen."),
         ("Are native Korean names common?", "Increasingly. Names with no hanja, taken from ordinary words — 하늘 (sky), 슬기 (wisdom), 봄 (spring) — have grown since the 1990s, especially for girls."),
         ("Do Korean names have meanings like Chinese ones?", "Only if they have hanja. The meaning lives in the characters, not in the sound, so a native-word name means what the word means and a hanja name means what the pair of characters says."),
     ],
     "related": [
-        ("Korean male names", "69 names with hangul, romanisation and meaning", "/korean-male-names/"),
-        ("Korean female names", "74 names with hangul, romanisation and meaning", "/korean-female-names/"),
+        ("Korean male names", "69 names with hangul, romanization and meaning", "/korean-male-names/"),
+        ("Korean female names", "74 names with hangul, romanization and meaning", "/korean-female-names/"),
         ("Korean name generator", "Roll a full name in hangul", "/korean-name-generator/"),
         ("Your name in Korean", "Spell a foreign name in hangul", "/your-name-in-korean/"),
         ("Chinese names", "The three-character neighbour", "/chinese-names/"),
@@ -2580,7 +2945,7 @@ PAGES.append({
              "and 현 clusters, why the English spelling differs, and how to read one aloud."),
     "h1": "Korean male names",
     "lead": ("Male Korean given names cluster on a small set of syllables — 준, 민, 호, 현, 성, 재. Here are 69 of "
-             "them, with the hangul, the romanisation and what each syllable carries."),
+             "them, with the hangul, the romanization and what each syllable carries."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "kr-given", "gender": "male"},
     "tool": tool_list("kr-given", "male", placeholder="Minjun, wisdom, sky"),
@@ -2590,7 +2955,7 @@ PAGES.append({
 <p>The male clusters are consistent enough to be a signal. <strong>준</strong> (talented, handsome) appears in an enormous share of modern boys' names, <strong>민</strong> (people) and <strong>현</strong> (wise) in the generation above, and <strong>호</strong> (vast) in the 1970s–90s cohort. A name ending in 호 reads slightly older than one ending in 준.</p>
 """),
         section("Why the English spelling looks wrong", """
-<p>Korean romanisation has two systems and the surnames kept the older one. Inside given names the official system (Revised Romanization, 2000) is more often followed — so you will see <em>Minjun</em> rather than <em>Min-chun</em> — but the surname in front of it may still be <em>Kim</em> instead of <em>Gim</em>, and <em>Lee</em> instead of <em>I</em>.</p>
+<p>Korean romanization has two systems and the surnames kept the older one. Inside given names the official system (Revised Romanization, 2000) is more often followed — so you will see <em>Minjun</em> rather than <em>Min-chun</em> — but the surname in front of it may still be <em>Kim</em> instead of <em>Gim</em>, and <em>Lee</em> instead of <em>I</em>.</p>
 <p>Two letters to watch: <strong>ㅓ</strong> is written <em>eo</em> (Seo, Jeong, Hyeon) and <strong>ㅡ</strong> as <em>eu</em> (Eun, Seung). An English reader who guesses will say "ee-oh" and "you"; neither is close.</p>
 """),
         section("The meaning depends on the hanja", """
@@ -2598,12 +2963,12 @@ PAGES.append({
 <p>That is also why two names that romanise identically can mean different things. For a real child, the hanja is the part the family decides and records.</p>
 """),
         section("Reading it before you choose", """
-<p>Say the romanised form the way an English speaker would, then check it against what a Korean speaker hears. Names ending in <em>-eon</em>, <em>-eok</em> and <em>-eol</em> are the usual casualties: <em>Hyeon</em> comes out as "hee-on" and <em>Seok</em> as "see-ok".</p>
+<p>Say the romanized form the way an English speaker would, then check it against what a Korean speaker hears. Names ending in <em>-eon</em>, <em>-eok</em> and <em>-eol</em> are the usual casualties: <em>Hyeon</em> comes out as "hee-on" and <em>Seok</em> as "see-ok".</p>
 <p>The second test is the household: a generation syllable shared with cousins, and characters already used by an older relative, are the two reasons a name gets rejected after the fact.</p>
 """),
     ],
     "faq": [
-        ("Are these real Korean names?", "Yes — real given names with the hangul and the romanisation people use. Paired with a surname they are plausible combinations rather than a registered person's exact name."),
+        ("Are these real Korean names?", "Yes — real given names with the hangul and the romanization people use. Paired with a surname they are plausible combinations rather than a registered person's exact name."),
         ("Why do so many end in -jun?", "준 (talented, handsome) has been the dominant male second syllable for two decades. It is the Korean equivalent of a name ending in -son in English: common enough to be neutral."),
         ("Should I write Min-jun or Minjun?", "Both appear. Revised Romanization does not hyphenate given names, so Minjun is the official form; older documents and sports coverage often hyphenate."),
         ("Do Korean men have hanja in their names?", "Most do, though native-Korean names without hanja are increasing. The hanja is recorded at birth and is what the name means."),
@@ -2612,6 +2977,7 @@ PAGES.append({
     "related": [
         ("Korean names", "How the surname and given name fit together", "/korean-names/"),
         ("Korean female names", "The other half of the same library", "/korean-female-names/"),
+        ("Korean male name generator", "Roll these names into full names", "/korean-male-name-generator/"),
         ("Chinese boy names", "Given names with characters and meanings", "/chinese-boy-names/"),
         ("Japanese boy names", "Male and masculine Japanese given names", "/japanese-boy-names/"),
         ("Korean name generator", "Roll a full name in hangul", "/korean-name-generator/"),
@@ -2623,10 +2989,10 @@ PAGES.append({
     "dir": "korean-female-names",
     "title": "Korean Female Names — 74 Names, Hangul and Romanization",
     "desc": ("Korean female names with hangul, Revised Romanization and the sense of each syllable — the 서, 연, "
-             "은 and 지 clusters, the native-word names, and why the romanisation confuses English readers."),
+             "은 and 지 clusters, the native-word names, and why the romanization confuses English readers."),
     "h1": "Korean female names",
     "lead": ("Female Korean given names cluster on 서, 연, 은, 지, 아 — light, open syllables. Here are 74, with "
-             "the hangul, the romanisation, and what each half carries."),
+             "the hangul, the romanization, and what each half carries."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "kr-given", "gender": "female"},
     "tool": tool_list("kr-given", "female", placeholder="Seoyeon, grace, star"),
@@ -2643,21 +3009,21 @@ PAGES.append({
 <li><strong>봄</strong> Bom — spring</li>
 <li><strong>별</strong> Byeol — a star</li>
 <li><strong>미소</strong> Miso — a smile</li>
-<li><strong>가온</strong> Gaon — the centre</li>
+<li><strong>가온</strong> Gaon — the center</li>
 </ul>
 <p>These carry their meaning directly, with no hanja to look up, which is exactly why they became popular: the name says what it means.</p>
 """),
-        section("Romanisation: the same traps as the male list", """
+        section("Romanization: the same traps as the male list", """
 <p><strong>ㅓ</strong> is <em>eo</em> (Seoyeon, Jeong), <strong>ㅡ</strong> is <em>eu</em> (Eun), and <strong>ㅕ</strong> is <em>yeo</em>. An English reader will produce "see-oh-yon" for 서연 and "ee-uhn" for 은; both are wrong in ways that matter when the name is spoken aloud.</p>
 <p>Surnames keep the older spellings: Lee rather than I, Kim rather than Gim, Park rather than Bak. A Korean woman's full name therefore often mixes two systems — an old surname spelling and a new given-name one.</p>
 """),
         section("Choosing one", """
-<p>Read the romanised form aloud and check that a Korean speaker would recognise it. Then check the household: a generation syllable (돌림자) if the family uses one, and characters already carried by an older relative.</p>
+<p>Read the romanized form aloud and check that a Korean speaker would recognise it. Then check the household: a generation syllable (돌림자) if the family uses one, and characters already carried by an older relative.</p>
 <p>If you are naming a character, the native-word names are the easiest to use well — 하늘 and 별 need no explanation, while a hanja pair invites a reader to look up characters you may not have chosen deliberately.</p>
 """),
     ],
     "faq": [
-        ("Are these real Korean names?", "Yes — real given names with hangul and the romanisation in use. With a surname they are plausible combinations, not the registered name of a specific person."),
+        ("Are these real Korean names?", "Yes — real given names with hangul and the romanization in use. With a surname they are plausible combinations, not the registered name of a specific person."),
         ("Why is 서연 spelled Seoyeon and not Seo-yeon?", "Revised Romanization does not hyphenate given names, so Seoyeon is the official form; older documents often write Seo-yeon."),
         ("What are native Korean names?", "Names with no hanja, taken from ordinary words — 하늘 (sky), 슬기 (wisdom), 봄 (spring). They have grown steadily since the 1990s, especially for girls."),
         ("Do Korean women change their surname on marriage?", "By law a woman keeps her own surname; children usually take the father's. A couple's surnames staying different is normal and not a statement."),
@@ -2666,6 +3032,7 @@ PAGES.append({
     "related": [
         ("Korean names", "How the surname and given name fit together", "/korean-names/"),
         ("Korean male names", "The other half of the same library", "/korean-male-names/"),
+        ("Korean female name generator", "Roll these names into full names", "/korean-female-name-generator/"),
         ("Chinese girl names", "Given names with characters and meanings", "/chinese-girl-names/"),
         ("Japanese girl names", "Given names with readings and meanings", "/japanese-girl-names/"),
     ],
@@ -2678,7 +3045,7 @@ PAGES.append({
     "desc": ("Roll a full Korean name: one of the twenty most common surnames plus a given name, shown in "
              "hangul, Revised Romanization, and what the syllables carry."),
     "h1": "Korean name generator",
-    "lead": ("A surname people actually carry plus a given name, written in hangul and romanised twice over — "
+    "lead": ("A surname people actually carry plus a given name, written in hangul and romanized twice over — "
              "the official form and the one you will see on a passport."),
     "mode": "kr-full",
     "modecfg": {"mode": "kr-full", "count": 12},
@@ -2694,8 +3061,8 @@ PAGES.append({
     ),
     "sections": [
         section("What you get, and why it is ordered that way", """
-<p>Surname first, given name second, no space in Korean and a space in romanisation: <strong>김민준</strong> is Kim Minjun. That ordering is not a style choice — Korean writes the family before the individual, and every form in Korea expects it.</p>
-<p>Each result carries the hangul, the given name's syllables and what they carry, and two romanisations are worth knowing: the official Revised Romanization (Gim Minjun) and the form families actually use (Kim Minjun). The generator shows the familiar spelling, because that is what a reader will meet.</p>
+<p>Surname first, given name second, no space in Korean and a space in romanization: <strong>김민준</strong> is Kim Minjun. That ordering is not a style choice — Korean writes the family before the individual, and every form in Korea expects it.</p>
+<p>Each result carries the hangul, the given name's syllables and what they carry, and two romanizations are worth knowing: the official Revised Romanization (Gim Minjun) and the form families actually use (Kim Minjun). The generator shows the familiar spelling, because that is what a reader will meet.</p>
 """),
         section("Why the surname is drawn from twenty, not invented", """
 <p>Roughly half of South Korea carries one of five surnames — 김, 이, 박, 최, 정 — and the top twenty cover the great majority. An invented surname next to a real given name is the single clearest sign that a name was made by someone who does not know Korean naming: it reads the way "John Smithington" would read in English.</p>
@@ -2714,15 +3081,148 @@ PAGES.append({
         ("Are these real Korean names?", "The surnames are the twenty most common in South Korea and the given names are names people carry. The pairing is a plausible combination rather than a registered person's exact name."),
         ("Should I use Kim or Gim?", "Both are correct in different systems. Revised Romanization, official since 2000, writes 김 as Gim; families and passports kept the older Kim. Match whichever the person or document already uses."),
         ("Why is there no hanja in the output?", "Because the characters are the family's choice, not the generator's. The output gives the syllables and their common sense; a real name fixes specific characters at birth."),
-        ("Can I use a generated name for a character?", "Yes. Pair it with a real surname — which the generator already does — and check the romanisation reads the way you want it pronounced."),
+        ("Can I use a generated name for a character?", "Yes. Pair it with a real surname — which the generator already does — and check the romanization reads the way you want it pronounced."),
+        ("Can I generate a name specifically for a male or a female?",
+         "Use the Given name for chip: Male draws only from the masculine pool and Female from the feminine one. There are also dedicated pages, the Korean male name generator and the Korean female name generator, which open with that pool already selected."),
+        ("Is this a Korean name generator in Korean (한글)?",
+         "The names it produces are written in hangul, so the output is Korean script, but the interface itself is in English. If you instead need your own non-Korean name spelled in hangul, that is a different job handled by the your-name-in-Korean page."),
+        ("Is the generation random?",
+         "Yes. Each roll randomly pairs one of the twenty common surnames with a given name from the selected pool, without repeats inside a batch, drawing only from names people carry rather than inventing syllables."),
     ],
     "related": [
         ("Korean names", "How the surname and given name fit together", "/korean-names/"),
+        ("Korean male name generator", "The same tool, preset to masculine names", "/korean-male-name-generator/"),
+        ("Korean female name generator", "The same tool, preset to feminine names", "/korean-female-name-generator/"),
         ("Korean male names", "69 given names with meanings", "/korean-male-names/"),
         ("Korean female names", "74 given names with meanings", "/korean-female-names/"),
         ("Your name in Korean", "Spell a foreign name in hangul", "/your-name-in-korean/"),
     ],
 })
+
+
+PAGES.append({
+    "path": "/korean-male-name-generator/",
+    "dir": "korean-male-name-generator",
+    "title": "Korean Male Name Generator — Masculine Full Names in Hangul",
+    "desc": ("Generate a Korean male name: one of the twenty most common surnames plus a masculine given "
+             "name, in hangul and Revised Romanization, with the meaning each syllable carries."),
+    "h1": "Korean male name generator",
+    "lead": ("A real Korean surname and a masculine given name, rolled together and shown in hangul, "
+             "romanization and meaning. The Male pool is selected by default and can be widened with the chip."),
+    "mode": "kr-full",
+    "modecfg": {"mode": "kr-full", "count": 12, "gender": "male"},
+    "interest": "ko",
+    "tool": tool_generate(
+        "kr-full", 12,
+        extra_fields=(
+            '<div class="field"><span class="field-label">Given name for</span>'
+            f'{chips("gender", [("Any", "any"), ("Male", "male"), ("Female", "female")], "male")}</div>'
+            '<div class="field"><span class="field-label">How common</span>'
+            f'{chips("rarity", [("Any", "any"), ("Common", "common"), ("Rare", "rare")], "any")}</div>'
+        ),
+        note="The Male pool is 69 curated masculine given names; surnames stay within the twenty most common.",
+    ),
+    "sections": [
+        section("How a Korean given name reads as masculine", """
+<p>A Korean name is a surname plus a two-syllable given name, and gender lives in those two syllables rather than in any grammar. Masculine given names draw repeatedly from a small set of hanja senses: 俊 (jun, talented), 浩 (ho, vast), 民 (min, the people), 勳 (hun, merit), 宇 (u, roof of the world), and 俊/서 (seo) in the hugely common Min-jun and Seo-jun.</p>
+<p>The list of most-registered boy names in South Korea is dominated by a handful of these — Min-jun, Seo-jun, Do-yun, Ye-jun, Si-u — and the Male pool here is built from that real usage, not from a guess about which syllables sound strong. A syllable alone is not gendered: 敏 can appear in a woman's name. The reading comes from the combination and the usage, which is why each entry is a complete name people carry.</p>
+<p>The gloss printed under a result is the common sense of its syllables. The underlying hanja are a family's choice, because one hangul syllable can stand for several characters — 민 may be 民 (people) or 旻 (autumn sky).</p>
+"""),
+        section("How this generator builds a name for a male character", """
+<p>Every roll makes two draws. The surname comes from the twenty most common in South Korea — 김, 이, 박, 최, 정 and the rest — because an invented surname next to a real given name is the clearest marker of a name made by someone outside the naming system. The given name is then drawn from the 69-entry masculine pool.</p>
+<p>The output keeps Korean order, surname first with no space in hangul: 김민준 is Kim Minjun. Two romanizations are worth knowing, the official Revised form (Gim Minjun) and the passport form families actually use (Kim Minjun); the generator shows the familiar spelling and the page explains the difference.</p>
+<p>It is a <strong>random Korean name generator for male names</strong> in the strict sense: random pairing of real entries, no repeats within a batch of twelve, and nothing invented. The Female chip or Any lets you compare against the other pools without leaving the page.</p>
+"""),
+        section("Saying it, and writing it on a form", """
+<p>Two vowels carry most of the pronunciation. ㅓ is romanized <em>eo</em> — Seo, Jeong, Hyeon — and sounds closer to "uh" than to "ee-oh". ㅡ is <em>eu</em>, as in Eun and Seung, with no English equivalent; "oo" said with unrounded lips is the usual approximation. The consonants ㄱ, ㅂ and ㄹ sit between English pairs, which is why Kim and Gim are both defensible.</p>
+<p>On a Korean document the family name comes first and the given name is written as one word with no space. In English, keep the two syllables of the given name together (Minjun, not Min Jun) and do not shorten either to an initial.</p>
+"""),
+    ],
+    "faq": [
+        ("Is this a Korean name generator for a male name?",
+         "Yes. The Male pool is selected by default, so every result pairs one of the twenty common surnames with a masculine given name from the 69-entry male pool. Switch to Any or Female with the chip if you want to compare."),
+        ("Are these real Korean names?",
+         "The surnames are the twenty most common in South Korea and the given names are names given to boys today. The specific pairing is plausible rather than registered to one person — it is a name you could meet, not a claim about an individual."),
+        ("Is the generation random?",
+         "Each roll randomly combines a surname with a masculine given name from the library, with no repeat inside a batch. Random means a fresh pairing of real entries; no syllables are invented."),
+        ("Why is there no hanja in the output?",
+         "Because the Chinese characters behind a hangul name are chosen by the family at birth. The result gives the syllables and their common sense; a family naming a son should settle the specific hanja, since one syllable can map to several characters."),
+        ("Kim or Gim — which romanization is correct?",
+         "Both, in different systems. Revised Romanization, official since 2000, writes 김 as Gim, while passports and families largely keep the older Kim. Match whichever the person or document already uses."),
+        ("Can I use a generated name for a male character in a novel or game?",
+         "Yes. Pair it with a real surname, which the generator already does, check the romanization says what you intend, and fix the hanja if the story ever shows the characters."),
+    ],
+    "related": [
+        ("Korean name generator", "The main generator, starting on Any gender", "/korean-name-generator/"),
+        ("Korean female name generator", "The feminine half, same library", "/korean-female-name-generator/"),
+        ("Korean male names", "Read and search the 69-name masculine list", "/korean-male-names/"),
+        ("Korean names", "How the surname and given name fit together", "/korean-names/"),
+        ("Your name in Korean", "Spell a foreign name in hangul", "/your-name-in-korean/"),
+    ],
+})
+
+
+PAGES.append({
+    "path": "/korean-female-name-generator/",
+    "dir": "korean-female-name-generator",
+    "title": "Korean Female Name Generator — Feminine Full Names in Hangul",
+    "desc": ("Generate a Korean female name: one of the twenty most common surnames plus a feminine given "
+             "name, in hangul and Revised Romanization, with the meaning each syllable carries."),
+    "h1": "Korean female name generator",
+    "lead": ("A real Korean surname and a feminine given name, rolled together and shown in hangul, "
+             "romanization and meaning. The Female pool is selected by default and can be widened with the chip."),
+    "mode": "kr-full",
+    "modecfg": {"mode": "kr-full", "count": 12, "gender": "female"},
+    "interest": "ko",
+    "tool": tool_generate(
+        "kr-full", 12,
+        extra_fields=(
+            '<div class="field"><span class="field-label">Given name for</span>'
+            f'{chips("gender", [("Any", "any"), ("Male", "male"), ("Female", "female")], "female")}</div>'
+            '<div class="field"><span class="field-label">How common</span>'
+            f'{chips("rarity", [("Any", "any"), ("Common", "common"), ("Rare", "rare")], "any")}</div>'
+        ),
+        note="The Female pool is 74 curated feminine given names; surnames stay within the twenty most common.",
+    ),
+    "sections": [
+        section("How a Korean given name reads as feminine", """
+<p>Gender in a Korean name sits in the two syllables of the given name, expressed through the hanja behind them. Feminine names return often to a cluster of soft or virtuous senses: 美 (mi, beauty), 智 (ji, wisdom), 秀 (su, refinement), 恩 (eun, grace), 瑞 (seo, auspicious), 雅 (a, elegance), and 妍 (yeon, graceful). The most-registered girl names — Seo-yeon, Ha-eun, Min-seo, Seo-yun, Ji-u — are built from exactly these.</p>
+<p>As with masculine names, no syllable is exclusively feminine: 智 appears in men's names too. What makes a name read as a woman's is the combination and the live usage, which is why the Female pool is taken from names actually given to girls rather than from a list of "pretty" syllables. The meaning printed under each result is the common sense of those syllables, not the fixed hanja, which remain the family's choice.</p>
+<p>One hangul syllable can stand for several characters, so 서연 might be 瑞姸 or 書延 among others. The generator fixes the sound and its common sense; a family naming a daughter chooses the specific characters.</p>
+"""),
+        section("How this generator builds a name for a female character", """
+<p>Each roll draws the surname from the twenty most common and the given name from the 74-entry feminine pool. Keeping the surname real matters as much here as on the male side: a fabricated family name beside an authentic given name is the instant tell of an outsider-made name.</p>
+<p>The output is surname-first, written without a space in hangul — 김서연 is Kim Seoyeon. The familiar passport romanization is shown rather than the literal Revised form, so 김 appears as Kim rather than Gim while the page documents both.</p>
+<p>This is a <strong>random Korean name generator for female names</strong>: every roll is a fresh random pairing of real entries with no repeat inside the batch, and nothing is assembled from loose syllables. Use the Male chip or Any to move between pools in one click.</p>
+"""),
+        section("Saying it, and the romanization to use", """
+<p>The two vowels that trip non-Korean readers are ㅓ (<em>eo</em>, closer to "uh" — Seo, Yeon) and ㅡ (<em>eu</em>, as in Eun, with lips unrounded). The consonants ㄱ, ㅂ and ㄹ fall between English pairs, which is why the same name can be romanized more than one way without either being wrong.</p>
+<p>On a Korean form the family name leads and the given name stays as a single unspaced word. In English keep the given-name syllables together (Seoyeon, not Seo Yeon) and avoid an initial in place of either syllable.</p>
+"""),
+    ],
+    "faq": [
+        ("Is this a Korean name generator for a female name?",
+         "Yes. Female is selected by default, so every result pairs a common surname with a given name from the 74-entry feminine pool. The chip switches to Male or the combined Any pool."),
+        ("Are these real Korean names?",
+         "The surnames are the twenty most common in South Korea and the given names are names given to girls today. The pairing is a plausible combination rather than one registered person's exact name."),
+        ("Is the generation random?",
+         "Yes. Every roll randomly pairs a real surname with a feminine given name, with no repeat within a batch of twelve, and never invents a syllable."),
+        ("What does the meaning under the name refer to?",
+         "It is the common sense of the given-name syllables. The precise hanja are chosen by the family, because a single hangul syllable can represent several characters, so the generator explains the sound rather than claiming one fixed set of characters."),
+        ("Why do some syllables appear in both male and female names?",
+         "Korean syllables are not gendered in isolation. 智 or 敏 can appear in either; the gender reading comes from the full combination and current usage, which is why the pools are curated complete names rather than syllable rules."),
+        ("Can I use this for a female character?",
+         "Yes. The surname is already a real common one, the romanization is checked, and if your story shows hanja you should settle the specific characters to match the meaning you want."),
+    ],
+    "related": [
+        ("Korean name generator", "The main generator, starting on Any gender", "/korean-name-generator/"),
+        ("Korean male name generator", "The masculine half, same library", "/korean-male-name-generator/"),
+        ("Korean female names", "Read and search the 74-name feminine list", "/korean-female-names/"),
+        ("Korean names", "How the surname and given name fit together", "/korean-names/"),
+        ("Your name in Korean", "Spell a foreign name in hangul", "/your-name-in-korean/"),
+    ],
+})
+
 
 PAGES.append({
     "path": "/your-name-in-korean/",
@@ -2780,9 +3280,9 @@ PAGES.append({
     "faq": [
         ("Is this my real name in Korean?", "It is your name written in Korean script. It carries no meaning and no family history, which is what a transliteration is and why Korean uses it for foreign names."),
         ("Why does my name have extra vowels?", "Korean syllables need a vowel, so consonant clusters get one inserted: Smith becomes 스미스, five blocks for five letters."),
-        ("Should I use hangul or romanised Korean?", "Hangul for anything inside Korea; romanisation only when the form is in Latin script. The official romanisation and the hangul spelling are two renderings of the same sound."),
+        ("Should I use hangul or romanized Korean?", "Hangul for anything inside Korea; romanization only when the form is in Latin script. The official romanization and the hangul spelling are two renderings of the same sound."),
         ("Can I get a Korean name instead?", "Yes, and if you live in Korea you probably will. A Korean name has a surname, hanja and a family's choice behind it — that is a different thing from transliterating your existing name."),
-        ("Is the surname written first or last?", "First in Korean: 리 마이클, not 마이클 리. English order applies only when the whole name is romanised."),
+        ("Is the surname written first or last?", "First in Korean: 리 마이클, not 마이클 리. English order applies only when the whole name is romanized."),
     ],
     "related": [
         ("Korean names", "How a Korean name is built", "/korean-names/"),
@@ -2792,24 +3292,154 @@ PAGES.append({
     ],
 })
 
+AI_ICONS = {
+    "person": '<circle cx="8" cy="5.2" r="2.9"/><path d="M2.6 14.6c.9-3.3 2.9-4.9 5.4-4.9s4.5 1.6 5.4 4.9"/>',
+    "case": ('<rect x="2" y="3.4" width="12" height="10.8"/>'
+             '<path d="M2 7h12M2 10.4h12M6 3.4v10.8M10 3.4v10.8"/>'),
+    "gender": ('<circle cx="8" cy="8" r="5.6"/>'
+               '<path d="M8 2.4a5.6 5.6 0 0 0 0 11.2Z" fill="currentColor" stroke="none"/>'),
+    "sprout": ('<path d="M8 14.2V7.4"/>'
+               '<path d="M8 7.4C8 4.6 6.1 3 3.2 3c0 2.9 1.9 4.4 4.8 4.4z"/>'
+               '<path d="M8 9.6c0-2.3 1.7-3.7 4.3-3.7 0 2.3-1.7 3.7-4.3 3.7z"/>'),
+    "quill": ('<path d="M3 13.4l1-4.2 6.6-6.6 3.2 3.2L7.2 12.4l-4.2 1z"/>'
+              '<path d="M8.8 4.8l2.9 2.9"/>'),
+    "arrow": '<path d="M3 8h9.5"/><path d="M9.5 4.5L13 8l-3.5 3.5"/>',
+}
+
+
+def ai_icon(name, size=14):
+    """A line icon cut in the site's stroke: 1.5px, round joins, currentColor.
+    Inline SVG only — the CSP has no icon font and no CDN, and these weigh
+    less than the bytes a webfont request would spend on the handshake."""
+    return ('<svg class="ai-ic" width="' + str(size) + '" height="' + str(size)
+            + '" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" '
+              'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            + AI_ICONS[name] + "</svg>")
+
+
+def ai_label(icon_name, text, for_id=None):
+    inner = ai_icon(icon_name) + "<span>" + esc(text) + "</span>"
+    if for_id:
+        return f'<label class="field-label" for="{for_id}">{inner}</label>'
+    return f'<span class="field-label">{inner}</span>'
+
+
+def type_case_svg():
+    """The plate's opening illustration: the compositor's argument, drawn.
+
+    Left: the type case — every cell a name in the library, one cell emptied
+    because its sort has been lifted (that one in seal red). Right: the
+    composing stick setting three sorts in a line — the shortlist, one of them
+    already sealed. The picture is the page's one claim: the model picks sorts
+    from the case; it never casts new metal."""
+    # Type case: 4x3 grid, one cell (row 2, col 3) left empty on purpose.
+    rows = [["名", "称", "字", "号"], ["譯", "文", "", "音"], ["真", "心", "雪", "月"]]
+    cells = []
+    x0, y0, cw, ch = 8, 26, 58, 48
+    for r, row in enumerate(rows):
+        for c, ch_ in enumerate(row):
+            x, y = x0 + c * cw, y0 + r * ch
+            if ch_ == "":
+                cells.append(f'<rect class="tc-lift" x="{x}" y="{y}" width="{cw}" height="{ch}"/>')
+            else:
+                cells.append(f'<text class="tc-ch" x="{x + cw / 2}" y="{y + ch / 2 + 8}" '
+                             f'text-anchor="middle">{ch_}</text>')
+    grid_lines = "".join(
+        f'<path d="M{x} {y0}v{ch * 3}"/>' for x in (x0 + cw, x0 + 2 * cw, x0 + 3 * cw)
+    ) + "".join(
+        f'<path d="M{x0} {y}h{cw * 4}"/>' for y in (y0 + ch, y0 + 2 * ch)
+    )
+
+    # Three sorts set in the composing stick; the third carries the seal.
+    cards, seal = [], ""
+    for i, nm in enumerate(("浩然", "静姝", "若曦")):
+        x = 396 + i * 88
+        cards.append(
+            f'<g class="tc-card"><rect x="{x}" y="52" width="76" height="86"/>'
+            f'<path class="tc-rule" d="M{x} 52h76"/>'
+            f'<text class="tc-name" x="{x + 38}" y="94" text-anchor="middle">{nm}</text>'
+            f'<path class="tc-reading" d="M{x + 18} 118h40"/></g>'
+        )
+    seal = ('<g class="tc-seal" transform="rotate(-6 624 118)">'
+            '<rect x="612" y="106" width="24" height="24"/><text x="624" y="123" '
+            'text-anchor="middle">名</text></g>')
+
+    return (
+        '<svg class="tc" viewBox="0 0 668 190" role="img" '
+        'aria-label="A type case of names; one sort lifted out and set in a line with two others">'
+        '<g class="tc-ink">'
+        f'<rect class="tc-case" x="{x0}" y="{y0}" width="{cw * 4}" height="{ch * 3}"/>'
+        + grid_lines + "".join(cells) +
+        "</g>"
+        # The lifted sort, mid-flight between case and stick.
+        '<g class="tc-sort" transform="rotate(-8 300 52)">'
+        '<rect x="272" y="30" width="52" height="42"/>'
+        '<text x="298" y="58" text-anchor="middle">雅</text></g>'
+        '<path class="tc-trail" d="M252 92c14-12 28-22 40-30"/>'
+        # The composing stick: base plus lip.
+        '<path class="tc-stick" d="M384 150h284M384 150v-16M668 150v-16"/>'
+        + "".join(cards) + seal +
+        "</svg>"
+    )
+
+
+def ai_plate_head():
+    """The band across the top of the plate: illustration plus its caption.
+    Grid-column 1 / -1, so it sits above the form and the results and sets the
+    metaphor before a single word of the interface."""
+    return (
+        '<div class="ai-plate-head">'
+        + type_case_svg() +
+        '<p class="ai-plate-cap">The case holds every name in the library. The model is the '
+        "compositor: it picks three sorts and sets them in a line — it never casts new metal.</p>"
+        "</div>"
+    )
+
+
+def ai_card(name, roman, meaning, why, tags):
+    """One result card. The same markup is built in ai.js, so a rendered result
+    must look identical to the server-rendered example."""
+    return (
+        '<article class="namecard namecard-ai">'
+        '<button class="copy" type="button" aria-label="Copy name" data-copy="' + esc(name) + '">'
+        "Copy</button>"
+        '<span class="nm">' + esc(name) + "</span>"
+        '<span class="rm">' + esc(roman) + "</span>"
+        '<span class="mn">' + esc(meaning) + "</span>"
+        '<span class="why">' + esc(why) + "</span>"
+        '<span class="tags">' + "".join(
+            '<span class="tag">' + esc(t) + "</span>" for t in tags) + "</span>"
+        "</article>"
+    )
+
+
 def ai_example():
-    """One server-rendered result, so the page shows the shape of an answer —
-    and so a reader without JavaScript still sees a name, a reading and a
-    meaning rather than an empty panel."""
-    given = CH["male"][0]
-    surname = CH["surnames"][0]
+    """Three server-rendered cards, so the page shows the shape of an answer —
+    and so a reader without JavaScript sees names, readings and meanings rather
+    than an empty panel. The reasons are written by hand to show the shape; the
+    caption says so."""
+    picks = [
+        (CH["surnames"][0], CH["male"][0],
+         "Classical and upright. 浩然 is Mencian — breadth that stays a claim about character "
+         "rather than ambition, which is the part a list cannot judge."),
+        (CH["surnames"][1], CH["female"][1],
+         "Poetry held inside. It answers “literary” without the usual 诗/文 pair, and 涵 keeps it "
+         "quiet instead of decorative."),
+        (CH["surnames"][2], CH["female"][2],
+         "First light of morning. 若曦 reads as a moment rather than an object — hopeful, and not "
+         "sweet about it."),
+    ]
+    cards = "".join(
+        ai_card(s["hanzi"] + g["hanzi"], s["pinyin"] + " " + g["pinyin"], g["meaning"], why,
+                (g.get("tags") or [])[:3])
+        for s, g, why in picks
+    )
     return (
         '<div class="ai-example">'
         '<p class="caps">Example output</p>'
-        '<article class="namecard namecard-ai">'
-        '<span class="nm">' + esc(surname["hanzi"] + given["hanzi"]) + "</span>"
-        '<span class="rm">' + esc(surname["pinyin"] + " " + given["pinyin"]) + "</span>"
-        '<span class="mn">' + esc(given["meaning"]) + "</span>"
-        '<span class="why">The 浩然 pair is Mencian — breadth that stays upright. It answers the '
-        "classical brief without reading as archaic, which is the part a list cannot judge.</span>"
-        "</article>"
-        '<p class="hint">The name, the reading and the meaning come from the library. The reason '
-        "is the part the model writes.</p>"
+        '<div class="ai-cards">' + cards + "</div>"
+        '<p class="hint">The names, the readings and the meanings come from the library. The reason '
+        "is the part the model writes — these three are written to show the shape.</p>"
         "</div>"
     )
 
@@ -2818,38 +3448,51 @@ def ai_tool():
     options = "".join(
         f'<option value="{cid}">{esc(label)}</option>' for cid, label, _ in AI_CULTURES
     )
-    tags = "".join(
-        f'<button class="chip" type="button" data-ai-tag="{tid}" aria-pressed="false">{esc(label)}</button>'
-        for tid, label, _ in AI_TAGS
+    # One chip group per culture, all in the HTML: the browser only toggles
+    # `hidden`, so the right options are there for a reader with scripts off and
+    # nothing has to be fetched when the select changes.
+    groups = "".join(
+        '<div class="chips chips-wrap" data-ai-tags data-for="' + cid + '"'
+        + ("" if cid == "chinese" else " hidden") + ">"
+        + "".join(
+            f'<button class="chip" type="button" data-ai-tag="{tid}" aria-pressed="false">'
+            + esc(label) + "</button>"
+            for tid, label, _ in AI_TAGS[cid])
+        + "</div>"
+        for cid, _label, _ in AI_CULTURES
     )
     return (
         '<section class="tool tool-ai">'
+        + ai_plate_head() +
         '<div class="tool-rail">'
         '<noscript><p class="hint">This panel needs JavaScript: the brief is answered by the server '
         "and rendered here. The <a href=\"{{ROOT}}ai-name-generator/\">generator pages</a> work "
         "without it.</p></noscript>"
         '<form class="ai-form" data-ai-form action="{{ROOT}}api/name" method="post" '
-        'data-library="{{ROOT}}assets/data/library.json?v={{ASSET_V}}">'
-        '<div class="field"><label class="field-label" for="ai-name">Your own name (optional)</label>'
+        'data-library="{{ROOT}}assets/data/library.json?v={{ASSET_V}}" '
+        'data-share-url="{{CANONICAL}}">'
+        '<div class="field">' + ai_label("person", "Your own name (optional)", "ai-name") +
         '<input class="search" id="ai-name" name="name" type="text" maxlength="40" '
         'placeholder="Michael — or leave it blank" autocomplete="off"></div>'
-        '<div class="field"><label class="field-label" for="ai-culture">Names from</label>'
+        '<div class="field">' + ai_label("case", "Names from", "ai-culture") +
         '<select class="search" id="ai-culture" name="culture">' + options + "</select></div>"
-        '<div class="field"><span class="field-label">Given name for</span>'
+        '<div class="field" data-ai-gender>' + ai_label("gender", "Given name for") +
         '<div class="chips" data-chips="ai-gender">'
         '<button class="chip" type="button" data-value="any" aria-pressed="true">Any</button>'
         '<button class="chip" type="button" data-value="male" aria-pressed="false">Male</button>'
         '<button class="chip" type="button" data-value="female" aria-pressed="false">Female</button>'
         "</div></div>"
-        '<div class="field"><span class="field-label">What it should feel like</span>'
-        '<div class="chips chips-wrap" data-ai-tags>' + tags + "</div></div>"
-        '<div class="field"><label class="field-label" for="ai-brief">Anything else</label>'
+        '<div class="field"><span class="field-label" id="ai-tags-label">'
+        + ai_icon("sprout") + "<span>What it should feel like</span></span>"
+        '<div class="ai-tags" role="group" aria-labelledby="ai-tags-label">' + groups + "</div>"
+        '<p class="hint">The options change with the culture.</p></div>'
+        '<div class="field">' + ai_label("quill", "Anything else", "ai-brief") +
         '<textarea class="search" id="ai-brief" name="brief" rows="3" maxlength="400" '
         'placeholder="Born in winter, surname Li if possible, nothing my cousin already has"></textarea>'
         "</div>"
         '<input class="ai-honey" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">'
-        '<button class="btn" type="submit">Find five names</button>'
-        '<p class="hint">One request, five names. Nothing is stored.</p>'
+        '<button class="btn" type="submit">Find three names ' + ai_icon("arrow", 13) + "</button>"
+        '<p class="hint">One request, three names. Choose one to seal and share it; nothing is stored.</p>'
         "</form>"
         '<div class="tool-head"><p class="tool-status" id="ai-status" aria-live="polite">Ready</p></div>'
         "</div>"
@@ -2861,13 +3504,13 @@ def ai_tool():
 PAGES.append({
     "path": "/ai-name-generator/",
     "dir": "ai-name-generator",
-    "title": "AI Name Generator — Describe the Name, Get Five Picks",
+    "title": "AI Name Generator — Describe the Name, Get Three Picks",
     "desc": ("Describe the person, the sound and the feeling. A model reads the brief and picks "
-             "five names from the checked library, with a reason for each — it never invents a "
+             "three names from the checked library, with a reason for each — it never invents a "
              "character, a reading or a meaning."),
     "h1": "AI name generator",
     "lead": ("Write the brief once: who the name is for, what you want it to sound like, how it "
-             "should feel. Five names come back from the library, each with the reason it was "
+             "should feel. Three names come back from the library, each with the reason it was "
              "chosen. The model reads the brief; it does not write the name."),
     "mode": "none",
     "modecfg": {"mode": "none"},
@@ -2893,6 +3536,10 @@ PAGES.append({
 <p>The name you type and the brief are sent to the model provider to be read, and they are not written to any store on this site: no copy of the brief, no copy of the name, no log line. The only thing recorded is a counter — one row per network per day — so the endpoint cannot be used to run up a bill, and that row is a salted hash rather than an address.</p>
 <p>What the provider does with a request is governed by the provider's own terms, not by this site. If the brief is something you would not paste into a chat window, do not put it here. The <a href="{{ROOT}}privacy/">privacy page</a> describes the whole data map, including this route.</p>
 """),
+        section("Choosing one and sharing it", """
+<p>Every card in a result carries a <strong>Choose this name</strong> button. Choosing collapses the shortlist to that one card — the other two disappear — stamps it with the red seal, and puts a share row underneath it: X, Facebook, Reddit, WhatsApp and Telegram, each opening the network's own share sheet with the name, its reading and its meaning already written.</p>
+<p>What is shared is text plus a link to this page. The link does not encode the name and the site stores no choice: close the tab and the shortlist is gone, which is the same deal as everything else here. If you want the name itself kept, use the card's Copy button or your browser's share menu.</p>
+"""),
         section("When the model is not switched on", """
 <p>This feature needs a model key configured on the deployment. Without one, the page does not pretend: the request comes back as unavailable, the panel says so, and the same filters are applied by a small picker in the browser using the same library file. You get names and reasons, without the model reading the brief.</p>
 <p>That fallback is not a degraded lie — it is the same library, the same readings and the same meanings, sorted by tag instead of by judgement. The label above the results says which one you are looking at.</p>
@@ -2903,7 +3550,7 @@ PAGES.append({
 <li><strong>The reading is checked.</strong> Pinyin and romaji come from the library entry, not from the same model that chose the name.</li>
 <li><strong>The characters exist.</strong> Nothing is invented, so nothing has to be checked against a dictionary afterwards.</li>
 <li><strong>The meaning is the site's gloss</strong>, written once, for the characters that are actually in the name.</li>
-<li><strong>It is a shortlist, not a conversation.</strong> Five names with five reasons, and a button to try again with a different brief.</li>
+<li><strong>It is a shortlist, not a conversation.</strong> Three names with three reasons, and a button to try again with a different brief.</li>
 </ul>
 """),
     ],
@@ -2913,14 +3560,116 @@ PAGES.append({
         ("What happens to my name and my brief?", "They are sent to the model provider to be read, and this site stores neither — the only row written is a salted counter for the daily limit. The provider's own terms apply to the request. The privacy page spells that out."),
         ("Which model does it use?", "Whatever the deployment is configured with, through an OpenAI-compatible endpoint — by default gpt-4o-mini. The site owner sets the key; the page tells you when one is not set, and falls back to a library picker."),
         ("Can I use a result for a baby?", "Yes, with one check: the gloss describes the characters, and a family naming a child usually fixes the hanja or kanji themselves. Take the shortlist to a native speaker before it goes on a form."),
-        ("Why only five names?", "Because a shortlist is usable and fifty names are not. Five with reasons lets you compare, and 'try again' with a different brief is one click."),
+        ("Why only three names?", "Because a shortlist is usable and fifty names are not. Three with reasons lets you compare, and 'try again' with a different brief is one click."),
         ("Can it find a name meaning “otter”?", "Only if the library has one, and it usually does not. The model will say so in the note and offer the closest thing it can see, rather than inventing a character that means otter."),
     ],
     "related": [
         ("Chinese names", "How a Chinese name is built, and what it means", "/chinese-names/"),
         ("Japanese names", "Surnames, given names and the reading problem", "/japanese-names/"),
-        ("Korean names", "The three-syllable shape and the romanisation trap", "/korean-names/"),
+        ("Korean names", "The three-syllable shape and the romanization trap", "/korean-names/"),
         ("Elf names", "Four syllable families, assembled rather than borrowed", "/elf-names/"),
+    ],
+})
+
+PAGES.append({
+    "path": "/nonbinary-names/",
+    "dir": "nonbinary-names",
+    "title": "Nonbinary Names — 70 Names, Meanings and How to Try One",
+    "desc": ("Nonbinary names: 70 names English already uses across genders, with meaning, pronunciation, "
+             "origin and how common each is — plus how to choose one and how to try it before you commit."),
+    "h1": "Nonbinary names",
+    "lead": ("A name does not have a gender; usage does. These are names English already uses across "
+             "genders, with where each comes from, how it is said and how often you will meet it — plus "
+             "how to choose one, and how to try it before it goes on a form."),
+    "mode": "list",
+    "modecfg": {"mode": "list", "source": "nb"},
+    "tool": tool_list(
+        "nb",
+        placeholder="Riley, river, Irish…",
+        lean=True,
+        sort_field=False,
+        head="Meaning and origin",
+        note=("“Reads as” is how a name is usually encountered in English — a reading of usage, not a rule "
+              "and not a statement about the person. Common, familiar and uncommon are readings of how "
+              "often you meet the name, not counts."),
+    ),
+    "sections": [
+        section("How a name comes to read as neutral", """
+<p>Three things decide it, and none of them is a name's “real” gender.</p>
+<ul>
+<li><strong>Sound.</strong> Short names with an unstressed ending — Kit, Wren, Ash — carry less gender than names built from a gendered root. English has no grammatical gender, so the sound is doing most of the work.</li>
+<li><strong>Source.</strong> Surnames and ordinary words arrive without one: Riley was a family name, River is a river. They pick up a gender later, if at all, by fashion.</li>
+<li><strong>Usage.</strong> A name given to everyone stays neutral; a name that tilts one way over a decade starts to read that way. That is what the “reads as” column records.</li>
+</ul>
+<p>The labels are a reading of recent English usage, not a verdict, and they differ by country and generation. Avery is a girls' name in the United States now and still a surname in Britain. Read the column as “how this is likely to land”, not “what this name is”.</p>
+"""),
+        section("Enby names", """
+<p>Enby is a spelling of the letters NB — nonbinary — used as a noun by some people and disliked by others, so it is worth using only if the person you are talking about uses it. As a search phrase, “enby names” means the names nonbinary people use, and the honest answer is that there is no separate stock of them: any name can be an enby name, because the name is not what carries the identity.</p>
+<p>What makes a list useful is not a special category but the information around each name — how it reads, where it comes from, whether it will be misspelled. That is what the table above gives you. The ones with the least to explain — Robin, Rowan, Quinn, Kit, Ari, Sage, Wren — are the ones that come up again and again, and every one of them is in the list with its origin and its usage class.</p>
+"""),
+        section("They/them names", """
+<p>The phrase describes a pairing, not a category: a name someone uses while using they/them pronouns. No name requires a pronoun and no pronoun requires a name; the pronoun does the signalling, and the name does not have to help it.</p>
+<p>What makes a name easy to pair with they/them is the same thing that makes it read neutral — a weak gender signal gives a stranger one less assumption to make. River and Kit need no explanation. A name that reads strongly one way will still work; it will simply be corrected more often.</p>
+<p>If you are changing both at once, introduce them together — “I'm Rowan, I use they/them” — in writing where you can (a signature, a profile) and out loud where you must. People follow the sentence you give them far more reliably than they follow a hint.</p>
+<p>For testing, ask someone to use the name and the pronoun in a sentence about you rather than to your face. “Rowan left their jacket” tells you more about how it lands than “hello, Rowan”.</p>
+"""),
+        section("Androgynous names", """
+<p>Androgynous describes a look as much as a name: something that reads as both, or as neither. For a name it usually means the reader cannot tell — which is a different goal from “a name with no gender”. Some people want to be unreadable; others want to be unremarkable. The two lead to different shortlists.</p>
+<p>The names that read androgynous in English are the ones with the least to decode: short, unstressed, often a noun or a surname — Ash, Sage, Wren, Quinn, Robin, Rowan. Androgyny is also fashion, and fashion moves. A name that reads in-between now may read feminine in five years, which is why the table records usage rather than promising neutrality.</p>
+<p>And androgynous is not a synonym for nonbinary. Plenty of nonbinary people choose a name that reads clearly feminine or masculine on purpose; plenty of cis people choose an androgynous one. The word describes how the name is received, not who the person is.</p>
+"""),
+        section("Unisex names", """
+<p>Unisex is a usage label: a name given to more than one gender. It says nothing about the person carrying it, and it makes no promise — English names migrate. Ashley was a surname, then a boys' name, then a girls' name; Avery has moved the same way within thirty years. A name can be unisex in one decade, one country or one family, and not in another.</p>
+<p>You will also see gender neutral used for the same idea; it is the broader phrase, and it covers names, pronouns and language alike. The word unisex itself comes from clothing catalogues, and some people find it dated; it is still the word most lists use, so it is worth knowing what it means. The practical difference from nonbinary is simple: unisex describes how a name is used, nonbinary describes who is using it. A unisex name is not automatically a nonbinary name, and a nonbinary person's name does not have to be unisex.</p>
+"""),
+        section("Where these names come from", """
+<p>Almost every name here arrives from one of five places, and the place explains why it reads the way it does.</p>
+<ul>
+<li><strong>Surnames</strong> — Riley, Quinn, Parker, Harper, Hayden. A family name passed down without a gender; when it becomes a given name it stays unmarked for a generation or two.</li>
+<li><strong>Words</strong> — River, Wren, Sage, Sky, Winter, Indigo. English nouns carry no grammatical gender, so the name inherits none, though fashion still sorts them.</li>
+<li><strong>Short forms</strong> (diminutives) — Charlie, Sam, Kit, Frankie, Ollie. A diminutive can outgrow the name it came from; once it is used on its own, the gender of the original loosens.</li>
+<li><strong>Older given names</strong> — Jordan, Robin, Ariel, Micah, Kai. Names given to more than one gender for long enough that the usage is the evidence.</li>
+<li><strong>Myth and place</strong> — Phoenix, Atlas, Orion, Skye. Myth names are usually male in the source and neutral in modern use; place names arrive with no gender at all.</li>
+</ul>
+<p>Two cautions. This page is about English usage: in languages where names are gendered grammatically or by convention — Chinese, Japanese and Korean among them — a name carries its gender differently, and this site's <a href="{{ROOT}}chinese-names/">other</a> <a href="{{ROOT}}japanese-names/">pages</a> cover those traditions on their own terms. And a name borrowed from another language is still borrowed: check with a speaker before using one you only know from a list.</p>
+"""),
+        section("How to choose", """
+<p>The tests that matter are practical, and they are the same ones that apply to any name.</p>
+<ul>
+<li><strong>Say it with your surname.</strong> Rhythm and initials decide more than the name alone. Write it, sign it, read it in an email signature.</li>
+<li><strong>Check the short forms.</strong> People will shorten it whether you plan to or not; decide now whether you mind the one they will land on.</li>
+<li><strong>Check the spellings.</strong> A name with three common spellings will be misspelled. That is a cost you are choosing, not a surprise.</li>
+<li><strong>Check the contexts that cannot change.</strong> A bank, a passport office, a family dinner. A name that is easy in one and hard in another is still a valid choice — make it knowingly.</li>
+<li><strong>You do not have to retire the old one.</strong> Keeping it as a middle name, or as the name one group of people uses, is common and allowed. A name change does not have to be total.</li>
+</ul>
+"""),
+        section("How to try a name", """
+<p>A name is cheap to test and expensive to un-announce, so test it before you announce it.</p>
+<ul>
+<li><strong>Say it out loud</strong> in a sentence you will actually say: “Hi, I'm __.” Three times is enough to hear whether it catches.</li>
+<li><strong>Use it where nobody knows you.</strong> A coffee order, a takeaway, a hotel booking. Strangers are the cheapest test there is.</li>
+<li><strong>Live with it for a week.</strong> A game character, an account, a handle. A week is long enough for the novelty to wear off.</li>
+<li><strong>Ask one person to use it</strong> — with they/them if that is the pairing you are testing — for a few days, and notice how it feels when someone else says it rather than when you do.</li>
+<li><strong>Write it with your surname</strong> and read it back. The version on a form is the version you will live with.</li>
+<li><strong>Give it a fortnight.</strong> The first day tells you about novelty; the second week tells you about fit.</li>
+</ul>
+<p>If it stops fitting, that is information rather than failure. People try two or three before one stays, and nobody outside your circle needs to have seen the earlier ones.</p>
+"""),
+    ],
+    "faq": [
+        ("What is the difference between nonbinary names and unisex names?", "Unisex describes how a name is used — given to more than one gender. Nonbinary describes a person. A unisex name is not automatically a nonbinary name, and a nonbinary person's name does not have to be unisex."),
+        ("Do I have to choose a gender-neutral name to be nonbinary?", "No. Plenty of nonbinary people keep a name that reads clearly masculine or feminine, or use different names in different contexts. The name does not have to explain the identity."),
+        ("Can I use one of these names if I am not nonbinary?", "Yes. They are ordinary English names with long histories; nobody owns them, and the table describes usage rather than permission."),
+        ("Do I have to change my name legally?", "No. Most people use a new name socially first, sometimes for years. A legal change is a separate step with its own rules, it varies by country, and many people never do it."),
+        ("What if people keep using my old name?", "Correct it once, briefly, and move on — a long explanation turns a slip into a debate. If the same person keeps doing it, that is a decision they are making, and you can treat it as one."),
+        ("Why do some rows say a name leans masculine or feminine?", "Because that is how the name usually lands in English right now. It is a reading of usage, not a rule about the name, and it changes with country and decade."),
+        ("Are these names only for people who are changing theirs?", "No. Most were given at birth. The list is about usage, and naming a child from it is as valid as choosing one for yourself."),
+    ],
+    "related": [
+        ("Your name in Chinese", "If you also need it written in another script", "/your-name-in-chinese/"),
+        ("AI name generator", "Describe what you want and get three names from the library", "/ai-name-generator/"),
+        ("Chinese names", "How names work where the language genders them differently", "/chinese-names/"),
+        ("About Namefolk", "What this site is, and what it is not", "/about/"),
     ],
 })
 
@@ -2946,7 +3695,7 @@ PAGES.append({
         section("What the review would check, if it gets built", """
 <p>You would send the name, the surname it sits next to, who it is for, and anything already fixed in the family — a 字辈 character, an older sibling, a name that is already used. Three checks, in this order:</p>
 <ul>
-<li><strong>Homophones.</strong> The obvious Mandarin collisions, including the ones that only appear once surname and given name are read as one word. If the child will grow up outside China, the romanised name gets read aloud in English too, because that is the version their classmates will use.</li>
+<li><strong>Homophones.</strong> The obvious Mandarin collisions, including the ones that only appear once surname and given name are read as one word. If the child will grow up outside China, the romanized name gets read aloud in English too, because that is the version their classmates will use.</li>
 <li><strong>Family fit.</strong> Generational characters, sibling sets, characters the family already uses, and names already taken in the household.</li>
 <li><strong>Use.</strong> A person, a character in a book, a brand — the same name is judged differently, and it would be judged against the use you state rather than against a generic standard.</li>
 </ul>
@@ -2974,7 +3723,7 @@ PAGES.append({
         ("Will the free version be limited later?",
          "No. Rolling names and reading their meanings stays free and unlimited. Anything paid would be a new capability — an export, a batch, a judgement — not a lock on what is already visible."),
         ("Can I use the names commercially?",
-         "The names themselves are ordinary combinations of real characters or fantasy syllables, so nothing stops you using one today. A commercial batch, when it exists, would add the cleared data and the licence terms; it is not a trademark clearance, and a name you build a brand around deserves its own search."),
+         "The names themselves are ordinary combinations of real characters or fantasy syllables, so nothing stops you using one today. A commercial batch, when it exists, would add the cleared data and the license terms; it is not a trademark clearance, and a name you build a brand around deserves its own search."),
     ],
     "related": [
         ("Chinese name generator", "The main tool, with characters and meanings", "/"),
@@ -3136,6 +3885,26 @@ if not AI_STUDIO:
         _p["related"] = [r for r in _p["related"] if r[2] != "/ai-name-generator/"]
 
 
+def body_attr(page):
+    """Culture hook for the CJK font stacks in site.css.
+
+    The default --serif stack is Chinese-centric and contains no Japanese
+    family, so on Windows a Japanese-only glyph (e.g. the shinjitai 桜) falls
+    back to a different font while its neighbours stay in SimSun — one name
+    rendered in two weights. Tagging Japanese and Korean pages lets the CSS
+    resolve every glyph through a single in-language family. Chinese and
+    English pages keep a bare <body> (empty string) and their existing stack.
+    """
+    path = page["path"]
+    if "japanese" in path:
+        culture = "ja"
+    elif "korean" in path:
+        culture = "ko"
+    else:
+        return ""
+    return f' class="culture-{culture}"'
+
+
 def build():
     tpl = open(os.path.join(SRC, "templates", "page.html"), encoding="utf-8").read()
 
@@ -3150,7 +3919,10 @@ def build():
             shutil.rmtree(stale)
 
     # db.js
-    db = {"chinese": CH, "japanese": JA, "elf": ELF, "shelf": SHELF["names"], "korean": KOREAN}
+    db = {"chinese": chinese_with_audio(), "japanese": japanese_with_audio(),
+          "elf": ELF, "shelf": SHELF["names"],
+          "korean": korean_with_audio(),
+          "nb": [dict(x, gender="Nonbinary") for x in NB["names"]]}
     with open(os.path.join(SITE, "assets", "js", "db.js"), "w", encoding="utf-8", newline="\n") as f:
         f.write("/* generated by scripts/build.py — edit src/data/*.json instead */\n")
         f.write("window.NF_DB = ")
@@ -3186,8 +3958,11 @@ def build():
                 # 100 in the document; the rest stays behind "Show more", which
                 # is the mechanism this cap keeps exercised.
                 ssr_items = list_items(page["modecfg"])[:SSR_LIST_LIMIT]
-                ssr_html, ssr_kind = ssr_rows(ssr_items), "list"
-            elif mode in ("cn-full", "jp-full", "elf-gen"):
+                if page["modecfg"].get("source") == "nb":
+                    ssr_html, ssr_kind = nb_rows(ssr_items), "list"
+                else:
+                    ssr_html, ssr_kind = ssr_rows(ssr_items), "list"
+            elif mode in ("cn-full", "jp-full", "kr-full", "elf-gen"):
                 ssr_items = gen_items(page["modecfg"], page["modecfg"].get("count", 12))
                 ssr_html, ssr_kind = ssr_cards(ssr_items), "cards"
             elif mode == "elf-list":
@@ -3210,6 +3985,7 @@ def build():
         repl = {
             "{{TITLE}}": esc(page["title"]),
             "{{DESC}}": esc(page["desc"]),
+            "{{BODY_ATTR}}": body_attr(page),
             "{{CANONICAL}}": page["canonical"],
             "{{H1}}": esc(page["h1"]),
             "{{LEAD}}": esc(page["lead"]),
@@ -3234,8 +4010,13 @@ def build():
         for k, v in repl.items():
             html = html.replace(k, v)
         # Second pass: RELATED / PITCH are assembled before the page context is
-        # known, so their links still carry {{ROOT}} at this point.
-        html = html.replace(ROOT_TOKEN, root).replace("{{ASSET_V}}", asset_v)
+        # known, so their links still carry {{ROOT}} at this point. {{CANONICAL}}
+        # needs it too — the TOOL substitution happens after the first pass
+        # replaced CANONICAL in the template, so a token inside the tool would
+        # otherwise survive both passes.
+        html = (html.replace(ROOT_TOKEN, root)
+                    .replace("{{ASSET_V}}", asset_v)
+                    .replace("{{CANONICAL}}", page["canonical"]))
         assert "{{" not in html, "unreplaced token in " + page["path"]
 
         out_dir = os.path.join(SITE, page["dir"]) if page["dir"] else SITE

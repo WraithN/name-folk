@@ -3,7 +3,7 @@
 
     python scripts/annotate_shelf.py
 
-The page sells names on behaviour, but "what does this name actually mean" is
+The page sells names on behavior, but "what does this name actually mean" is
 the question a buyer asks, and for a Christmas elf most answers are a word
 origin: Holly is a plant, Buddy is a brother, Noelle is a birth. This fills the
 second line of each row so the list answers it without another section.

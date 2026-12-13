@@ -19,6 +19,9 @@ What it catches, in the order the checks run:
   8. review wiring     - the block is on the three generator pages only, the
                          return page is noindex, _routes.json keeps Functions
                          off every static request
+  9. SSR content       - rows/cards in the HTML, JSON-LD, the pronunciation
+                         audio manifest, and the top-nav disclosures: four
+                         cultures, every generator reachable without JavaScript
 """
 
 import json
@@ -58,15 +61,19 @@ PAGES = [
     "/korean-male-names/",
     "/korean-female-names/",
     "/korean-name-generator/",
+    "/korean-male-name-generator/",
+    "/korean-female-name-generator/",
     "/your-name-in-korean/",
     "/elf-names/",
     "/elf-name-generator/",
     "/japanese-name-generator/",
+    "/japanese-girl-name-generator/",
     "/dark-elf-names/",
     "/wood-elf-names/",
     "/high-elf-names/",
     "/night-elf-names/",
     "/elf-on-the-shelf-names/",
+    "/nonbinary-names/",
     "/pricing/",
 ]
 
@@ -414,9 +421,57 @@ _app_js = open(os.path.join(SITE, "assets", "js", "app.js"), encoding="utf-8").r
 if "x.origin" not in _app_js:
     fail("9. app.js: the shelf source drops the origin column that the HTML carries")
 
-for path in ["/", "/japanese-name-generator/", "/elf-name-generator/"]:
+for path in ["/", "/japanese-name-generator/", "/japanese-girl-name-generator/",
+             "/korean-name-generator/", "/korean-male-name-generator/",
+             "/korean-female-name-generator/", "/elf-name-generator/"]:
     if len(re.findall(r'<article class="namecard">', raw(path))) < 6:
         fail(f"9. {path}: the generator ships without a first batch in the HTML")
+
+# Gendered generators must open with the right pool selected and must seed the
+# HTML from that same pool, so the server-rendered batch matches the first
+# client roll instead of quietly switching to the mixed Any pool on interaction.
+gendered_generators = [
+    ("/japanese-girl-name-generator/", "Girl", "ja", "female"),
+    ("/korean-male-name-generator/", "Male", "ko", "male"),
+    ("/korean-female-name-generator/", "Female", "ko", "female"),
+]
+_src_ja = json.load(open(os.path.join(ROOT, "src", "data", "japanese.json"), encoding="utf-8"))
+_src_ko = json.load(open(os.path.join(ROOT, "src", "data", "korean.json"), encoding="utf-8"))
+_given_romaji = {
+    "ja": {
+        "female": {x["romaji"] for x in _src_ja["female"]},
+        "male": {x["romaji"] for x in _src_ja["male"]},
+    },
+    "ko": {
+        "female": {x["roman"] for x in _src_ko["female"]},
+        "male": {x["roman"] for x in _src_ko["male"]},
+    },
+}
+for path, chip_label, lang, gender in gendered_generators:
+    page = raw(path)
+    pressed = re.findall(r'data-chips="gender">(.*?)</div>', page, re.S)
+    if not pressed or f'aria-pressed="true">{chip_label}</button>' not in pressed[0]:
+        fail(f"9. {path}: the {chip_label} gender chip is not preselected")
+    m = re.search(r'<script type="application/json" id="nf-initial">(.*?)</script>', page, re.S)
+    if not m:
+        fail(f"9. {path}: no server-rendered seed batch (nf-initial missing)")
+        continue
+    batch = json.loads(m.group(1))
+    own, other = _given_romaji[lang][gender], _given_romaji[lang][
+        "male" if gender == "female" else "female"]
+    for item in batch:
+        given = item["roman"].split(" ", 1)[1] if " " in item["roman"] else item["roman"]
+        if given in other and given not in own:
+            fail(f"9. {path}: seed batch leaked a {gender}-pool name: {given}")
+        if given not in own:
+            fail(f"9. {path}: seed given name outside the {gender} pool: {given}")
+
+# The main generators must still start on Any, not inherit a preset.
+for path in ("/japanese-name-generator/", "/korean-name-generator/"):
+    page = raw(path)
+    m = re.search(r'data-chips="gender">(.*?)</div>', page, re.S)
+    if not m or 'aria-pressed="true">Any</button>' not in m.group(1):
+        fail(f"9. {path}: the main generator must default to the Any gender chip")
 
 for path in ["/chinese-last-names/", "/japanese-last-names/", "/elf-names/"]:
     if '"@type": "ItemList"' not in raw(path):
@@ -424,6 +479,38 @@ for path in ["/chinese-last-names/", "/japanese-last-names/", "/elf-names/"]:
     n = json.loads(re.search(r'"numberOfItems": (\d+)', raw(path)).group(1))
     if n < 24:
         fail(f"9. {path}: ItemList claims only {n} items")
+
+# Top navigation: four culture disclosures, native <details> so the menu works
+# without JavaScript, and every generator (including the gendered ones) one
+# click away from every page. A generator that drops out of this list loses its
+# site-wide entry points and its crawl path.
+NAV_GENERATORS = [
+    "japanese-name-generator/",
+    "japanese-girl-name-generator/",
+    "korean-name-generator/",
+    "korean-male-name-generator/",
+    "korean-female-name-generator/",
+    "elf-name-generator/",
+]
+for path in PAGES:
+    page = raw(path)
+    nav = re.search(r'<nav class="topnav"[^>]*>.*?</nav>', page, re.S)
+    if not nav:
+        fail(f"9. {path}: top navigation is missing")
+        continue
+    nav = nav.group(0)
+    if nav.count('<details class="nav-drop') != 4:
+        fail(f"9. {path}: expected four nav disclosures, found {nav.count('nav-drop') // 2}")
+    if nav.count("<summary") != 4 or nav.count('class="nav-panel"') != 4:
+        fail(f"9. {path}: a nav disclosure lost its summary or panel")
+    # The home page is itself the Chinese generator: "./" at root, "../" elsewhere.
+    if 'href="./"' not in nav and 'href="../"' not in nav:
+        fail(f"9. {path}: nav no longer links to the Chinese generator (home)")
+    for target in NAV_GENERATORS:
+        if target not in nav:
+            fail(f"9. {path}: nav no longer links to {target}")
+    if not AI_STUDIO and ("ai-name-generator" in nav or "AI names" in nav):
+        fail(f"9. {path}: nav still exposes the AI studio while the switch is off")
 
 # Seeded batches skip run(), and run() was what announced the current name to
 # the interest block and fired the funnel event. Losing that quietly cost both.
@@ -482,8 +569,13 @@ else:
         total = sum(len(c.get("given", [])) for c in cultures.values())
         if total < 400:
             fail(f"9. library.json: only {total} given names — the AI would pick from a stub")
-        if len(lib.get("tags", [])) < 8:
-            fail("9. library.json: the tag vocabulary is missing")
+        tags = lib.get("tags") or {}
+        if not isinstance(tags, dict):
+            fail("9. library.json: tags must be a per-culture map")
+        else:
+            for cid in cultures:
+                if not tags.get(cid):
+                    fail(f"9. library.json: no tag chips for {cid}")
         for cid, c in cultures.items():
             if cid == "elf":
                 if len(c.get("families", [])) < 4:
@@ -492,6 +584,19 @@ else:
                 fail(f"9. library.json: {cid} has no surnames or given names")
     except json.JSONDecodeError as e:
         fail(f"9. library.json is not valid JSON ({e})")
+
+# The nonbinary list is a different kind of row: four facts per name, and a
+# filter by how the name reads. If the rows or the filter disappear the page is
+# a headline with a search box.
+nbpage = raw("/nonbinary-names/")
+if len(re.findall(r'class="row row-nb"', nbpage)) < 60:
+    fail(f"9. /nonbinary-names/: fewer than 60 rows in the HTML")
+if 'data-chips="lean"' not in nbpage:
+    fail("9. /nonbinary-names/: the lean filter is missing")
+if "Reads as<br>common" not in nbpage:
+    fail("9. /nonbinary-names/: the row header is missing")
+if "Nonbinary names" not in nbpage:
+    fail("9. /nonbinary-names/: the h1 is missing")
 
 check_page = raw("/chinese-name-check/")
 for marker in ("史珍香", "字辈", "interest-form"):
@@ -508,6 +613,224 @@ if len(re.findall(r'<div class="row">', jhub)) < 20:
 for target in ("japanese-last-names/", "japanese-girl-names/", "japanese-boy-names/"):
     if target not in jhub:
         fail(f"9. /japanese-names/: no link to {target}")
+
+# Pronunciation audio: the committed manifest is the contract between the
+# offline TTS build (scripts/tts_build.py; zh uses Tencent, ja/ko use edge-tts,
+# neither endpoint exists in CI) and the static site, so every URL it names
+# must exist as a real mp3 under the matching language directory and be wired
+# into the right surface.
+manifest_path = os.path.join(SITE, "assets", "data", "audio-manifest.json")
+if not os.path.exists(manifest_path):
+    fail("9. audio-manifest.json is missing (run python scripts/tts_build.py)")
+else:
+    try:
+        manifest = json.load(open(manifest_path, encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        manifest = {"items": {}}
+        fail(f"9. audio-manifest.json is not valid JSON ({e})")
+    items = manifest.get("items", {})
+    # zh 234 (109 surnames + 125 given), ja 433 unique readings, ko 163.
+    expected_per_lang = {"zh": 234, "ja": 433, "ko": 163}
+    seen_per_lang = {lang: 0 for lang in expected_per_lang}
+    for key, url in items.items():
+        lang = key.split(":", 1)[0]
+        if lang not in expected_per_lang:
+            fail(f"9. audio manifest entry has an unknown language prefix: {key}")
+            continue
+        seen_per_lang[lang] += 1
+        if not url.startswith(f"/assets/audio/{lang}/"):
+            fail(f"9. audio manifest entry {key} leaves its language dir: {url}")
+            continue
+        fp = os.path.join(SITE, url.lstrip("/"))
+        if not os.path.exists(fp):
+            fail(f"9. audio clip referenced by {key} does not exist: {url}")
+        else:
+            with open(fp, "rb") as f:
+                head = f.read(3)
+            if head[:3] != b"ID3" and head[:1] != b"\xff":
+                fail(f"9. audio clip is not an mp3: {url}")
+    for lang, want in expected_per_lang.items():
+        if seen_per_lang[lang] != want:
+            fail(f"9. audio manifest: {lang} has {seen_per_lang[lang]} entries, expected {want}")
+
+    def speak_urls(html):
+        return re.findall(r'data-speak="([^"]+)"', html)
+
+    # List rows carry exactly one clip each. Counts reflect SSR_LIST_LIMIT=100.
+    expected_buttons = {
+        "/chinese-last-names/": 100,   # 109 surnames capped at 100
+        "/chinese-girl-names/": 69,
+        "/chinese-boy-names/": 56,
+        "/japanese-last-names/": 100,  # 115 surnames capped at 100
+        "/japanese-girl-names/": 100,  # 165 given names capped at 100
+        "/japanese-boy-names/": 100,   # 166 given names capped at 100
+        "/korean-female-names/": 74,
+        "/korean-male-names/": 69,
+    }
+    for path, count in expected_buttons.items():
+        urls = speak_urls(raw(path))
+        if len(urls) != count:
+            fail(f"9. {path}: {len(urls)} speak buttons, expected {count}")
+        for u in urls:
+            if "|" in u:
+                fail(f"9. {path}: a list row may only carry one clip: {u}")
+            if not os.path.exists(os.path.join(SITE, u.lstrip("/"))):
+                fail(f"9. {path}: speak button points at a missing clip {u}")
+
+    # Full-name generator cards chain a surname clip then a given-name clip.
+    card_generators = [
+        "/",
+        "/japanese-name-generator/", "/japanese-girl-name-generator/",
+        "/korean-name-generator/", "/korean-male-name-generator/",
+        "/korean-female-name-generator/",
+    ]
+    for path in card_generators:
+        urls = speak_urls(raw(path))
+        if len(urls) < 10 or any(len(u.split("|")) != 2 for u in urls):
+            fail(f"9. {path}: generator cards must each play a surname then a given-name clip")
+            continue
+        for u in urls:
+            for part in u.split("|"):
+                if not os.path.exists(os.path.join(SITE, part.lstrip("/"))):
+                    fail(f"9. {path}: card speak URL has no clip: {part}")
+
+    # The English nonbinary list has no validated voice and must stay silent.
+    if speak_urls(raw("/nonbinary-names/")):
+        fail("9. /nonbinary-names/: speaker buttons leaked onto a page without validated audio")
+
+    dbjs = open(os.path.join(SITE, "assets", "js", "app.js"), encoding="utf-8").read()
+    if 'data-speak' not in dbjs or "new Audio(" not in dbjs:
+        fail("9. app.js: the pronunciation playback engine is missing")
+    db_data = open(os.path.join(SITE, "assets", "js", "db.js"), encoding="utf-8").read()
+    for lang in ("/assets/audio/zh/", "/assets/audio/ja/", "/assets/audio/ko/"):
+        if f'"au":"{lang}' not in db_data:
+            fail(f"9. db.js: no {lang} clip URLs were embedded for the client")
+
+# 9b ------------------------------------- culture-scoped CJK font stacks
+# A Japanese name must render in one Japanese family: the old Chinese-only
+# serif stack left Japanese-only glyphs (e.g. shinjitai 桜) to system font
+# linking, so one name rendered in two weights (SimSun neighbours, a lighter
+# fallback for the missing glyph). Lock both the CSS stacks and the body hook.
+css = open(os.path.join(SITE, "assets", "css", "site.css"), encoding="utf-8").read()
+
+
+def css_block(selector):
+    start = css.find(selector + " {")
+    if start < 0:
+        return ""
+    start = css.find("{", start) + 1
+    return css[start:css.find("}", start)]
+
+
+ja_block, ko_block = css_block("body.culture-ja"), css_block("body.culture-ko")
+if not ja_block or not ko_block:
+    fail("9b. site.css is missing a body.culture-ja / body.culture-ko font stack")
+else:
+    chinese_families = ("SimSun", "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC")
+    if "Yu Mincho" not in ja_block or any(f in ja_block for f in chinese_families):
+        fail("9b. culture-ja --serif must lead with a Japanese family and contain no Chinese serif")
+    if "Fraunces" not in ja_block:
+        fail("9b. culture-ja stack dropped Fraunces — Latin headings would change face")
+    if "Batang" not in ko_block or any(f in ko_block for f in chinese_families):
+        fail("9b. culture-ko --serif must use a Korean family and contain no Chinese serif")
+
+for path in PAGES:
+    tag = re.search(r"<body[^>]*>", raw(path)).group(0)
+    if "japanese" in path:
+        want = '<body class="culture-ja">'
+    elif "korean" in path:
+        want = '<body class="culture-ko">'
+    else:
+        want = "<body>"
+    if tag != want:
+        fail(f"9b. {path}: body tag {tag!r}, expected {want!r}")
+
+# 9c -------------------------------------------- gender classification labels
+# Every Chinese/Japanese/Korean GIVEN name and every nonbinary name carries one
+# Female/Male/Unisex/Nonbinary label; surnames, elf and shelf names carry none.
+# build.py and app.js emit the same span, so this is also what a no-JS reader sees.
+GENDER_VOCAB = {"Female", "Male", "Unisex", "Nonbinary"}
+GENDER_RE = re.compile(r'<span class="gender (gender-\w+)">(\w+)</span>')
+
+
+def gender_labels(path):
+    return GENDER_RE.findall(raw(path))
+
+
+given_list_expect = {
+    "/chinese-girl-names/": {"Female"},
+    "/chinese-boy-names/": {"Male"},
+    "/korean-female-names/": {"Female"},
+    "/korean-male-names/": {"Male"},
+    "/japanese-girl-names/": {"Female", "Unisex"},
+    "/japanese-boy-names/": {"Male", "Unisex"},
+}
+for path, allowed in given_list_expect.items():
+    page = raw(path)
+    labels = GENDER_RE.findall(page)
+    rows = len(re.findall(r'<div class="row">', page))
+    if len(labels) != rows:
+        fail(f"9c. {path}: {len(labels)} gender labels for {rows} rows (need one per row)")
+    stray = {v for _, v in labels} - allowed
+    if stray:
+        fail(f"9c. {path}: out-of-pool gender label(s) {sorted(stray)}")
+
+# Genderless libraries must never grow a label.
+for path in ("/chinese-last-names/", "/japanese-last-names/",
+             "/elf-name-generator/", "/dark-elf-names/", "/elf-on-the-shelf-names/"):
+    if gender_labels(path):
+        fail(f"9c. {path}: a gender label leaked onto a surname/elf/shelf name")
+
+# Human-culture generator cards: the eyebrow is each card's first child.
+card_generators = {
+    "/": {"Female", "Male"},
+    "/japanese-name-generator/": {"Female", "Male", "Unisex"},
+    "/japanese-girl-name-generator/": {"Female", "Unisex"},
+    "/korean-name-generator/": {"Female", "Male"},
+    "/korean-male-name-generator/": {"Male"},
+    "/korean-female-name-generator/": {"Female"},
+}
+for path, allowed in card_generators.items():
+    page = raw(path)
+    cards = re.findall(r'<article class="namecard">(.*?)</article>', page, re.S)
+    labels = GENDER_RE.findall(page)
+    if len(labels) != len(cards):
+        fail(f"9c. {path}: {len(labels)} labels for {len(cards)} cards")
+    for card in cards:
+        m = re.match(r'<span class="gender (gender-\w+)">(\w+)</span>', card)
+        if not m:
+            fail(f"9c. {path}: a namecard does not open with a gender eyebrow")
+            break
+        if m.group(2) not in allowed:
+            fail(f"9c. {path}: card gender {m.group(2)} outside {sorted(allowed)}")
+            break
+
+# Nonbinary: one Nonbinary label per row, and the usage-lean column stays.
+nb_page = raw("/nonbinary-names/")
+nb_row_count = len(re.findall(r'class="row row-nb"', nb_page))
+nb_labels = GENDER_RE.findall(nb_page)
+if len(nb_labels) != nb_row_count or any(v != "Nonbinary" for _, v in nb_labels):
+    fail("9c. /nonbinary-names/: every row needs exactly one Nonbinary label")
+if nb_page.count("rk-lean") < nb_row_count:
+    fail("9c. /nonbinary-names/: the gender label must not replace the usage-lean column")
+
+# The four Japanese dual-pool readings are Unisex on BOTH the girl and boy lists.
+for path in ("/japanese-girl-names/", "/japanese-boy-names/"):
+    if "gender-unisex" not in [cls for cls, _ in gender_labels(path)]:
+        fail(f"9c. {path}: expected a Unisex label for a dual-pool reading")
+
+# db.js: closed vocabulary and ungendered surnames.
+db_text = open(os.path.join(SITE, "assets", "js", "db.js"), encoding="utf-8").read()
+db_json = json.loads(re.search(r"window\.NF_DB = (.*);", db_text, re.S).group(1))
+for cult in ("chinese", "japanese", "korean"):
+    if any("gender" in entry for entry in db_json[cult]["surnames"]):
+        fail(f"9c. db.js: a {cult} surname carries a gender label")
+    for grp in ("female", "male"):
+        for entry in db_json[cult][grp]:
+            if entry.get("gender") not in GENDER_VOCAB:
+                fail(f"9c. db.js: {cult} {grp} entry has an out-of-vocab gender")
+if any(x.get("gender") != "Nonbinary" for x in db_json["nb"]):
+    fail("9c. db.js: every nonbinary entry must be gender Nonbinary")
 
 # 10 ----------------------------------------------------- inbound link floor
 # A page nobody links to exists only in the sitemap, and the sitemap only tells a

@@ -133,6 +133,15 @@ test("the brief reaches the model, with numbered library candidates", async () =
   assert.match(user, /^0\. /m);
 });
 
+test("at most three names come back, even when the model offers more", async () => {
+  const picks = [];
+  for (let i = 0; i < 10; i++) picks.push({ given: i, surname: 0, why: "different" });
+  nextReply = { picks: picks, note: "" };
+  const many = await call({ ...BRIEF, tags: [] }, { ip: "203.0.113.70" });
+  assert.equal(many.status, 200);
+  assert.equal(many.data.names.length, 3);
+});
+
 test("a pick is rebuilt from the library, never from model text", async () => {
   nextReply = {
     picks: [{ given: 0, surname: 0, why: "Uses the characters for vast and upright.", name: "跑跑跑" }],
@@ -161,11 +170,11 @@ test("a pick outside the candidate list is dropped", async () => {
   assert.equal(res.data.error, "model_output_invalid");
 });
 
-test("duplicates collapse and the shortlist is capped", async () => {
+test("duplicates collapse, so twelve identical picks yield one name", async () => {
   const picks = [];
   for (let i = 0; i < 12; i++) picks.push({ given: 0, surname: 0, why: "same" });
   nextReply = { picks: picks, note: "" };
-  const res = await call(BRIEF);
+  const res = await call(BRIEF, { ip: "203.0.113.71" });
   assert.equal(res.status, 200);
   assert.equal(res.data.names.length, 1);
 });
@@ -199,6 +208,43 @@ test("elf names are validated against the syllable tables", async () => {
   assert.equal(got.meaning, fam.prefixes[0].gloss + " · " + fam.suffixes[0].gloss);
 });
 
+
+test("a tag that belongs to another culture is ignored, not passed on", async () => {
+  nextReply = { picks: [{ given: 0, surname: 0, why: "ok" }], note: "" };
+  const res = await call({ ...BRIEF, culture: "japanese", tags: ["jewel", "warrior"] },
+    { ip: "203.0.113.60" });
+  assert.equal(res.status, 200);
+  assert.match(lastBody.messages[1].content, /tags: warrior/);
+  assert.doesNotMatch(lastBody.messages[1].content, /tags: [^\n]*jewel/);
+});
+
+test("elf family chips narrow what the model is offered and what comes back", async () => {
+  const fams = library.cultures.elf.families;
+  const high = fams.find((f) => f.id === "high");
+  const dark = fams.find((f) => f.id === "dark");
+  const highName = high.prefixes[0].syl + high.suffixes[0].syl;
+  const darkName = dark.prefixes[0].syl + dark.suffixes[0].syl;
+
+  nextReply = { picks: [{ name: highName, why: "wrong family" }], note: "" };
+  let res = await call({ ...BRIEF, culture: "elf", tags: ["dark"] }, { ip: "203.0.113.61" });
+  assert.equal(res.status, 502);
+  assert.match(lastBody.messages[1].content, /Dark elf/);
+  assert.doesNotMatch(lastBody.messages[1].content, /High elf/);
+
+  nextReply = { picks: [{ name: darkName, why: "right family" }], note: "" };
+  res = await call({ ...BRIEF, culture: "elf", tags: ["dark"] }, { ip: "203.0.113.62" });
+  assert.equal(res.status, 200);
+  assert.equal(res.data.names.length, 1);
+});
+
+test("each culture ships its own chips", async () => {
+  const ids = (c) => (library.tags[c] || []).map((t) => t.id);
+  assert.ok(ids("chinese").includes("jewel"));
+  assert.ok(ids("japanese").includes("warrior"));
+  assert.ok(ids("korean").includes("native"));
+  assert.deepEqual(ids("elf"), ["high", "wood", "dark", "sea"]);
+  assert.equal(ids("korean").includes("jewel"), false);
+});
 
 test("an upstream failure is opaque, and a 500 is not leaked as a name", async () => {
   nextStatus = 500;

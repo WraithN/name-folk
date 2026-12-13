@@ -30,7 +30,7 @@ const GENDERS = new Set(["any", "male", "female"]);
 const TAG_SHAPE = /^[a-z][a-z-]{0,23}$/;
 
 const MAX_BODY = 4096;
-const MAX_PICKS = 6;
+const MAX_PICKS = 3;
 const CANDIDATES = 64;
 const SURNAMES = 32;
 const PER_IP_DAY = 12;
@@ -128,7 +128,7 @@ function candidatesFor(culture, opts) {
   return head.concat(tail).sort((a, b) => a.i - b.i);
 }
 
-function promptFor(cultureId, culture, body, pool) {
+function promptFor(cultureId, culture, body, pool, allowedFamilies) {
   const lines = [
     "Person or brief:",
     "  own name (optional): " + (body.name || "not given"),
@@ -139,7 +139,10 @@ function promptFor(cultureId, culture, body, pool) {
   ];
 
   if (cultureId === "elf") {
-    const fams = culture.families.map((f) => {
+    const families = allowedFamilies
+      ? culture.families.filter((f) => allowedFamilies.has(f.id))
+      : culture.families;
+    const fams = families.map((f) => {
       const pre = f.prefixes.map((x) => x.syl + "(" + x.gloss + ")").join(", ");
       const suf = f.suffixes.map((x) => x.syl + "(" + x.gloss + ")").join(", ");
       return f.label + "\n    openings: " + pre + "\n    endings: " + suf;
@@ -147,7 +150,7 @@ function promptFor(cultureId, culture, body, pool) {
     lines.push("", "Syllables (the only letters you may use):", fams);
     lines.push("",
       "Return JSON: {\"picks\":[{\"name\":\"...\",\"why\":\"...\"}],\"note\":\"...\"}",
-      "- exactly 5 picks, each one opening + one ending, capitals only at the start",
+      "- exactly 3 picks, each one opening + one ending, capitals only at the start",
       "- \"why\" is at most 25 words and must name the two glosses it used",
       "- if the requirements cannot be met, say why in \"note\" and pick the closest");
   } else {
@@ -159,7 +162,7 @@ function promptFor(cultureId, culture, body, pool) {
     lines.push("", "Surnames (use the number):", surnames);
     lines.push("",
       "Return JSON: {\"picks\":[{\"given\":<number>,\"surname\":<number>,\"why\":\"...\"}],\"note\":\"...\"}",
-      "- exactly 5 picks, no repeated given name, surname chosen to suit the brief",
+      "- exactly 3 picks, no repeated given name, surname chosen to suit the brief",
       "- \"why\" is at most 25 words, concrete, and may quote the meaning",
       "- if the requirements cannot be met, say why in \"note\" and pick the closest");
   }
@@ -215,8 +218,10 @@ function buildCjkPicks(culture, pool, raw) {
   return out;
 }
 
-function buildElfPicks(culture, raw) {
-  const fams = culture.families.map((f) => {
+function buildElfPicks(culture, raw, allowedFamilies) {
+  const fams = culture.families
+    .filter((f) => !allowedFamilies || allowedFamilies.has(f.id))
+    .map((f) => {
     const pre = new Map(f.prefixes.map((x) => [x.syl.toLowerCase(), x]));
     const suf = new Map(f.suffixes.map((x) => [x.syl.toLowerCase(), x]));
     return { f, pre, suf };
@@ -346,10 +351,11 @@ export async function onRequestPost({ request, env }) {
   const culture = library.cultures[cultureId];
   if (!culture) return fail("library_unavailable", 503);
 
-  // One source of truth for the tag vocabulary: the library the build wrote.
-  // An unknown tag is dropped rather than rejected — a stale page should still
-  // work, it just stops filtering on the word it invented.
-  const knownTags = new Set((library.tags || []).map((t) => t.id));
+  // One source of truth for the tag vocabulary: the per-culture lists the build
+  // wrote. An unknown tag is dropped rather than rejected — a stale page should
+  // still work, it just stops filtering on the word it invented.
+  const cultureTags = (library.tags && library.tags[cultureId]) || [];
+  const knownTags = new Set(cultureTags.map((t) => t.id));
   tags = tags.filter((t) => knownTags.has(t));
 
   const day = new Date().toISOString().slice(0, 10);
@@ -364,7 +370,13 @@ export async function onRequestPost({ request, env }) {
   }
 
   const tagMap = {};
-  for (const t of library.tags || []) tagMap[t.id] = t.matches;
+  for (const t of cultureTags) tagMap[t.id] = t.matches;
+
+  // Elf chips are the syllable families, so a selection narrows what the model
+  // is even offered; a name from a family that was not offered is refused.
+  const allowedFamilies = cultureId === "elf" && tags.length
+    ? new Set(tags.filter((t) => culture.families.some((f) => f.id === t)))
+    : null;
 
   const pool = cultureId === "elf" ? [] : candidatesFor(culture, { gender, tags, tagMap });
 
@@ -372,7 +384,8 @@ export async function onRequestPost({ request, env }) {
     { role: "system", content: SYSTEM },
     {
       role: "user",
-      content: promptFor(cultureId, culture, { name, gender, tags, brief, tagMap }, pool),
+      content: promptFor(cultureId, culture, { name, gender, tags, brief, tagMap }, pool,
+        allowedFamilies),
     },
   ];
 
@@ -392,7 +405,7 @@ export async function onRequestPost({ request, env }) {
       body: JSON.stringify({
         model: model,
         temperature: 0.7,
-        max_tokens: 900,
+        max_tokens: 500,
         response_format: { type: "json_object" },
         messages: messages,
       }),
@@ -423,7 +436,7 @@ export async function onRequestPost({ request, env }) {
   if (!parsed) return fail("model_output_invalid", 502);
 
   const names = cultureId === "elf"
-    ? buildElfPicks(culture, parsed)
+    ? buildElfPicks(culture, parsed, allowedFamilies)
     : buildCjkPicks(culture, pool, parsed);
 
   if (!names.length) return fail("model_output_invalid", 502);

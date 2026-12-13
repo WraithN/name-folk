@@ -100,7 +100,7 @@ are both Xiāo. Pinyin alone cannot tell you which surname you have met; only th
 characters can. Compound surnames (欧阳, 司马, 上官, 诸葛) take two characters
 and are marked by their length.
 
-The surname is written **first** in Chinese and **last** when romanised for
+The surname is written **first** in Chinese and **last** when romanized for
 English readers, which is why 王小明 becomes Xiaoming Wang. Both orders describe
 the same person.
 

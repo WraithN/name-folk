@@ -88,6 +88,35 @@ body {
   overflow-x: hidden;
 }
 
+/* Culture-scoped CJK stacks. The default --serif is a Chinese stack with no
+   Japanese family, so a Windows browser renders common kanji in SimSun and
+   only the Japanese-only glyphs (e.g. shinjitai 桜) via system font linking —
+   one name in two fonts and two weights. Putting an in-language family BEFORE
+   any Chinese one makes every glyph resolve inside a single family, while
+   Fraunces stays first so Latin headings keep their display face. */
+body.culture-ja {
+  --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype",
+           "Hiragino Mincho ProN", "Hiragino Mincho Pro",
+           "Yu Mincho", "YuMincho", "MS PMincho",
+           "Noto Serif JP", "Noto Serif CJK JP", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI",
+          Roboto, "Helvetica Neue", Arial,
+          "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+          "Yu Gothic", "YuGothic", "Meiryo",
+          "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+}
+
+body.culture-ko {
+  --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype",
+           "Nanum Myeongjo", "AppleMyungjo",
+           "Batang", "BatangChe",
+           "Noto Serif KR", "Noto Serif CJK KR", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI",
+          Roboto, "Helvetica Neue", Arial,
+          "Apple SD Gothic Neo", "Malgun Gothic",
+          "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+}
+
 /* ---------- shared type atoms ---------- */
 
 .caps {
@@ -128,16 +157,67 @@ a:hover { color: var(--accent-dark); }
   display: inline-grid; place-items: center;
   width: 30px; height: 30px; border-radius: 0;
   background: var(--accent); color: var(--paper);
-  font-family: var(--serif); font-size: 18px; line-height: 1;
+  font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1;
   padding-bottom: 1px;
 }
 
-.brand-name { font-family: var(--serif); font-size: 21px; letter-spacing: -.01em; }
+.brand-name {
+  font-family: var(--serif); font-size: 20px; font-weight: 600;
+  letter-spacing: -.015em; line-height: 1;
+}
 
-.topnav { display: flex; gap: var(--s24); font-size: 13px; letter-spacing: .02em; }
-.topnav a { color: var(--muted); text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid transparent; }
-.topnav a:hover { color: var(--ink); border-bottom-color: var(--line-2); }
-.topnav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+.topnav { display: flex; align-items: center; gap: var(--s24); font-size: 13px; letter-spacing: .02em; }
+
+/* Culture disclosures. Native <details>/<summary> supply the toggle, so the
+   whole menu works with JavaScript off. The panel is absolutely positioned,
+   i.e. it overlays the page instead of pushing it: opening a menu never causes
+   a layout shift. Visual language stays the printed-reference one — hairline
+   rule, square corner, paper fill, no shadow. */
+.nav-drop { position: relative; flex: 0 0 auto; }
+.nav-sum {
+  list-style: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 0 0 3px; border: 0; border-bottom: 1px solid transparent;
+  background: transparent; border-radius: 0; white-space: nowrap;
+  color: var(--muted); font: inherit; letter-spacing: inherit; cursor: pointer;
+}
+.nav-sum::-webkit-details-marker { display: none; }
+.nav-drop:hover .nav-sum, .nav-sum:focus-visible { color: var(--ink); }
+.nav-drop.is-active .nav-sum, .nav-drop[open] .nav-sum { color: var(--ink); border-bottom-color: var(--ink); }
+.nav-short { display: none; }
+.chev { flex: 0 0 auto; transition: transform .16s ease; }
+.nav-drop[open] .chev { transform: rotate(180deg); }
+
+.nav-panel {
+  position: absolute; top: calc(100% + 10px); left: 0; z-index: 20;
+  min-width: 236px; padding: 8px;
+  background: var(--paper); border: 1px solid var(--line-2);
+  opacity: 0; visibility: hidden; transform: translateY(4px);
+  transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s;
+}
+/* Bridge the summary-to-panel gap so moving the pointer across it cannot close
+   the menu halfway. */
+.nav-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.nav-drop[open] .nav-panel,
+.nav-drop:hover .nav-panel,
+.nav-drop:focus-within .nav-panel {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity .16s ease, transform .16s ease;
+}
+.nav-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.nav-panel a {
+  display: block; padding: 7px 10px;
+  color: var(--muted); text-decoration: none; border-bottom: 0;
+  font-size: 13px; line-height: 1.3;
+}
+.nav-panel li + li a { border-top: 1px solid var(--line); }
+.nav-panel a:hover { color: var(--ink); background: var(--paper-2); }
+.nav-panel a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+/* Keep the widest panel inside the viewport on the right edge. */
+.nav-drop:last-of-type .nav-panel { left: auto; right: 0; }
+.nav-plain { flex: 0 0 auto; white-space: nowrap; color: var(--muted); text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid transparent; }
+.nav-plain:hover { color: var(--ink); border-bottom-color: var(--line-2); }
+.nav-plain[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
 
 /* ---------- page head ---------- */
 
@@ -235,7 +315,8 @@ a:hover { color: var(--accent-dark); }
 }
 .chip:hover { color: var(--ink); border-bottom-color: var(--line-2); }
 .chip[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-.chip:focus-visible, .btn:focus-visible, .linkbtn:focus-visible, .copy:focus-visible {
+.chip:focus-visible, .btn:focus-visible, .linkbtn:focus-visible, .copy:focus-visible, .speak:focus-visible,
+.nav-sum:focus-visible, .nav-panel a:focus-visible, .nav-plain:focus-visible {
   outline: 2px solid var(--accent); outline-offset: 2px;
 }
 
@@ -329,6 +410,17 @@ a:hover { color: var(--accent-dark); }
   font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
   color: var(--muted); border: 0; border-radius: 0; padding: 0;
 }
+
+/* Gender classification. One seal-red vocabulary for every value (no pink/blue
+   colour coding), so it reads as a reference label rather than decoration. The
+   modifier classes are semantic hooks kept identical between build.py and
+   app.js; styling intentionally lives on the shared .gender base. */
+.gender {
+  font-size: 11px; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase;
+  font-weight: 600; color: var(--accent-dark); white-space: nowrap;
+}
+.namecard > .gender { margin-bottom: 2px; }
+.row .cell .gender { align-self: center; }
 .copy {
   position: absolute; top: var(--s16); right: 0;
   appearance: none; border: 0; border-bottom: 1px solid transparent; background: transparent;
@@ -338,11 +430,28 @@ a:hover { color: var(--accent-dark); }
 .namecard:hover .copy, .copy:focus-visible { opacity: 1; }
 .copy:hover { border-bottom-color: var(--ink); color: var(--ink); }
 
+/* ---------- pronunciation audio ----------
+   Icon-only speaker; its size is fixed in the SSR markup so hydration never
+   shifts the row (no CLS). Clips load on click, and the pinyin remains the
+   reading when JavaScript is unavailable. State changes are colour only, so
+   there is no motion to gate behind prefers-reduced-motion. */
+.speak {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; padding: 0; border: 0; background: transparent;
+  color: var(--muted); cursor: pointer; border-radius: 0; opacity: .65;
+  flex: 0 0 auto;
+}
+.speak svg { display: block; width: 17px; height: 17px; }
+.speak:hover, .speak:focus-visible { opacity: 1; color: var(--ink); }
+.speak.is-playing { opacity: 1; color: var(--accent); }
+.row .speak { align-self: center; }
+.namecard .rm .speak { vertical-align: -3px; margin-right: 4px; }
+
 /* ---------- AI studio ----------
-   The form is a rail, the answer is a shortlist of specimen cards. The reason
-   line is the only thing on these cards a model wrote, so it gets its own
-   style: smaller than the meaning, indented off a rule, never competing with
-   the name. */
+   One plate, one metaphor: the library is a type case, the model a compositor
+   that only picks sorts, and a chosen name gets the chop. Everything on this
+   page serves that reading — the illustration states it, the seal confirms it,
+   and nothing else asks for attention. */
 .ai-form { display: flex; flex-direction: column; gap: var(--s16); }
 @media (min-width: 901px) {
   /* The brief is the input that matters, so this rail is wider than the filter
@@ -354,22 +463,163 @@ a:hover { color: var(--accent-dark); }
 .ai-form textarea.search {
   resize: vertical; min-height: 88px; line-height: 1.5; font-family: inherit;
 }
-.ai-form .btn { width: 100%; margin-left: 0; }
+.ai-form .btn { width: 100%; margin-left: 0; display: flex; align-items: center; justify-content: center; gap: var(--s8); }
+.ai-form .btn .ai-ic { transition: transform .18s ease; }
+.ai-form .btn:hover .ai-ic { transform: translateX(3px); }
 .ai-honey {
   position: absolute !important; left: -9999px; width: 1px; height: 1px;
   opacity: 0; pointer-events: none;
 }
+
+/* Field labels carry their icon inline: the icon is a quiet signpost for what
+   the field asks, never a second label. Every label in this form has one. */
+.ai-form .field-label { display: inline-flex; align-items: center; gap: 7px; }
+.ai-form .field-label .ai-ic { flex: 0 0 auto; }
+
 .chips-wrap { gap: var(--s8) var(--s16); }
+.chips[hidden] { display: none; }
+.field[hidden] { display: none; }
+.ai-tags .chips + .chips { margin-top: var(--s4); }
 .chip[data-ai-tag][aria-pressed="true"] {
   color: var(--ink); border-bottom-color: var(--accent);
 }
+
+/* ---- the plate head: illustration + caption ---- */
+.ai-plate-head {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: var(--s32);
+  padding-bottom: var(--s24); margin-bottom: var(--s8);
+  border-bottom: 1px solid var(--line-2);
+}
+.ai-plate-head .tc { flex: 1 1 auto; width: 100%; height: auto; max-height: 190px; }
+.ai-plate-cap {
+  flex: 0 0 230px; margin: 0; font-size: 13px; line-height: 1.6;
+  color: var(--muted);
+}
+.ai-plate-cap strong { color: var(--ink-2); font-weight: 600; }
+
+/* The illustration is drawn in the site's own ink: hairlines, one red sort. */
+.tc-ink, .tc-case, .tc-ink path { stroke: var(--line-2); fill: none; }
+.tc-case { stroke: var(--ink); stroke-width: 1.5; }
+.tc-ch {
+  font-family: var(--serif); font-size: 21px; fill: var(--ink-2);
+}
+.tc-lift { stroke: var(--accent); stroke-width: 1.5; fill: var(--accent-soft); }
+.tc-sort rect { fill: var(--accent); stroke: none; }
+.tc-sort text { font-family: var(--serif); font-size: 24px; fill: var(--paper); }
+.tc-trail { stroke: var(--line-2); stroke-dasharray: 1 6; stroke-linecap: round; fill: none; }
+.tc-stick { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+.tc-card rect { fill: var(--paper); stroke: var(--line-2); }
+.tc-rule { stroke: var(--ink); stroke-width: 2; }
+.tc-name { font-family: var(--serif); font-size: 16px; fill: var(--ink); }
+.tc-reading { stroke: var(--line); stroke-width: 2; }
+.tc-seal rect { fill: var(--accent); }
+.tc-seal text { font-family: var(--serif); font-size: 15px; fill: var(--paper); }
+
+/* ---- results: three specimen cards ---- */
 .ai-results { display: grid; gap: 0; }
-.ai-example > .caps { margin: 0 0 var(--s8); }
+.ai-cards {
+  display: grid; gap: 0 var(--s24);
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  align-content: start;
+}
+.ai-cards .namecard { min-height: 168px; }
+.ai-cards .namecard .nm {
+  font-size: clamp(27px, 2.6vw, 34px);
+  padding-right: 44px;
+}
+.ai-cards .namecard .rm { margin-top: 3px; }
 .namecard-ai .why {
   display: block; margin-top: var(--s12); padding-left: var(--s12);
   border-left: 2px solid var(--accent-soft);
   font-size: 14px; line-height: 1.6; color: var(--ink-2); max-width: 64ch;
 }
+.ai-example .caps { margin: 0 0 var(--s8); }
+
+/* Entrance: the answer to a click, so it may move — three cards, one beat
+   apart, transform and opacity only. Scoped to grids the script renders
+   directly under #ai-results; the server-rendered example is static content
+   and does not move. */
+@media (prefers-reduced-motion: no-preference) {
+  #ai-results > .ai-cards:not(.ai-skel) .namecard {
+    animation: ai-card-in .34s cubic-bezier(.2, .7, .2, 1) backwards;
+  }
+  #ai-results > .ai-cards:not(.ai-skel) .namecard:nth-child(2) { animation-delay: .08s; }
+  #ai-results > .ai-cards:not(.ai-skel) .namecard:nth-child(3) { animation-delay: .16s; }
+  @keyframes ai-card-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* ---- skeleton: three slots breathing while the brief is read ---- */
+.ai-skel .namecard { border-top-color: var(--line-2); }
+.ai-skel .sk { display: block; background: var(--line); }
+.ai-skel .sk-name { width: 58%; height: 30px; }
+.ai-skel .sk-rom { width: 42%; height: 13px; margin-top: 10px; }
+.ai-skel .sk-line { width: 88%; height: 11px; margin-top: 14px; }
+.ai-skel .sk-line.short { width: 62%; }
+@media (prefers-reduced-motion: no-preference) {
+  .ai-skel .sk { animation: ai-pulse 1.15s ease-in-out infinite; }
+  .ai-skel .namecard:nth-child(2) .sk { animation-delay: .12s; }
+  .ai-skel .namecard:nth-child(3) .sk { animation-delay: .24s; }
+  @keyframes ai-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+}
+
+/* ---- choose ---- */
+.ai-choose {
+  appearance: none; border: 1px solid var(--line-2); background: transparent;
+  color: var(--ink-2); border-radius: 0; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 500;
+  padding: 9px 12px; margin-top: var(--s12);
+  letter-spacing: 0; width: 100%;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  transition: border-color .15s ease, color .15s ease, background-color .15s ease;
+}
+.ai-choose::before {
+  content: ""; width: 11px; height: 11px; flex: 0 0 auto;
+  border: 1.5px solid currentColor;
+}
+.ai-choose:hover { border-color: var(--accent); color: var(--accent); background: #fffdf8; }
+.ai-choose:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The chosen card keeps its place; the seal is what changes. */
+.namecard-chosen { border-top: 2px solid var(--accent); }
+.ai-seal {
+  position: absolute; top: 46px; right: 6px; width: 54px; height: 54px;
+  color: var(--accent); transform: rotate(-5deg); pointer-events: none;
+}
+.ai-seal svg { display: block; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .ai-seal { animation: ai-stamp .3s cubic-bezier(.2, 1.2, .3, 1) backwards; }
+  @keyframes ai-stamp {
+    0% { opacity: 0; transform: rotate(-16deg) scale(1.7); }
+    70% { opacity: 1; transform: rotate(-5deg) scale(.93); }
+    100% { opacity: 1; transform: rotate(-5deg) scale(1); }
+  }
+}
+.ai-chosen-note {
+  grid-column: 1 / -1; margin: var(--s16) 0 0; font-size: 14px; color: var(--ink-2);
+}
+.ai-chosen-note b { color: var(--ink); font-weight: 600; }
+
+/* ---- share ---- */
+.ai-share {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap;
+  align-items: center; gap: var(--s12); margin-top: var(--s4);
+}
+.ai-share .field-label { margin-right: var(--s4); }
+.ai-share-link {
+  text-decoration: none; padding: 9px 14px; font-size: 13px;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.ai-share-link .ai-ic { color: var(--muted); transition: color .15s ease; }
+.ai-share-link:hover .ai-ic { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .ai-share { animation: ai-rise .26s ease-out .14s backwards; }
+  @keyframes ai-rise { from { opacity: 0; transform: translateY(8px); } }
+}
+
 .ai-banner {
   margin: 0 0 var(--s16); padding: var(--s12) var(--s16);
   background: var(--accent-soft); color: var(--accent-dark);
@@ -381,6 +631,13 @@ a:hover { color: var(--accent-dark); }
 }
 .ai-actions { display: flex; gap: var(--s16); align-items: center; margin-top: var(--s16); flex-wrap: wrap; }
 .ai-spin { color: var(--muted); font-size: 13px; }
+
+@media (max-width: 720px) {
+  .ai-plate-head { flex-direction: column; align-items: flex-start; gap: var(--s16); padding-bottom: var(--s16); }
+  .ai-plate-cap { flex-basis: auto; }
+  .ai-cards { grid-template-columns: 1fr; }
+  .ai-seal { top: 40px; width: 46px; height: 46px; }
+}
 
 /* ---------- list ---------- */
 
@@ -408,6 +665,15 @@ a:hover { color: var(--accent-dark); }
   font-size: 12px; color: var(--muted); text-align: right;
   font-variant-numeric: tabular-nums; text-transform: uppercase; letter-spacing: .06em;
 }
+
+/* The nonbinary list: the name over its reading and usage class, and the third
+   column carrying the lean above the commonness — one row, four facts, no
+   extra column. */
+.row-nb { grid-template-columns: minmax(0, 230px) minmax(0, 1fr) 92px; }
+.row-nb .cell { flex-direction: column; align-items: flex-start; gap: 2px; }
+.row-nb .rk { display: flex; flex-direction: column; gap: 2px; }
+.row-nb .rk-lean { color: var(--ink-2); }
+.row-nb .rk-n { color: var(--muted); }
 
 .empty { padding: var(--s24) 0; color: var(--muted); font-size: 15px; }
 
@@ -806,7 +1072,17 @@ a:hover { color: var(--accent-dark); }
 
 @media (max-width: 720px) {
   .wrap { padding: 0 var(--s16); }
-  .topnav { gap: var(--s16); font-size: 13px; }
+  .topnav { gap: var(--s12); font-size: 13px; flex-wrap: nowrap; }
+  .nav-long { display: none; }
+  .nav-short { display: inline; }
+  /* The disclosure stops being the containing block, so every panel anchors to
+     the sticky header instead and opens as one full-width card under the bar. */
+  .nav-drop { position: static; }
+  .nav-panel {
+    top: 100%; left: var(--s8); right: var(--s8);
+    min-width: 0; max-height: 70vh; overflow: auto;
+  }
+  .nav-panel::before { display: none; }
   .tool { padding: var(--s16); }
   .tool-bar { gap: var(--s16); }
   .btn { width: 100%; padding: 13px 18px; }
@@ -826,6 +1102,10 @@ a:hover { color: var(--accent-dark); }
   .brand-name { display: none; }
   .trust { gap: 0 var(--s12); }
   .trust li + li::before { margin-right: var(--s12); }
+  /* Last-resort guard on very narrow phones: keep the bar one row and let the
+     disclosures scroll instead of wrapping under the brand. */
+  .topnav { overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .topnav::-webkit-scrollbar { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
