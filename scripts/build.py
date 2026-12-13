@@ -3074,6 +3074,7 @@ PAGES.append({
         section("What you get, and why it is ordered that way", """
 <p>Surname first, given name second, no space in Korean and a space in romanization: <strong>김민준</strong> is Kim Minjun. That ordering is not a style choice — Korean writes the family before the individual, and every form in Korea expects it.</p>
 <p>Each result carries the hangul, the given name's syllables and what they carry, and two romanizations are worth knowing: the official Revised Romanization (Gim Minjun) and the form families actually use (Kim Minjun). The generator shows the familiar spelling, because that is what a reader will meet.</p>
+<p>If you only want one gender, two pages do the same job with the pool already restricted: the <a href="{{ROOT}}korean-male-name-generator/">Korean male name generator</a> and the <a href="{{ROOT}}korean-female-name-generator/">Korean female name generator</a>. Here, the <em>Given name for</em> chip changes the pool without leaving the page.</p>
 """),
         section("Why the surname is drawn from twenty, not invented", """
 <p>Roughly half of South Korea carries one of five surnames — 김, 이, 박, 최, 정 — and the top twenty cover the great majority. An invented surname next to a real given name is the single clearest sign that a name was made by someone who does not know Korean naming: it reads the way "John Smithington" would read in English.</p>
@@ -3144,9 +3145,10 @@ PAGES.append({
 <p>The output keeps Korean order, surname first with no space in hangul: 김민준 is Kim Minjun. Two romanizations are worth knowing, the official Revised form (Gim Minjun) and the passport form families actually use (Kim Minjun); the generator shows the familiar spelling and the page explains the difference.</p>
 <p>It is a <strong>random Korean name generator for male names</strong> in the strict sense: random pairing of real entries, no repeats within a batch of twelve, and nothing invented. The Female chip or Any lets you compare against the other pools without leaving the page.</p>
 """),
-        section("Saying it, and writing it on a form", """
-<p>Two vowels carry most of the pronunciation. ㅓ is romanized <em>eo</em> — Seo, Jeong, Hyeon — and sounds closer to "uh" than to "ee-oh". ㅡ is <em>eu</em>, as in Eun and Seung, with no English equivalent; "oo" said with unrounded lips is the usual approximation. The consonants ㄱ, ㅂ and ㄹ sit between English pairs, which is why Kim and Gim are both defensible.</p>
-<p>On a Korean document the family name comes first and the given name is written as one word with no space. In English, keep the two syllables of the given name together (Minjun, not Min Jun) and do not shorten either to an initial.</p>
+        section("What the male pool is made of, and how to choose from it", """
+<p>This library holds 69 masculine given names: 44 common, 24 mid-frequency and exactly one rare (Gaon). Fifty-three are tagged modern and 14 classic. Every one is two syllables — there is no single-syllable male given name here — which matches the modern default for boys.</p>
+<p>Choosing from a batch is a casting decision. A <strong>common</strong> name reads as a peer, because it is what a classroom actually contains: Minjun, Seojun and Doyun are all in the top ten most registered. A <strong>classic</strong> name reads a generation older without sounding invented. The single <strong>rare</strong> entry is the only one that will stand out, which is either the point or the problem, depending on the character.</p>
+<p>Every entry, with its syllables and meaning, is listed on <a href="{{ROOT}}korean-male-names/">Korean male names</a>. If you want the generic tool instead — any surname, either pool — start at the <a href="{{ROOT}}korean-name-generator/">Korean name generator</a>.</p>
 """),
     ],
     "faq": [
@@ -3206,9 +3208,10 @@ PAGES.append({
 <p>The output is surname-first, written without a space in hangul — 김서연 is Kim Seoyeon. The familiar passport romanization is shown rather than the literal Revised form, so 김 appears as Kim rather than Gim while the page documents both.</p>
 <p>This is a <strong>random Korean name generator for female names</strong>: every roll is a fresh random pairing of real entries with no repeat inside the batch, and nothing is assembled from loose syllables. Use the Male chip or Any to move between pools in one click.</p>
 """),
-        section("Saying it, and the romanization to use", """
-<p>The two vowels that trip non-Korean readers are ㅓ (<em>eo</em>, closer to "uh" — Seo, Yeon) and ㅡ (<em>eu</em>, as in Eun, with lips unrounded). The consonants ㄱ, ㅂ and ㄹ fall between English pairs, which is why the same name can be romanized more than one way without either being wrong.</p>
-<p>On a Korean form the family name leads and the given name stays as a single unspaced word. In English keep the given-name syllables together (Seoyeon, not Seo Yeon) and avoid an initial in place of either syllable.</p>
+        section("What the female pool is made of, and how to choose from it", """
+<p>Seventy-four feminine given names sit in the pool below: 42 common, 28 mid-frequency, 4 rare. Modern and classic split 40 to 24. Ten are native Korean words rather than hanja readings, and two of them — 봄 (bom, spring) and 별 (byeol, star) — are the only single-syllable given names anywhere in the library.</p>
+<p>What you keep from a batch depends on what the name has to do. A <strong>modern</strong> name reads as a peer born this decade — Seoyeon, Haeun and Minseo sit in the top ten. A <strong>classic</strong> name dates to an earlier generation. A <strong>native-word</strong> name reads as a deliberate choice, because its meaning arrives whole and there is no hanja to settle, which is also why a native name is the one a reader remembers from a story.</p>
+<p>To read the whole pool with its meanings, see <a href="{{ROOT}}korean-female-names/">Korean female names</a>; the generic <a href="{{ROOT}}korean-name-generator/">Korean name generator</a> takes any surname and either pool.</p>
 """),
     ],
     "faq": [
