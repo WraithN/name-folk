@@ -1186,6 +1186,7 @@ def tool_shelf_list():
         "</div>"
         '<div class="tool-head"><p class="tool-status" id="tally"></p></div>'
         "</div>"
+        '<p class="hint">Here for a fantasy elf rather than the Christmas scout? The <a href="' + ROOT_TOKEN + 'elf-name-generator/">elf name generator</a> builds Tolkien-style names instead.</p>'
         '<div class="tool-main">'
         '<div class="listwrap">'
         '<div class="row row-head"><span>Name</span><span>What it suits</span><span>For</span></div>'
@@ -1384,13 +1385,13 @@ PAGES.append({
 PAGES.append({
     "path": "/chinese-last-names/",
     "dir": "chinese-last-names",
-    "title": "Chinese Surnames and Last Names — 109 With Pinyin and Meaning",
-    "desc": ("The 109 most common Chinese surnames — the same list as Chinese last names — with pinyin, "
-             "meaning, frequency rank, and the English spellings people actually meet (Lee, Chang, Wong)."),
-    "h1": "Chinese surnames and last names",
-    "lead": ("A Chinese surname is one character, inherited, and the same family turns up as Lee and Li, Chang "
-             "and Zhang, Wong and Huang — one name, four romanization systems. Here are 109, with the "
-             "characters, the reading and the meaning."),
+    "title": "Chinese Surnames: 109 Common Last Names With Pinyin and Meaning",
+    "desc": ("Chinese surnames: the 109 most common, with pinyin, meaning, frequency rank, and the English "
+             "spellings people actually meet (Lee, Chang, Wong). The same list as Chinese last names."),
+    "h1": "Chinese surnames: the 109 most common last names",
+    "lead": ("Chinese surnames are one character each, inherited, and written before the given name. The same "
+             "family turns up as Lee and Li, Chang and Zhang, Wong and Huang — one name, four romanization "
+             "systems. Here are 109 Chinese surnames, with the characters, the reading and the meaning."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "cn-surnames"},
     "tool": tool_list("cn-surnames"),
@@ -1650,7 +1651,7 @@ PAGES.append({
 <p>"My name is…" is 我叫… (wǒ jiào…), which takes the full name and needs no verb for "is". Chinese rarely uses a copula when introducing a name, and that is the single most common thing non-speakers get wrong in the first sentence.</p>
 """),
         section("The twenty most common surnames", """
-<p>Ranked by how often the surname is carried today. The full list — a hundred and nine, with the reading and the character gloss for each — is on the <a href="{{ROOT}}chinese-last-names/">Chinese last names</a> page.</p>
+<p>Ranked by how often the surname is carried today. The full list — a hundred and nine <a href="{{ROOT}}chinese-last-names/">Chinese surnames</a>, each with its reading and character gloss — is on its own page.</p>
 """ + top_surnames_html(20), wide=True ),
         section("Where the meaning comes from", """
 <p>Two layers, and it is worth keeping them apart.</p>
@@ -1744,6 +1745,7 @@ PAGES.append({
 <li><strong>A Chinese name</strong> is for living under: colleagues, friends, a name you introduce yourself with. It has a surname, characters with meanings, and it is judged by the same tests as any Chinese name — sound, family, use.</li>
 </ul>
 <p>Many people end up with both, and they are not translations of each other. If you want the second one, this site's <a href="{{ROOT}}">Chinese name generator</a> builds one from the surname and given-name library, and <a href="{{ROOT}}chinese-names/">the Chinese names guide</a> explains what the characters are doing.</p>
+<p>If you take that option, choose the surname with the most care: it is the part that implies a family. The ranked list of <a href="{{ROOT}}chinese-last-names/">Chinese surnames</a> shows which ones read as ordinary and which as deliberate, so you do not pick a rare one by accident.</p>
 """),
         section("How your name will actually be shortened", """
 <p>Chinese speakers clip foreign names in speech, usually to the first two characters. 迈克尔 becomes 迈克 (Mike), 克里斯托弗 becomes 克里斯 (Chris), 亚历山大 becomes 亚历 (Alex). This is not laziness — three-character transliterations are long by Chinese standards, where a full name is three characters including the surname.</p>
@@ -1799,6 +1801,7 @@ PAGES.append({
 <li><strong>Characters already in use</strong> — a cousin, an uncle, a grandfather. Reusing a senior relative's character is the most common reason a name is rejected after the fact.</li>
 <li><strong>Taboo characters</strong> — a character in an ancestor's name is avoided in many families, even today.</li>
 </ul>
+<p>The surname itself is inherited rather than chosen, so this test is mostly about the given name. If you are choosing a Chinese name from scratch instead of checking one you already have, the ranked list of <a href="{{ROOT}}chinese-last-names/">Chinese surnames</a> shows which family names are ordinary (Wang, Li, Zhang) and which announce a deliberate choice.</p>
 """),
         section("Test three: does it fit the use", """
 <p>The same name is judged differently depending on what it is for, and a name that passes one test can fail another.</p>
@@ -2390,7 +2393,7 @@ PAGES.append({
     "modecfg": {"mode": "list", "source": "shelf"},
     "tool": tool_shelf_list(),
     "sections": [
-        section("How to pick one in thirty seconds", """
+        section("Elf on the Shelf name ideas: how to pick one in thirty seconds", """
 <p>Three tests, in this order.</p>
 <ul>
 <li><strong>Can a five-year-old shout it across a room?</strong> Two syllables beats three. <em>Buddy</em> and <em>Pip</em> survive the school run; <em>Clementine</em> does not, and the child will shorten it anyway.</li>
@@ -2398,7 +2401,7 @@ PAGES.append({
 <li><strong>Does it match what the elf actually does?</strong> This is the part that makes the name stick. A tidy elf called <em>Pickles</em> is a running argument; a destructive one called <em>Pickles</em> is a punchline.</li>
 </ul>
 """),
-        section("Match the name to the mischief", """
+        section("Character names that match the mischief", """
 <p>Every note in the list above is about behavior, because that is what a name is for here. Some patterns:</p>
 <ul>
 <li><strong>The tidy elf</strong> — <em>Toby</em>, <em>Eli</em>, <em>Hazel</em>. Gets the gentle names, and the gentle jokes.</li>
@@ -3746,7 +3749,7 @@ def headers_file():
         "  X-Frame-Options: DENY",
         "  Permissions-Policy: camera=(), microphone=(), geolocation=()",
         "  Strict-Transport-Security: max-age=31536000",
-        # img-src allows the two partner-badge hosts (footer badges); keep everything else same-origin.
+        # img-src allows the partner-badge hosts (footer badges); keep everything else same-origin.
         "  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https://findaifor.me https://mydentify.com https://thesaasdir.com https://newproduct.app https://indielineup.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; upgrade-insecure-requests",
         "",
         "# Filenames never change, so the URL carries a content hash instead.",
