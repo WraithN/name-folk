@@ -250,4 +250,4 @@ npx wrangler pages deploy site --project-name name-folk --branch main
 3. 在 GSC 提交 `https://namefolk.app/sitemap.xml`
 4. **不要在绑域名之前把 `*.pages.dev` 交给搜索引擎**：canonical 指向正式域，先收录预览版等于自己造重复内容
 
-`CF_ANALYTICS_TOKEN` 留空时不会输出任何统计脚本（零跟踪）；填了 Cloudflare Web Analytics 的 token 后会多一个 `static.cloudflareinsights.com` 的 beacon，`_headers` 里的 CSP 已经放行它。
+统计脚本由 `scripts/build.py` 顶部两个常量控制：`CF_ANALYTICS_TOKEN` 留空则不输出 Cloudflare beacon，`PVUV_SITE_ID` 留空则不输出 pvuv 脚本；两个都留空时零第三方脚本。当前只启用 pvuv，且 `analytics_block()` 硬编码 `data-cookieless="always"`（不写 cookie，仅 localStorage 存一个匿名访客 ID）和 `data-sensors="off"`（不采集移动端传感器）。`_headers` 的 CSP 已放行 `www.pvuv.ai`（脚本）与 `in.pvuv.ai`（上报），采集项、处理方与保留方式在隐私页逐条写明。

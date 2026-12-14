@@ -1,12 +1,13 @@
-# Every asset is same-origin here: no CDN, no font host, no analytics
-# unless CF_ANALYTICS_TOKEN is set, so the policy can stay strict.
+# Same-origin by default. The only cross-origin allowances are the
+# partner-badge image hosts (img-src) and the analytics script: its
+# file host in script-src and its ingest endpoint in connect-src.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https://findaifor.me https://mydentify.com https://thesaasdir.com https://newproduct.app https://indielineup.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https://mydentify.com https://thesaasdir.com https://newproduct.app https://indielineup.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.pvuv.ai; connect-src 'self' https://cloudflareinsights.com https://in.pvuv.ai; upgrade-insecure-requests
 
 # Filenames never change, so the URL carries a content hash instead.
 /assets/*
