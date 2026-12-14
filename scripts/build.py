@@ -1407,8 +1407,11 @@ PAGES.append({
 </ul>
 <p>Historically 姓 and 氏 were different things — 姓 marked a lineage, 氏 a branch or territory — but in modern usage 姓 simply means surname, and the two words are used interchangeably.</li>
 """),
-        section("The twenty most common", """
+        section("The twenty most common, with readings and meanings", """
 <p>The first twenty entries in the list above carry a rank, taken from the current frequency table for the People's Republic of China. Rank is a rough ordering, not an exact count: the top few names are separated by fractions of a percent, and the ordering shifts slowly between censuses.</p>
+<p>The top three are 王 (Wáng, king or royal), 李 (Lǐ, plum tree) and 张 (Zhāng, to open, to spread out). They are followed by 刘 (Liú, an old battle-axe), 陈 (Chén, to lay out or old), 杨 (Yáng, poplar), 黄 (Huáng, yellow), 赵 (Zhào) and 吴 (Wú), both ancient state names, and 周 (Zhōu, a circle or all around).</p>
+<p>Eleven to twenty keep the same register: 徐 (Xú, slow, unhurried), 孙 (Sūn, grandchild), 马 (Mǎ, horse), 朱 (Zhū, vermilion red), 胡 (Hú, beard or wild), 郭 (Guō, the outer city wall), 何 (Hé, to carry), 高 (Gāo, tall), 林 (Lín, forest) and 罗 (Luó, a net).</p>
+<p>Read the twenty as a group and the pattern is plain: almost none of them is a compliment. Two are state names, one is a wall, one a forest, two are trees, one an animal, two are colours. A surname recorded what a family was known by — a place, a trade, a thing — which is why the glosses read flat beside a given name, where the wish is placed.</p>
 <p>Ranking matters for one practical reason. If you are picking a surname for a character, a common one reads as an ordinary person and a rare one reads as a deliberate choice. If you are transliterating your own name into a Chinese surname, the most common characters are also the easiest for others to write from memory.</p>
 <p>Once you have a surname, the <a href="{{ROOT}}">Chinese name generator</a> pairs it with a given name from the same library and prints the character, the reading and the meaning together.</p>
 """),
@@ -1532,6 +1535,7 @@ PAGES.append({
 <p>English searchers use four phrasings for the same list: <em>Chinese girl names</em>, <em>Chinese female names</em>, <em>Chinese names for girls</em>, and <em>Chinese women's names</em>. Chinese has one: 女名 (nǚmíng), "female given name". There is no separate naming grammar — a woman's name is not marked, and the same characters can appear in a man's name.</p>
 <p>What actually separates them is convention, and convention moves by decade. 秀, 英, 兰 and 芳 cluster in names from the 1950s–70s. 静, 怡, 欣 and 悦 belong to the 1990s. 一诺, 梓涵 and 可欣 read as 2010s. A name that sounds dated to a Chinese speaker is usually a birth year, not a mistake — which is why the tags on this list name an era rather than a rule.</p>
 <p>The practical consequence: if you want a name that sounds current, you are looking for the character families a decade is using, not for a feminine suffix. Chinese has none.</p>
+<p>A given name is only half of a Chinese name, though. The surname comes first and is fixed by the family, and the ranked list of <a href="{{ROOT}}chinese-last-names/">Chinese surnames</a> covers that half with the reading and the meaning of each.</p>
 """),
     ],
     "faq": [
@@ -1604,6 +1608,7 @@ PAGES.append({
 <p>A Chinese name is fixed for life and appears on a diploma, a business card and a passport. That changes what "a nice name" means.</p>
 <p><strong>Names that age well</strong> tend to be one strong character and one neutral one — 志远, 明轩, 若川 — because the strong half does the characterising and the neutral half keeps it sayable at forty. <strong>Names that date</strong> are the ones that were fashionable in a single decade: 建国 and 卫东 read 1960s the way 子轩 and 浩然 read 2010s. Neither is wrong; both are a birth certificate for the era.</p>
 <p>If you want a name that reads timeless rather than young, avoid the character currently at the top of the popularity chart and check the pair against a person in their fifties: 志远 works at 8 and at 58; some of the prettiest modern pairs do not.</p>
+<p>None of this touches the surname. It is inherited rather than chosen, which is why the ranked list of <a href="{{ROOT}}chinese-last-names/">Chinese surnames</a> is worth reading before the given name rather than after it.</p>
 <p>If you want to see either kind on a full name, the <a href="{{ROOT}}">Chinese name generator</a> builds one from this library and writes the character meanings underneath.</p>
 """),
     ],
@@ -1872,6 +1877,7 @@ PAGES.append({
 <li><strong>Given names</strong> are chosen, unlimited in combination, and carry the meaning a family wanted. Their readings are the hard part, because names use <em>nanori</em> — readings that exist only in names.</li>
 </ul>
 <p>So a name generator that invents a surname is doing something different from one that invents a given name. The <a href="{{ROOT}}japanese-last-names/">surname list</a> is a closed set with meanings; the <a href="{{ROOT}}japanese-girl-names/">girl</a> and <a href="{{ROOT}}japanese-boy-names/">boy</a> name pages are the open side.</p>
+<p>And if the name is not Japanese at all, it is not chosen but transliterated: the <a href="{{ROOT}}japanese-name-converter/">Japanese name converter</a> is the page for that.</p>
 """),
         section("The twenty most common surnames", """
 <p>In frequency order. The full list — a hundred and fifteen, with romaji and the gloss of each character — is on the <a href="{{ROOT}}japanese-last-names/">Japanese last names</a> page.</p>
@@ -1945,6 +1951,7 @@ PAGES.append({
         section("Choosing one", """
 <p>Start from the sound, then check the characters, then check the era you are landing in. If the name reads as a decade you did not intend, that is not a mistake — it is a choice you should make on purpose, especially for a character whose age the reader is meant to infer.</p>
 <p>For a real child, the practical test is simple: can a teacher read it from the register on the first day, and can a clerk write it without asking twice? Both are answered by the reading, not by the meaning.</p>
+<p>All of that assumes the name is Japanese. A name from outside Japan is not chosen from kanji; it is written in katakana, and the <a href="{{ROOT}}japanese-name-converter/">Japanese name converter</a> handles that case from a checked list rather than a rule.</p>
 """),
     ],
     "faq": [
@@ -2003,6 +2010,7 @@ PAGES.append({
 """),
         section("Reading and paperwork", """
 <p>Two practical tests apply to every name on this page. <strong>Can a teacher read it from a register?</strong> If the reading is unusual, the child spends their school years correcting people. <strong>Can a clerk type it?</strong> Every kanji here is in common use (the 常用漢字 set plus standard name characters), so a form will accept it — which is not true of the more inventive names of the 2000s.</p>
+<p>Both tests assume a Japanese name. For a name that is not, the question is not which kanji to choose but which katakana the language already uses for it — the <a href="{{ROOT}}japanese-name-converter/">Japanese name converter</a> answers that one.</p>
 """),
     ],
     "faq": [
@@ -2099,6 +2107,7 @@ PAGES.append({
 <p>The one rule that matters: <strong>the same kanji can be read several ways, and the reading is not derivable from the characters.</strong> 東 is Higashi or Azuma. 上 is Ue or Kami. 角 is Sumi or Kaku. Two different families can share the kanji and pronounce it differently.</p>
 <p>This cuts both ways. When writing a name, the kanji is what identifies it; when speaking, the reading is what identifies it, and you cannot infer one from the other. That is why Japanese forms ask for both, and why name dictionaries list readings rather than translating characters.</p>
 <p>The romaji here uses Hepburn without macrons — <em>Takahashi</em>, not <em>Takahasi</em> or <em>Takahas.hi</em> — because that is the form people type into a search box.</p>
+<p>The reverse problem has its own page. Writing a name that is not Japanese in Japanese does not depend on nanori at all — the spelling is fixed by convention — and the <a href="{{ROOT}}japanese-name-converter/">Japanese name converter</a> works from a 150-entry checked list.</p>
 """),
         section("Regional flavour", """
 <p>Many surnames mark a region. 千葉 (Chiba), 宮崎 (Miyazaki) and 石川 (Ishikawa) are prefecture names used as surnames. 藤 (wisteria) appears in dozens of names — Fujiwara, Fujita, Fujimoto, Sato, Ito, Kato, Ando, Endo — because the Fujiwara clan was politically dominant for centuries and its name spread through branches and loyal retainers.</p>
