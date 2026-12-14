@@ -264,6 +264,15 @@ else:
     locs = re.findall(r"<loc>(.*?)</loc>", sm)
     if sorted(locs) != sorted(BASE + p for p in PAGES):
         fail(f"6. sitemap does not list exactly the {len(PAGES)} pages: {sorted(set(locs) ^ set(BASE + p for p in PAGES))}")
+    # Per-page lastmod (from src/data/lastmod.json). One date for the whole site
+    # tells a crawler nothing changed; a missing or malformed one is worse than
+    # the fallback, so both are checked rather than assumed.
+    lastmods = re.findall(r"<lastmod>(.*?)</lastmod>", sm)
+    if len(lastmods) != len(locs):
+        fail(f"6. sitemap has {len(lastmods)} lastmod dates for {len(locs)} urls")
+    bad = [d for d in lastmods if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)]
+    if bad:
+        fail(f"6. sitemap lastmod is not YYYY-MM-DD: {sorted(set(bad))[:5]}")
 
 robots = os.path.join(SITE, "robots.txt")
 if not os.path.exists(robots):

@@ -22,8 +22,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
 SITE = os.path.join(ROOT, "site")
 BASE = "https://namefolk.app"
-TODAY = "2026-12-04"
-
 # The AI studio is built but not published. One switch: it removes the page, the
 # nav item, the footer link, the home-page index entry, its related links, its
 # place in the sitemap, and the copy on /about/ and /terms/ that points at it —
@@ -33,9 +31,36 @@ TODAY = "2026-12-04"
 AI_STUDIO = False
 
 # One source for the date: the sitemap lastmod and the footer must agree, or the
-# page claims an older update than the file that describes it.
-_UPDATED = date(*[int(x) for x in TODAY.split("-")])
-UPDATED_HUMAN = f"{_UPDATED.day} {_UPDATED.strftime('%B')} {_UPDATED.year}"
+# page claims an older update than the file that describes it. The date is per
+# page and comes from src/data/lastmod.json, which scripts/lastmod.py derives
+# from git history — that keeps the build a pure function of committed files,
+# which the deploy check ("committed site/ must match a fresh build") needs.
+# TODAY is only the fallback for a page that has no recorded date yet.
+TODAY = "2026-12-04"
+
+
+def _load_lastmod():
+    path = os.path.join(SRC, "data", "lastmod.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            raw = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    return {k: v for k, v in raw.items()
+            if not k.startswith("_") and isinstance(v, str)}
+
+
+LASTMOD = _load_lastmod()
+
+
+def page_date(path):
+    """The date one page last changed, for its sitemap entry and its footer."""
+    return LASTMOD.get(path, TODAY)
+
+
+def human_date(iso):
+    d = date(*[int(x) for x in iso.split("-")])
+    return f"{d.day} {d.strftime('%B')} {d.year}"
 
 # Internal links are page-relative, never absolute. BASE stays in canonical,
 # og:url, JSON-LD and sitemap; <a href> uses this token so the same build works
@@ -4025,7 +4050,7 @@ def build():
             "{{CRUMB}}": crumbs(trail, root),
             "{{OGIMAGE}}": BASE + "/assets/og.png",
             "{{YEAR}}": "2026",
-            "{{UPDATED}}": UPDATED_HUMAN,
+            "{{UPDATED}}": human_date(page_date(page["path"])),
             "{{MODECFG}}": json.dumps(page["modecfg"], ensure_ascii=False),
             "{{ROOT}}": root,
             "{{ASSET_V}}": asset_v,
@@ -4052,7 +4077,8 @@ def build():
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for url in sitemap:
-        sm.append(f"  <url><loc>{url}</loc><lastmod>{TODAY}</lastmod>"
+        lastmod = page_date(url[len(BASE):] if url.startswith(BASE) else "/")
+        sm.append(f"  <url><loc>{url}</loc><lastmod>{lastmod}</lastmod>"
                   "<changefreq>weekly</changefreq><priority>"
                   + ("1.0" if url == BASE + "/" else "0.8") + "</priority></url>")
     sm.append("</urlset>")
