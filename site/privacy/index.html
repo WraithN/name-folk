@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy — What Namefolk Collects, in Plain English</title>
-<meta name="description" content="Namefolk keeps no accounts and sets no cookies. Here is exactly what is recorded when you use the site, including its one cookieless analytics script, where it goes, and how to have it deleted.">
+<meta name="description" content="Namefolk keeps no accounts and sets no cookies. Here is exactly what is recorded when you use the site, including the cookieless analytics scripts, where it goes, and how to have it deleted.">
 <link rel="canonical" href="https://namefolk.app/privacy/">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Namefolk">
 <meta property="og:title" content="Privacy — What Namefolk Collects, in Plain English">
-<meta property="og:description" content="Namefolk keeps no accounts and sets no cookies. Here is exactly what is recorded when you use the site, including its one cookieless analytics script, where it goes, and how to have it deleted.">
+<meta property="og:description" content="Namefolk keeps no accounts and sets no cookies. Here is exactly what is recorded when you use the site, including the cookieless analytics scripts, where it goes, and how to have it deleted.">
 <meta property="og:url" content="https://namefolk.app/privacy/">
 <meta property="og:image" content="https://namefolk.app/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -42,7 +42,7 @@
 
     <header class="pagehead">
       <h1>Privacy</h1>
-      <p class="lead">There is no account and no cookie here. Three things get recorded — page views from a cookieless analytics script, a separate counter when a page produces a name, and an email address if you type one — each described below in the order it happens.</p>
+      <p class="lead">There is no account and no cookie here. Three things get recorded — page views counted by two cookieless analytics scripts, a separate counter when a page produces a name, and an email address if you type one — each described below in the order it happens.</p>
       <ul class="trust">
         <li>Free</li>
         <li>No sign-up</li>
@@ -59,25 +59,26 @@
 <div class="prose"><section><h2>A page view that produces a name is counted</h2><div class="sec-body">
 <p>When a page produces a name, one row is written with four values: the kind of event, the page path, the generated name, and which library it came from. That is how the site knows which pages are used and which features people ask for.</p>
 <p><strong>Not written in this row:</strong> your IP address, your browser or device, or the page you arrived from. There is no identifier in it at all, which means these rows cannot be traced back to you even in principle. The separate analytics script described next does collect some of those things, which is why it gets its own section.</p>
-</div></section><section><h2>A cookieless analytics script counts ordinary page views</h2><div class="sec-body">
+</div></section><section><h2>Two cookieless analytics scripts count ordinary page views</h2><div class="sec-body">
 <p>Every page loads one small script from pvuv.ai, an analytics service, to count ordinary page views and sessions and to see which pages are read most and where readers arrive from. It runs in <strong>cookieless mode</strong> and writes nothing to your browser at all: no cookie, no local storage, no persistent identifier. The visitor and session ids are random values kept in the page's memory for that one page load and discarded afterwards, which means two separate visits cannot be joined into one person by anything stored on your device.</p>
 <p>The events it sends contain the page path, the page you arrived from (including any UTM campaign parameters), your screen size, language and time zone, and coarse device signals the service uses to separate people from bots. Your IP address reaches the service only to be turned into a keyed hash and is never stored as plain text; nothing on this site gives it your name or email address. The service's own privacy policy is at <a href="https://www.pvuv.ai/privacy">pvuv.ai/privacy</a>.</p>
-<p>Blocking the script changes nothing about the site — every generator and list works without it, and no feature is gated on being measured.</p>
+<p>The second script is not added by this site's code at all: Cloudflare's edge network injects its own Web Analytics beacon into every response, and it counts the same kinds of page views from the same requests. It is cookieless as well, does not follow visitors across other websites, and is switched on or off in the Cloudflare dashboard rather than in these pages; its statistics stay inside the Cloudflare account that hosts the site.</p>
+<p>Blocking either script changes nothing about the site — every generator and list works without them, and no feature is gated on being measured.</p>
 </div></section><section><h2>An email address, only if you type one</h2><div class="sec-body">
 <p>The site has one form. It asks for an address against a planned feature, so that you can be told if that feature gets built. If you submit it, three things are stored: the address, the feature you picked, and the day.</p>
 <p>An address is also used to send one notification email to the site's operator, so the request is actually seen. That email is relayed by Resend, which processes it as a service provider. Nothing is added to a mailing list, and nothing is sent to you unless the feature you asked for exists.</p>
 </div></section><section><h2>What is not here</h2><div class="sec-body">
-<p>No cookies: the analytics script runs in cookieless mode and nothing else on the site writes one. No Google Analytics, no Meta pixel, no advertising tag. No account, no login, no profile. No selling or sharing of anything with a data broker — the analytics service processes page-view statistics on this site's instructions and is never given an email address or anything you type, so the data here is a set of pseudonymous counters and, if you typed it, an address.</p>
+<p>No cookies: both analytics scripts run in cookieless mode and nothing else on the site writes one. No Google Analytics, no Meta pixel, no advertising tag. No account, no login, no profile. No selling or sharing of anything with a data broker — the analytics services process page-view statistics and are never given an email address or anything you type, so the data here is a set of pseudonymous counters and, if you typed it, an address.</p>
 </div></section><section><h2>Who processes it</h2><div class="sec-body">
 <ul>
-<li><strong>Cloudflare</strong> — hosting, DNS and the edge network that serves the pages.</li>
+<li><strong>Cloudflare</strong> — hosting, DNS and the edge network that serves the pages; the same edge injects the cookieless Web Analytics beacon described above.</li>
 <li><strong>Resend</strong> — relays the single notification email described above.</li>
 <li><strong>pvuv.ai</strong> — receives the cookieless page-view events described above; it stores IP addresses only as keyed hashes and never receives an email address from this site.</li>
 </ul>
 <p>All three are processors acting on the site's instructions. None is given data beyond what the paragraphs above describe.</p>
 </div></section><section><h2>How long it is kept</h2><div class="sec-body">
 <p>Usage rows are kept for 90 days and then deleted — the site only needs a quarter to see a trend. An email address you submitted is kept until the feature ships or until you ask for it to be removed, whichever comes first.</p>
-<p>The analytics service keeps its own statistics under its own retention rules, which do not promise a fixed automatic deletion date. Because the script stores nothing in your browser, there is nothing on your device to clear; each new visit starts from a new random identifier that cannot be linked to the previous one.</p>
+<p>The two services keep their statistics under their own retention rules: pvuv.ai does not promise a fixed automatic deletion date, and Cloudflare's retention is set by the hosting account. Because neither script stores anything in your browser, there is nothing on your device to clear; each new pvuv visit starts from a new random identifier that cannot be linked to the previous one.</p>
 </div></section><section><h2>Asking for it to be deleted</h2><div class="sec-body">
 <p>Email <a href="mailto:support@namefolk.app">support@namefolk.app</a> and say which address you used. It is deleted, along with any usage rows, and you get a reply confirming it. There is no account to close because there is no account.</p>
 <p>Because the usage rows contain no identifier, a deletion request can only cover an email address you actually submitted — the counters cannot be traced to a person by design. The analytics statistics are pseudonymous: they hold no name or email, and because no identifier is stored in the browser, the service's random per-visit ids cannot be tied back to a person or linked across visits; email the address above to ask about any records.</p>

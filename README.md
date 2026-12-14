@@ -250,4 +250,4 @@ npx wrangler pages deploy site --project-name name-folk --branch main
 3. 在 GSC 提交 `https://namefolk.app/sitemap.xml`
 4. **不要在绑域名之前把 `*.pages.dev` 交给搜索引擎**：canonical 指向正式域，先收录预览版等于自己造重复内容
 
-统计脚本由 `scripts/build.py` 顶部两个常量控制：`CF_ANALYTICS_TOKEN` 留空则不输出 Cloudflare beacon，`PVUV_SITE_ID` 留空则不输出 pvuv 脚本；两个都留空时零第三方脚本。当前只启用 pvuv，且 `analytics_block()` 硬编码 `data-cookieless="always"`（不写 cookie、不写 localStorage，访客 ID 只是当次页面加载的内存随机值，无法跨访问关联）和 `data-sensors="off"`（不采集移动端传感器）。`_headers` 的 CSP 已放行 `www.pvuv.ai`（脚本）与 `in.pvuv.ai`（上报），采集项、处理方与保留方式在隐私页逐条写明。
+统计脚本由 `scripts/build.py` 顶部两个常量控制：`CF_ANALYTICS_TOKEN` 留空则不输出 Cloudflare beacon，`PVUV_SITE_ID` 留空则不输出 pvuv 脚本；两个都留空时零第三方脚本。仓库内当前只启用 pvuv，且 `analytics_block()` 硬编码 `data-cookieless="always"`（不写 cookie、不写 localStorage，访客 ID 只是当次页面加载的内存随机值，无法跨访问关联）和 `data-sensors="off"`（不采集移动端传感器）。`_headers` 的 CSP 已放行 `www.pvuv.ai`（脚本）与 `in.pvuv.ai`（上报）。此外 Cloudflare 控制台的 Pages Web Analytics 会在边缘响应里自动注入它自己的无 cookie beacon：它不在本仓库代码中（`CF_ANALYTICS_TOKEN` 仍为空），由控制台开关控制。两类脚本的采集项、处理方与保留方式都在隐私页逐条写明。
