@@ -15,7 +15,7 @@ site/index.html          ← 双击即可，纯静态，file:// 下所有功能�
 ```
 src/data/          名字种子库（人工整理，带 gloss）：chinese.json / japanese.json / elf.json
 src/templates/     页面模板（单文件，token 替换）
-scripts/build.py   生成 29 个页面（AI_STUDIO=True 时 30）+ sitemap.xml + robots.txt + db.js + library.json + 404.html + _headers + _redirects + _routes.json + 审名回执页
+scripts/build.py   生成 33 个页面（AI_STUDIO=True 时 34）+ sitemap.xml + robots.txt + db.js + library.json + 404.html + _headers + _redirects + _routes.json + 审名回执页
 scripts/check_site.py      上线门禁：死链、绝对内链、资源、head、JSON-LD、sitemap、部署文件、审名块接线、AI 面板与库文件
 scripts/test-ai.mjs        /api/name 的测试（node --test，不需要 key）
 scripts/pinyin.py          拼音音节切分 + 英文重拼（/your-name-in-chinese/ 用）
@@ -23,6 +23,7 @@ scripts/expand_library.py  把种子库展开成可入库的 CSV（26,877 行）
 scripts/ttslib.py          腾讯云 TTS 的 TC3 签名与合成调用（凭证读 .dev.vars，不入库不打印）
 scripts/tts_build.py       构建发音音频：234 条 mp3 + audio-manifest.json，内容哈希命名、幂等可跳过、--verify 离线校验（CI 不需要 key）
 scripts/tts-preview.py     十个中文名的试听小样，输出到任意目录，不写 site/（流程见 docs/audio-tts.md）
+scripts/lastmod.py         每页 lastmod：读 git 历史写 src/data/lastmod.json，sitemap 与页脚共用这一个日期；内容提交后运行，--check 检查是否过期
 functions/api/event.js     POST /api/event：漏斗计数（generate / interest_submit，无 cookie 无 IP）
 functions/api/interest.js  POST /api/interest：收邮箱 + 他想要哪个功能（唯一接受访客写入的接口）
 functions/api/name.js      POST /api/name：AI 取名（模型只返回库内下标 + 理由）
@@ -192,6 +193,13 @@ wrangler d1 execute namefolk-events --remote --file db/d1-003-ai-calls.sql
 ```
 python scripts/build.py && python scripts/check_site.py
 node --test scripts/test-ai.mjs        # 12 个用例：无 key、跨域、越界下标、重复、elf 音节、限流、上游 500
+```
+
+改了任何页面内容之后，再同步一次每页日期（否则 sitemap 会声称这些页面没变）：
+
+```
+python scripts/lastmod.py    # 重写 src/data/lastmod.json
+python scripts/build.py      # sitemap 与页脚改用新日期
 ```
 
 没有真 key 时，`wrangler pages dev site` 能跑通整条链路（返回 503 → 页面走兜底）。真实调用要等 Pages 上配了 `OPENAI_API_KEY`；在那之前，**不要**在页面或 README 里声称模型已经跑通。
