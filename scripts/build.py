@@ -1721,6 +1721,7 @@ PAGES.append({
         ("Chinese boy names", "Given names with a masculine lean", "/chinese-boy-names/"),
         ("Your name in Chinese", "Standard transliterations, and when to pick a real name", "/your-name-in-chinese/"),
         ("How to check a Chinese name", "The three tests before you commit", "/chinese-name-check/"),
+        ("Gender neutral names", "Names that carry no gender of their own", "/nonbinary-names/"),
     ],
 })
 
@@ -1938,6 +1939,7 @@ PAGES.append({
         ("Japanese boy names", "Given names with readings and meanings", "/japanese-boy-names/"),
         ("Japanese name generator", "A full name with kanji and reading", "/japanese-name-generator/"),
         ("Your name in Japanese", "Katakana for a name that is not Japanese", "/japanese-name-converter/"),
+        ("Enby names", "The English list, where no script decides the reading", "/nonbinary-names/"),
     ],
 })
 
@@ -2979,6 +2981,7 @@ PAGES.append({
         ("Your name in Korean", "Spell a foreign name in hangul", "/your-name-in-korean/"),
         ("Chinese names", "The three-character neighbour", "/chinese-names/"),
         ("Japanese names", "Surnames, given names and the reading problem", "/japanese-names/"),
+        ("Nonbinary names", "Seventy names used across genders, with pronunciation", "/nonbinary-names/"),
     ],
 })
 
