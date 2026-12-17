@@ -1,6 +1,6 @@
 # Namefolk
 
-`namefolk.app` 的第一批站点：名字全部来自校验过的库；AI 只读需求、从库里挑，不写名字。
+`namefolk.app` 的第一批站点：名字全部来自校验过的库；AI 生成只从库里挑，已有名字复核则把库内事实、模型意见和待人工确认项分开。
 
 ## 直接打开
 
@@ -15,9 +15,9 @@ site/index.html          ← 双击即可，纯静态，file:// 下所有功能�
 ```
 src/data/          名字种子库（人工整理，带 gloss）：chinese.json / japanese.json / elf.json
 src/templates/     页面模板（单文件，token 替换）
-scripts/build.py   生成 33 个页面（AI_STUDIO=True 时 34）+ sitemap.xml + robots.txt + db.js + library.json + 404.html + _headers + _redirects + _routes.json + 审名回执页
+scripts/build.py   生成 33 个页面（AI_STUDIO=True 时 35）+ sitemap.xml + robots.txt + db.js + library.json + 404.html + _headers + _redirects + _routes.json + 审名回执页
 scripts/check_site.py      上线门禁：死链、绝对内链、资源、head、JSON-LD、sitemap、部署文件、审名块接线、AI 面板与库文件
-scripts/test-ai.mjs        /api/name 的测试（node --test，不需要 key）
+scripts/test-ai.mjs        /api/name 与 /api/review 的测试（node --test，不需要 key）
 scripts/pinyin.py          拼音音节切分 + 英文重拼（/your-name-in-chinese/ 用）
 scripts/expand_library.py  把种子库展开成可入库的 CSV（26,877 行）
 scripts/ttslib.py          腾讯云 TTS 的 TC3 签名与合成调用（凭证读 .dev.vars，不入库不打印）
@@ -25,8 +25,10 @@ scripts/tts_build.py       构建发音音频：234 条 mp3 + audio-manifest.jso
 scripts/tts-preview.py     十个中文名的试听小样，输出到任意目录，不写 site/（流程见 docs/audio-tts.md）
 scripts/lastmod.py         每页 lastmod：读 git 历史写 src/data/lastmod.json，sitemap 与页脚共用这一个日期；内容提交后运行，--check 检查是否过期
 functions/api/event.js     POST /api/event：漏斗计数（generate / interest_submit，无 cookie 无 IP）
-functions/api/interest.js  POST /api/interest：收邮箱 + 他想要哪个功能（唯一接受访客写入的接口）
+functions/api/interest.js  POST /api/interest：收邮箱 + 他想要哪个功能（AI 计数写入另见 name.js / review.js）
 functions/api/name.js      POST /api/name：AI 取名（模型只返回库内下标 + 理由）
+functions/api/review.js    POST /api/review：已有中/日/韩名字的 AI 适配复核（库内事实与模型意见分离）
+lib/ai-rate-limit.js       两个 AI 接口共享的每日计数、D1 持久化与 90 天旧行清理
 functions/api/stats.js     GET /api/stats?token=…：聚合 + leads 明细
 db/d1-events.sql           D1 建表语句（events + leads）
 db/d1-002-interest.sql     迁移：把旧的 review_click 口径换成 interest_submit，并加 leads 表
@@ -34,6 +36,7 @@ db/d1-003-ai-calls.sql     AI 每日限额表（可选；不装则退化为内�
 site/              构建产物，这就是要上传的东西
 site/assets/data/library.json  AI 与本地兜底共用的裁剪库（build 生成，勿手改）
 site/assets/js/ai.js        AI 面板：请求成功用服务端结果，失败退回本地按标签挑
+site/assets/js/review.js    已有名字复核：分层报告、复制、重试与不含名字的产品事件
 db/schema.sql      名字库表结构 + pick_names() 加权抽样函数（PostgreSQL）
 docs/名字库设计.md  字段规范、三层成本结构、到 10–20 万的算式
 data/expanded/     展开后的 CSV，列名与 names 表一一对应
@@ -63,7 +66,7 @@ data/expanded/     展开后的 CSV，列名与 names 表一一对应
 1. **中文性别两页的搜索量还没核**。原调研里这两行是 0 且只到 2026-09，量不可用。页面已经做出来了，但「值不值得投外链」要等补查之后才能定。
 2. **名字库现在是 26,877 行，不是 10–20 万**。缺口是「姓 × 名」的算术，扩池子就能到，算式写在 `docs/名字库设计.md` 第 3 节。种子库我按质量优先整理，没有为了凑数生造名字。
 3. **付费没接**。付费点设计是「一次性 $3.99–4.99 解锁批量 100 个 + CSV 导出 + 去广告」，表结构（`entitlements`）已经留好，前端只有免费层，没有任何按钮假装能付款。
-4. **限额分两层**。普通取名仍然不限次数（纯静态，没有后端）；AI 面板是 12 次/网络/天，进程内计数，装了 `d1-003-ai-calls.sql` 并绑定 DB 后才变成跨 isolate 的每日计数。真抗滥用要靠 Cloudflare 的 rate limiting rule。
+4. **限额分两层**。普通取名仍然不限次数（纯静态，没有后端）；AI 取名与已有名字复核共享 12 次/网络/天。未配置 D1 时两个接口共用 isolate 内计数，装了 `d1-003-ai-calls.sql` 并绑定 DB 后变成跨 isolate 的同一行每日计数。真抗滥用要靠 Cloudflare 的 rate limiting rule。
 5. **没有广告位**。免费层挂广告是原方案，但静态站没接任何联盟代码，避免上线初期空版位。
 6. **日文名的读音不做校验**。romaji 是固定列表里的值，不会因为姓和名组合而重新判定读音——真实日语里同一汉字可能有多种读法，这一点页面正文已经写明。
 
@@ -161,9 +164,9 @@ wrangler d1 execute namefolk-events --remote --file db/d1-events.sql
 
 90 天前的数据可以直接删（漏斗只关心一个季度）：`DELETE FROM events WHERE day < date('now','-90 day');`
 
-## AI 取名：/ai-name-generator/ + POST /api/name
+## AI 取名与已有名字复核：/ai-name-generator/、/name-review/
 
-> **状态：已隐藏（2026-12-11）。** `scripts/build.py` 顶部的 `AI_STUDIO = False` 是唯一开关：它不构建页面、不加导航、不加页脚、不进 sitemap、不进首页索引，`/about/` 与 `/terms/` 里指向它的段落也一起消失。线上现在没有任何地方提到 AI，`/ai-name-generator/` 返回 404。`functions/api/name.js` 仍部署着，但没有 key 时只回 503，不会产生费用。
+> **状态：已隐藏（2026-12-17）。** `scripts/build.py` 顶部的 `AI_STUDIO = False` 是唯一开关：它不构建 `/ai-name-generator/` 和 `/name-review/`，也不加导航、页脚、sitemap、首页索引及相关内链，`/about/`、`/privacy/`、`/terms/`、`/pricing/` 与 `/chinese-name-check/` 里指向 AI 功能的段落会回到未上线文案。线上现在没有任何地方提到这两个 AI 工具，两个 URL 都返回 404。`functions/api/name.js` 与 `functions/api/review.js` 仍部署着，但没有 key 时只回 503，不会产生费用。
 
 一句话：**模型只挑，不写。** 它收到的是「编号 + 名字 + 读音 + 释义」的候选清单，返回的是 `{"given": 12, "surname": 3, "why": "..."}`。服务端拿到下标后，**用 library.json 重新组装**名字、读音、释义——模型输出的任何名字文本都不会被采信。所以不可能出现编造的汉字、错的拼音、假的词源。
 
@@ -171,7 +174,18 @@ wrangler d1 execute namefolk-events --remote --file db/d1-events.sql
 - 页面本身是静态的：表单、示例结果、五节说明和 FAQ 都在 HTML 里，关掉 JS 也有内容可读。
 - 硬约束：`/api/name` 只接受同源请求；body ≤ 4KB；culture / gender / tag 全部白名单；蜜罐字段；12 次/网络/天；上游超时 25s；上游错误信息不外泄。
 
-环境变量（Pages 项目 → Settings → Variables）：
+### 已有名字复核：/name-review/ + POST /api/review
+
+面向已经有中/日/韩名字、想判断是否适合本人使用、虚构角色或品牌的欧美访客。它和生成器共用模型配置、`ai_calls` 每日计数及 12 次/网络/天额度，但**不共用“模型只能选库内名字”的约束**，因为用户输入的名字可能在库外。
+
+- 服务端只把**精确命中的库内姓氏/名字**作为已核验事实返回；库外 writing、用户自报的读音/释义都会明确标成未核验。
+- 模型只输出适配判断、优点、注意点和该问母语者的具体问题；不得编造读音、释义、频率、年代、方言谐音结论、商标可注册性或命理判断。
+- 家族“必须包含 / 必须避免”的字符由服务端做确定性的子串检查；完整名字有多种姓氏切分时返回候选，不强行拼一个确定答案。
+- 前端所有模型文本走 `textContent`，报告分为 checked facts / AI opinion / native-speaker questions；支持复制、重置、失败保留表单和 390px 移动布局。
+- pvuv 事件只有 `review_submit` / `review_complete` / `review_error`，属性仅含 culture、use、verdict、matched、error code；**名字、读音、释义、备注、邮箱绝不进入事件**。
+- 复核请求体 ≤ 4KB，上游超时 30s、`max_tokens: 900`；无 key 返回 503，页面明确说不可用，不伪造本地 AI 报告。
+
+环境变量（Pages 项目 → Settings → Variables；两个接口共用）：
 
 | 变量 | 必填 | 说明 |
 |---|---|---|
@@ -186,13 +200,13 @@ wrangler d1 execute namefolk-events --remote --file db/d1-events.sql
 wrangler d1 execute namefolk-events --remote --file db/d1-003-ai-calls.sql
 ```
 
-有 DB 时按 `(day, ip_hash)` 计数，行里**没有 IP、没有名字、没有需求**，只有加盐哈希。真正的抗滥用还是 Cloudflare 面板上的 Rate limiting rule（对 `/api/name` 限速），代码只能兜底。
+有 DB 时按 `(day, ip_hash)` 计数，行里**没有 IP、没有名字、没有需求或复核备注**，只有加盐哈希。`/api/name` 与 `/api/review` 共用同一行计数。真正的抗滥用还是 Cloudflare 面板上的 Rate limiting rule（对 `/api/name`、`/api/review` 限速），代码只能兜底。
 
 **测**：
 
 ```
 python scripts/build.py && python scripts/check_site.py
-node --test scripts/test-ai.mjs        # 12 个用例：无 key、跨域、越界下标、重复、elf 音节、限流、上游 500
+node --test scripts/test-ai.mjs        # 29 个用例：生成器约束/限流 + 复核事实边界、歧义切分、家族字、清洗、文化提示、错误处理与跨接口共享额度
 ```
 
 改了任何页面内容之后，再同步一次每页日期（否则 sitemap 会声称这些页面没变）：
@@ -202,20 +216,21 @@ python scripts/lastmod.py    # 重写 src/data/lastmod.json
 python scripts/build.py      # sitemap 与页脚改用新日期
 ```
 
-没有真 key 时，`wrangler pages dev site` 能跑通整条链路（返回 503 → 页面走兜底）。真实调用要等 Pages 上配了 `OPENAI_API_KEY`；在那之前，**不要**在页面或 README 里声称模型已经跑通。
+没有真 key 时，`wrangler pages dev site` 能跑通生成器的 503 → 本地兜底；复核页则显示 AI 未配置。真实调用要等 Pages 上配了 `OPENAI_API_KEY`，并分别对 `/api/name` 和 `/api/review` 做一次真实 provider 验收；在那之前，**不要**在页面或 README 里声称模型已经跑通。
 
 ### 上线清单（做完之后）
 
 ```
 1. scripts/build.py 顶部：AI_STUDIO = False  →  True
 2. scripts/check_site.py 顶部：AI_STUDIO = False  →  True   （两处必须一致，门禁会报错）
-3. Pages → Settings → Variables：加 OPENAI_API_KEY（可选 OPENAI_MODEL / OPENAI_BASE_URL / AI_SALT）
-4. python scripts/build.py && python scripts/check_site.py && node --test scripts/test-ai.mjs
-5. 提交并 push。环境变量只对新部署生效，所以第 3 步和第 5 步必须一起做
-6. 上线后立刻发一次真实请求，确认返回的是 200 而不是 503
+3. Pages → Settings → Variables：加 OPENAI_API_KEY、AI_SALT（可选 OPENAI_MODEL / OPENAI_BASE_URL）；确认 D1 已执行 `db/d1-003-ai-calls.sql`
+4. 确认 90 天 `ai_calls` 清理与隐私文案一致：D1 计数成功后，每个 isolate 每天首次请求会自动删除旧行；它不是独立定时器，若无 AI 流量，旧行会等下一次请求。需要空闲时也按时删除，可把 `db/d1-003-ai-calls.sql` 里的 DELETE 接到外部计划任务
+5. python scripts/build.py && python scripts/check_site.py && python scripts/linkgraph.py && node --test scripts/test-ai.mjs
+6. 提交并 push。环境变量只对新部署生效，所以第 3 步和第 6 步必须一起做
+7. 上线后分别从 `/ai-name-generator/` 与 `/name-review/` 发一次真实请求，确认 200、报告分层正确、 analytics 无名字，并检查移动布局
 ```
 
-**本地预览**（不上线）：把 `AI_STUDIO` 改成 `True` → `python scripts/build.py` → 用本地静态服务打开 `site/ai-name-generator/`。没有 `/api/name` 时会自动走库内兜底，正好能看那条路径的文案；要看真实调用用 `npx wrangler pages dev site`。
+**本地预览**（不上线）：在临时 worktree 把两处 `AI_STUDIO` 改成 `True` → `python scripts/build.py` → 用本地静态服务打开 `site/ai-name-generator/` 或 `site/name-review/`。静态服务没有 `/api/*`：生成器会走库内兜底，复核页会显示请求失败；要看真实 503/调用链路用 `npx wrangler pages dev site`。不要为了预览在主工作区留下开启状态或提交 `site/name-review/`。
 
 ## 部署
 

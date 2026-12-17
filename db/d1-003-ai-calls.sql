@@ -9,12 +9,14 @@
 -- Apply with:
 --   wrangler d1 execute namefolk-events --remote --file db/d1-003-ai-calls.sql
 --
--- Without this table POST /api/name catches the error and falls back to a
--- counter held in the isolate, so the feature keeps working and the limit gets
--- weaker rather than the page breaking. With it, the limit is shared by every
--- isolate and the global daily ceiling is real.
+-- Without this table /api/name and /api/review catch the error and fall back
+-- to the counter shared by both routes in the isolate, so the feature keeps
+-- working and the limit gets weaker rather than the page breaking. With it,
+-- both routes update the same row and the limit is shared by every isolate.
 --
--- Retention (the privacy page states 90 days):
+-- Retention (the privacy page states 90 days): the shared limiter runs this
+-- delete after the first successful D1 count update per isolate and UTC day.
+-- To enforce deletion even while no AI traffic arrives, schedule it separately:
 --   DELETE FROM ai_calls WHERE day < date('now','-90 day');
 
 CREATE TABLE IF NOT EXISTS ai_calls (

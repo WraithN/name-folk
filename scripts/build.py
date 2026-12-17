@@ -22,13 +22,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
 SITE = os.path.join(ROOT, "site")
 BASE = "https://namefolk.app"
-# The AI studio is built but not published. One switch: it removes the page, the
-# nav item, the footer link, the home-page index entry, its related links, its
-# place in the sitemap, and the copy on /about/ and /terms/ that points at it —
-# so nothing public mentions a feature that is not there. Flip it to True when
-# the studio is finished; scripts/check_site.py carries the same flag and the
-# deployment gate fails loudly if the two disagree.
+# The AI generator and existing-name review are built but not published. One
+# switch removes both pages, their nav/footer/home-index/related links, their
+# sitemap entries and the AI-specific copy on /about/, /privacy/, /terms/,
+# /pricing/ and /chinese-name-check/ — so nothing public mentions a feature
+# that is not there. Flip it to True only after real-provider acceptance;
+# scripts/check_site.py carries the same flag and the deployment gate fails
+# loudly if the two disagree.
 AI_STUDIO = False
+AI_PATHS = {"/ai-name-generator/", "/name-review/"}
 
 # One source for the date: the sitemap lastmod and the footer must agree, or the
 # page claims an older update than the file that describes it. The date is per
@@ -36,7 +38,7 @@ AI_STUDIO = False
 # from git history — that keeps the build a pure function of committed files,
 # which the deploy check ("committed site/ must match a fresh build") needs.
 # TODAY is only the fallback for a page that has no recorded date yet.
-TODAY = "2026-12-04"
+TODAY = "2026-12-18"
 
 
 def _load_lastmod():
@@ -573,6 +575,7 @@ def variant_list_html():
 
 SITE_INDEX = [    ("AI", [
         ("/ai-name-generator/", "AI name generator"),
+        ("/name-review/", "Review an existing name"),
     ]),
     ("Chinese", [
         ("/", "Chinese name generator"),
@@ -633,7 +636,7 @@ def site_index_html(current_path):
     groups = []
     for title, links in SITE_INDEX:
         links = [(href, label) for href, label in links
-                 if AI_STUDIO or href != "/ai-name-generator/"]
+                 if AI_STUDIO or href not in AI_PATHS]
         items = "".join(
             f'<li><a href="{ROOT_TOKEN}{href.lstrip("/")}">{esc(label)}</a></li>'
             for href, label in links if href != current_path
@@ -1148,6 +1151,28 @@ def interest_block(culture):
     """
     if not culture:
         return ""
+    if AI_STUDIO and culture in ("zh", "ja", "ko"):
+        review_culture = {"zh": "chinese", "ja": "japanese", "ko": "korean"}[culture]
+        return (
+            f'<aside class="interest" data-interest-block="{culture}">'
+            '<p class="interest-kicker">AI review available · human review still planned</p>'
+            '<h2 class="interest-h">Is <span data-interest-name>this name</span> right for you?</h2>'
+            '<p class="interest-lead">The <a href="' + ROOT_TOKEN + 'name-review/#' + review_culture + '">'
+            "AI name review</a> assesses the name against the use you choose — a person, a character or a brand — "
+            "and keeps checked library facts separate from its opinion. It cannot certify dialect homophones, "
+            "every Japanese reading, Korean hanja meaning from Hangul or your family's own rules.</p>"
+            '<ul class="interest-list">'
+            "<li><strong>Use the AI report for fit.</strong> It gives concrete strengths, watchouts and questions "
+            "to ask a native speaker; the daily AI limit is shared with the generator.</li>"
+            "<li><strong>Use this form for the planned human review.</strong> Leave an address if you want a person "
+            "to check the sound and family context more deeply when that service exists.</li>"
+            "</ul>"
+            '<p class="interest-caveat">The AI report is a second opinion, not a cultural ruling or a name-safety '
+            "guarantee. Cantonese, Hokkien, Hakka and other language contexts still need a speaker of the language "
+            "your family actually uses.</p>"
+            + interest_box("name-review")
+            + "</aside>"
+        )
     return (
         f'<aside class="interest" data-interest-block="{culture}">'
         '<p class="interest-kicker">Not built yet · leave an address to ask for it</p>'
@@ -1722,7 +1747,11 @@ PAGES.append({
 <li><strong>Family.</strong> A 字辈 character fixed by the generation, an older sibling whose name sets a pattern, a name already used in the household. Ignoring these is the most common reason a name gets rejected after the fact.</li>
 <li><strong>Use.</strong> A name for a person, a character in a novel and a brand are judged by different standards, and a name that passes one can fail the others.</li>
 </ul>
-<p>This site does not sell anything yet; if you want a review of one specific name against those three checks, <a href="{{ROOT}}pricing/">say so on the pricing page</a> and it goes into the queue.</p>
+""" + (
+            """<p>The <a href="{{ROOT}}name-review/">AI name review</a> can assess an existing name against the use you have in mind and list the sound and family questions that still need a native speaker. A deeper human review remains a separate planned service; you can register interest on the <a href="{{ROOT}}pricing/">pricing page</a>.</p>"""
+            if AI_STUDIO else
+            """<p>This site does not sell anything yet; if you want a review of one specific name against those three checks, <a href="{{ROOT}}pricing/">say so on the pricing page</a> and it goes into the queue.</p>"""
+        ) + """
 """),
     ],
     "faq": [
@@ -1877,15 +1906,19 @@ PAGES.append({
 <p><strong>Two characters chosen separately.</strong> A pair can pass every individual check and still not read as a name, because names are recognised as units. That judgement is the one thing that genuinely needs a person who has heard thousands of them.</p>
 <p>If you have not chosen a name yet, start from the <a href="{{ROOT}}">Chinese name generator</a>, then run the three tests above on what it gives you.</p>
 """),
-        section("If you want someone to run them for you", """
-<p>This site does not sell a checker, and there is no automatic one here — an automatic homophone check would need every dialect and would still miss the pair-reading that matters most. What is planned is a review: one name, checked against these three tests by a person, with the dialect limits stated rather than hidden.</p>
-""" + interest_box("name-review"), wide=True ),
+        section("If you want a second opinion" if AI_STUDIO else "If you want someone to run them for you", """
+""" + (
+            """<p>The <a href="{{ROOT}}name-review/">AI name review</a> can assess the name against your stated use, show which readings and meanings are actually in this site's library, and turn the sound and family questions into a list for a native speaker. It does not certify homophones or replace a human dialect check.</p>
+""" if AI_STUDIO else
+            """<p>This site does not sell a checker, and there is no automatic one here — an automatic homophone check would need every dialect and would still miss the pair-reading that matters most. What is planned is a review: one name, checked against these three tests by a person, with the dialect limits stated rather than hidden.</p>
+""" + interest_box("name-review")
+        ), wide=True ),
     ],
     "faq": [
         ("Can I check a Chinese name myself?", "Two of the three tests, yes — family fit and use. The sound test needs a native speaker, because homophones depend on tone and dialect, and no written rule covers both."),
         ("What is the most common mistake?", "Choosing characters one at a time and never reading the whole name aloud. 史珍香 is the famous example: three good characters, one unfortunate word."),
         ("Should I use 五行 or 五格 (name numerology)?", "This page does not. Those systems are widely used in Chinese naming practice, but they are not evidence about how a name sounds or reads, and this site only makes claims it can check. If a family wants them, that is a family decision, not a correction."),
-        ("Why can't a tool check the sound?", "Because the failure mode is a pun in a specific dialect at a specific tone, and the set of dialects is large. A tool would either check Mandarin only and overstate its coverage, or miss the puns that matter."),
+        ("Why can't a tool check the sound?", "Because the failure mode is a pun in a specific dialect at a specific tone, and the set of dialects is large. A tool would either check Mandarin only and overstate its coverage, or miss the puns that matter." + (" The AI review can suggest precise questions for a native speaker, but it does not claim to have heard every dialect." if AI_STUDIO else "")),
         ("Is a name that sounds fine in Mandarin safe everywhere?", "No. Cantonese, Hokkien and Hakka have different homophones. A name clean in Beijing can be a joke in Guangzhou — the check has to happen in the language the family actually speaks."),
     ],
     "related": [
@@ -2738,14 +2771,27 @@ PRICING_INTRO = """
 <p>Nothing here is for sale. The generators are free and stay free; the rest of this page is a list of things people keep asking for, and each one gets built when enough people ask. Leave an address against the one you want and you will hear when it exists — no account, no card, nothing charged.</p>
 """.strip()
 
-PRICE_CARDS = """
+REVIEW_AVAILABLE_ITEM = (
+    "\n      <li><strong>AI name review</strong> — an existing Chinese, Japanese or Korean name, judged against your use; 12 requests per network per day shared with the generator</li>"
+    if AI_STUDIO else ""
+)
+PRICE_FREE_SUB = (
+    "Generators unlimited; AI has a daily limit" if AI_STUDIO else "No account, no limit"
+)
+REVIEW_PLANNED_ITEM = (
+    "<li><strong>Human name review</strong> — native-speaker dialect and family checks beyond the AI report</li>"
+    if AI_STUDIO else
+    "<li><strong>Name review</strong> — homophones, family fit, and the use you state</li>"
+)
+
+PRICE_CARDS = f"""
 <div class="price-grid">
   <div class="price-card price-card-lead">
     <p class="caps">Available now</p>
     <p class="amount">Free</p>
-    <p class="price-sub">No account, no limit</p>
+    <p class="price-sub">{PRICE_FREE_SUB}</p>
     <ul class="price-list">
-      <li>Every generator, unlimited rolls</li>
+      <li>Every generator, unlimited rolls</li>{REVIEW_AVAILABLE_ITEM}
       <li>All eight reference pages</li>
       <li>Copy one name at a time</li>
       <li>Meaning explained for every name</li>
@@ -2758,7 +2804,7 @@ PRICE_CARDS = """
     <ul class="price-list">
       <li><strong>Bulk export</strong> — 100 names in one file, readings and meanings filled in</li>
       <li><strong>Commercial batch</strong> — names cleared for a game, a brand or a novel</li>
-      <li><strong>Name review</strong> — homophones, family fit, and the use you state</li>
+      {REVIEW_PLANNED_ITEM}
       <li><strong>From your own name</strong> — a Chinese or Japanese name built out of the one you already have</li>
     </ul>
     <p class="price-foot">Ask for one below</p>
@@ -2767,7 +2813,7 @@ PRICE_CARDS = """
 """ + interest_box("pricing", options=[
     ("bulk-export", "Bulk export — 100 names in a file"),
     ("commercial-batch", "Commercial batch — cleared for a game or brand"),
-    ("name-review", "Name review — homophones and family fit"),
+    ("name-review", "Human name review — dialect homophones and family fit" if AI_STUDIO else "Name review — homophones and family fit"),
     ("name-from-mine", "From my own name — a Chinese or Japanese name built from mine"),
 ]) + """
 <p class="price-caveat">No payment is connected, no price is set, and nothing on this page can be bought. The list above is a queue, not a catalogue.</p>
@@ -2792,13 +2838,13 @@ PAGES.append({
 """),
         section("What it is not", """
 <p><strong>No language model writes a name here.</strong> Nothing invents a name, a reading or a meaning at request time. That is a deliberate constraint: a model asked for Chinese names will produce three characters that look plausible and are wrong — an unusable name for a person, and a fabricated etymology for a writer.</p>
-<p><strong>Nothing is for sale.</strong> There is no account, no subscription, no price and no checkout. The pages that describe planned features say so in those words, and the only thing a visitor can submit is an email address against a feature they want.</p>
+<p><strong>Nothing is for sale.</strong> There is no account, no subscription, no price and no checkout. The pages that describe planned features say so in those words,""" + (""" and the AI tools accept a name and brief for a report; separately, a visitor can leave an email address against a planned feature.""" if AI_STUDIO else """ and the only thing a visitor can submit is an email address against a feature they want.""") + """</p>
 <p><strong>No invented authority.</strong> The site does not claim to know every dialect, does not promise that a name is free of puns, and does not describe itself as a cultural authority. Where a judgement needs a native speaker, the page says so and stops.</p>
 """),
-        *([section("The one place a model is involved", """
+        *([section("Where the model is involved", """
 <p>The <a href="{{ROOT}}ai-name-generator/">AI studio</a> sends a brief to a language model. The constraint above still holds, because the model is given a numbered list of library entries and answers with numbers and a reason — it never types a name. The name, the reading and the meaning in the result are rebuilt from the library, so the only thing the model can get wrong is the choice, and the choice is printed next to its reason where you can judge it.</p>
-<p>It exists because a filter cannot read a sentence. "Born in winter, nothing my cousin already has, surname stays Li" is a judgement, and a shortlist with reasons is more useful than a hundred names sorted by tag. Without a model configured the same page falls back to the tag picker and says so.</p>
-<p>What it sends: your optional name and the brief, to the model provider. What this site keeps: a salted counter for the daily limit, and nothing else. The <a href="{{ROOT}}privacy/">privacy page</a> has the detail.</p>
+<p>The <a href="{{ROOT}}name-review/">AI name review</a> works the other way round: you bring an existing name, and the model assesses its fit for a person, character or brand. Exact library matches are shown separately from its opinion. If the writing is outside the library, or the reading and meaning are supplied by you, the report says so; the model is not allowed to present those as checked facts.</p>
+<p>Neither feature saves the name or notes you send. What this site keeps is a salted counter for the daily limit, and nothing else. The <a href="{{ROOT}}privacy/">privacy page</a> has the detail.</p>
 """)] if AI_STUDIO else []),
         section("How the libraries are built", """
 <p>Names are curated by hand and stored as data, not generated at runtime. Each entry holds the characters, the reading, a short gloss of the characters, a rarity and, where it is useful, an era tag — because a Chinese name from the 1960s and one from the 2010s are different signals, and a list that ignores that is only half useful.</p>
@@ -2813,18 +2859,18 @@ PAGES.append({
 <p>The data is the product here, and a wrong entry costs more than a missing one.</p>
 """),
         section("How the site is built", """
-<p>Static HTML, generated from the libraries by a script, deployed to Cloudflare. Each list page ships its first hundred rows in the HTML rather than filling them in with JavaScript, so the names exist for a reader with scripts off and for a crawler. The server-side code is a counter and the interest form — neither stores an IP or sets a cookie.""" + (" A third route serves the AI studio and writes a salted hash only to enforce a daily limit." if AI_STUDIO else "") + """ Two cookieless analytics scripts count ordinary page views in the browser and neither writes a cookie; the privacy page spells out exactly what each one stores.</p>
+<p>Static HTML, generated from the libraries by a script, deployed to Cloudflare. Each list page ships its first hundred rows in the HTML rather than filling them in with JavaScript, so the names exist for a reader with scripts off and for a crawler. The server-side code is a counter and the interest form — neither stores an IP or sets a cookie.""" + (" The AI generator and review routes write a salted hash only to enforce their shared daily limit." if AI_STUDIO else "") + """ Two cookieless analytics scripts count ordinary page views in the browser and neither writes a cookie; the privacy page spells out exactly what each one stores.</p>
 """),
     ],
     "faq": [
         ("Is Namefolk a single tool or four?", "One site with four libraries — Chinese, Japanese, Korean and elf — built the same way and sharing one design. A Chinese name and an elf name are not variations of each other, so the pages are separate even though the method is the same."),
         ("Does it use AI to generate names?",
-         "Not to write them. One page sends your brief to a model so it can pick three entries from the library and explain why; the name, the reading and the meaning always come from the library. The other pages involve no model at all."
+         "Not to write them. One page sends your brief to a model so it can pick three entries from the library and explain why; another gives a qualitative second opinion on an existing name. In the generator, the name, reading and meaning always come from the library; in the review, verified facts and AI judgement are shown separately. The other pages involve no model at all."
          if AI_STUDIO else
          "No. Names are stored, not generated by a model, and meanings are glosses of the characters rather than model output. This is the main reason the meanings can be trusted."),
         ("Can I ask for a correction?", "Yes — email support@namefolk.app with the name and what is wrong. Corrections go into the library and every page that lists the name is rebuilt from it."),
         ("Do you collect anything?",
-         "The AI studio sends the name and brief you type to the model provider and stores neither. Beyond that: ordinary page views from two cookieless analytics scripts (nothing stored in the browser; a random in-memory id for that page load only), an aggregate count of page views that produced a name, a salted per-day counter for the AI limit, and any email address someone chooses to leave against a planned feature."
+         "The AI generator and name review send the name, brief or review notes you type to the model provider and this site stores neither. Beyond that: ordinary page views from two cookieless analytics scripts (nothing stored in the browser; a random in-memory id for that page load only), review events containing only culture, use, verdict and error metadata, a separate aggregate count of page views that produced a name, a salted per-day counter for the AI limit, and any email address someone chooses to leave against a planned feature."
          if AI_STUDIO else
          "Three things, all described on the privacy page: ordinary page views from two cookieless analytics scripts (nothing stored in the browser; a random in-memory id for that page load only), an aggregate count of page views that produced a name, and any email address someone chooses to leave against a planned feature. Nothing else."),
     ],
@@ -2844,8 +2890,8 @@ PAGES.append({
             "site, including the cookieless analytics scripts, where it goes, and how to have it deleted.",
     "h1": "Privacy",
     "lead": ("There is no account and no cookie here. "
-             + ("Four things get recorded — page views counted by two cookieless analytics scripts, a name-event "
-                "counter, an email address if you type one, and a salted row for the AI studio's daily "
+             + ("Four things get recorded — page views and product events counted by cookieless analytics, a name-event "
+                "counter, an email address if you type one, and a salted row for the AI tools' daily "
                 "limit — each described below in the order it happens."
                 if AI_STUDIO else
                 "Three things get recorded — page views counted by two cookieless analytics scripts, a separate "
@@ -2861,18 +2907,19 @@ PAGES.append({
 """),
         section("Two cookieless analytics scripts count ordinary page views", """
 <p>Every page loads one small script from pvuv.ai, an analytics service, to count ordinary page views and sessions and to see which pages are read most and where readers arrive from. It runs in <strong>cookieless mode</strong> and writes nothing to your browser at all: no cookie, no local storage, no persistent identifier. The visitor and session ids are random values kept in the page's memory for that one page load and discarded afterwards, which means two separate visits cannot be joined into one person by anything stored on your device.</p>
-<p>The events it sends contain the page path, the page you arrived from (including any UTM campaign parameters), your screen size, language and time zone, and coarse device signals the service uses to separate people from bots. Your IP address reaches the service only to be turned into a keyed hash and is never stored as plain text; nothing on this site gives it your name or email address. The service's own privacy policy is at <a href="https://www.pvuv.ai/privacy">pvuv.ai/privacy</a>.</p>
+<p>The events it sends contain the page path, the page you arrived from (including any UTM campaign parameters), your screen size, language and time zone, and coarse device signals the service uses to separate people from bots. Your IP address reaches the service only to be turned into a keyed hash and is never stored as plain text; nothing on this site gives it your name or email address. The service's own privacy policy is at <a href="https://www.pvuv.ai/privacy">pvuv.ai/privacy</a>.</p>""" + ("""
+<p>The review tool also sends a small product event when you submit or finish a report. It contains the name tradition, intended use, verdict, whether the writing matched the library, and an error code when something fails — never the name, reading, meaning, notes or email address.</p>""" if AI_STUDIO else "") + """
 <p>The second script is not added by this site's code at all: Cloudflare's edge network injects its own Web Analytics beacon into every response, and it counts the same kinds of page views from the same requests. It is cookieless as well, does not follow visitors across other websites, and is switched on or off in the Cloudflare dashboard rather than in these pages; its statistics stay inside the Cloudflare account that hosts the site.</p>
 <p>Blocking either script changes nothing about the site — every generator and list works without them, and no feature is gated on being measured.</p>
 """),
         section("An email address, only if you type one", """
-<p>The site has one form. It asks for an address against a planned feature, so that you can be told if that feature gets built. If you submit it, three things are stored: the address, the feature you picked, and the day.</p>
+""" + ("""<p>The AI review form does not ask for or store an email address. The separate interest form asks for an address against a planned feature, so that you can be told if that feature gets built.""" if AI_STUDIO else """<p>The site has one form. It asks for an address against a planned feature, so that you can be told if that feature gets built.""") + """ If you submit it, three things are stored: the address, the feature you picked, and the day.</p>
 <p>An address is also used to send one notification email to the site's operator, so the request is actually seen. That email is relayed by Resend, which processes it as a service provider. Nothing is added to a mailing list, and nothing is sent to you unless the feature you asked for exists.</p>
 """),
-        *([section("The AI studio", """
-<p>One page sends what you type to a language model: the name you optionally give, the culture, the gender lean, the tags and the brief. That request goes to the model provider configured on this deployment so it can return a shortlist. Nothing else on the site calls a model.</p>
-<p><strong>Not stored by this site:</strong> the name, the brief, the tags, or the model's reply. They exist for the length of the request and are not logged. One row per request is written with a salted hash of your network and the day, only to enforce a daily limit — the salt is a deployment secret, so the row cannot be turned back into an address from the database alone.</p>
-<p><strong>The provider's terms apply to the request itself.</strong> If you would not paste something into a chat window, do not put it in the brief. When no model is configured the page falls back to a picker that runs in your browser against the same public library file, and that path sends nothing anywhere.</p>
+        *([section("The AI generator and name review", """
+<p>Two tools send what you type to a language model. The generator sends your optional name, culture, gender lean, tags and brief so it can return a shortlist. The review sends the existing name, culture, use, priorities, optional reading and meaning, family characters and notes so it can assess fit. These requests go to the model provider configured on this deployment. Nothing else on the site calls a model.</p>
+<p><strong>Not stored by this site:</strong> the names, review notes, readings, meanings, tags or the model's reply. They exist for the length of the request and are not logged in the application database. Each request increments a counter keyed by the day and a salted hash of your network, only to enforce a daily limit shared by both tools — the salt is a deployment secret, so the row cannot be turned back into an address from the database alone.</p>
+<p><strong>The provider's terms apply to the request itself.</strong> If you would not paste something into a chat window, do not put it in the brief or review notes. When no model is configured the generator falls back to a picker that runs in your browser against the same public library file; the review says that it is unavailable rather than pretending to produce an AI report.</p>
 """)] if AI_STUDIO else []),
         section("What is not here", """
 <p>No cookies: both analytics scripts run in cookieless mode and nothing else on the site writes one. No Google Analytics, no Meta pixel, no advertising tag. No account, no login, no profile. No selling or sharing of anything with a data broker — the analytics services process page-view statistics and are never given an email address or anything you type, so the data here is a set of pseudonymous counters""" + (", a salted limit row," if AI_STUDIO else "") + """ and, if you typed it, an address.</p>
@@ -2881,13 +2928,13 @@ PAGES.append({
 <ul>
 <li><strong>Cloudflare</strong> — hosting, DNS and the edge network that serves the pages; the same edge injects the cookieless Web Analytics beacon described above.</li>
 <li><strong>Resend</strong> — relays the single notification email described above.</li>
-<li><strong>pvuv.ai</strong> — receives the cookieless page-view events described above; it stores IP addresses only as keyed hashes and never receives an email address from this site.</li>""" + ("""
-<li><strong>The model provider</strong> — receives the brief for the AI studio request, and nothing else. It is named on the request, not here, because the deployment can point the endpoint at any compatible provider.</li>""" if AI_STUDIO else "") + """
+<li><strong>pvuv.ai</strong> — receives the cookieless page-view events described above""" + (""" and the review product events described above""" if AI_STUDIO else "") + """; it stores IP addresses only as keyed hashes and never receives an email address""" + (""" or reviewed name""" if AI_STUDIO else "") + """ from this site.</li>""" + ("""
+<li><strong>The model provider</strong> — receives the generator brief or the name-review request, including the name and notes you chose to submit. It is named on the request, not here, because the deployment can point the endpoint at any compatible provider.</li>""" if AI_STUDIO else "") + """
 </ul>
 <p>""" + ("All four are processors acting on the site's instructions." if AI_STUDIO else "All three are processors acting on the site's instructions.") + """ None is given data beyond what the paragraphs above describe.</p>
 """),
         section("How long it is kept", """
-<p>Usage rows are kept for 90 days and then deleted — the site only needs a quarter to see a trend. An email address you submitted is kept until the feature ships or until you ask for it to be removed, whichever comes first.""" + (" The AI limit rows are kept for the same 90 days and contain no name, brief or address." if AI_STUDIO else "") + """</p>
+<p>Usage rows are kept for 90 days and then deleted — the site only needs a quarter to see a trend. An email address you submitted is kept until the feature ships or until you ask for it to be removed, whichever comes first.""" + (" The AI limit rows contain no name, brief, review notes or address; during AI use, rows older than 90 days are cleaned up automatically, while cleanup during an idle period waits for the next AI request." if AI_STUDIO else "") + """</p>
 <p>The two services keep their statistics under their own retention rules: pvuv.ai does not promise a fixed automatic deletion date, and Cloudflare's retention is set by the hosting account. Because neither script stores anything in your browser, there is nothing on your device to clear; each new pvuv visit starts from a new random identifier that cannot be linked to the previous one.</p>
 """),
         section("Asking for it to be deleted", """
@@ -2928,13 +2975,13 @@ PAGES.append({
         section("The names are suggestions, not advice", """
 <p>A name from this site is a plausible, defensible combination — not a registered name, not a cultural ruling, and not a legal clearance. Nothing here is trademark advice, and a name you build a brand around deserves its own search.</p>
 """ + ("""
-<p>The <a href="{{ROOT}}ai-name-generator/">AI studio</a> ranks the same library by reading a brief. The ranking is a suggestion about your text, not a judgement about a person, and the characters, readings and meanings still come from the library rather than from the model.</p>
+<p>The <a href="{{ROOT}}ai-name-generator/">AI studio</a> ranks the same library by reading a brief. The ranking is a suggestion about your text, not a judgement about a person, and the characters, readings and meanings still come from the library rather than from the model. The <a href="{{ROOT}}name-review/">AI name review</a> assesses an existing name for your stated use; its verdict and watchouts are AI opinions, not verified readings, cultural rulings, homophone clearance or legal advice.</p>
 """ if AI_STUDIO else "") + """
 <p>Where a judgement needs a native speaker — homophones in a particular dialect, whether a character pair reads as a name — the pages say so rather than guessing. Take that seriously before you print anything permanent.</p>
 """),
         section("Using the names", """
 <p>The names themselves are ordinary combinations of real characters or invented syllables, and you are free to use one for a person, a character or a product name. What you may not do is copy the compiled library in bulk for redistribution or resale — the selection, readings and glosses are the work.</p>
-<p>Do not use the site in a way that degrades it for others: no scraping at a rate that costs the operator money, no automated abuse of the one form on the site.</p>
+<p>Do not use the site in a way that degrades it for others: no scraping at a rate that costs the operator money, no automated abuse of """ + ("""the forms or AI endpoints""" if AI_STUDIO else """the one form on the site""") + """.</p>
 """),
         section("Accuracy and corrections", """
 <p>The data is checked by hand and will still contain mistakes. If a reading is wrong or a meaning is misleading, email <a href="mailto:support@namefolk.app">support@namefolk.app</a> and it gets fixed in the library, which updates every page that lists it.</p>
@@ -3650,6 +3697,174 @@ PAGES.append({
     ],
 })
 
+def review_empty_state():
+    """SSR for the results column: no blank panel and no layout jump when JS starts."""
+    return (
+        '<div class="rv-empty" data-rv-empty>'
+        '<p class="rv-kicker">What you get</p>'
+        '<h2>A report in three layers</h2>'
+        '<ol class="rv-empty-list">'
+        '<li><b>Checked facts.</b> The reading and meaning only when the exact writing is in this site\'s library.</li>'
+        '<li><b>AI fit review.</b> How the name works for the use you chose, with concrete strengths and watchouts.</li>'
+        '<li><b>Human checks.</b> The exact questions to ask a native speaker about sound, dialect and family custom.</li>'
+        '</ol>'
+        '<p class="rv-fact-note">This application does not save your name or notes; only an anonymous daily request '
+        'count is written. The name and context are sent to the configured model provider and are not written to '
+        'this site\'s database.</p>'
+        '</div>'
+    )
+
+
+def review_tool():
+    options = "".join(
+        f'<option value="{cid}">{esc(label)}</option>'
+        for cid, label, _ in AI_CULTURES if cid in ("chinese", "japanese", "korean")
+    )
+    priorities = [
+        ("natural", "Natural"),
+        ("meaning", "Meaning"),
+        ("sound", "Sound"),
+        ("easy-english", "Easy in English"),
+        ("rare", "Distinctive"),
+        ("family", "Family fit"),
+    ]
+    chips_html = "".join(
+        f'<button class="chip" type="button" data-rv-priority="{value}" aria-pressed="false">'
+        + esc(label) + "</button>"
+        for value, label in priorities
+    )
+    return (
+        '<section class="tool tool-ai tool-review">'
+        '<div class="tool-rail">'
+        '<noscript><p class="hint">This review needs JavaScript because the answer comes from the server. '
+        'The <a href="{{ROOT}}chinese-name-check/">DIY Chinese name checks</a> still work without it.</p></noscript>'
+        '<form class="ai-form rv-form" data-review-form action="{{ROOT}}api/review" '
+        'data-root="{{ROOT}}" method="post">'
+        '<div class="field"><label class="field-label" for="rv-culture">Name tradition</label>'
+        f'<select class="search" id="rv-culture" name="culture">{options}</select></div>'
+        '<div class="field"><label class="field-label" for="rv-name" data-rv-name-label>'
+        'Chinese name (characters)</label>'
+        '<input class="search" id="rv-name" name="candidate" type="text" maxlength="40" required '
+        'autocomplete="off" spellcheck="false" aria-describedby="rv-name-hint" '
+        'placeholder="王浩然 / 佐藤陽菜 / 김민준">'
+        '<p class="hint" id="rv-name-hint">Hanzi is best. If you only have pinyin, enter it, but the characters '
+        'and meaning cannot be verified from it.</p></div>'
+        '<div class="field"><label class="field-label" for="rv-use">What is it for?</label>'
+        '<select class="search" id="rv-use" name="use">'
+        '<option value="person">A person — work, school or daily life</option>'
+        '<option value="character">A fictional character</option>'
+        '<option value="brand">A brand or product</option>'
+        '</select></div>'
+        '<div class="field"><span class="field-label" id="rv-priorities-label">What matters most? (optional)</span>'
+        '<div class="chips chips-wrap" role="group" aria-labelledby="rv-priorities-label">'
+        + chips_html + "</div></div>"
+        '<details class="rv-more"><summary>Reading, meaning and family constraints (optional)</summary>'
+        '<div class="rv-more-grid">'
+        '<div class="field"><label class="field-label" for="rv-own-name">Your usual name</label>'
+        '<input class="search" id="rv-own-name" type="text" maxlength="60" autocomplete="off" '
+        'placeholder="Michael — helps judge the English context"></div>'
+        '<div class="field"><label class="field-label" for="rv-reading">Reading you were given</label>'
+        '<input class="search" id="rv-reading" type="text" maxlength="80" autocomplete="off" '
+        'placeholder="Pinyin, romaji or other reading">'
+        '<p class="hint">Treated as your input, not as a verified dictionary reading.</p></div>'
+        '<div class="field"><label class="field-label" for="rv-meaning">Meaning or story you were given</label>'
+        '<textarea class="search" id="rv-meaning" rows="2" maxlength="400" '
+        'placeholder="What the name was chosen to mean"></textarea></div>'
+        '<div class="rv-family-grid">'
+        '<div class="field"><label class="field-label" for="rv-include">Must include</label>'
+        '<input class="search" id="rv-include" type="text" maxlength="12" autocomplete="off" placeholder="e.g. 清"></div>'
+        '<div class="field"><label class="field-label" for="rv-avoid">Must avoid</label>'
+        '<input class="search" id="rv-avoid" type="text" maxlength="24" autocomplete="off" placeholder="e.g. 王"></div>'
+        '</div>'
+        '<div class="field"><label class="field-label" for="rv-brief">Anything else the review should know</label>'
+        '<textarea class="search" id="rv-brief" rows="3" maxlength="500" '
+        'placeholder="Your surname, siblings’ names, the character’s role, target countries…"></textarea></div>'
+        '</div></details>'
+        '<input class="ai-honey" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">'
+        '<button class="btn" type="submit">Review this name</button>'
+        '<p class="hint">Twelve AI requests per network per day, shared with the AI name generator. '
+        'No account. Do not paste private family information you would not send to a chatbot.</p>'
+        '</form>'
+        '<div class="tool-head"><p class="tool-status" id="rv-status" role="status" aria-live="polite">Ready</p></div>'
+        '</div>'
+        '<div class="tool-main"><div id="rv-results" class="rv-results">'
+        + review_empty_state() + "</div></div>"
+        "</section>"
+    )
+
+
+PAGES.append({
+    "path": "/name-review/",
+    "dir": "name-review",
+    "title": "Is My Name Good? Chinese, Japanese & Korean Name Review",
+    "desc": ("Already have a Chinese, Japanese or Korean name? Get an AI second opinion on fit for work, "
+             "a character or a brand, with verified library facts and the questions a native speaker should answer."),
+    "h1": "Is your Chinese, Japanese or Korean name a good fit?",
+    "lead": ("You may already have the characters and still be unsure whether the name works. Enter it below "
+             "and say what it is for. The report separates what this site can verify, what the AI judges, and "
+             "what still needs a native speaker's ear."),
+    "mode": "none",
+    "modecfg": {"mode": "none"},
+    "tool": review_tool(),
+    "extra_js": '<script src="' + ROOT_TOKEN + 'assets/js/review.js?v={{ASSET_V}}"></script>',
+    "trust": ["Free to try", "No sign-up", "Limits stated"],
+    "sections": [
+        section("What “is this name good?” actually means", """
+<p>There is no single score that answers <em>is my Chinese name good?</em> A name for a character in a crime novel, a brand sold in English and a person using it in a Shanghai office should not be judged by the same standard. The useful question is narrower: <strong>does this name fit this use, and what still needs checking?</strong></p>
+<p>The review therefore gives a qualitative second opinion, not a percentage. A promising name can still have a pronunciation problem in one dialect; a mixed name can be exactly right for a fictional character. You choose the context, and the report explains the trade-offs instead of pretending there is one universally correct answer.</p>
+"""),
+        section("Three layers, kept separate", """
+<ul>
+<li><strong>Checked library facts.</strong> If the exact writing matches an entry in this site's Chinese, Japanese or Korean library, its reading and gloss are shown as site data. A surname plus a given-name match verifies those components; it does not prove that every possible reading of the full name is the one you were given.</li>
+<li><strong>AI judgement.</strong> The model considers your stated use, priorities and constraints. It can point out where an English-speaking colleague may stumble, whether a name suits a role, or where a brand explanation may be difficult. That part is opinion, not a dictionary entry.</li>
+<li><strong>Questions for a human.</strong> The report ends with concrete checks to ask a native speaker, especially about speed, tone, dialect and family custom. These are deliberately questions rather than a guarantee that a bad homophone does or does not exist.</li>
+</ul>
+<p>If your name is outside the library, it can still be reviewed for fit, but the report says plainly that the writing is unverified. Any reading or meaning you paste is labelled as yours. The model is told not to turn that into a fabricated etymology, rarity claim or historical period.</p>
+"""),
+        section("Person, character or brand: the criteria change", """
+<p><strong>For a person,</strong> daily usability matters most. Will teachers, colleagues and receptionists be able to say it? Does the romanized form create an unwanted English word? Does it satisfy a generational character or a family taboo? The review weighs repetition, explanations and first impressions rather than treating poetic meaning as enough.</p>
+<p><strong>For a character,</strong> memorability and signal matter more. A name can sound too literary, too ordinary or too modern for the role; that may be a flaw or exactly what the story needs. Family rules can also be part of the fiction rather than obligations for the author.</p>
+<p><strong>For a brand,</strong> the important questions are whether it is easy to say, spell and explain across languages. This tool does <strong>not</strong> check trademarks, domain availability, company registration or regulatory clearance. Those searches still have to be done separately before you put the name on packaging.</p>
+"""),
+        section("The cultural limits are part of the review", """
+<p><strong>Chinese:</strong> Mandarin readings do not settle Cantonese, Hokkien, Hakka or other dialect homophones. The review can identify what to ask, but it cannot certify the full spoken name in every family language. If your family speaks a dialect other than Mandarin, ask specifically about the full name said quickly in that dialect.</p>
+<p><strong>Japanese:</strong> the same kanji can have more than one legitimate reading. A reading absent from this site's library is not automatically wrong, and a matching kanji does not prove your reading is the standard one. If possible, include the reading you were given so the report can distinguish the writing from the sound.</p>
+<p><strong>Korean:</strong> Hangul spelling alone often does not determine the hanja, and different hanja with the same sound can carry different meanings. If you know the hanja, include them in the meaning or context field. Without them, a responsible review should not invent a definitive meaning.</p>
+"""),
+        section("How to get a more useful report", """
+<ul>
+<li>Enter the <strong>exact writing</strong> you were given, not only a romanization. Spaces, apostrophes and Japanese middle dots are ignored when matching the library, but the characters themselves matter.</li>
+<li>Choose one primary use. If the name will serve two purposes, mention the second one in the notes instead of leaving the model to guess.</li>
+<li>Add only constraints that genuinely affect the decision: a required generational character, a character to avoid, the surname it sits beside, or the character's role.</li>
+<li>Label the source of a reading or meaning you supply. “A teacher told us…” and “this is the family's reading” are more useful than presenting an unverified gloss as a fact.</li>
+<li>Do not include addresses, birth dates, private family disputes or other sensitive information. The name and notes go to the model provider; this site does not save them, but the provider's terms apply to the request.</li>
+</ul>
+<p>After the report, use the native-speaker questions rather than asking only “is this okay?” An open question such as “what does the full name sound like when said fast?” catches problems that a yes/no question misses. For a Chinese name, the older <a href="{{ROOT}}chinese-name-check/">three-test DIY checklist</a> walks through that process without AI.</p>
+"""),
+        section("What this review does not decide", """
+<p>It does not issue a cultural certificate, decide whether you are “allowed” to use a name, or rank every name against all alternatives. It also does not use 五行, 五格, 姓名判断, numerology or birth-chart claims. Those systems may matter to a family, but they are not evidence this tool can verify, so they are outside the report rather than dressed up as objective scores.</p>
+<p>If the name is for a child, a legal document or a permanent brand mark, treat the AI report as a second opinion and confirm the reading and family considerations with people who know the language and the actual family context.</p>
+"""),
+    ],
+    "faq": [
+        ("Is my Chinese name good?", "There is no universal score. A good fit depends on whether it is for daily personal use, a character or a brand, and on its sound in the family's language. This review gives practical strengths, watchouts and native-speaker questions rather than declaring the name universally good or bad."),
+        ("Can it check any Chinese name?", "It can accept an arbitrary name and discuss fit, but only exact matches in the curated library have verified readings and glosses. A name outside the library is marked unverified. Supplying pinyin or a meaning helps the discussion, but those remain user-supplied details rather than dictionary facts."),
+        ("Can it check a Japanese name reading?", "It can show a reading when the exact writing is in the library. Japanese kanji may have several valid nanori readings, so an unmatched reading is not automatically incorrect. Include the reading you were given and confirm it with a Japanese speaker or the relevant family record."),
+        ("Can it explain a Korean name from Hangul?", "Only within the checked library. Hangul often does not identify the hanja, so it cannot always fix the meaning. If you know the hanja, provide them; otherwise the report should treat the meaning as unconfirmed rather than guessing."),
+        ("Does it check for bad homophones?", "It can suggest specific Mandarin, Japanese or Korean questions to ask a native speaker, but it does not guarantee that a name is free of unfortunate homophones. Chinese dialect variation in particular cannot be covered by a Mandarin-only check."),
+        ("Is the AI review free?", "Yes, with no account. The generator and review share a limit of 12 AI requests per network per day because each request costs the site owner money. The DIY Chinese checklist and all ordinary name lists remain available without AI."),
+        ("Does it check brand names or trademarks?", "No. The brand-use review covers memorability, explanation and cross-language fit. It does not check trademark, domain, company-name or regulatory availability, and it is not legal clearance."),
+        ("What is stored when I request a review?", "The name, reading, meaning and notes are not saved in this site's database or analytics events. They are sent to the configured model provider for the request. This site writes a salted daily request counter for rate limiting; the provider's own terms govern the content it receives."),
+    ],
+    "related": [
+        ("How to check a Chinese name", "The three DIY tests and their dialect limits", "/chinese-name-check/"),
+        ("Chinese names", "Surname-first structure, meanings and era", "/chinese-names/"),
+        ("Japanese names", "Kanji, readings and surname order", "/japanese-names/"),
+        ("Korean names", "Hangul, hanja and romanization", "/korean-names/"),
+        ("AI name generator", "If you would rather get three new library names", "/ai-name-generator/"),
+    ],
+})
+
 PAGES.append({
     "path": "/nonbinary-names/",
     "dir": "nonbinary-names",
@@ -3771,7 +3986,12 @@ PAGES.append({
 <p>The free generators are not a trial and will not be taken away. Rolling names and reading their meanings costs almost nothing to serve, which is why it can stay free forever. The planned features cost real work — a file built to your columns, a batch cleared for commercial use, a person reading one name against a family — and each one gets built when the addresses asking for it justify the work.</p>
 <p>That means no pre-order, no founding-member discount, no fake checkout button. If a planned feature never gets built, nothing was charged and nothing is owed.</p>
 """ ),
-        section("What the review would check, if it gets built", """
+        section(
+            "What the AI review checks" if AI_STUDIO else "What the review would check, if it gets built",
+            ("""
+<p>The <a href="{{ROOT}}name-review/">AI name review</a> takes an existing Chinese, Japanese or Korean name and the use you state — a person, a character or a brand. It checks the exact writing against this site's library, reports any family include/avoid characters directly, and gives a qualitative second opinion on sound in English, meaning, naturalness and fit.</p>
+<p><strong>The honest part is what it cannot do.</strong> It does not certify dialect homophones, every possible Japanese reading, Korean hanja meaning from Hangul, family custom, trademark availability or luck. The report ends with specific questions for a native speaker. A human review of those language- and family-specific checks remains a separate planned feature.</p>
+""" if AI_STUDIO else """
 <p>You would send the name, the surname it sits next to, who it is for, and anything already fixed in the family — a 字辈 character, an older sibling, a name that is already used. Three checks, in this order:</p>
 <ul>
 <li><strong>Homophones.</strong> The obvious Mandarin collisions, including the ones that only appear once surname and given name are read as one word. If the child will grow up outside China, the romanized name gets read aloud in English too, because that is the version their classmates will use.</li>
@@ -3779,7 +3999,7 @@ PAGES.append({
 <li><strong>Use.</strong> A person, a character in a book, a brand — the same name is judged differently, and it would be judged against the use you state rather than against a generic standard.</li>
 </ul>
 <p><strong>The honest part is what it cannot do.</strong> Pun judgement depends on the dialect a family actually speaks: Cantonese, Hokkien and Hakka do not agree with Mandarin, and a name that is clean in Beijing can be a joke in Guangzhou. Any version of this feature that promises "no puns, guaranteed" is lying to you, and that version will not be built here.</p>
-""" ),
+""" )),
         section("What the bulk export would contain", """
 <p>One row per name, with the fields you would otherwise be copying by hand:</p>
 <ul>
@@ -3961,9 +4181,49 @@ def asset_version():
 # cannot keep a link to a page that no longer exists (which the deploy gate would
 # catch as a dead link, but only after the mistake).
 if not AI_STUDIO:
-    PAGES = [p for p in PAGES if p["path"] != "/ai-name-generator/"]
+    PAGES = [p for p in PAGES if p["path"] not in AI_PATHS]
     for _p in PAGES:
-        _p["related"] = [r for r in _p["related"] if r[2] != "/ai-name-generator/"]
+        _p["related"] = [r for r in _p["related"] if r[2] not in AI_PATHS]
+else:
+    # The review needs at least three ordinary in-page links, not just its own
+    # URL in the sitemap. Add them here so every culture keeps one relevant
+    # entry without duplicating a nearly identical link in each page literal.
+    review_related = {
+        "/chinese-name-check/": (
+            "AI name review", "A second opinion on the name you already have", "/name-review/"),
+        "/chinese-names/": (
+            "Review an existing Chinese name", "Sound, meaning and the use you state", "/name-review/"),
+        "/japanese-names/": (
+            "Review an existing Japanese name", "Kanji, reading uncertainty and use", "/name-review/"),
+        "/japanese-name-converter/": (
+            "Already have a Japanese name?", "Check its fit and the reading questions that remain", "/name-review/"),
+        "/korean-names/": (
+            "Review an existing Korean name", "Hangul, hanja context and English use", "/name-review/"),
+        "/your-name-in-chinese/": (
+            "Already have a Chinese name?", "Review the writing you were given, not a transliteration", "/name-review/"),
+        "/your-name-in-korean/": (
+            "Already have a Korean name?", "Review Hangul, hanja context and practical use", "/name-review/"),
+        "/ai-name-generator/": (
+            "Review a name you already have", "AI fit feedback instead of a new shortlist", "/name-review/"),
+    }
+    for _p in PAGES:
+        if _p["path"] in review_related:
+            _p["related"].append(review_related[_p["path"]])
+
+
+def trust_html(page):
+    if not page.get("trust"):
+        # Keep the original indentation byte-for-byte on existing pages; only
+        # the review replaces these three claims with limits of its own.
+        return (
+            '<ul class="trust">\n'
+            '        <li>Free</li>\n'
+            '        <li>No sign-up</li>\n'
+            '        <li>Every name explained</li>\n'
+            '      </ul>'
+        )
+    items = page["trust"]
+    return '<ul class="trust">' + "".join(f"<li>{esc(item)}</li>" for item in items) + "</ul>"
 
 
 def body_attr(page):
@@ -3995,9 +4255,10 @@ def build():
         # A flipped switch must also delete the page it used to write. Without
         # this the old file survives the build and the deploy keeps serving it,
         # which is exactly the opposite of hiding it.
-        stale = os.path.join(SITE, "ai-name-generator")
-        if os.path.isdir(stale):
-            shutil.rmtree(stale)
+        for stale_name in ("ai-name-generator", "name-review"):
+            stale = os.path.join(SITE, stale_name)
+            if os.path.isdir(stale):
+                shutil.rmtree(stale)
 
     # db.js
     db = {"chinese": chinese_with_audio(), "japanese": japanese_with_audio(),
@@ -4070,6 +4331,7 @@ def build():
             "{{CANONICAL}}": page["canonical"],
             "{{H1}}": esc(page["h1"]),
             "{{LEAD}}": esc(page["lead"]),
+            "{{TRUST}}": trust_html(page),
             "{{TOOL}}": tool_html,
             "{{ANALYTICS}}": analytics_block(),
             "{{PITCH}}": page.get("pitch", ""),

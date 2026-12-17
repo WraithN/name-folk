@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 import { onRequestPost } from "../functions/api/name.js";
+import { onRequestPost as onReviewPost } from "../functions/api/review.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const LIBRARY_PATH = join(HERE, "..", "site", "assets", "data", "library.json");
@@ -288,6 +289,191 @@ test("the rate limit is per network, not global", async () => {
   nextReply = { picks: [{ given: 0, surname: 0, why: "ok" }], note: "" };
   const res = await call(BRIEF, { ip: "198.51.100.43" });
   assert.equal(res.status, 200);
+});
+
+// ------------------------------------------------------------- name review
+
+function reviewRequest(body, ip) {
+  return new Request(ORIGIN + "/api/review", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      origin: ORIGIN,
+      "cf-connecting-ip": ip || "203.0.113.120",
+    },
+    body: JSON.stringify(body),
+  });
+}
+
+async function reviewCall(body, opts = {}) {
+  const res = await onReviewPost({
+    request: reviewRequest(body, opts.ip),
+    env: opts.env || ENV,
+  });
+  const text = await res.text();
+  let data = null;
+  try { data = JSON.parse(text); } catch (e) { data = null; }
+  return { status: res.status, data, raw: text };
+}
+
+const REVIEW = {
+  culture: "chinese",
+  candidate: "李清和",
+  use: "person",
+  priorities: ["natural", "easy-english"],
+  ownName: "Michael",
+  reading: "",
+  meaning: "",
+  mustInclude: "",
+  mustAvoid: "",
+  brief: "I will use it at work in the United States.",
+};
+
+const REVIEW_REPLY = {
+  verdict: "promising",
+  summary: "A practical name for a workplace, with a reading that needs one explanation.",
+  strengths: [
+    { title: "Clear meaning", detail: "The library entry gives a calm, classical reading." },
+    { title: "Easy rhythm", detail: "The two-syllable given name is straightforward." },
+  ],
+  watchouts: [
+    { title: "English pronunciation", detail: "Expect to correct the first reading a few times." },
+  ],
+  nativeChecks: ["Ask a Mandarin speaker to say the full name at conversation speed."],
+  nextStep: "Try it in a short email signature before committing.",
+};
+
+test("review: an exact library name is returned as verified facts", async () => {
+  const cn = library.cultures.chinese;
+  const candidate = cn.surnames[0].name + cn.given[0].name;
+  nextReply = REVIEW_REPLY;
+  const res = await reviewCall({ ...REVIEW, candidate }, { ip: "203.0.113.121" });
+  assert.equal(res.status, 200);
+  assert.equal(res.data.facts.matched, true);
+  assert.equal(res.data.facts.kind, "full");
+  assert.equal(res.data.facts.surname.name, cn.surnames[0].name);
+  assert.equal(res.data.facts.given[0].name, cn.given[0].name);
+  assert.equal(res.data.review.verdict, "promising");
+  assert.match(lastBody.messages[1].content, /Verified library facts/);
+  assert.match(lastBody.messages[1].content, /I will use it at work/);
+});
+
+test("review: a name outside the library is explicitly unverified", async () => {
+  nextReply = REVIEW_REPLY;
+  const res = await reviewCall({ ...REVIEW, candidate: "李不存在" }, { ip: "203.0.113.122" });
+  assert.equal(res.status, 200);
+  assert.equal(res.data.facts.matched, false);
+  assert.equal(res.data.facts.given.length, 0);
+  assert.match(res.data.facts.note, /not in the checked library/);
+  assert.match(lastBody.messages[1].content, /"matched":false/);
+  assert.match(lastBody.messages[0].content, /Only state a reading/);
+});
+
+test("review: an ambiguous surname split returns candidates, not one invented pairing", async () => {
+  nextReply = REVIEW_REPLY;
+  // 정 and 서 are both surname entries, and the same writing also decomposes
+  // with either one. A prefix match alone must not certify one family reading.
+  const res = await reviewCall({ ...REVIEW, culture: "korean", candidate: "정현서" },
+    { ip: "203.0.113.221" });
+  assert.equal(res.status, 200);
+  assert.equal(res.data.facts.matched, true);
+  assert.equal(res.data.facts.ambiguousSplit, true);
+  assert.equal(res.data.facts.surname, null);
+  assert.deepEqual(res.data.facts.surnames.map((s) => s.name).sort(), ["서", "정"]);
+  assert.deepEqual(res.data.facts.order.sort(), ["given-first", "surname-first"]);
+  assert.match(res.data.facts.note, /More than one surname\/given-name split/);
+});
+
+test("review: family include/avoid characters become deterministic flags", async () => {
+  nextReply = REVIEW_REPLY;
+  const res = await reviewCall({
+    ...REVIEW, candidate: "李清和", mustInclude: "清", mustAvoid: "王",
+  }, { ip: "203.0.113.123" });
+  assert.equal(res.status, 200);
+  assert.equal(res.data.facts.family.includesMust, true);
+  assert.equal(res.data.facts.family.containsAvoid, false);
+});
+
+test("review: model text is cleaned and list lengths are capped", async () => {
+  nextReply = {
+    ...REVIEW_REPLY,
+    summary: "<script>alert(1)</script>Clean summary",
+    strengths: Array.from({ length: 8 }, (_, i) => ({ title: "S" + i, detail: "d" })),
+    watchouts: Array.from({ length: 8 }, (_, i) => "w" + i),
+    nativeChecks: Array.from({ length: 8 }, (_, i) => "q" + i),
+  };
+  const res = await reviewCall(REVIEW, { ip: "203.0.113.124" });
+  assert.equal(res.status, 200);
+  assert.equal(res.data.review.summary.includes("<"), false);
+  assert.equal(res.data.review.strengths.length, 3);
+  assert.equal(res.data.review.watchouts.length, 4);
+  assert.equal(res.data.review.nativeChecks.length, 4);
+});
+
+test("review: missing candidate, bad use and unsupported culture are 400", async () => {
+  assert.equal((await reviewCall({ ...REVIEW, candidate: "" }, { ip: "203.0.113.125" })).status, 400);
+  assert.equal((await reviewCall({ ...REVIEW, use: "lucky" }, { ip: "203.0.113.126" })).status, 400);
+  assert.equal((await reviewCall({ ...REVIEW, culture: "elf" }, { ip: "203.0.113.127" })).status, 400);
+  assert.equal((await reviewCall({ ...REVIEW, brief: "x".repeat(5000) },
+    { ip: "203.0.113.132" })).status, 413);
+});
+
+test("review: Japanese and Korean requests are accepted with their own guidance", async () => {
+  nextReply = REVIEW_REPLY;
+  let res = await reviewCall({ ...REVIEW, culture: "japanese", candidate: "李清和" },
+    { ip: "203.0.113.128" });
+  assert.equal(res.status, 200);
+  assert.match(lastBody.messages[1].content, /kanji\/reading ambiguity/);
+
+  res = await reviewCall({ ...REVIEW, culture: "korean", candidate: "이청화" },
+    { ip: "203.0.113.129" });
+  assert.equal(res.status, 200);
+  assert.match(lastBody.messages[1].content, /Hangul alone often does not determine the hanja/);
+});
+
+test("review: malformed model output fails closed and no key means 503", async () => {
+  nextReply = "not JSON at all";
+  let res = await reviewCall(REVIEW, { ip: "203.0.113.130" });
+  assert.equal(res.status, 502);
+  assert.equal(res.data.error, "model_output_invalid");
+
+  res = await reviewCall(REVIEW, { ip: "203.0.113.131", env: { ASSETS: ENV.ASSETS } });
+  assert.equal(res.status, 503);
+  assert.equal(res.data.error, "ai_unconfigured");
+});
+
+test("review: the thirteenth request from one network is rate limited", async () => {
+  nextReply = REVIEW_REPLY;
+  const ip = "203.0.113.222";
+  let last;
+  for (let i = 0; i < 13; i++) {
+    last = await reviewCall(REVIEW, { ip });
+  }
+  assert.equal(last.status, 429);
+  assert.equal(last.data.error, "rate_limited");
+});
+
+test("review: generator and review spend the same fallback daily budget", async () => {
+  const ip = "203.0.113.223";
+  for (let i = 0; i < 12; i++) {
+    if (i % 2 === 0) {
+      nextReply = { picks: [{ given: 0, surname: 0, why: "ok" }], note: "" };
+      const generated = await call(BRIEF, { ip });
+      assert.equal(generated.status, 200, `generator request ${i + 1}`);
+      if (i === 10) assert.equal(generated.data.remaining, 1);
+    } else {
+      nextReply = REVIEW_REPLY;
+      const reviewed = await reviewCall(REVIEW, { ip });
+      assert.equal(reviewed.status, 200, `review request ${i + 1}`);
+    }
+  }
+
+  nextReply = { picks: [{ given: 0, surname: 0, why: "ok" }], note: "" };
+  const generated = await call(BRIEF, { ip });
+  assert.equal(generated.status, 429);
+  nextReply = REVIEW_REPLY;
+  const reviewed = await reviewCall(REVIEW, { ip });
+  assert.equal(reviewed.status, 429);
 });
 
 test.after(() => {

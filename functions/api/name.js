@@ -25,6 +25,8 @@
  *                     and therefore per isolate (see docs/ai-name-studio.md)
  */
 
+import { rateLimit } from "../../lib/ai-rate-limit.js";
+
 const CULTURES = new Set(["chinese", "japanese", "korean", "elf"]);
 const GENDERS = new Set(["any", "male", "female"]);
 const TAG_SHAPE = /^[a-z][a-z-]{0,23}$/;
@@ -33,18 +35,7 @@ const MAX_BODY = 4096;
 const MAX_PICKS = 3;
 const CANDIDATES = 64;
 const SURNAMES = 32;
-const PER_IP_DAY = 12;
-const PER_ISOLATE_DAY = 400;
 const TIMEOUT_MS = 25000;
-
-// Per-isolate fallback limiter. Honest limit: it resets when the isolate does,
-// and it is not shared between colos, so it bounds accidental loops and casual
-// abuse rather than a botnet. The operator-side answer is a Cloudflare rate
-// limiting rule on this path; docs/ai-name-studio.md says so.
-const MEM = new Map();
-function memKey(day, ip) {
-  return day + "|" + ip;
-}
 
 let libraryPromise = null;
 function loadLibrary(env, url) {
@@ -84,12 +75,6 @@ function json(body, status, extra) {
 
 function fail(code, status, extra) {
   return json({ ok: false, error: code }, status, extra);
-}
-
-async function sha256(text) {
-  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(bytes)).slice(0, 16)
-    .map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 /* Which candidates the model sees. The full library is a few hundred names;
@@ -265,41 +250,6 @@ function buildElfPicks(culture, raw, allowedFamilies) {
   return out;
 }
 
-async function rateLimit(env, request, day) {
-  const ip = request.headers.get("cf-connecting-ip") || "unknown";
-  const hash = await sha256((env.AI_SALT || "namefolk") + ":" + ip + ":" + day);
-
-  if (env.DB) {
-    try {
-      await env.DB.prepare(
-        "INSERT INTO ai_calls (day, ip_hash, n) VALUES (?, ?, 1) " +
-        "ON CONFLICT(day, ip_hash) DO UPDATE SET n = n + 1"
-      ).bind(day, hash).run();
-      const mine = await env.DB.prepare(
-        "SELECT n FROM ai_calls WHERE day = ? AND ip_hash = ?"
-      ).bind(day, hash).first();
-      const total = await env.DB.prepare(
-        "SELECT SUM(n) AS n FROM ai_calls WHERE day = ?"
-      ).bind(day).first();
-      return {
-        ok: (mine ? mine.n : 0) <= PER_IP_DAY && (total ? total.n : 0) <= PER_ISOLATE_DAY,
-        hash: hash,
-        stored: true,
-      };
-    } catch (e) {
-      // No ai_calls table yet: the page must keep working, so fall through.
-    }
-  }
-
-  const key = memKey(day, hash);
-  if (MEM.size > 5000) MEM.clear(); // bound the map on a long-lived isolate
-  const next = (MEM.get(key) || 0) + 1;
-  MEM.set(key, next);
-  let sum = 0;
-  for (const [k, v] of MEM) if (k.startsWith(day + "|")) sum += v;
-  return { ok: next <= PER_IP_DAY && sum <= PER_ISOLATE_DAY, hash: hash, stored: false };
-}
-
 export async function onRequestPost({ request, env }) {
   const url = new URL(request.url);
 
@@ -363,7 +313,7 @@ export async function onRequestPost({ request, env }) {
   try {
     limit = await rateLimit(env, request, day);
   } catch (e) {
-    limit = { ok: true, hash: "", stored: false };
+    limit = { ok: true, hash: "", stored: false, remaining: 12 };
   }
   if (!limit.ok) {
     return fail("rate_limited", 429, { "retry-after": "3600" });
@@ -448,7 +398,7 @@ export async function onRequestPost({ request, env }) {
     culture: cultureId,
     model: model,
     source: "library",
-    remaining: limit.stored ? null : Math.max(0, PER_IP_DAY - (MEM.get(memKey(day, limit.hash)) || 0)),
+    remaining: limit.stored ? null : limit.remaining,
   }, 200);
 }
 

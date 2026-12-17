@@ -37,8 +37,8 @@ SITE = os.path.join(ROOT, "site")
 BASE = "https://namefolk.app"
 
 # Must match AI_STUDIO in scripts/build.py. The gate fails loudly if they drift:
-# the page list below names /ai-name-generator/ while the build refuses to write
-# it, so a half-flipped switch cannot reach production.
+# the page list below names the AI pages while the build refuses to write them,
+# so a half-flipped switch cannot reach production.
 AI_STUDIO = False
 
 PAGES = [
@@ -78,7 +78,9 @@ PAGES = [
 ]
 
 if AI_STUDIO:
-    PAGES.insert(PAGES.index("/pricing/"), "/ai-name-generator/")
+    pricing_index = PAGES.index("/pricing/")
+    PAGES.insert(pricing_index, "/ai-name-generator/")
+    PAGES.insert(pricing_index + 1, "/name-review/")
 
 
 class Page(HTMLParser):
@@ -330,7 +332,13 @@ for path in INTEREST_PAGES:
     for marker in ("data-interest-name", "interest-form", "interest.js"):
         if marker not in html:
             fail(f"8. {path}: interest block lacks {marker}")
-    if "<h1" in html.split('<aside class="interest"')[1].split("</aside>")[0]:
+    block_html = html.split('<aside class="interest"')[1].split("</aside>")[0]
+    if AI_STUDIO and path in ("/", "/japanese-name-generator/"):
+        if "AI review available" not in block_html or "name-review/#" not in block_html:
+            fail(f"8. {path}: live AI review is not offered beside the old human-review lead")
+        if "none of them exist yet" in block_html:
+            fail(f"8. {path}: stale copy says every review check is unbuilt")
+    if "<h1" in block_html:
         fail(f"8. {path}: interest block contains an <h1>")
     if "no price is set" not in html and "$" in html.split('<aside class="interest"')[1].split("</aside>")[0]:
         fail(f"8. {path}: interest block mentions a price — nothing is for sale")
@@ -566,6 +574,23 @@ if AI_STUDIO:
         if marker not in ai:
             fail(f"9. /ai-name-generator/: missing {marker}")
 
+    review = raw("/name-review/")
+    for marker in ("data-review-form", "api/review", "assets/js/review.js",
+                   "id=\"rv-name\"", "id=\"rv-culture\"", "data-rv-priority=",
+                   "data-rv-empty", "native speaker"):
+        if marker not in review:
+            fail(f"9. /name-review/: missing {marker}")
+    for source_page in ("/chinese-name-check/", "/chinese-names/",
+                        "/japanese-names/", "/korean-names/"):
+        # Every source here is one directory deep, so ../name-review/ is the
+        # expected relative link in its related block.
+        if 'href="../name-review/"' not in raw(source_page):
+            fail(f"9. {source_page}: no related link to /name-review/")
+else:
+    for hidden in ("ai-name-generator", "name-review"):
+        if os.path.isdir(os.path.join(SITE, hidden)):
+            fail(f"9. /{hidden}/ exists even though AI_STUDIO is off")
+
 lib_path = os.path.join(SITE, "assets", "data", "library.json")
 if not os.path.exists(lib_path):
     fail("9. /assets/data/library.json: the AI library is missing")
@@ -608,11 +633,17 @@ if "Nonbinary names" not in nbpage:
     fail("9. /nonbinary-names/: the h1 is missing")
 
 check_page = raw("/chinese-name-check/")
-for marker in ("史珍香", "字辈", "interest-form"):
+for marker in ("史珍香", "字辈"):
     if marker not in check_page:
         fail(f"9. /chinese-name-check/: missing {marker}")
-if "automatic homophone check" not in check_page:
-    fail("9. /chinese-name-check/: the honesty note about automatic checks is gone")
+if AI_STUDIO:
+    if 'href="../name-review/"' not in check_page or "does not certify homophones" not in check_page:
+        fail("9. /chinese-name-check/: the AI review link or its homophone limit is missing")
+else:
+    if "interest-form" not in check_page:
+        fail("9. /chinese-name-check/: missing the human-review interest form")
+    if "automatic homophone check" not in check_page:
+        fail("9. /chinese-name-check/: the honesty note about automatic checks is gone")
 
 # The hub has to earn its place: a ranked surname table in the HTML, and links
 # out to the four Japanese pages, or it is a doorway with a headline.
