@@ -264,10 +264,14 @@ a:hover { color: var(--accent-dark); }
 .trust li + li::before { content: "·"; margin-right: var(--s16); color: var(--line-2); }
 
 /* The two AI tools share one page family. These are ordinary URLs styled as
-   tabs, so switching works without JS and each page keeps its own title/SEO. */
+   tabs, so switching works without JS and each page keeps its own title/SEO.
+   Staying under the global header keeps the return switch visible after a long
+   review report; the sticky box occupies its normal flow space, so no CLS. */
 .ai-tabs {
   display: flex; align-items: center; gap: var(--s24);
+  position: sticky; top: 64px; z-index: 4;
   margin: calc(-1 * var(--s16)) 0 var(--s24);
+  background: var(--paper);
   border-bottom: 1px solid var(--line-2);
 }
 .ai-tab {

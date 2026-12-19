@@ -27,8 +27,9 @@ enabled preview is deployed. With the flag false:
 
 When enabled, one **AI names** disclosure contains both tools. Their pages also
 share a two-link tab strip (**Name generator** / **Review a name**) below the
-page header. These are ordinary URLs, not JavaScript-only ARIA tabs, so both
-pages keep their own metadata, crawlable content and no-JS navigation.
+page header; it sticks under the global header so the switch remains available
+after a long report. These are ordinary URLs, not JavaScript-only ARIA tabs, so
+both pages keep their own metadata, crawlable content and no-JS navigation.
 
 The Functions are separate from the static build flag. The `name`, `review`,
 `checkout`, `entitlements` and `webhook` routes remain part of the Pages code.
