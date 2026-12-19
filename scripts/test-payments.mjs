@@ -448,6 +448,15 @@ dbTest("full refund uses inherited external id or provider order id and only rev
   for (let i = 0; i < 4; i++) {
     await rateLimit(env, req, day, { tool: "review", freeLimit: 3, accessCode: CODE_A });
   }
+  // Denied retries without a code must not keep incrementing the row and
+  // inflating the site-wide breaker.
+  const retryReq = request("/api/review", {
+    headers: { "cf-connecting-ip": ip }, body: {},
+  });
+  for (let i = 0; i < 10; i++) {
+    await rateLimit(env, retryReq, day, { tool: "review", freeLimit: 3, accessCode: "" });
+  }
+  assert.equal(db.first("SELECT n FROM ai_calls WHERE day = ?", day).n, 4);
   assert.equal(await balance(db, first.codeHash), 4); // 2 left in first + 2 in second
 
   // The refund has neither metadata nor the merchant external id. It must find

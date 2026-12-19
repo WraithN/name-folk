@@ -9,10 +9,12 @@
 -- review text or email. Set a private random AI_SALT in production; an unset
 -- salt uses the code's fixed fallback.
 --
--- n counts requests that reached quota, including later provider failures.
--- Request validation and missing-key/library failures happen before quota;
--- provider failures do not refund free allowance. Paid credits and their
--- separate order/lot/ledger tables are created by 004-ai-packs.sql.
+-- n counts free-allowed attempts (including later provider failures) plus one
+-- exhaustion marker. Further denied retries leave it at freeLimit + 1 rather
+-- than growing without bound. Request validation and missing-key/library
+-- failures happen before quota; provider failures do not refund free allowance.
+-- Paid credits and their separate order/lot/ledger tables are created by
+-- 004-ai-packs.sql.
 --
 -- Apply with:
 --   wrangler d1 execute namefolk-events --remote --file db/d1-003-ai-calls.sql

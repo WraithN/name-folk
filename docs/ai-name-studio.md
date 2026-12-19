@@ -99,6 +99,11 @@ free allowance is exhausted. A paid request:
 3. receives an idempotent refund to that same lot for an upstream/transport
    failure or unusable/invalid model output.
 
+Repeated requests after the free limit is exhausted do not keep incrementing
+the per-network counter. The global aggregate breaker therefore counts
+free-allowed attempts plus paid reservation rows, rather than allowing denied
+retries from one network to inflate it without bound.
+
 `ai_credit_consumption` and `ai_credit_refunds` use `request_id` as their
 idempotency key. If D1 itself is unavailable during compensation, the normal
 error response is still returned and an operator may need to reconcile the
