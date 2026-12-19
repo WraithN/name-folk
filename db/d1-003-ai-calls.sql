@@ -1,18 +1,32 @@
--- 0003 — the AI studio's daily limit.
+-- 0003 — the AI studio's daily free-request counters.
 --
--- One row per (day, hashed network). The row deliberately contains no name, no
--- brief and no address: ip_hash is a salted SHA-256 of the network and the day,
--- truncated to 16 bytes, and the salt lives in the Pages environment (AI_SALT),
--- not in this table. That makes the row useless for identifying anyone even if
--- the database is copied.
+-- One logical row per day + tool + hashed network. Tool is included in the
+-- ip_hash value, so the existing PRIMARY KEY (day, ip_hash) needs no tool
+-- column. The hash also includes the salted network identifier and is
+-- truncated to 16 bytes; AI_SALT lives in the Pages environment, not in this
+-- table. name and review therefore have independent buckets: 1 and 3 free
+-- model requests per network/UTC day. The row contains no IP, name, brief,
+-- review text or email. Set a private random AI_SALT in production; an unset
+-- salt uses the code's fixed fallback.
+--
+-- n counts requests that reached quota, including later provider failures.
+-- Request validation and missing-key/library failures happen before quota;
+-- provider failures do not refund free allowance. Paid credits and their
+-- separate order/lot/ledger tables are created by 004-ai-packs.sql.
 --
 -- Apply with:
 --   wrangler d1 execute namefolk-events --remote --file db/d1-003-ai-calls.sql
 --
--- Without this table /api/name and /api/review catch the error and fall back
--- to the counter shared by both routes in the isolate, so the feature keeps
--- working and the limit gets weaker rather than the page breaking. With it,
--- both routes update the same row and the limit is shared by every isolate.
+-- If preview and production use separate D1 databases, apply this to both.
+-- db/d1-002-interest.sql is an old-event-table upgrade only; a fresh
+-- d1-events.sql already contains leads and the current events schema.
+--
+-- Without this table or a working D1 binding, /api/name and /api/review fall
+-- back to independent per-tool counters in isolate memory. That fallback is
+-- not durable across isolates/restarts and does not support paid credits.
+-- With D1, the same row is updated atomically across isolates. The separate
+-- 400/day aggregate check is a global circuit breaker, not a shared per-user
+-- allowance.
 --
 -- Retention (the privacy page states 90 days): the shared limiter runs this
 -- delete after the first successful D1 count update per isolate and UTC day.

@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
 
@@ -40,8 +40,27 @@ jobs:
       - name: Deploy gate
         run: python scripts/check_site.py
 
-      - name: API tests
-        run: node --test scripts/test-ai.mjs
+      - name: API and payment tests
+        run: node --test scripts/test-ai.mjs scripts/test-payments.mjs
+
+      # Production currently ships with AI_STUDIO=False. Exercise the other
+      # branch too, including the anonymous access-code panels, then restore
+      # the hidden build before the committed-site freshness assertion.
+      - name: Enabled AI Studio build gate
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          for name in ("scripts/build.py", "scripts/check_site.py"):
+              path = Path(name)
+              text = path.read_text(encoding="utf-8")
+              assert text.count("AI_STUDIO = False") == 1, name
+              path.write_text(text.replace("AI_STUDIO = False", "AI_STUDIO = True"), encoding="utf-8")
+          PY
+          python scripts/build.py
+          python scripts/check_site.py
+          python scripts/linkgraph.py
+          git checkout -- scripts/build.py scripts/check_site.py
+          python scripts/build.py
 
       - name: Committed site/ must match a fresh build
         run: |

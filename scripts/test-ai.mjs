@@ -1,12 +1,14 @@
-/* Tests for the one route that spends money.
+/* Tests for the two model routes and their independent free quotas.
  *
  *   node --test scripts/test-ai.mjs
  *
- * No network and no key: the provider is a stub, and the library is the real
- * file the build just wrote. What is asserted is the part that must not drift —
- * that the model can only point at library entries, that a pointer outside the
- * list is dropped rather than rendered, that the readings come from the data,
- * and that the daily limit actually stops the thirteenth request.
+ * Current suite: 29 tests. No real network or OpenAI key is used: the provider
+ * is a stub, and the library is the generated site/assets/data/library.json
+ * (run scripts/build.py first if it is missing). Assertions cover the
+ * library-only generator contract, review fact/opinion boundaries, and the
+ * current limits: the second generator request and fourth review request from
+ * one network are refused, while name/review fallback buckets are independent.
+ * Paid reservation, refund and Waffo tests live in scripts/test-payments.mjs.
  */
 
 import test from "node:test";
@@ -24,6 +26,7 @@ const LIBRARY_PATH = join(HERE, "..", "site", "assets", "data", "library.json");
 const library = JSON.parse(await readFile(LIBRARY_PATH, "utf8"));
 
 let calls = 0;
+let requestSeq = 0;
 let lastBody = null;
 let nextReply = null;
 let nextStatus = 200;
@@ -68,7 +71,10 @@ function request(body, opts = {}) {
     headers: {
       "content-type": "application/json",
       origin: opts.origin || ORIGIN,
-      "cf-connecting-ip": opts.ip || "203.0.113.7",
+      "cf-connecting-ip": opts.ip || (() => {
+        const n = ++requestSeq;
+        return `198.18.${Math.floor(n / 250)}.${(n % 250) + 1}`;
+      })(),
     },
     body: JSON.stringify(body),
   });
@@ -275,14 +281,16 @@ test("the visitor's own name is optional", async () => {
   assert.equal(lastBody.messages[1].content.includes("own name (optional): not given"), true);
 });
 
-test("the daily limit stops the thirteenth request from one network", async () => {
+test("the generator allows one free model request per network and day", async () => {
   nextReply = { picks: [{ given: 0, surname: 0, why: "ok" }], note: "" };
-  let last = null;
-  for (let i = 0; i < 13; i++) {
-    last = await call(BRIEF, { ip: "198.51.100.42" });
-  }
-  assert.equal(last.status, 429);
-  assert.equal(last.data.error, "rate_limited");
+  const first = await call(BRIEF, { ip: "198.51.100.42" });
+  assert.equal(first.status, 200);
+  assert.equal(first.data.quota.freeLimit, 1);
+  assert.equal(first.data.quota.freeRemaining, 0);
+  const second = await call(BRIEF, { ip: "198.51.100.42" });
+  assert.equal(second.status, 429);
+  assert.equal(second.data.error, "rate_limited");
+  assert.equal(second.data.quota.freeLimit, 1);
 });
 
 test("the rate limit is per network, not global", async () => {
@@ -299,7 +307,10 @@ function reviewRequest(body, ip) {
     headers: {
       "content-type": "application/json",
       origin: ORIGIN,
-      "cf-connecting-ip": ip || "203.0.113.120",
+      "cf-connecting-ip": ip || (() => {
+        const n = ++requestSeq;
+        return `198.19.${Math.floor(n / 250)}.${(n % 250) + 1}`;
+      })(),
     },
     body: JSON.stringify(body),
   });
@@ -442,38 +453,29 @@ test("review: malformed model output fails closed and no key means 503", async (
   assert.equal(res.data.error, "ai_unconfigured");
 });
 
-test("review: the thirteenth request from one network is rate limited", async () => {
+test("review: the fourth request from one network is rate limited", async () => {
   nextReply = REVIEW_REPLY;
   const ip = "203.0.113.222";
   let last;
-  for (let i = 0; i < 13; i++) {
+  for (let i = 0; i < 4; i++) {
     last = await reviewCall(REVIEW, { ip });
   }
   assert.equal(last.status, 429);
   assert.equal(last.data.error, "rate_limited");
+  assert.equal(last.data.quota.freeLimit, 3);
 });
 
-test("review: generator and review spend the same fallback daily budget", async () => {
+test("review and generator free budgets are independent in fallback memory", async () => {
   const ip = "203.0.113.223";
-  for (let i = 0; i < 12; i++) {
-    if (i % 2 === 0) {
-      nextReply = { picks: [{ given: 0, surname: 0, why: "ok" }], note: "" };
-      const generated = await call(BRIEF, { ip });
-      assert.equal(generated.status, 200, `generator request ${i + 1}`);
-      if (i === 10) assert.equal(generated.data.remaining, 1);
-    } else {
-      nextReply = REVIEW_REPLY;
-      const reviewed = await reviewCall(REVIEW, { ip });
-      assert.equal(reviewed.status, 200, `review request ${i + 1}`);
-    }
-  }
-
   nextReply = { picks: [{ given: 0, surname: 0, why: "ok" }], note: "" };
-  const generated = await call(BRIEF, { ip });
-  assert.equal(generated.status, 429);
+  assert.equal((await call(BRIEF, { ip })).status, 200);
+  assert.equal((await call(BRIEF, { ip })).status, 429);
+
   nextReply = REVIEW_REPLY;
-  const reviewed = await reviewCall(REVIEW, { ip });
-  assert.equal(reviewed.status, 429);
+  for (let i = 0; i < 3; i++) {
+    assert.equal((await reviewCall(REVIEW, { ip })).status, 200, `review ${i + 1}`);
+  }
+  assert.equal((await reviewCall(REVIEW, { ip })).status, 429);
 });
 
 test.after(() => {

@@ -776,6 +776,48 @@ a:hover { color: var(--accent-dark); }
   .rv-actions .btn { width: 100%; justify-content: center; }
 }
 
+/* ---- anonymous paid credits ---- */
+.ai-access-details {
+  border-top: 1px solid var(--line); padding-top: var(--s12);
+}
+.ai-access-details summary {
+  cursor: pointer; color: var(--ink-2); font-size: 14px; line-height: 1.5;
+}
+.ai-access-details summary:hover { color: var(--accent); }
+.ai-access-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.ai-access-details[open] summary { margin-bottom: var(--s16); }
+.ai-access { display: grid; gap: var(--s12); }
+.ai-access [hidden] { display: none !important; }
+.ai-access-intro, .ai-access-warning {
+  margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65;
+}
+.ai-access-pack { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s12); }
+.ai-access-pack .btn, .ai-code-line .btn {
+  width: auto; margin: 0; padding: 9px 14px; font-size: 12px;
+}
+.ai-access-price { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.ai-access-code {
+  padding-left: var(--s12); border-left: 2px solid var(--accent);
+  display: grid; gap: var(--s12);
+}
+.ai-code-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s8); margin: 0; }
+.ai-code-line code {
+  color: var(--ink); font-size: 12px; line-height: 1.6;
+  overflow-wrap: anywhere; user-select: all;
+}
+.ai-access-restore { display: grid; gap: var(--s8); }
+.ai-access-restore .search { width: 100%; min-width: 0; font-size: 13px; }
+.ai-access-restore .btn { margin: 0; width: 100%; padding: 9px 14px; font-size: 12px; }
+.ai-access-status { margin: 0; }
+.ai-access-checkout {
+  margin: 0; text-align: center; text-decoration: none;
+  padding: 11px 16px; font-size: 12px;
+}
+@media (max-width: 520px) {
+  .ai-access-pack { align-items: stretch; flex-direction: column; }
+  .ai-access-pack .btn, .ai-code-line .btn { width: 100%; }
+}
+
 /* ---------- list ---------- */
 
 .listwrap { margin-top: 0; }
@@ -1227,6 +1269,9 @@ a:hover { color: var(--accent-dark); }
     min-width: 0; max-height: 70vh; overflow: auto;
   }
   .nav-panel::before { display: none; }
+  /* The desktop right-edge rule has higher specificity; mobile panels all use
+     the same full-width card under the bar, including the last culture group. */
+  .nav-drop:last-of-type .nav-panel { left: var(--s8); right: var(--s8); }
   .tool { padding: var(--s16); }
   .tool-bar { gap: var(--s16); }
   .btn { width: 100%; padding: 13px 18px; }
@@ -1250,6 +1295,11 @@ a:hover { color: var(--accent-dark); }
      disclosures scroll instead of wrapping under the brand. */
   .topnav { overflow-x: auto; scrollbar-width: none; max-width: 100%; }
   .topnav::-webkit-scrollbar { display: none; }
+  /* With both AI links, the review entry would otherwise sit beyond the right
+     edge on a phone. Keep the primary review action visible first; the rest
+     of the culture disclosures remain in the same scrollable row. */
+  .topnav-ai { gap: var(--s8); }
+  .topnav-ai .nav-review-link { order: -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -618,7 +618,7 @@ SITE_INDEX = [    ("AI", [
     ]),
     ("This site", [
         ("/about/", "About Namefolk"),
-        ("/pricing/", "Pricing — nothing for sale yet"),
+        ("/pricing/", "Pricing — free AI allowances and optional credit packs" if AI_STUDIO else "Pricing — nothing for sale yet"),
         ("/privacy/", "Privacy"),
         ("/terms/", "Terms of use"),
     ]),
@@ -1163,7 +1163,7 @@ def interest_block(culture):
             "every Japanese reading, Korean hanja meaning from Hangul or your family's own rules.</p>"
             '<ul class="interest-list">'
             "<li><strong>Use the AI report for fit.</strong> It gives concrete strengths, watchouts and questions "
-            "to ask a native speaker; the daily AI limit is shared with the generator.</li>"
+            "to ask a native speaker; review and generator free allowances are separate.</li>"
             "<li><strong>Use this form for the planned human review.</strong> Leave an address if you want a person "
             "to check the sound and family context more deeply when that service exists.</li>"
             "</ul>"
@@ -1326,7 +1326,8 @@ def nav_html(page):
     def href_to(href):
         return (root or "./") if href == "/" else root + href.lstrip("/")
 
-    parts = ['<nav class="topnav" aria-label="Sections">']
+    nav_class = "topnav topnav-ai" if AI_STUDIO else "topnav"
+    parts = [f'<nav class="{nav_class}" aria-label="Sections">']
     for label, short, prefix, children in NAV_TREE:
         # The home page is itself the Chinese generator, so it highlights the
         # Chinese disclosure even though its path is "/".
@@ -1345,8 +1346,14 @@ def nav_html(page):
             "</details>"
         )
     if AI_STUDIO:
-        mark = ' aria-current="page"' if cur.startswith("/ai") else ""
+        mark = ' aria-current="page"' if cur == "/ai-name-generator/" else ""
         parts.append(f'<a class="nav-plain" href="{root}ai-name-generator/"{mark}>AI names</a>')
+        review_mark = ' aria-current="page"' if cur == "/name-review/" else ""
+        parts.append(
+            f'<a class="nav-plain nav-review-link" href="{root}name-review/"{review_mark}>'
+            '<span class="nav-long">Review a name</span>'
+            '<span class="nav-short">Review</span></a>'
+        )
     parts.append("</nav>")
     return "".join(parts)
 
@@ -2767,16 +2774,30 @@ PAGES.append({
 
 # ---------------------------------------------------------------- pricing
 
-PRICING_INTRO = """
-<p>Nothing here is for sale. The generators are free and stay free; the rest of this page is a list of things people keep asking for, and each one gets built when enough people ask. Leave an address against the one you want and you will hear when it exists — no account, no card, nothing charged.</p>
-""".strip()
+PRICING_INTRO = (
+    """<p>The ordinary generators are free and stay free. AI review and AI name selection each have their own daily free allowance. Optional one-time AI credit packs are shown inside the relevant tool only when Waffo checkout is configured; the exact price is displayed before you pay. The other features below are still a queue — leave an address against one and you will hear when it exists.</p>"""
+    if AI_STUDIO else
+    """<p>Nothing here is for sale. The generators are free and stay free; the rest of this page is a list of things people keep asking for, and each one gets built when enough people ask. Leave an address against the one you want and you will hear when it exists — no account, no card, nothing charged.</p>"""
+).strip()
+
+PRICING_WHY_TITLE = "Free allowances and optional credit packs" if AI_STUDIO else "Why nothing is for sale yet"
+PRICING_WHY_BODY = (
+    """<p>The ordinary generators are not a trial and will not be taken away. Rolling names and reading their meanings costs almost nothing to serve. AI requests cost more, so review gets 3 free requests per network per UTC day and AI selection gets 1; these are request allowances for syntactically valid submissions that reach the allowance check; malformed input rejected before that point is not counted. A provider failure still uses a free request, while a paid credit reserved for a failed provider call or unusable model output is returned.</p>
+<p>If the operator has configured Waffo, each tool can offer a separate paid pack of review or name-generation credits. Paid credits are spent only after that network's free allowance for that tool is used. There is no subscription and no account: the browser creates an <strong>NF-… access code</strong>, and the server stores only its SHA-256 hash plus the balance. Save the code — it is the only way to restore paid usage after clearing browser data or changing device. Prices, taxes and the final charge are shown by Waffo checkout, not invented here.</p>
+<p>The planned export, commercial-batch, human-review and name-from-mine features are not included in these AI credit packs and are not pre-sold. If one never gets built, no payment for that feature has been taken.</p>"""
+    if AI_STUDIO else
+    """<p>It is easy to put a price on a page and call the page a product. It is harder to find out whether anyone wants the thing before it exists. So the order here is reversed: ask first, build second, price third.</p>
+<p>The free generators are not a trial and will not be taken away. Rolling names and reading their meanings costs almost nothing to serve, which is why it can stay free forever. The planned features cost real work — a file built to your columns, a batch cleared for commercial use, a person reading one name against a family — and each one gets built when the addresses asking for it justify the work.</p>
+<p>That means no pre-order, no founding-member discount, no fake checkout button. If a planned feature never gets built, nothing was charged and nothing is owed.</p>"""
+)
 
 REVIEW_AVAILABLE_ITEM = (
-    "\n      <li><strong>AI name review</strong> — an existing Chinese, Japanese or Korean name, judged against your use; 12 requests per network per day shared with the generator</li>"
+    "\n      <li><strong>AI name review</strong> — an existing Chinese, Japanese or Korean name, judged against your use; 3 free requests per network per UTC day</li>"
+    "\n      <li><strong>AI name generator</strong> — 1 free model request per network per UTC day; the ordinary generators remain unlimited</li>"
     if AI_STUDIO else ""
 )
 PRICE_FREE_SUB = (
-    "Generators unlimited; AI has a daily limit" if AI_STUDIO else "No account, no limit"
+    "Generators unlimited; separate free AI allowances" if AI_STUDIO else "No account, no limit"
 )
 REVIEW_PLANNED_ITEM = (
     "<li><strong>Human name review</strong> — native-speaker dialect and family checks beyond the AI report</li>"
@@ -2815,9 +2836,11 @@ PRICE_CARDS = f"""
     ("commercial-batch", "Commercial batch — cleared for a game or brand"),
     ("name-review", "Human name review — dialect homophones and family fit" if AI_STUDIO else "Name review — homophones and family fit"),
     ("name-from-mine", "From my own name — a Chinese or Japanese name built from mine"),
-]) + """
+]) + ("""
+<p class="price-caveat">AI credit packs appear in the tool only when Waffo checkout and D1 credit storage are configured. If no pack or price is shown, AI paid checkout is unavailable and nothing can be bought. The other planned features above are a queue, not a catalogue or a pre-order.</p>
+""" if AI_STUDIO else """
 <p class="price-caveat">No payment is connected, no price is set, and nothing on this page can be bought. The list above is a queue, not a catalogue.</p>
-""".strip()
+""").strip()
 
 PAGES.append({
     "path": "/about/",
@@ -2838,13 +2861,15 @@ PAGES.append({
 """),
         section("What it is not", """
 <p><strong>No language model writes a name here.</strong> Nothing invents a name, a reading or a meaning at request time. That is a deliberate constraint: a model asked for Chinese names will produce three characters that look plausible and are wrong — an unusable name for a person, and a fabricated etymology for a writer.</p>
-<p><strong>Nothing is for sale.</strong> There is no account, no subscription, no price and no checkout. The pages that describe planned features say so in those words,""" + (""" and the AI tools accept a name and brief for a report; separately, a visitor can leave an email address against a planned feature.""" if AI_STUDIO else """ and the only thing a visitor can submit is an email address against a feature they want.""") + """</p>
+""" + (
+"""<p><strong>Free tools, with optional AI credits.</strong> There is no account and no subscription. The ordinary generators are free; the AI tools have separate daily free allowances, and may offer one-time paid credit packs through Waffo when the operator has configured them. If no pack or price is shown in the tool, paid checkout is unavailable. Separately, a visitor can leave an email address against a planned feature.</p>""" if AI_STUDIO else """<p><strong>Nothing is for sale.</strong> There is no account, no subscription, no price and no checkout. The pages that describe planned features say so in those words, and the only thing a visitor can submit is an email address against a feature they want.</p>"""
+) + """
 <p><strong>No invented authority.</strong> The site does not claim to know every dialect, does not promise that a name is free of puns, and does not describe itself as a cultural authority. Where a judgement needs a native speaker, the page says so and stops.</p>
 """),
         *([section("Where the model is involved", """
 <p>The <a href="{{ROOT}}ai-name-generator/">AI studio</a> sends a brief to a language model. The constraint above still holds, because the model is given a numbered list of library entries and answers with numbers and a reason — it never types a name. The name, the reading and the meaning in the result are rebuilt from the library, so the only thing the model can get wrong is the choice, and the choice is printed next to its reason where you can judge it.</p>
 <p>The <a href="{{ROOT}}name-review/">AI name review</a> works the other way round: you bring an existing name, and the model assesses its fit for a person, character or brand. Exact library matches are shown separately from its opinion. If the writing is outside the library, or the reading and meaning are supplied by you, the report says so; the model is not allowed to present those as checked facts.</p>
-<p>Neither feature saves the name or notes you send. What this site keeps is a salted counter for the daily limit, and nothing else. The <a href="{{ROOT}}privacy/">privacy page</a> has the detail.</p>
+<p>Neither feature saves the name or notes you send. What this site keeps is a salted counter for each daily allowance and, only if you buy or restore paid credits, an access-code hash and credit ledger. The <a href="{{ROOT}}privacy/">privacy page</a> has the detail.</p>
 """)] if AI_STUDIO else []),
         section("How the libraries are built", """
 <p>Names are curated by hand and stored as data, not generated at runtime. Each entry holds the characters, the reading, a short gloss of the characters, a rarity and, where it is useful, an era tag — because a Chinese name from the 1960s and one from the 2010s are different signals, and a list that ignores that is only half useful.</p>
@@ -2859,7 +2884,7 @@ PAGES.append({
 <p>The data is the product here, and a wrong entry costs more than a missing one.</p>
 """),
         section("How the site is built", """
-<p>Static HTML, generated from the libraries by a script, deployed to Cloudflare. Each list page ships its first hundred rows in the HTML rather than filling them in with JavaScript, so the names exist for a reader with scripts off and for a crawler. The server-side code is a counter and the interest form — neither stores an IP or sets a cookie.""" + (" The AI generator and review routes write a salted hash only to enforce their shared daily limit." if AI_STUDIO else "") + """ Two cookieless analytics scripts count ordinary page views in the browser and neither writes a cookie; the privacy page spells out exactly what each one stores.</p>
+<p>Static HTML, generated from the libraries by a script, deployed to Cloudflare. Each list page ships its first hundred rows in the HTML rather than filling them in with JavaScript, so the names exist for a reader with scripts off and for a crawler. The server-side code is a counter and the interest form — neither stores an IP or sets a cookie.""" + (" The AI generator and review routes write separate salted daily counters; paid packs additionally store a code hash and credit balance." if AI_STUDIO else "") + """ Two cookieless analytics scripts count ordinary page views in the browser and neither writes a cookie; the privacy page spells out exactly what each one stores.</p>
 """),
     ],
     "faq": [
@@ -2870,7 +2895,7 @@ PAGES.append({
          "No. Names are stored, not generated by a model, and meanings are glosses of the characters rather than model output. This is the main reason the meanings can be trusted."),
         ("Can I ask for a correction?", "Yes — email support@namefolk.app with the name and what is wrong. Corrections go into the library and every page that lists the name is rebuilt from it."),
         ("Do you collect anything?",
-         "The AI generator and name review send the name, brief or review notes you type to the model provider and this site stores neither. Beyond that: ordinary page views from two cookieless analytics scripts (nothing stored in the browser; a random in-memory id for that page load only), review events containing only culture, use, verdict and error metadata, a separate aggregate count of page views that produced a name, a salted per-day counter for the AI limit, and any email address someone chooses to leave against a planned feature."
+         "The AI generator and name review send the name, brief or review notes you type to the model provider and this site stores neither. Beyond that: ordinary page views from two cookieless analytics scripts (the analytics scripts store nothing in the browser; their random id is in memory for that page load only), review events containing only culture, use, verdict and error metadata, a separate aggregate count of page views that produced a name, separate salted per-day counters for the AI allowances, an access-code hash and credit ledger if paid packs are used, and any email address someone chooses to leave against a planned feature."
          if AI_STUDIO else
          "Three things, all described on the privacy page: ordinary page views from two cookieless analytics scripts (nothing stored in the browser; a random in-memory id for that page load only), an aggregate count of page views that produced a name, and any email address someone chooses to leave against a planned feature. Nothing else."),
     ],
@@ -2882,6 +2907,14 @@ PAGES.append({
     ],
 })
 
+PAID_PRIVACY_SECTION = section("Paid AI packs and your access code", """
+<p>If you buy or restore paid AI credits, this site stores an <strong>SHA-256 hash of your access code</strong>, the tool it belongs to, its credit balance, product ID, purchase ID, Waffo order ID, order status and the relevant dates. The database also has append-only purchase and refund ledger rows so a repeated Waffo notification cannot grant or revoke the same pack twice. It does not store the plaintext code, your reviewed name, generator brief, reading, meaning, notes, buyer email or card details in those tables.</p>
+<p>The plaintext <strong>NF-… code is kept in your browser's localStorage</strong> only after you create it at checkout or enter it to restore a balance. It is sent to this site as a request header or in a balance/checkout POST, never put in the page URL or sent to pvuv. Anyone who has the code can use its credits, so save it like a password. Clearing browser storage removes the only copy held by that browser; the server cannot turn its hash back into the code or email it to you.</p>
+<p>Waffo handles the checkout and may collect your email, payment details and billing information under its own privacy policy. This site's checkout request sends Waffo the product ID, currency, purchase ID, tool and credit amount — <strong>not your access code, name or brief</strong>. Waffo's signed webhook is verified before any credit is granted.</p>
+<p>Paid order, credit and refund records are retained while the code has a balance and for as long as needed to handle retries, refunds, disputes and financial record-keeping. They are not part of the 90-day anonymous free-request counter. To ask about or delete pseudonymous paid records, contact support and provide the access code so its hash can be located; do not post the code publicly.</p>
+""") if AI_STUDIO else None
+
+
 PAGES.append({
     "path": "/privacy/",
     "dir": "privacy",
@@ -2890,9 +2923,9 @@ PAGES.append({
             "site, including the cookieless analytics scripts, where it goes, and how to have it deleted.",
     "h1": "Privacy",
     "lead": ("There is no account and no cookie here. "
-             + ("Four things get recorded — page views and product events counted by cookieless analytics, a name-event "
-                "counter, an email address if you type one, and a salted row for the AI tools' daily "
-                "limit — each described below in the order it happens."
+             + ("Five kinds of information can be recorded — page views and product events counted by cookieless analytics, a name-event "
+                "counter, an email address if you type one, separate salted rows for the AI tools' daily "
+                "allowances, and an access-code hash plus order/credit ledger if you use paid packs — each described below."
                 if AI_STUDIO else
                 "Three things get recorded — page views counted by two cookieless analytics scripts, a separate "
                 "counter when a page produces a name, and an email address if you type one — each "
@@ -2918,28 +2951,30 @@ PAGES.append({
 """),
         *([section("The AI generator and name review", """
 <p>Two tools send what you type to a language model. The generator sends your optional name, culture, gender lean, tags and brief so it can return a shortlist. The review sends the existing name, culture, use, priorities, optional reading and meaning, family characters and notes so it can assess fit. These requests go to the model provider configured on this deployment. Nothing else on the site calls a model.</p>
-<p><strong>Not stored by this site:</strong> the names, review notes, readings, meanings, tags or the model's reply. They exist for the length of the request and are not logged in the application database. Each request increments a counter keyed by the day and a salted hash of your network, only to enforce a daily limit shared by both tools — the salt is a deployment secret, so the row cannot be turned back into an address from the database alone.</p>
+<p><strong>Not stored by this site:</strong> the names, review notes, readings, meanings, tags or the model's reply. They exist for the length of the request and are not logged in the application database. Each request increments a counter keyed by the day, the tool and a salted hash of your network, to enforce separate daily allowances — 3 review requests and 1 generator request. The salt is a deployment secret, so the row cannot be turned back into an address from the database alone. When the free allowance is exhausted, a valid paid code can be used and one credit is atomically deducted for that tool.</p>
 <p><strong>The provider's terms apply to the request itself.</strong> If you would not paste something into a chat window, do not put it in the brief or review notes. When no model is configured the generator falls back to a picker that runs in your browser against the same public library file; the review says that it is unavailable rather than pretending to produce an AI report.</p>
 """)] if AI_STUDIO else []),
+        *([PAID_PRIVACY_SECTION] if AI_STUDIO else []),
         section("What is not here", """
-<p>No cookies: both analytics scripts run in cookieless mode and nothing else on the site writes one. No Google Analytics, no Meta pixel, no advertising tag. No account, no login, no profile. No selling or sharing of anything with a data broker — the analytics services process page-view statistics and are never given an email address or anything you type, so the data here is a set of pseudonymous counters""" + (", a salted limit row," if AI_STUDIO else "") + """ and, if you typed it, an address.</p>
+<p>No cookies: both analytics scripts run in cookieless mode and nothing else on the site writes one. No Google Analytics, no Meta pixel, no advertising tag. No account, no login, no profile. No selling or sharing of anything with a data broker — the analytics services process page-view statistics and are never given an email address or anything you type, so the data here is a set of pseudonymous counters""" + (", salted allowance rows and, only for paid AI use, a code hash with order/credit rows" if AI_STUDIO else "") + """ and, if you typed it, an address.""" + (" The paid access code itself is stored in localStorage, not a cookie." if AI_STUDIO else "") + """</p>
 """),
         section("Who processes it", """
 <ul>
 <li><strong>Cloudflare</strong> — hosting, DNS and the edge network that serves the pages; the same edge injects the cookieless Web Analytics beacon described above.</li>
 <li><strong>Resend</strong> — relays the single notification email described above.</li>
 <li><strong>pvuv.ai</strong> — receives the cookieless page-view events described above""" + (""" and the review product events described above""" if AI_STUDIO else "") + """; it stores IP addresses only as keyed hashes and never receives an email address""" + (""" or reviewed name""" if AI_STUDIO else "") + """ from this site.</li>""" + ("""
-<li><strong>The model provider</strong> — receives the generator brief or the name-review request, including the name and notes you chose to submit. It is named on the request, not here, because the deployment can point the endpoint at any compatible provider.</li>""" if AI_STUDIO else "") + """
+<li><strong>The model provider</strong> — receives the generator brief or the name-review request, including the name and notes you chose to submit. It is named on the request, not here, because the deployment can point the endpoint at any compatible provider.</li>
+<li><strong>Waffo Pancake</strong> — processes optional AI credit-pack checkout and sends signed payment/refund notifications when paid packs are configured. It receives the product and purchase metadata described above; this site does not receive or store card numbers.</li>""" if AI_STUDIO else "") + """
 </ul>
-<p>""" + ("All four are processors acting on the site's instructions." if AI_STUDIO else "All three are processors acting on the site's instructions.") + """ None is given data beyond what the paragraphs above describe.</p>
+<p>""" + ("These services act as processors for the functions described above; Waffo is involved only when optional paid checkout is used." if AI_STUDIO else "All three are processors acting on the site's instructions.") + """ None is given data beyond what the paragraphs above describe.</p>
 """),
         section("How long it is kept", """
-<p>Usage rows are kept for 90 days and then deleted — the site only needs a quarter to see a trend. An email address you submitted is kept until the feature ships or until you ask for it to be removed, whichever comes first.""" + (" The AI limit rows contain no name, brief, review notes or address; during AI use, rows older than 90 days are cleaned up automatically, while cleanup during an idle period waits for the next AI request." if AI_STUDIO else "") + """</p>
+<p>Usage rows are kept for 90 days and then deleted — the site only needs a quarter to see a trend. An email address you submitted is kept until the feature ships or until you ask for it to be removed, whichever comes first.""" + (" The AI limit rows contain no name, brief, review notes or address; during AI use, rows older than 90 days are cleaned up automatically, while cleanup during an idle period waits for the next AI request." if AI_STUDIO else "") + (""" Paid order, code-hash, credit and refund rows are kept separately for as long as balances, refund handling and financial records require them; they contain no reviewed names or briefs.""" if AI_STUDIO else "") + """</p>
 <p>The two services keep their statistics under their own retention rules: pvuv.ai does not promise a fixed automatic deletion date, and Cloudflare's retention is set by the hosting account. Because neither script stores anything in your browser, there is nothing on your device to clear; each new pvuv visit starts from a new random identifier that cannot be linked to the previous one.</p>
 """),
         section("Asking for it to be deleted", """
 <p>Email <a href="mailto:support@namefolk.app">support@namefolk.app</a> and say which address you used. It is deleted, along with any usage rows, and you get a reply confirming it. There is no account to close because there is no account.</p>
-<p>Because the usage rows contain no identifier, a deletion request can only cover an email address you actually submitted — the counters cannot be traced to a person by design. The analytics statistics are pseudonymous: they hold no name or email, and because no identifier is stored in the browser, the service's random per-visit ids cannot be tied back to a person or linked across visits; email the address above to ask about any records.</p>
+<p>Because the usage rows contain no identifier, a deletion request can only cover an email address you actually submitted — the counters cannot be traced to a person by design.""" + (""" Paid code-hash and ledger rows can be located only if you provide the access code through the support channel; clearing localStorage alone does not delete their server-side balance or order history.""" if AI_STUDIO else "") + """ The analytics statistics are pseudonymous: they hold no name or email, and because no identifier is stored in the browser, the service's random per-visit ids cannot be tied back to a person or linked across visits; email the address above to ask about any records.</p>
 """),
         section("Children", """
 <p>The site is written for adults choosing a name, and it has no accounts, no comments and no user-generated content. The Elf on the Shelf page is written for parents, not for children. If a child has submitted an address, email the address above and it will be removed.</p>
@@ -2952,7 +2987,7 @@ PAGES.append({
     "related": [
         ("About Namefolk", "What the site is, and what it is not", "/about/"),
         ("Terms", "The short version of the rules", "/terms/"),
-        ("Pricing", "Nothing is for sale yet", "/pricing/"),
+        ("Pricing", "Free AI allowances and optional credit packs" if AI_STUDIO else "Nothing is for sale yet", "/pricing/"),
     ],
 })
 
@@ -2960,18 +2995,25 @@ PAGES.append({
     "path": "/terms/",
     "dir": "terms",
     "title": "Terms of Use — Namefolk",
-    "desc": "The plain version: Namefolk is free, there is no account, nothing is sold, and the names are "
-            "suggestions rather than advice or a legal clearance.",
+    "desc": ("The plain version: the generators are free, there is no account, AI credit packs are optional when configured, and the names are suggestions rather than advice or legal clearance."
+             if AI_STUDIO else
+             "The plain version: Namefolk is free, there is no account, nothing is sold, and the names are "
+             "suggestions rather than advice or a legal clearance."),
     "h1": "Terms of use",
-    "lead": ("Short, because the site is small: it is free, there is nothing to sign up for, and nothing is "
+    "lead": ("Short, because the site is small: the ordinary generators are free, there is nothing to sign up for, and AI credit packs are optional and shown only when checkout is configured."
+             if AI_STUDIO else
+             "Short, because the site is small: it is free, there is nothing to sign up for, and nothing is "
              "being sold to you."),
     "mode": "none",
     "modecfg": {"mode": "none"},
     "tool": "",
     "sections": [
-        section("What you are using", """
-<p>A free set of name generators and reference lists for Chinese names, Japanese names, Korean names and elf names. There is no account, no subscription and no payment of any kind. The pages that describe planned features say so and sell nothing.</p>
-"""),
+        section("What you are using", (
+            """<p>A free set of name generators and reference lists for Chinese names, Japanese names, Korean names and elf names. There is no account and no subscription. AI review and AI name selection have separate daily free request allowances. If Waffo checkout is configured, optional one-time packs buy credits for one tool; paid credits are used after that tool's free allowance. Credits have no cash value and are not a subscription.</p>
+<p>The access code shown at checkout is the only way to restore paid usage on another browser or after clearing local storage. Keep it private. Prices, taxes and the final charge are shown by Waffo before payment. Refunds and consumer rights are handled through Waffo and applicable law; a completed refund revokes the remaining credits from that order, while credits already consumed are not converted into cash by this site. Export, commercial-batch and human-review services remain separate planned features and are not included in AI credits.</p>"""
+            if AI_STUDIO else
+            """<p>A free set of name generators and reference lists for Chinese names, Japanese names, Korean names and elf names. There is no account, no subscription and no payment of any kind. The pages that describe planned features say so and sell nothing.</p>"""
+        )),
         section("The names are suggestions, not advice", """
 <p>A name from this site is a plausible, defensible combination — not a registered name, not a cultural ruling, and not a legal clearance. Nothing here is trademark advice, and a name you build a brand around deserves its own search.</p>
 """ + ("""
@@ -2995,7 +3037,7 @@ PAGES.append({
     "related": [
         ("About Namefolk", "What the site is, and what it is not", "/about/"),
         ("Privacy", "What is collected, and what is not", "/privacy/"),
-        ("Pricing", "Nothing is for sale yet", "/pricing/"),
+        ("Pricing", "Free AI allowances and optional credit packs" if AI_STUDIO else "Nothing is for sale yet", "/pricing/"),
     ],
 })
 
@@ -3594,7 +3636,7 @@ def ai_tool():
         '<noscript><p class="hint">This panel needs JavaScript: the brief is answered by the server '
         "and rendered here. The <a href=\"{{ROOT}}ai-name-generator/\">generator pages</a> work "
         "without it.</p></noscript>"
-        '<form class="ai-form" data-ai-form action="{{ROOT}}api/name" method="post" '
+        '<form class="ai-form" data-ai-form action="{{ROOT}}api/name" method="post" data-root="{{ROOT}}" '
         'data-library="{{ROOT}}assets/data/library.json?v={{ASSET_V}}" '
         'data-share-url="{{CANONICAL}}">'
         '<div class="field">' + ai_label("person", "Your own name (optional)", "ai-name") +
@@ -3618,7 +3660,12 @@ def ai_tool():
         "</div>"
         '<input class="ai-honey" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">'
         '<button class="btn" type="submit">Find three names ' + ai_icon("arrow", 13) + "</button>"
-        '<p class="hint">One request, three names. Choose one to seal and share it; nothing is stored.</p>'
+        '<p class="hint">One request returns three names. Choose one to seal and share it.</p>'
+        '<p class="hint" data-ai-quota>1 free AI request per network per UTC day; AI review has its own '
+        'separate 3-request allowance. Paid credits are optional and used only after this tool’s free request.</p>'
+        '<details class="ai-access-details" data-ai-access-details data-tool="name" data-root="{{ROOT}}">'
+        '<summary>Paid credits or access code</summary>'
+        '<div data-ai-access-slot></div></details>'
         "</form>"
         '<div class="tool-head"><p class="tool-status" id="ai-status" aria-live="polite">Ready</p></div>'
         "</div>"
@@ -3641,7 +3688,8 @@ PAGES.append({
     "mode": "none",
     "modecfg": {"mode": "none"},
     "tool": ai_tool(),
-    "extra_js": '<script src="' + ROOT_TOKEN + 'assets/js/ai.js?v={{ASSET_V}}"></script>',
+    "extra_js": '<script src="' + ROOT_TOKEN + 'assets/js/ai-access.js?v={{ASSET_V}}"></script>'
+                '<script src="' + ROOT_TOKEN + 'assets/js/ai.js?v={{ASSET_V}}"></script>',
     "sections": [
         section("What the model is allowed to do", """
 <p><strong>It picks; it does not write.</strong> Your brief, the culture and the tags are turned into a candidate list from this site's library — real names, each with its reading and its meaning. The model receives that list numbered and answers with numbers: <em>pick 12 with surname 3, because…</em>. The name, the reading and the meaning in the result are then rebuilt from the library on the server, not from what the model typed.</p>
@@ -3659,7 +3707,7 @@ PAGES.append({
 <p>If nothing in the library answers it, the answer says so in the note under the results instead of pretending. That is deliberate: a made-up match is worse than an honest miss.</p>
 """),
         section("What happens to what you type", """
-<p>The name you type and the brief are sent to the model provider to be read, and they are not written to any store on this site: no copy of the brief, no copy of the name, no log line. The only thing recorded is a counter — one row per network per day — so the endpoint cannot be used to run up a bill, and that row is a salted hash rather than an address.</p>
+<p>The name you type and the brief are sent to the model provider to be read, and they are not written to any store on this site: no copy of the brief, no copy of the name, no log line. The free limit writes one salted counter row per day, tool and network; review has its own separate allowance. If you buy or restore paid credits, the site also stores only the access-code hash and order/credit ledger needed to assign and refund them. None of those rows contains your brief.</p>
 <p>What the provider does with a request is governed by the provider's own terms, not by this site. If the brief is something you would not paste into a chat window, do not put it here. The <a href="{{ROOT}}privacy/">privacy page</a> describes the whole data map, including this route.</p>
 """),
         section("Choosing one and sharing it", """
@@ -3682,8 +3730,8 @@ PAGES.append({
     ],
     "faq": [
         ("Does the AI invent names?", "No. It receives a numbered list of names from the library and answers with numbers, plus a reason. The name, the reading and the meaning are rebuilt from the library on the server, so an invented character cannot come back out."),
-        ("Is it free?", "Yes, and there is no account. The endpoint allows 12 requests per network per day, which is enough to try several briefs and not enough to run a farm on someone else's key."),
-        ("What happens to my name and my brief?", "They are sent to the model provider to be read, and this site stores neither — the only row written is a salted counter for the daily limit. The provider's own terms apply to the request. The privacy page spells that out."),
+        ("Is it free?", "Yes: one free model request per network per UTC day, with no account. After that, an optional paid name-generation pack can provide more requests if checkout is configured. The ordinary library generators remain free and unlimited."),
+        ("What happens to my name and my brief?", "They are sent to the model provider to be read, and this site stores neither. A salted daily counter is written for the free limit; if you use paid credits, the server also stores the access code hash and credit balance. The provider's own terms apply to the request. The privacy page spells that out."),
         ("Which model does it use?", "Whatever the deployment is configured with, through an OpenAI-compatible endpoint — by default gpt-4o-mini. The site owner sets the key; the page tells you when one is not set, and falls back to a library picker."),
         ("Can I use a result for a baby?", "Yes, with one check: the gloss describes the characters, and a family naming a child usually fixes the hanja or kanji themselves. Take the shortlist to a native speaker before it goes on a form."),
         ("Why only three names?", "Because a shortlist is usable and fifty names are not. Three with reasons lets you compare, and 'try again' with a different brief is one click."),
@@ -3708,9 +3756,10 @@ def review_empty_state():
         '<li><b>AI fit review.</b> How the name works for the use you chose, with concrete strengths and watchouts.</li>'
         '<li><b>Human checks.</b> The exact questions to ask a native speaker about sound, dialect and family custom.</li>'
         '</ol>'
-        '<p class="rv-fact-note">This application does not save your name or notes; only an anonymous daily request '
-        'count is written. The name and context are sent to the configured model provider and are not written to '
-        'this site\'s database.</p>'
+        '<p class="rv-fact-note">This application does not save your name or notes. It writes an anonymous daily '
+        'request count and, only if you buy or restore paid credits, the hash of your access code and its credit '
+        'ledger. The name and context are sent to the configured model provider and are not written to this '
+        'site\'s database.</p>'
         '</div>'
     )
 
@@ -3782,8 +3831,12 @@ def review_tool():
         '</div></details>'
         '<input class="ai-honey" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">'
         '<button class="btn" type="submit">Review this name</button>'
-        '<p class="hint">Twelve AI requests per network per day, shared with the AI name generator. '
-        'No account. Do not paste private family information you would not send to a chatbot.</p>'
+        '<p class="hint" data-ai-quota>3 free AI review requests per network per UTC day. The generator has a '
+        'separate free allowance. Paid credits are optional and used after the free allowance.</p>'
+        '<p class="hint">No account. Do not paste private family information you would not send to a chatbot.</p>'
+        '<details class="ai-access-details" data-ai-access-details data-tool="review" data-root="{{ROOT}}">'
+        '<summary>Paid credits or access code</summary>'
+        '<div data-ai-access-slot></div></details>'
         '</form>'
         '<div class="tool-head"><p class="tool-status" id="rv-status" role="status" aria-live="polite">Ready</p></div>'
         '</div>'
@@ -3806,7 +3859,8 @@ PAGES.append({
     "mode": "none",
     "modecfg": {"mode": "none"},
     "tool": review_tool(),
-    "extra_js": '<script src="' + ROOT_TOKEN + 'assets/js/review.js?v={{ASSET_V}}"></script>',
+    "extra_js": '<script src="' + ROOT_TOKEN + 'assets/js/ai-access.js?v={{ASSET_V}}"></script>'
+                '<script src="' + ROOT_TOKEN + 'assets/js/review.js?v={{ASSET_V}}"></script>',
     "trust": ["Free to try", "No sign-up", "Limits stated"],
     "sections": [
         section("What “is this name good?” actually means", """
@@ -3852,9 +3906,9 @@ PAGES.append({
         ("Can it check a Japanese name reading?", "It can show a reading when the exact writing is in the library. Japanese kanji may have several valid nanori readings, so an unmatched reading is not automatically incorrect. Include the reading you were given and confirm it with a Japanese speaker or the relevant family record."),
         ("Can it explain a Korean name from Hangul?", "Only within the checked library. Hangul often does not identify the hanja, so it cannot always fix the meaning. If you know the hanja, provide them; otherwise the report should treat the meaning as unconfirmed rather than guessing."),
         ("Does it check for bad homophones?", "It can suggest specific Mandarin, Japanese or Korean questions to ask a native speaker, but it does not guarantee that a name is free of unfortunate homophones. Chinese dialect variation in particular cannot be covered by a Mandarin-only check."),
-        ("Is the AI review free?", "Yes, with no account. The generator and review share a limit of 12 AI requests per network per day because each request costs the site owner money. The DIY Chinese checklist and all ordinary name lists remain available without AI."),
+        ("Is the AI review free?", "Yes: three free review requests per network per UTC day, with no account. The AI generator has its own separate free allowance of one request. If Waffo credit packs are configured, paid review credits are used only after the three free requests. The DIY Chinese checklist and all ordinary name lists remain available without AI."),
         ("Does it check brand names or trademarks?", "No. The brand-use review covers memorability, explanation and cross-language fit. It does not check trademark, domain, company-name or regulatory availability, and it is not legal clearance."),
-        ("What is stored when I request a review?", "The name, reading, meaning and notes are not saved in this site's database or analytics events. They are sent to the configured model provider for the request. This site writes a salted daily request counter for rate limiting; the provider's own terms govern the content it receives."),
+        ("What is stored when I request a review?", "The name, reading, meaning and notes are not saved in this site's database or analytics events. They are sent to the configured model provider for the request. This site writes a salted daily request counter and, if you buy or use paid credits, a code hash and credit ledger. The provider's own terms govern the content it receives."),
     ],
     "related": [
         ("How to check a Chinese name", "The three DIY tests and their dialect limits", "/chinese-name-check/"),
@@ -3970,22 +4024,23 @@ PAGES.append({
 PAGES.append({
     "path": "/pricing/",
     "dir": "pricing",
-    "title": "Pricing — The Generators Are Free, the Rest Is a Queue",
-    "desc": ("Every generator is free and unlimited. Nothing else is for sale yet: the planned features are "
+    "title": ("Pricing — Free Generators and Optional AI Credit Packs" if AI_STUDIO
+              else "Pricing — The Generators Are Free, the Rest Is a Queue"),
+    "desc": ("The ordinary generators are free and unlimited. AI review has 3 free requests per day and AI selection 1; optional Waffo credit packs are shown only when configured. Other planned features remain a queue."
+             if AI_STUDIO else
+             "Every generator is free and unlimited. Nothing else is for sale yet: the planned features are "
              "listed in the order people ask for them, and an email against one is the whole price."),
     "h1": "Pricing",
-    "lead": ("Nothing is for sale. The generators are free and stay free. Everything else on this page is a "
+    "lead": ("The generators are free and stay free. AI tools have separate daily free allowances, and optional paid credit packs appear only when checkout is configured. Everything else on this page is a queue — say which one you want and it moves up."
+             if AI_STUDIO else
+             "Nothing is for sale. The generators are free and stay free. Everything else on this page is a "
              "queue — say which one you want and it moves up."),
     "mode": "none",
     "modecfg": {"mode": "none"},
     "tool": "",
     "sections": [
         section("What is free, and what is planned", PRICING_INTRO + PRICE_CARDS, wide=True),
-        section("Why nothing is for sale yet", """
-<p>It is easy to put a price on a page and call the page a product. It is harder to find out whether anyone wants the thing before it exists. So the order here is reversed: ask first, build second, price third.</p>
-<p>The free generators are not a trial and will not be taken away. Rolling names and reading their meanings costs almost nothing to serve, which is why it can stay free forever. The planned features cost real work — a file built to your columns, a batch cleared for commercial use, a person reading one name against a family — and each one gets built when the addresses asking for it justify the work.</p>
-<p>That means no pre-order, no founding-member discount, no fake checkout button. If a planned feature never gets built, nothing was charged and nothing is owed.</p>
-""" ),
+        section(PRICING_WHY_TITLE, PRICING_WHY_BODY),
         section(
             "What the AI review checks" if AI_STUDIO else "What the review would check, if it gets built",
             ("""
@@ -4014,6 +4069,8 @@ PAGES.append({
     ],
     "faq": [
         ("Can I buy anything right now?",
+         "Optional one-time AI review and name-generation credit packs may be available through Waffo when the deployment has configured them. Open the tool's Paid credits or access code panel: if no pack and price appear, checkout is unavailable. Export, commercial batches and human review are not yet sold."
+         if AI_STUDIO else
          "No. Nothing on this site is for sale, no price is set, and no checkout exists. The free generators are the whole product today."),
         ("How does a planned feature get built?",
          "By people asking for it. Pick a feature, leave an address, and it goes into the queue with a count behind it. When enough addresses are behind one, it gets built — and the list gets one email, at that point, not before."),
@@ -4252,6 +4309,7 @@ def build():
     if not AI_STUDIO:
         # The footer is one static template, so the switch has to reach it here.
         tpl = re.sub(r'\s*<a href="\{\{ROOT\}\}ai-name-generator/">AI name generator</a>', "", tpl)
+        tpl = re.sub(r'\s*<a href="\{\{ROOT\}\}name-review/">AI name review</a>', "", tpl)
         # A flipped switch must also delete the page it used to write. Without
         # this the old file survives the build and the deploy keeps serving it,
         # which is exactly the opposite of hiding it.

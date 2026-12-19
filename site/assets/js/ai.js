@@ -348,9 +348,12 @@
 
   function send(opts) {
     var body = JSON.stringify(opts);
+    var headers = window.NFAccess
+      ? window.NFAccess.headers({ "content-type": "application/json" })
+      : { "content-type": "application/json" };
     return fetch(form.getAttribute("action") || "api/name", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: headers,
       credentials: "omit",
       body: body
     }).then(function (res) {
@@ -386,11 +389,18 @@
     skeleton();
 
     send(opts).then(function (r) {
+      if (window.NFAccess && r.data && r.data.quota) {
+        window.NFAccess.updateQuota(r.data.quota);
+      }
       if (r.ok && r.data && r.data.ok && r.data.names && r.data.names.length) {
         render(r.data.names, r.data.note, "");
         setStatus(r.data.names.length + " names");
-      } else if (r.data && (r.data.error === "rate_limited")) {
-        fallback(opts, "You have used today's twelve requests.");
+      } else if (r.data && (r.data.error === "rate_limited" || r.data.error === "paid_unavailable")) {
+        var paidDown = r.data.error === "paid_unavailable";
+        fallback(opts, paidDown
+          ? "The paid-credit service is temporarily unavailable, so no model request was made. These library picks still work."
+          : "Today's free AI request for this network is used. These library picks are still free.");
+        if (window.NFAccess) window.NFAccess.openFor(form, r.data.quota || null);
       } else if (r.data && (r.data.error === "ai_unconfigured")) {
         fallback(opts, "The model is not configured on this deployment.");
       } else {
@@ -435,6 +445,14 @@
     e.preventDefault();
     run();
   });
+
+  if (window.NFAccess) {
+    window.NFAccess.resume({
+      root: form.getAttribute("data-root") || "",
+      tool: "name",
+      status: status
+    });
+  }
 
   document.addEventListener("click", function (e) {
     var btn = e.target && e.target.closest ? e.target.closest("[data-copy]") : null;

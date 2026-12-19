@@ -3,15 +3,48 @@
 #   cp .dev.vars.example .dev.vars
 #   npx wrangler pages dev site
 #
-# Then open http://127.0.0.1:8788/ai-name-generator/ and the panel uses the
-# real model instead of the library fallback. Without these, the route answers
-# 503 and the page says so — which is the correct local state when no key
-# exists.
+# The AI pages are hidden in the default build; see docs/ai-name-studio.md for
+# an enabled temporary preview. Without OPENAI_API_KEY, /api/name and
+# /api/review answer 503 and the generator uses its library fallback.
 
-OPENAI_API_KEY=sk-your-key-here
+OPENAI_API_KEY=
 OPENAI_MODEL=gpt-4o-mini
 OPENAI_BASE_URL=https://api.openai.com/v1
-AI_SALT=change-me
+# Use a private random value; blank uses the code's fixed fallback pepper.
+AI_SALT=
+
+# Optional Waffo Pancake paid packs. Also bind D1 as DB and apply
+# db/d1-003-ai-calls.sql + db/d1-004-ai-packs.sql. Leave checkout settings
+# blank when testing only the hidden/free API: a complete configuration also
+# enables direct API checkout even while the pages have no buy UI.
+#
+# Auth: either STORE_SLUG, or BOTH MERCHANT_ID and PRIVATE_KEY. PEM keys may
+# use literal \n escapes in this file; never commit real key material.
+WAFFO_ENVIRONMENT=
+WAFFO_STORE_ID=
+WAFFO_STORE_SLUG=
+WAFFO_MERCHANT_ID=
+WAFFO_PRIVATE_KEY=
+WAFFO_WEBHOOK_PUBLIC_KEY_TEST=
+WAFFO_WEBHOOK_PUBLIC_KEY_PROD=
+# Optional fallback when the mode-specific public key is absent.
+WAFFO_WEBHOOK_PUBLIC_KEY=
+
+# NAME and REVIEW products, credit counts and display labels are independent.
+WAFFO_NAME_PRODUCT_ID=
+WAFFO_NAME_CREDITS=
+WAFFO_NAME_PRICE_LABEL=
+WAFFO_REVIEW_PRODUCT_ID=
+WAFFO_REVIEW_CREDITS=
+WAFFO_REVIEW_PRICE_LABEL=
+
+# Blank currency defaults to USD. Price labels are display-only; the Waffo
+# product/checkout determines the actual charge, including taxes/fees.
+WAFFO_CURRENCY=
+# Optional success-page origin; blank uses the request origin.
+PUBLIC_SITE_ORIGIN=
+# Test/proxy use only; blank uses the normal Waffo API base.
+WAFFO_API_BASE=
 
 # Tencent Cloud TTS, for scripts/tts-preview.py (audio previews only).
 # BOTH halves are required: the API signs every call with the SecretKey.

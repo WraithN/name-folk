@@ -340,7 +340,7 @@
     });
     box.appendChild(ol);
     box.appendChild(el("p", "rv-fact-note",
-      "Nothing is stored by this site except an anonymous daily request count. The name and brief are sent to the configured model provider and are not written to our database."));
+      "This application does not save your name or notes. It writes an anonymous daily request count and, only if you buy or restore paid credits, the hash of your access code and its credit ledger. The name and context are sent to the configured model provider and are not written to this site's database."));
     return box;
   }
 
@@ -394,9 +394,12 @@
     track("review_submit", { culture: input.culture, use: input.use });
 
     var action = form.getAttribute("action") || "api/review";
+    var headers = window.NFAccess
+      ? window.NFAccess.headers({ "content-type": "application/json" })
+      : { "content-type": "application/json" };
     fetch(action, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: headers,
       credentials: "omit",
       body: JSON.stringify(input)
     }).then(function (res) {
@@ -404,6 +407,9 @@
         return { status: res.status, data: data };
       });
     }).then(function (r) {
+      if (window.NFAccess && r.data && r.data.quota) {
+        window.NFAccess.updateQuota(r.data.quota);
+      }
       if (r.status === 200 && r.data && r.data.ok && r.data.review) {
         results.textContent = "";
         results.appendChild(reportMarkup(r.data, input));
@@ -422,16 +428,24 @@
       var code = r.data && r.data.error ? r.data.error : "http_" + r.status;
       var message;
       if (code === "rate_limited") {
-        message = "Today's twelve AI requests per network are used up. The name and brief were not stored; try again tomorrow or use the DIY checks below.";
+        var freeLimit = r.data && r.data.quota && r.data.quota.freeLimit
+          ? r.data.quota.freeLimit : 3;
+        message = "Today's " + freeLimit + " free AI review requests for this network are used up. "
+          + "You can try again after midnight UTC, use paid credits, or continue with the DIY checks below.";
       } else if (code === "ai_unconfigured") {
         message = "The AI reviewer is not configured on this deployment, so nothing was sent to a model. The DIY checks still work.";
+      } else if (code === "paid_unavailable") {
+        message = "The paid-credit service is temporarily unavailable, so no model request was made and no credit was used. Try again shortly.";
       } else if (code === "upstream_timeout" || code === "upstream_error") {
-        message = "The model did not answer in time. Your form is still filled in; try again in a moment.";
+        message = "The model did not answer in time. Your form is still filled in; try again in a moment. If a paid credit was reserved, it was returned.";
       } else {
         message = "The review could not be completed. Your form is still filled in, and the name was not stored by this site.";
       }
       results.textContent = "";
       results.appendChild(errorState(message, code));
+      if ((code === "rate_limited" || code === "paid_unavailable") && window.NFAccess) {
+        window.NFAccess.openFor(form, (r.data && r.data.quota) || null);
+      }
       setStatus("Review unavailable");
       track("review_error", { culture: input.culture, use: input.use, code: code });
     }).catch(function () {
@@ -463,6 +477,13 @@
   });
 
   prefillCulture();
+  if (window.NFAccess) {
+    window.NFAccess.resume({
+      root: form.getAttribute("data-root") || "",
+      tool: "review",
+      status: status
+    });
+  }
   // The empty report is already in the SSR HTML. Only fill it when this script
   // is mounted on a template where that initial markup is absent.
   if (!results.querySelector("[data-rv-empty]")) {

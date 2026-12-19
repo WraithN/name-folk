@@ -15,7 +15,7 @@
  * The candidate, reading, meaning and brief are not written to storage or logs.
  */
 
-import { rateLimit } from "../../lib/ai-rate-limit.js";
+import { FREE_PER_DAY, rateLimit, refundPaidCredit } from "../../lib/ai-rate-limit.js";
 
 const CULTURES = new Set(["chinese", "japanese", "korean"]);
 const USES = new Set(["person", "character", "brand"]);
@@ -23,6 +23,7 @@ const PRIORITIES = new Set(["natural", "meaning", "sound", "easy-english", "rare
 const VERDICTS = new Set(["promising", "mixed", "needs-work", "unknown"]);
 
 const MAX_BODY = 4096;
+const FREE_PER_IP_DAY = FREE_PER_DAY.review;
 const TIMEOUT_MS = 30000;
 
 let libraryPromise = null;
@@ -283,11 +284,11 @@ export async function onRequestPost({ request, env }) {
   if (origin) {
     let host = "";
     try {
-      host = new URL(origin).host;
+      host = new URL(origin).origin;
     } catch (e) {
       return new Response(null, { status: 403 });
     }
-    if (host !== url.host) return new Response(null, { status: 403 });
+    if (host !== url.origin) return new Response(null, { status: 403 });
   }
 
   const raw = await request.text();
@@ -340,11 +341,27 @@ export async function onRequestPost({ request, env }) {
   const day = new Date().toISOString().slice(0, 10);
   let limit;
   try {
-    limit = await rateLimit(env, request, day);
+    limit = await rateLimit(env, request, day, {
+      tool: "review",
+      freeLimit: FREE_PER_IP_DAY,
+      accessCode: request.headers.get("x-ai-code") || "",
+    });
   } catch (e) {
-    limit = { ok: true, hash: "" };
+    limit = {
+      ok: true, hash: "",
+      quota: { freeLimit: FREE_PER_IP_DAY, freeRemaining: FREE_PER_IP_DAY, paidRemaining: null },
+    };
   }
-  if (!limit.ok) return fail("rate_limited", 429);
+  if (!limit.ok) {
+    const status = limit.quota && limit.quota.paidUnavailable ? 503 : 429;
+    return json({ ok: false, error: status === 503 ? "paid_unavailable" : "rate_limited",
+      quota: limit.quota }, status, status === 429 ? { "retry-after": "3600" } : undefined);
+  }
+
+  const providerFailure = async (code, status) => {
+    await refundPaidCredit(env, limit, day);
+    return json({ ok: false, error: code, quota: limit.quota }, status);
+  };
 
   const facts = findFacts(cultureData, candidate);
   facts.cultureNote = {
@@ -388,23 +405,23 @@ export async function onRequestPost({ request, env }) {
     });
   } catch (e) {
     clearTimeout(timer);
-    return fail(controller.signal.aborted ? "upstream_timeout" : "upstream_error", 504);
+    return providerFailure(controller.signal.aborted ? "upstream_timeout" : "upstream_error", 504);
   }
   clearTimeout(timer);
 
-  if (!upstream.ok) return fail("upstream_error", 502);
+  if (!upstream.ok) return providerFailure("upstream_error", 502);
 
   let data;
   try {
     data = await upstream.json();
   } catch (e) {
-    return fail("upstream_error", 502);
+    return providerFailure("upstream_error", 502);
   }
 
   const text = data && data.choices && data.choices[0] && data.choices[0].message
     ? data.choices[0].message.content : "";
   const review = buildReview(parseJson(text));
-  if (!review) return fail("model_output_invalid", 502);
+  if (!review) return providerFailure("model_output_invalid", 502);
 
   return json({
     ok: true,
@@ -414,6 +431,7 @@ export async function onRequestPost({ request, env }) {
     review,
     model,
     source: facts.matched ? "library+model" : "model+user-context",
+    quota: limit.quota,
   }, 200);
 }
 

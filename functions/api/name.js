@@ -25,7 +25,7 @@
  *                     and therefore per isolate (see docs/ai-name-studio.md)
  */
 
-import { rateLimit } from "../../lib/ai-rate-limit.js";
+import { FREE_PER_DAY, rateLimit, refundPaidCredit } from "../../lib/ai-rate-limit.js";
 
 const CULTURES = new Set(["chinese", "japanese", "korean", "elf"]);
 const GENDERS = new Set(["any", "male", "female"]);
@@ -35,6 +35,7 @@ const MAX_BODY = 4096;
 const MAX_PICKS = 3;
 const CANDIDATES = 64;
 const SURNAMES = 32;
+const FREE_PER_IP_DAY = FREE_PER_DAY.name;
 const TIMEOUT_MS = 25000;
 
 let libraryPromise = null;
@@ -257,11 +258,11 @@ export async function onRequestPost({ request, env }) {
   if (origin) {
     let host = "";
     try {
-      host = new URL(origin).host;
+      host = new URL(origin).origin;
     } catch (e) {
       return new Response(null, { status: 403 });
     }
-    if (host !== url.host) return new Response(null, { status: 403 });
+    if (host !== url.origin) return new Response(null, { status: 403 });
   }
 
   const raw = await request.text();
@@ -311,13 +312,29 @@ export async function onRequestPost({ request, env }) {
   const day = new Date().toISOString().slice(0, 10);
   let limit;
   try {
-    limit = await rateLimit(env, request, day);
+    limit = await rateLimit(env, request, day, {
+      tool: "name",
+      freeLimit: FREE_PER_IP_DAY,
+      accessCode: request.headers.get("x-ai-code") || "",
+    });
   } catch (e) {
-    limit = { ok: true, hash: "", stored: false, remaining: 12 };
+    limit = {
+      ok: true, hash: "", stored: false, remaining: FREE_PER_IP_DAY,
+      quota: { freeLimit: FREE_PER_IP_DAY, freeRemaining: FREE_PER_IP_DAY, paidRemaining: null },
+    };
   }
   if (!limit.ok) {
-    return fail("rate_limited", 429, { "retry-after": "3600" });
+    const status = limit.quota && limit.quota.paidUnavailable ? 503 : 429;
+    return json({ ok: false, error: status === 503 ? "paid_unavailable" : "rate_limited",
+      quota: limit.quota }, status, status === 429 ? { "retry-after": "3600" } : undefined);
   }
+
+  // A paid request is reserved before the provider call. If no usable result
+  // is returned, compensate that same purchase lot exactly once.
+  const providerFailure = async (code, status, extra) => {
+    await refundPaidCredit(env, limit, day);
+    return json({ ok: false, error: code, quota: limit.quota }, status, extra);
+  };
 
   const tagMap = {};
   for (const t of cultureTags) tagMap[t.id] = t.matches;
@@ -363,33 +380,34 @@ export async function onRequestPost({ request, env }) {
     });
   } catch (e) {
     clearTimeout(timer);
-    return fail(controller.signal.aborted ? "upstream_timeout" : "upstream_error", 504);
+    return providerFailure(controller.signal.aborted ? "upstream_timeout" : "upstream_error", 504);
   }
   clearTimeout(timer);
 
   if (!upstream.ok) {
     // Deliberately opaque: the provider's body can contain the key's account
     // details, and the visitor can do nothing with it either way.
-    return fail("upstream_error", 502, { "x-upstream-status": String(upstream.status) });
+    return providerFailure("upstream_error", 502,
+      { "x-upstream-status": String(upstream.status) });
   }
 
   let data;
   try {
     data = await upstream.json();
   } catch (e) {
-    return fail("upstream_error", 502);
+    return providerFailure("upstream_error", 502);
   }
 
   const text = data && data.choices && data.choices[0] && data.choices[0].message
     ? data.choices[0].message.content : "";
   const parsed = parseJson(text);
-  if (!parsed) return fail("model_output_invalid", 502);
+  if (!parsed) return providerFailure("model_output_invalid", 502);
 
   const names = cultureId === "elf"
     ? buildElfPicks(culture, parsed, allowedFamilies)
     : buildCjkPicks(culture, pool, parsed);
 
-  if (!names.length) return fail("model_output_invalid", 502);
+  if (!names.length) return providerFailure("model_output_invalid", 502);
 
   return json({
     ok: true,
@@ -398,7 +416,8 @@ export async function onRequestPost({ request, env }) {
     culture: cultureId,
     model: model,
     source: "library",
-    remaining: limit.stored ? null : limit.remaining,
+    remaining: limit.remaining,
+    quota: limit.quota,
   }, 200);
 }
 

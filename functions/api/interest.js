@@ -1,8 +1,9 @@
-/* POST /api/interest — the only write the site accepts from a visitor.
+/* POST /api/interest — demand-capture write used by the public waitlist forms.
  *
- * One address and one feature name. There is no payment anywhere in this
- * project yet: this endpoint is how "someone wants that" gets recorded so a
- * feature is built because people asked, not because it was built first.
+ * One address and one feature name. This is separate from the hidden AI studio
+ * and from the paid-credit checkout/entitlements/webhook routes. It records
+ * "someone wants that" so demand can inform what gets opened next; it does not
+ * create an order, grant credits or verify a payment.
  *
  * Stored: the address, the feature, the page, the day, and (when the form sits
  * under a generated name) that name. Not stored: IP, user agent, referrer,

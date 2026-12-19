@@ -340,8 +340,9 @@ for path in INTEREST_PAGES:
             fail(f"8. {path}: stale copy says every review check is unbuilt")
     if "<h1" in block_html:
         fail(f"8. {path}: interest block contains an <h1>")
-    if "no price is set" not in html and "$" in html.split('<aside class="interest"')[1].split("</aside>")[0]:
-        fail(f"8. {path}: interest block mentions a price — nothing is for sale")
+    if (not AI_STUDIO and "no price is set" not in html
+            and "$" in html.split('<aside class="interest"')[1].split("</aside>")[0]):
+        fail(f"8. {path}: interest block mentions a price while the AI studio is hidden")
 
 for path in OTHER_PAGES:
     if 'data-interest-block="' in raw(path):
@@ -353,7 +354,16 @@ if "interest-form" not in pricing:
     fail("8. /pricing/: no interest form")
 if 'name="feature"' not in pricing:
     fail("8. /pricing/: the form does not record which feature was asked for")
-if "$" in pricing:
+if AI_STUDIO:
+    for marker in ("review gets 3 free requests", "AI selection gets 1",
+                   "Waffo", "access code", "Paid credits"):
+        if marker not in pricing:
+            fail(f"8. /pricing/: AI allowance/pack copy is missing {marker!r}")
+    for stale in ("no payment of any kind", "No payment is connected",
+                  "nothing is for sale yet", "No paid credits exist"):
+        if stale in pricing:
+            fail(f"8. /pricing/: stale no-payments copy while AI_STUDIO is on: {stale!r}")
+elif "$" in pricing:
     fail("8. /pricing/: a price is shown, but nothing is for sale")
 
 routes = os.path.join(SITE, "_routes.json")
@@ -511,7 +521,7 @@ NAV_GENERATORS = [
 ]
 for path in PAGES:
     page = raw(path)
-    nav = re.search(r'<nav class="topnav"[^>]*>.*?</nav>', page, re.S)
+    nav = re.search(r'<nav class="topnav(?: topnav-ai)?"[^>]*>.*?</nav>', page, re.S)
     if not nav:
         fail(f"9. {path}: top navigation is missing")
         continue
@@ -580,6 +590,29 @@ if AI_STUDIO:
                    "data-rv-empty", "native speaker"):
         if marker not in review:
             fail(f"9. /name-review/: missing {marker}")
+
+    for path, html, tool, allowance in (
+        ("/ai-name-generator/", ai, "name", "1 free AI request"),
+        ("/name-review/", review, "review", "3 free AI review requests"),
+    ):
+        for marker in ("assets/js/ai-access.js", 'data-ai-access-details',
+                       f'data-tool="{tool}"', "data-ai-access-slot",
+                       "Paid credits or access code", allowance,
+                       "data-ai-quota"):
+            if marker not in html:
+                fail(f"9. {path}: paid-access UI is missing {marker!r}")
+        if html.count("data-ai-access-details") != 1:
+            fail(f"9. {path}: expected exactly one access-code details panel")
+        if "data-nf-new-code" in html or "Buy more AI credits" in html:
+            fail(f"9. {path}: purchase controls must be created by JS, not baked into SSR")
+
+    for path in ("/privacy/", "/terms/"):
+        html = raw(path)
+        for marker in ("access code", "Waffo", "refund"):
+            if marker not in html:
+                fail(f"9. {path}: paid-pack disclosure is missing {marker!r}")
+    if "SHA-256" not in raw("/privacy/"):
+        fail("9. /privacy/: access-code hashing is not disclosed")
     for source_page in ("/chinese-name-check/", "/chinese-names/",
                         "/japanese-names/", "/korean-names/"):
         # Every source here is one directory deep, so ../name-review/ is the
@@ -590,6 +623,15 @@ else:
     for hidden in ("ai-name-generator", "name-review"):
         if os.path.isdir(os.path.join(SITE, hidden)):
             fail(f"9. /{hidden}/ exists even though AI_STUDIO is off")
+    # Deleting the two directories is not enough: a conditional-copy mistake
+    # could still leak paid UI or Waffo wording into the ordinary pages.
+    for path in PAGES:
+        html = raw(path)
+        for marker in ("ai-access.js", "data-ai-access-details",
+                       "Paid credits or access code", "Waffo",
+                       "optional AI credit packs"):
+            if marker in html:
+                fail(f"9. {path}: hidden AI paid UI/copy leaks {marker!r}")
 
 lib_path = os.path.join(SITE, "assets", "data", "library.json")
 if not os.path.exists(lib_path):
