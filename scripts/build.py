@@ -1453,13 +1453,14 @@ PAGES.append({
 PAGES.append({
     "path": "/chinese-last-names/",
     "dir": "chinese-last-names",
-    "title": "Chinese Surnames: 109 Common Last Names With Pinyin and Meaning",
-    "desc": ("Chinese surnames: the 109 most common, with pinyin, meaning, frequency rank, and the English "
-             "spellings people actually meet (Lee, Chang, Wong). The same list as Chinese last names."),
+    "title": "Chinese Surnames: 109 Common Last Names With Meanings",
+    "desc": ("109 Chinese surnames ranked by how common they are — with characters, pinyin, meaning and the "
+             "English spellings you actually see (Lee, Chang, Wong)."),
     "h1": "Chinese surnames: the 109 most common last names",
-    "lead": ("Chinese surnames are one character each, inherited, and written before the given name. The same "
-             "family turns up as Lee and Li, Chang and Zhang, Wong and Huang — one name, four romanization "
-             "systems. Here are 109 Chinese surnames, with the characters, the reading and the meaning."),
+    "lead": ("In Chinese, surname is 姓 (xìng). Chinese surnames are one character each, inherited, and "
+             "written before the given name. The same family turns up as Lee and Li, Chang and Zhang, Wong "
+             "and Huang — one name, four romanization systems. Here are 109 Chinese surnames, with the "
+             "characters, the reading and the meaning."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "cn-surnames"},
     "tool": tool_list("cn-surnames"),
@@ -1473,7 +1474,7 @@ PAGES.append({
 <li><strong>One sound, several characters.</strong> Zhang can be 张 or 章; Xiao can be 肖 or 萧; Ji can be 纪 or 吉. The pinyin does not tell you which one you have met — the characters do.</li>
 <li><strong>Compound surnames exist.</strong> Most surnames are one character, but a small group take two: 欧阳, 司马, 上官, 诸葛. They are rare and instantly recognisable as such.</li>
 </ul>
-<p>Historically 姓 and 氏 were different things — 姓 marked a lineage, 氏 a branch or territory — but in modern usage 姓 simply means surname, and the two words are used interchangeably.</li>
+<p>Historically 姓 and 氏 were different things — 姓 marked a lineage, 氏 a branch or territory — but in modern usage 姓 simply means surname, and the two words are used interchangeably.</p>
 """),
         section("The twenty most common, with readings and meanings", """
 <p>The first twenty entries in the list above carry a rank, taken from the current frequency table for the People's Republic of China. Rank is a rough ordering, not an exact count: the top few names are separated by fractions of a percent, and the ordering shifts slowly between censuses.</p>
@@ -1531,6 +1532,8 @@ PAGES.append({
 """),
     ],
     "faq": [
+        ("How do you say 'surname' in Chinese?",
+         "Surname is 姓 (xìng) — the family name you inherit from your parents, written first in a Chinese name. In everyday speech people also say 姓氏 (xìngshì) when talking about surnames in general. The surname is not chosen; only the given name is."),
         ("What is the most common Chinese surname?",
          "王 (Wáng), carried by roughly 7% of the population — close to a hundred million people. 李 (Lǐ) is second and 张 (Zhāng) third. Together the top three cover about one person in five, which is why a name generator leaning on them feels realistic."),
         ("Why is the same Chinese surname spelled differently in English?",
@@ -1703,8 +1706,8 @@ PAGES.append({
     "path": "/chinese-names/",
     "dir": "chinese-names",
     "title": "Chinese Names and Meanings — How a Name Is Actually Built",
-    "desc": ("How a Chinese name works: surname then given name, usually three characters, with the meaning "
-             "carried by the characters. The twenty most common surnames and where to find the full lists."),
+    "desc": ("How a Chinese name works: surname then given name, about three characters, with the meaning "
+             "carried by the characters. Plus the 20 most common surnames."),
     "h1": "Chinese names and meanings",
     "lead": ("A Chinese name is usually three characters doing three jobs: a surname, a given name, and a "
              "meaning carried across both. Once you can see the three parts, every list on this site reads differently."),
@@ -1776,8 +1779,8 @@ PAGES.append({
     "path": "/your-name-in-chinese/",
     "dir": "your-name-in-chinese",
     "title": "My Name in Chinese — Type It, Get Characters and Pinyin",
-    "desc": ("Type your name and get the standard Chinese transliteration: characters, pinyin split into "
-             "syllables, and a plain-English reading for 143 checked names, plus how to say each sound."),
+    "desc": ("Type your name for the standard Chinese transliteration: characters, pinyin split into "
+             "syllables, and a plain-English reading for 143 checked names."),
     "h1": "My name in Chinese",
     "lead": ("Type your name and read it straight back: the characters, the pinyin divided into syllables, "
              "and how each one is said. Every form here is the standard transliteration, the same one a "
@@ -1860,9 +1863,9 @@ PAGES.append({
 PAGES.append({
     "path": "/chinese-name-check/",
     "dir": "chinese-name-check",
-    "title": "How to Check a Chinese Name — The Three Tests",
-    "desc": ("Before you commit to a Chinese name: does it sound like something else, does it fit the family, "
-             "does it suit the use. The three checks, how to run them yourself, and what they cannot tell you."),
+    "title": "Chinese Name Check — The Three Tests Before You Commit",
+    "desc": ("Before you commit to a Chinese name, run three checks: does it sound like something else, "
+             "does it fit the family, and does it suit the use."),
     "h1": "How to check a Chinese name",
     "lead": ("Most bad Chinese names fail the same three tests, and all three can be run before anything is "
              "written down. Two of them you can do yourself; the third needs a native ear."),
@@ -1934,8 +1937,8 @@ PAGES.append({
     "path": "/japanese-names/",
     "dir": "japanese-names",
     "title": "Japanese Names and Meanings — How a Name Is Actually Built",
-    "desc": ("How a Japanese name works: surname then given name, why the reading cannot be guessed from the "
-             "kanji, the twenty most common surnames, and where the full lists are."),
+    "desc": ("How Japanese names work: surname first, why the reading can't be guessed from the kanji, the "
+             "20 most common surnames and what -san actually means."),
     "h1": "Japanese names and meanings",
     "lead": ("Two characters for the surname, one or two for the given name, and a reading that the "
              "characters do not tell you. Once those three facts are clear, every list on this site reads differently."),
@@ -1983,6 +1986,7 @@ PAGES.append({
         ("Do Japanese people have middle names?", "No. A Japanese name is a surname plus a given name, and a middle name only appears when someone takes a foreign name or a baptismal name, in which case it is usually written in katakana."),
         ("Are there gender-neutral Japanese names?", "Yes, a small set: 光 Hikaru, 薫 Kaoru, 樹 Itsuki, 空 Sora, 湊 Minato, 蒼 Ao, 誠 Makoto, 春 Haru, 葵 Aoi. The reading matters as much as the characters."),
         ("How many Japanese surnames are there?", "Over a hundred thousand are recorded, but a small set dominates daily life: the hundred or so most common surnames cover the majority of the population. This site carries 115 of them with meanings."),
+        ("What does -san mean after a Japanese name?", "San (さん) is the polite, all-purpose honorific: it is added after a surname or given name to mean Mr, Ms or Mrs, and it is standard with people you have just met. Never use it about yourself, and never attach it to your own name. Other common suffixes are -sama (higher respect), -kun and -chan (familiar or younger), and -sensei (teachers, doctors and other experts)."),
     ],
     "related": [
         ("Japanese last names", "115 surnames in frequency order", "/japanese-last-names/"),
@@ -1997,9 +2001,9 @@ PAGES.append({
 PAGES.append({
     "path": "/japanese-girl-names/",
     "dir": "japanese-girl-names",
-    "title": "Japanese Girl Names — 165 Names With Kanji, Reading and Meaning",
-    "desc": ("Japanese girl names with the kanji, the reading people actually use, and what the characters "
-             "mean — sorted by the era each one reads as, from classic -ko names to 2020s favourites."),
+    "title": "Japanese Girl Names — 165 Names, Kanji, Reading & Meaning",
+    "desc": ("Japanese girl names with kanji, the reading people actually use, and what each one means — "
+             "sorted by era, from classic -ko names to 2020s favourites."),
     "h1": "Japanese girl names",
     "lead": ("Every name here is one people carry: the kanji, the reading actually used, and what the "
              "characters say. The era tag matters more than the meaning — a girl's name dates its bearer."),
@@ -2052,8 +2056,8 @@ PAGES.append({
     "path": "/japanese-boy-names/",
     "dir": "japanese-boy-names",
     "title": "Japanese Boy Names — 166 Male and Masculine Names With Kanji",
-    "desc": ("Masculine Japanese names and male given names with kanji, the reading people actually use and "
-             "the meaning of each character — from -ro and -ta classics to the 2010s 陽翔, 悠人 and 颯太 generation."),
+    "desc": ("Japanese boy names with kanji, the reading people actually use and the meaning of each "
+             "character — from -ro and -ta classics to today's 陽翔 and 颯太."),
     "h1": "Japanese boy names — male and masculine names",
     "lead": ("Masculine Japanese names, male given names, boys' names: the same list, and the same problem — "
              "kanji you can read but cannot pronounce, and endings that date the bearer."),
@@ -2109,9 +2113,9 @@ PAGES.append({
 PAGES.append({
     "path": "/japanese-name-converter/",
     "dir": "japanese-name-converter",
-    "title": "Your Name in Japanese — Katakana Converter, 150 Checked Names",
-    "desc": ("Type your name and get the katakana Japanese actually uses for it, from a checked list of "
-             "150 names, with the five rules that decide the spelling and what the result is not."),
+    "title": "Japanese Name Converter — Your Name in Katakana (150 Names)",
+    "desc": ("Type your name and get the exact katakana Japanese uses, from 150 checked names — plus the "
+             "five rules that decide the spelling."),
     "h1": "Your name in Japanese",
     "lead": ("Foreign names are written in katakana, and the spelling is not a translation — it is how the "
              "sounds survive in Japanese. Type a name below; the list underneath covers the ones people ask about most."),
@@ -2289,8 +2293,8 @@ PAGES.append({
     "path": "/dark-elf-names/",
     "dir": "dark-elf-names",
     "title": "Dark Elf Names — 100+ Shadow, Thorn and Cinder Names",
-    "desc": ("Dark elf names built from the shadow syllable set: shadow, thorn, cinder, raven and night, "
-             "with clipped endings. A hundred names with meanings, plus what makes one read as dark."),
+    "desc": ("Dark elf names from the shadow syllable set — shadow, thorn, cinder, raven and night — with "
+             "clipped endings. 100 names with meanings."),
     "h1": "Dark elf names",
     "lead": ("The same syllable system as the other families, turned cold: shadow, thorn, cinder, raven, "
              "with endings that stop the name short instead of letting it ring."),
@@ -2338,8 +2342,8 @@ PAGES.append({
     "path": "/wood-elf-names/",
     "dir": "wood-elf-names",
     "title": "Wood Elf Names — 100+ Names From Leaves, Brooks and Groves",
-    "desc": ("Wood elf names from the growable half of the syllable set: leaf, green, brook, fern, blossom "
-             "and oak, with endings for grove, moss and root. A hundred names with meanings."),
+    "desc": ("Wood elf names from the green half of the syllable set — leaf, brook, fern, blossom and oak — "
+             "with 100 names and the meaning of every part."),
     "h1": "Wood elf names",
     "lead": ("Wood elf names are short and botanical: <em>fen</em> leaf, <em>thal</em> green, <em>nim</em> "
              "brook, <em>sil</em> fern, with endings that mean grove, moss or deep root."),
@@ -2384,7 +2388,7 @@ PAGES.append({
     "dir": "high-elf-names",
     "title": "High Elf Names — 100+ Luminous, Long-Syllable Names",
     "desc": ("High elf names with light, sky, silver and dawn in them, and endings for crown, whisper and "
-             "tower. A hundred names with meanings, plus the stress rule that keeps them sayable."),
+             "tower — 100 names with meanings."),
     "h1": "High elf names",
     "lead": ("High elf names are the long ones: open vowels, luminous openings — <em>ael</em> light, "
              "<em>cael</em> sky, <em>ith</em> silver, <em>syl</em> moon — and endings for crown, whisper or tower."),
@@ -2434,7 +2438,7 @@ PAGES.append({
     "dir": "night-elf-names",
     "title": "Night Elf Names — 100+ Moonlit Names With Meanings",
     "desc": ("Night elf names built from moonlight: night, moon, silver and dusk openings with endings for "
-             "stars, radiance and tide. A hundred names with meanings, and why they are not dark elf names."),
+             "stars and tide — 100 names with meanings."),
     "h1": "Night elf names",
     "lead": ("Night elf names are the moonlit half of the syllable set: night, moon, silver and dusk openings, "
              "closed with endings for stars, radiance or tide. Not the same tradition as dark elves — that is the "
@@ -2477,9 +2481,9 @@ PAGES.append({
 PAGES.append({
     "path": "/elf-on-the-shelf-names/",
     "dir": "elf-on-the-shelf-names",
-    "title": "Elf on the Shelf Names — 150+ Ideas for Your Christmas Elf",
-    "desc": ("150+ Elf on the Shelf names for the Christmas scout elf, each with where the name comes from and "
-             "the sort of mischief it suits — boy, girl and either-way, plus how to pick one a child can shout."),
+    "title": "Elf on the Shelf Names: 150+ Best Cute & Funny Ideas (2026)",
+    "desc": ("150+ Elf on the Shelf names — cute, funny and magical — with meanings, boy and girl ideas, "
+             "and how to pick one your child can actually shout."),
     "h1": "Elf on the Shelf names",
     "lead": ("The doll arrives on the first of December and needs a name by breakfast. This is the Christmas "
              "toy — the scout elf that moves at night — not a fantasy elf, and the names below are the ones "
@@ -2540,7 +2544,15 @@ PAGES.append({
         ("What if my child picks a name I cannot stand?",
          "Say yes. The elf lasts three weeks and the child remembers being allowed to choose. You can steer the shortlist by reading two or three options out loud rather than the whole list."),
         ("Do the names have to be Christmassy?",
-         "No. Half the list is ordinary human names — <em>Kevin</em>, <em>Pete</em>, <em>Suzy</em> — and those often age better than a pun, because the joke in the house becomes the elf rather than the name."),
+         "No. Half the list is ordinary human names — <em>Pete</em>, <em>Toby</em>, <em>Maisie</em> — and those often age better than a pun, because the joke in the house becomes the elf rather than the name."),
+        ("What are good boy Elf on the Shelf names?",
+         "The list tags 55 names as boy names: <em>Buddy</em>, <em>Sparky</em>, <em>Jasper</em>, <em>Milo</em>, <em>Pip</em>, <em>Finn</em>, <em>Ollie</em>, <em>Toby</em>, <em>Max</em> and <em>Theo</em> are the ones families reach for first. Favour two syllables that a five-year-old can shout, and avoid anything you would not want to say forty times before Christmas."),
+        ("What are cute Elf on the Shelf names for a girl?",
+         "The list tags 56 names as girl names: <em>Sparkle</em>, <em>Holly</em>, <em>Ivy</em>, <em>Noelle</em>, <em>Belle</em>, <em>Tilly</em>, <em>Poppy</em>, <em>Hazel</em>, <em>Winnie</em> and <em>Willow</em> are the most-picked. Festive words like <em>Snowflake</em> and <em>Tinsel</em> sit in the either-way group, so they work for any elf."),
+        ("What are funny Elf on the Shelf names?",
+         "The either-way list has the joke names: <em>Pickles</em>, <em>Sprinkles</em>, <em>Zigzag</em>, <em>Biscuit</em>, <em>Noodle</em>, <em>Pudding</em>, <em>Gizmo</em>, <em>Patches</em> and <em>Bubbles</em>. They suit an elf that gets into mischief — but a pun wears thin by the third week, so pair it with an ordinary first name if you are unsure."),
+        ("What should we name two Elf on the Shelf friends?",
+         "Give the pair clearly different lengths and first letters so a child can keep them apart at speed — <em>Pip</em> and <em>Sparkle</em>, or <em>Buddy</em> and <em>Tilly</em>. Avoid pairs that sound alike, like <em>Sparkle</em> and <em>Sparkles</em>, and keep the names you choose consistent from December to December."),
     ],
     "related": [
         ("Elf names", "The fantasy side: four syllable families", "/elf-names/"),
@@ -2701,9 +2713,9 @@ PAGES.append({
 PAGES.append({
     "path": "/japanese-girl-name-generator/",
     "dir": "japanese-girl-name-generator",
-    "title": "Japanese Girl Name Generator — Female Names in Kanji with Meanings",
-    "desc": ("Generate a Japanese girl's name: a real surname plus a feminine given name from a curated "
-             "female pool, shown in kanji and Hepburn romaji, with the meaning of every name."),
+    "title": "Japanese Girl Name Generator — Names in Kanji and Romaji",
+    "desc": ("Generate a Japanese girl's name: a real surname plus a feminine given name, in kanji and "
+             "Hepburn romaji, with the meaning of every name."),
     "h1": "Japanese girl name generator",
     "lead": ("A surname people actually carry and a feminine given name that goes with it, rolled together "
              "and shown in kanji, romaji and meaning. The Girl pool is selected by default; the chip above "
@@ -3004,7 +3016,7 @@ PAGES.append({
     "dir": "korean-names",
     "title": "Korean Names and Meanings — How a Name Is Built",
     "desc": ("How a Korean name works: one syllable for the surname, two for the given name, and an English "
-             "spelling that is usually not the official romanization (Kim, Lee, Park). The twenty surnames, and where the lists are."),
+             "spelling that is usually not the official romanization."),
     "h1": "Korean names and meanings",
     "lead": ("One syllable for the surname, two for the given name, no middle name — and an English spelling "
              "that usually predates the official system. Those two facts explain most of what surprises people."),
@@ -3064,8 +3076,8 @@ PAGES.append({
     "path": "/korean-male-names/",
     "dir": "korean-male-names",
     "title": "Korean Male Names — 69 With Hangul, Romanization and Meaning",
-    "desc": ("Korean male names with hangul, Revised Romanization and the sense of each syllable — the 준, 민, 호 "
-             "and 현 clusters, why the English spelling differs, and how to read one aloud."),
+    "desc": ("Korean male names with hangul, Revised Romanization and the sense of each syllable — the 준, 민, "
+             "호 and 현 clusters, and why the English spelling differs."),
     "h1": "Korean male names",
     "lead": ("Male Korean given names cluster on a small set of syllables — 준, 민, 호, 현, 성, 재. Here are 69 of "
              "them, with the hangul, the romanization and what each syllable carries."),
@@ -3112,7 +3124,7 @@ PAGES.append({
     "dir": "korean-female-names",
     "title": "Korean Female Names — 74 Names, Hangul and Romanization",
     "desc": ("Korean female names with hangul, Revised Romanization and the sense of each syllable — the 서, 연, "
-             "은 and 지 clusters, the native-word names, and why the romanization confuses English readers."),
+             "은 and 지 clusters, and the native-word names."),
     "h1": "Korean female names",
     "lead": ("Female Korean given names cluster on 서, 연, 은, 지, 아 — light, open syllables. Here are 74, with "
              "the hangul, the romanization, and what each half carries."),
@@ -3164,7 +3176,7 @@ PAGES.append({
 PAGES.append({
     "path": "/korean-name-generator/",
     "dir": "korean-name-generator",
-    "title": "Korean Name Generator — Full Names in Hangul and Romanization",
+    "title": "Korean Name Generator — Full Names in Hangul & Romanization",
     "desc": ("Roll a full Korean name: one of the twenty most common surnames plus a given name, shown in "
              "hangul, Revised Romanization, and what the syllables carry."),
     "h1": "Korean name generator",
@@ -3228,8 +3240,8 @@ PAGES.append({
     "path": "/korean-male-name-generator/",
     "dir": "korean-male-name-generator",
     "title": "Korean Male Name Generator — Masculine Full Names in Hangul",
-    "desc": ("Generate a Korean male name: one of the twenty most common surnames plus a masculine given "
-             "name, in hangul and Revised Romanization, with the meaning each syllable carries."),
+    "desc": ("Generate a Korean male name: one of the 20 most common surnames plus a masculine given "
+             "name, in hangul and Revised Romanization, with syllable meanings."),
     "h1": "Korean male name generator",
     "lead": ("A real Korean surname and a masculine given name, rolled together and shown in hangul, "
              "romanization and meaning. The Male pool is selected by default and can be widened with the chip."),
@@ -3291,8 +3303,8 @@ PAGES.append({
     "path": "/korean-female-name-generator/",
     "dir": "korean-female-name-generator",
     "title": "Korean Female Name Generator — Feminine Full Names in Hangul",
-    "desc": ("Generate a Korean female name: one of the twenty most common surnames plus a feminine given "
-             "name, in hangul and Revised Romanization, with the meaning each syllable carries."),
+    "desc": ("Generate a Korean female name: one of the 20 most common surnames plus a feminine given "
+             "name, in hangul and Revised Romanization, with syllable meanings."),
     "h1": "Korean female name generator",
     "lead": ("A real Korean surname and a feminine given name, rolled together and shown in hangul, "
              "romanization and meaning. The Female pool is selected by default and can be widened with the chip."),
@@ -3355,7 +3367,7 @@ PAGES.append({
     "dir": "your-name-in-korean",
     "title": "Your Name in Korean — 140 Hangul Spellings",
     "desc": ("How Western names are written in Korean: the standard hangul spelling for 140 common names, "
-             "the sounds Korean does not have, and why a transliteration is not a Korean name."),
+             "the sounds Korean lacks, and why it is not a Korean name."),
     "h1": "Your name in Korean",
     "lead": ("Michael is 마이클. Korean writes foreign names in hangul, syllable by syllable, and the result "
              "follows rules rather than letters — which is why the spelling looks nothing like the English."),
@@ -3870,7 +3882,7 @@ PAGES.append({
     "dir": "nonbinary-names",
     "title": "Nonbinary Names — 70 Names, Meanings and How to Try One",
     "desc": ("Nonbinary names: 70 names English already uses across genders, with meaning, pronunciation, "
-             "origin and how common each is — plus how to choose one and how to try it before you commit."),
+             "origin and how common each is."),
     "h1": "Nonbinary names",
     "lead": ("A name does not have a gender; usage does. These are names English already uses across "
              "genders, with where each comes from, how it is said and how often you will meet it — plus "
