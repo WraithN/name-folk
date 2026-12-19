@@ -93,7 +93,7 @@ data/expanded/     展开后的 CSV，列名与 names 表一一对应
 | 工具区块结构 | 每个 tool 都是「控件 → 1px 发丝线 → 状态行（大写字距）+ Copy all → 结果 → 全宽发丝线 + 说明」 | 这些工具页结构一致，换页不会有跳动感；elf 页原先筛选项直接压在卡片上 |
 | 清单页 | 带列头（Name / Meaning / Frequency），名字与读法同行 | 参照页要能横向扫读，而不是一堆卡片堆叠 |
 | 信任行 | Free · No sign-up · Every name explained | 欧美工具站的转化要素，直接写在标题下 |
-| 导航 | Chinese names / Japanese names / Elf names，当前页带下划线 | 短标签在这里有歧义，全称更清楚 |
+| 导航 | Chinese / Japanese / Korean / Elf names，当前页带下划线；启用 AI 时增加一个 AI names 菜单，生成器与审名页在页内用真实链接标签切换 | 短标签在这里有歧义，全称更清楚；两个 AI 工具共用入口但保留独立 URL、标题和静态内容 |
 | 移动端 | 卡片按 200px 自适应，窄屏自动两列 | 单列会让一张卡占满整行，留白过多 |
 | 社交分享 | 1200×630 OG 图，`src/templates/og_card.html` 渲染而来 | 之前没有 OG 图，分享出去是空白卡 |
 | 本地预览 | `file://` 下脚本把 `dir/` 改写成 `dir/index.html`，线上不生效 | Chrome 打开本地目录会显示目录列表而不是 index.html |

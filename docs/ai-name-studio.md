@@ -16,13 +16,19 @@ enabled preview is deployed. With the flag false:
 
 - `/ai-name-generator/` and `/name-review/` are not built and any previous
   copies are deleted from `site/`
-- the nav item, footer link, home-page index entries and related links are removed
+- the AI nav menu, footer link, home-page index entries, related links and
+  tool-page tabs are removed
 - the sitemap lists 33 pages, not 35
 - `/about/`, `/privacy/`, `/terms/`, `/pricing/` and `/chinese-name-check/`
   drop or replace the paragraphs that mention the AI tools, so no public page
   describes a feature that is not there
 - the hidden build has no AI pricing, credit-pack or checkout UI; `/pricing/`
   remains a demand-capture page
+
+When enabled, one **AI names** disclosure contains both tools. Their pages also
+share a two-link tab strip (**Name generator** / **Review a name**) below the
+page header. These are ordinary URLs, not JavaScript-only ARIA tabs, so both
+pages keep their own metadata, crawlable content and no-JS navigation.
 
 The Functions are separate from the static build flag. The `name`, `review`,
 `checkout`, `entitlements` and `webhook` routes remain part of the Pages code.

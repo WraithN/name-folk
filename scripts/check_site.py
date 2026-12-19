@@ -526,9 +526,12 @@ for path in PAGES:
         fail(f"9. {path}: top navigation is missing")
         continue
     nav = nav.group(0)
-    if nav.count('<details class="nav-drop') != 4:
-        fail(f"9. {path}: expected four nav disclosures, found {nav.count('nav-drop') // 2}")
-    if nav.count("<summary") != 4 or nav.count('class="nav-panel"') != 4:
+    expected_drops = 5 if AI_STUDIO else 4
+    drop_count = nav.count('<details class="nav-drop')
+    if drop_count != expected_drops:
+        fail(f"9. {path}: expected {expected_drops} nav disclosures, found {drop_count}")
+    if (nav.count("<summary") != expected_drops
+            or nav.count('class="nav-panel"') != expected_drops):
         fail(f"9. {path}: a nav disclosure lost its summary or panel")
     # The home page is itself the Chinese generator: "./" at root, "../" elsewhere.
     if 'href="./"' not in nav and 'href="../"' not in nav:
@@ -536,7 +539,17 @@ for path in PAGES:
     for target in NAV_GENERATORS:
         if target not in nav:
             fail(f"9. {path}: nav no longer links to {target}")
-    if not AI_STUDIO and ("ai-name-generator" in nav or "AI names" in nav):
+    if AI_STUDIO:
+        if nav.count('nav-ai-names') < 1:
+            fail(f"9. {path}: AI tools are not grouped into one nav disclosure")
+        if nav.count("nav-culture-last") != 1:
+            fail(f"9. {path}: last culture menu lost its right-edge guard")
+        for target in ("ai-name-generator/", "name-review/"):
+            if target not in nav:
+                fail(f"9. {path}: combined AI menu no longer links to {target}")
+        if "nav-review-link" in nav:
+            fail(f"9. {path}: old separate Review nav link remains")
+    elif "ai-name-generator" in nav or "AI names" in nav or "nav-ai-names" in nav:
         fail(f"9. {path}: nav still exposes the AI studio while the switch is off")
 
 # Seeded batches skip run(), and run() was what announced the current name to
@@ -606,6 +619,22 @@ if AI_STUDIO:
         if "data-nf-new-code" in html or "Buy more AI credits" in html:
             fail(f"9. {path}: purchase controls must be created by JS, not baked into SSR")
 
+        tabs = re.search(r'<nav class="ai-tabs"[^>]*>(.*?)</nav>', html, re.S)
+        if not tabs:
+            fail(f"9. {path}: AI tool tabs are missing")
+        else:
+            tabs = tabs.group(0)
+            if tabs.count('class="ai-tab"') != 2:
+                fail(f"9. {path}: expected exactly two AI tool tabs")
+            if tabs.count('aria-current="page"') != 1:
+                fail(f"9. {path}: exactly one AI tab must be current")
+            for target in ("ai-name-generator/", "name-review/"):
+                if target not in tabs:
+                    fail(f"9. {path}: tab switch is missing {target}")
+            current_href = "../" + path.lstrip("/")
+            if f'href="{current_href}" aria-current="page"' not in tabs:
+                fail(f"9. {path}: current AI tab has the wrong href/state")
+
     for path in ("/privacy/", "/terms/"):
         html = raw(path)
         for marker in ("access code", "Waffo", "refund"):
@@ -629,7 +658,7 @@ else:
         html = raw(path)
         for marker in ("ai-access.js", "data-ai-access-details",
                        "Paid credits or access code", "Waffo",
-                       "optional AI credit packs"):
+                       "optional AI credit packs", "ai-tabs", "nav-ai-names"):
             if marker in html:
                 fail(f"9. {path}: hidden AI paid UI/copy leaks {marker!r}")
 

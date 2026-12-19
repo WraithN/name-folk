@@ -1328,7 +1328,7 @@ def nav_html(page):
 
     nav_class = "topnav topnav-ai" if AI_STUDIO else "topnav"
     parts = [f'<nav class="{nav_class}" aria-label="Sections">']
-    for label, short, prefix, children in NAV_TREE:
+    for index, (label, short, prefix, children) in enumerate(NAV_TREE):
         # The home page is itself the Chinese generator, so it highlights the
         # Chinese disclosure even though its path is "/".
         active = cur.startswith(prefix) or (prefix == "/chinese" and cur == "/")
@@ -1338,24 +1338,58 @@ def nav_html(page):
             f"{esc(text)}</a></li>"
             for href, text in children
         )
+        culture_last = (
+            " nav-culture-last"
+            if AI_STUDIO and index == len(NAV_TREE) - 1 else ""
+        )
         parts.append(
-            f'<details class="nav-drop{" is-active" if active else ""}">'
+            f'<details class="nav-drop{culture_last}{" is-active" if active else ""}">'
             f'<summary class="nav-sum"><span class="nav-long">{esc(label)}</span>'
             f'<span class="nav-short">{esc(short)}</span>{CHEVRON_SVG}</summary>'
             f'<div class="nav-panel"><ul>{links}</ul></div>'
             "</details>"
         )
     if AI_STUDIO:
-        mark = ' aria-current="page"' if cur == "/ai-name-generator/" else ""
-        parts.append(f'<a class="nav-plain" href="{root}ai-name-generator/"{mark}>AI names</a>')
-        review_mark = ' aria-current="page"' if cur == "/name-review/" else ""
+        ai_active = cur in ("/ai-name-generator/", "/name-review/")
+        children = (
+            ("/ai-name-generator/", "AI name generator"),
+            ("/name-review/", "Review an existing name"),
+        )
+        links = "".join(
+            "<li>"
+            f'<a href="{root + href.lstrip("/")}"'
+            f'{" aria-current=\"page\"" if href == cur else ""}>{text}</a></li>'
+            for href, text in children
+        )
         parts.append(
-            f'<a class="nav-plain nav-review-link" href="{root}name-review/"{review_mark}>'
-            '<span class="nav-long">Review a name</span>'
-            '<span class="nav-short">Review</span></a>'
+            f'<details class="nav-drop nav-ai-names{" is-active" if ai_active else ""}">'
+            '<summary class="nav-sum"><span class="nav-long">AI names</span>'
+            f'<span class="nav-short">AI</span>{CHEVRON_SVG}</summary>'
+            f'<div class="nav-panel"><ul>{links}</ul></div></details>'
         )
     parts.append("</nav>")
     return "".join(parts)
+
+
+def ai_tabs_html(page):
+    """Direct, tab-shaped switch between the two AI tools.
+
+    These are ordinary links rather than ARIA tabs: each tool has its own URL,
+    title and static HTML, and the switch works without JavaScript.
+    """
+    if not AI_STUDIO or page["path"] not in ("/ai-name-generator/", "/name-review/"):
+        return ""
+    root = "" if page["dir"] == "" else "../"
+    tabs = (
+        ("/ai-name-generator/", "Name generator"),
+        ("/name-review/", "Review a name"),
+    )
+    links = "".join(
+        f'<a class="ai-tab" href="{root + href.lstrip("/")}"'
+        f'{" aria-current=\"page\"" if href == page["path"] else ""}>{label}</a>'
+        for href, label in tabs
+    )
+    return f'<nav class="ai-tabs" aria-label="AI name tools">{links}</nav>'
 
 
 def tool_elf_night():
@@ -4390,6 +4424,7 @@ def build():
             "{{H1}}": esc(page["h1"]),
             "{{LEAD}}": esc(page["lead"]),
             "{{TRUST}}": trust_html(page),
+            "{{AI_TABS}}": ai_tabs_html(page),
             "{{TOOL}}": tool_html,
             "{{ANALYTICS}}": analytics_block(),
             "{{PITCH}}": page.get("pitch", ""),
