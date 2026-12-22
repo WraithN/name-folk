@@ -690,6 +690,24 @@ def top_surnames_ko_html(limit=20):
     return '<div class="listwrap">' + head + body + "</div>"
 
 
+def top_given_html(pool, script_key, roman_key, limit=12):
+    """The head of a given-name library, inlined as a small table on a hub page.
+
+    Only entries tagged common are shown; they stay in library order, so the
+    number is a position in this table rather than a claimed national rank."""
+    rows = [x for x in pool if x.get("rarity") == "common"][:limit]
+    head = ('<div class="row row-head row-plain"><span>Name</span><span>Meaning</span>'
+            "<span>No.</span></div>")
+    body = "".join(
+        '<div class="row row-plain"><span class="cell"><span class="han">' + esc(x[script_key])
+        + '</span><span class="py">' + esc(x[roman_key]) + "</span></span>"
+        + '<span class="gl">' + esc(x["meaning"]) + "</span>"
+        + '<span class="rk">#' + str(i) + "</span></div>"
+        for i, x in enumerate(rows, start=1)
+    )
+    return '<div class="listwrap">' + head + body + "</div>"
+
+
 def list_items(cfg):
     """The same ordered source app.js builds for list mode."""
     src = cfg.get("source")
@@ -2125,12 +2143,31 @@ PAGES.append({
 <p>The list is short but real: 光 (Hikaru), 薫 (Kaoru), 樹 (Itsuki), 空 (Sora), 湊 (Minato), 蒼 (Ao), 誠 (Makoto), 春 (Haru), 葵 (Aoi). All are carried by both men and women, and none of them reads as a compromise — which is not true of most gendered names pushed into the middle.</p>
 <p>Note that neutrality lives in the <em>reading</em> as much as the characters. 光 is neutral as Hikaru; the same character read Hikari leans feminine in modern use.</p>
 """),
+        section("Japanese names for girls and boys", """
+<p>Given names are where Japanese naming keeps moving, and the two lists on this site are built around what people carry today: <a href="{{ROOT}}japanese-girl-names/">Japanese girl names</a> (165 with kanji, readings and meanings) and <a href="{{ROOT}}japanese-boy-names/">Japanese boy names</a> (166, including the male and masculine phrasings people search for).</p>
+<p>The twelve most common entries in each pool give the shape of it. Girl names first:</p>
+""" + top_given_html(JA["female"], "kanji", "romaji", 12) + """
+<p>And the boy names:</p>
+""" + top_given_html(JA["male"], "kanji", "romaji", 12) + """
+<p>To roll a full name from these pools with a real surname, use the <a href="{{ROOT}}japanese-name-generator/">Japanese name generator</a>, or the <a href="{{ROOT}}japanese-girl-name-generator/">Japanese girl name generator</a> for the feminine pool on its own.</p>
+""", wide=True ),
+        section("How Japanese names are written in English", """
+<p>Three conventions change how a Japanese name looks once it leaves Japanese:</p>
+<ul>
+<li><strong>Order flips.</strong> 佐藤 蓮 is Sato Ren in Japan and almost always Ren Sato in English-language writing. Both are correct; pick one and keep it within a document.</li>
+<li><strong>Hepburn romanization.</strong> し is <em>shi</em>, つ is <em>tsu</em>, ふ is <em>fu</em>; a long vowel is written with a macron (Satō) in careful text and plainly (Sato) in forms, search and headlines — this site uses the plain form.</li>
+<li><strong>No middle name, no hyphen.</strong> Ren Sato is two words. A hyphenated given name is a Western habit, not a Japanese one.</li>
+</ul>
+<p>If your name is not Japanese and you need it written in Japanese script, that is transliteration rather than translation: the <a href="{{ROOT}}japanese-name-converter/">Japanese name converter</a> does it in katakana, the script Japanese reserves for foreign names.</p>
+"""),
         section("Two tests before you commit", """
 <p><strong>Can it be read?</strong> Hand the name to a Japanese speaker without a reading written next to it. If they hesitate, the name costs its bearer a lifetime of corrections. This is the single most useful test, and it cannot be run by a non-speaker.</p>
 <p><strong>Can it be written?</strong> All the kanji used here are in common use, so a form will accept them. The inventive names of the 2000s sometimes cannot be typed at all — a real problem when the child reaches a bank counter.</p>
 """),
     ],
     "faq": [
+        ("What are the most common Japanese names?", "For surnames: Sato, Suzuki, Takahashi, Tanaka and Watanabe (佐藤, 鈴木, 高橋, 田中, 渡辺). For given names the popular set today includes 蓮 (Ren), 陽翔 (Haruto) and 颯太 (Sota) for boys, and 陽菜 (Hina), 結衣 (Yui) and 凛 (Rin) for girls — the full lists carry the kanji, the reading and the meaning."),
+        ("How do you write a Japanese name in English?", "Given name first, surname second — Ren Sato — in Hepburn romanization, with long vowels usually written plainly (Sato rather than Satō) in forms and search. On Japanese documents the order is reversed: Sato Ren."),
         ("Is it surname first or given name first?", "Surname first in Japanese and on Japanese forms; given name first when the name is romanized into English. Ren Sato and 佐藤 蓮 are the same person."),
         ("Why can't I guess the reading?", "Because Japanese names use nanori — readings coined for names that never appear in ordinary vocabulary. 陽菜 is usually Hina, 東海林 is Shoji, and no rule takes you from the characters to the reading."),
         ("Do Japanese people have middle names?", "No. A Japanese name is a surname plus a given name, and a middle name only appears when someone takes a foreign name or a baptismal name, in which case it is usually written in katakana."),
@@ -2183,6 +2220,7 @@ PAGES.append({
         section("Choosing one", """
 <p>Start from the sound, then check the characters, then check the era you are landing in. If the name reads as a decade you did not intend, that is not a mistake — it is a choice you should make on purpose, especially for a character whose age the reader is meant to infer.</p>
 <p>For a real child, the practical test is simple: can a teacher read it from the register on the first day, and can a clerk write it without asking twice? Both are answered by the reading, not by the meaning.</p>
+<p>If you would rather see the names in full, paired with a real surname, the <a href="{{ROOT}}japanese-girl-name-generator/">Japanese girl name generator</a> rolls them into full names with the kanji and romaji, and the <a href="{{ROOT}}japanese-names/">Japanese names</a> page explains how the surname and given name fit together.</p>
 <p>All of that assumes the name is Japanese. A name from outside Japan is not chosen from kanji; it is written in katakana, and the <a href="{{ROOT}}japanese-name-converter/">Japanese name converter</a> handles that case from a checked list rather than a rule.</p>
 """),
     ],
@@ -2263,10 +2301,10 @@ PAGES.append({
 PAGES.append({
     "path": "/japanese-name-converter/",
     "dir": "japanese-name-converter",
-    "title": "Japanese Name Converter — Your Name in Katakana (150 Names)",
-    "desc": ("Type your name and get the exact katakana Japanese uses, from 150 checked names — plus the "
-             "five rules that decide the spelling."),
-    "h1": "Your name in Japanese",
+    "title": "Japanese Name Converter — Your Name in Katakana (164 Names)",
+    "desc": ("Type your name and get the exact katakana Japanese uses, from 164 checked names — plus the "
+             "five rules that decide the spelling and how to say \"my name is\"."),
+    "h1": "Japanese name converter: your name in Japanese",
     "lead": ("Foreign names are written in katakana, and the spelling is not a translation — it is how the "
              "sounds survive in Japanese. Type a name below; the list underneath covers the ones people ask about most."),
     "mode": "none",
@@ -2297,12 +2335,32 @@ PAGES.append({
 <p>Japanese has about a fifth of the distinct syllables English does, so sounds that English distinguishes simply do not exist. <strong>Smith</strong> is five katakana for five letters because every consonant needed a vowel attached. <strong>Strengths</strong> — one syllable in English — becomes something close to ストレングス, five syllables, and most Japanese speakers will still find it hard.</p>
 <p>This is not a defect in the conversion. It is what happens when a language with closed syllables meets one without them, and it is why Japanese speakers often shorten foreign names in speech: <em>Michael</em> becomes マイケル in writing and マイク in the office.</p>
 """),
+        section("How to write your name in Japanese, step by step", """
+<p>The converter above does one thing: it turns the Latin letters of your name into the katakana that Japanese actually uses for it. Three steps get you a spelling you can trust.</p>
+<ol>
+<li><strong>Type the name the way it is said.</strong> Use the everyday spoken form — <em>Michael</em>, not <em>Mychael</em>; <em>Katherine</em> or <em>Kathryn</em>, whichever the person actually answers to. Katakana records sound, so the spelling of the English name matters less than how it is pronounced.</li>
+<li><strong>Read the result syllable by syllable.</strong> マイケル is Ma-i-ke-ru, four beats. Every kana is one beat, and none is silent.</li>
+<li><strong>Check it against the list.</strong> If the name appears in the checked list on this page, that spelling is the conventional one — use it as printed. If it does not, the rule engine produces an approximate form and labels it as such; have a Japanese speaker read it before you commit it to a form, a tattoo or a business card.</li>
+</ol>
+<p>One spelling, one version: whoever fills in the residence card, the bank form and the delivery slip should be working from the same katakana.</p>
+"""),
+        section("How to say \"my name is\" in Japanese", """
+<p>Once you have the katakana, introducing yourself takes one sentence. The everyday form is <strong>私の名前はマイケルです</strong> — <em>watashi no namae wa Maikeru desu</em>, "my name is Michael". 名前 (namae) is "name"; 私の (watashi no) is "my".</p>
+<p>Two phrases are worth knowing alongside it:</p>
+<ul>
+<li><strong>〜と申します</strong> (<em>to mōshimasu</em>) — the polite, businesslike "I am called…": マイケルと申します. Use it on the phone or at a first meeting.</li>
+<li><strong>よろしくお願いします</strong> (<em>yoroshiku onegaishimasu</em>) — "pleased to meet you", said at the end of the introduction. There is no exact English equivalent, and leaving it out is not rude, only abrupt.</li>
+</ul>
+<p>Note that the name does not change inside the sentence: マイケル stays マイケル whether you write it on a form or say it aloud.</p>
+"""),
         section("If you actually live in Japan", """
 <p>Then the katakana spelling stops being a curiosity and becomes paperwork. Your residence card carries your name in katakana (or in Latin letters, for some nationalities), bank forms ask for カタカナ, and delivery slips are printed with it. Getting the spelling consistent matters more than getting it elegant — one version across every document.</p>
 <p>Some residents also register a 通称名, a Japanese-style alias used for everyday life. That is a different thing again: an alias has kanji and a meaning, and it is registered, not invented. This page does neither; it gives you the phonetic spelling that the forms are asking for.</p>
 """),
     ],
     "faq": [
+        ("What is my name in Japanese?", "Type it in the converter above. An English name is written phonetically in katakana — Michael is マイケル (Ma-i-ke-ru), Emily is エミリー (E-mi-rii) — and the checked list on this page gives the conventional spelling for 164 common names. If your name is on the list, use that form; if not, treat the rule-engine output as a draft."),
+        ("How do you say \"my name is\" in Japanese?", "私の名前は [name] です — watashi no namae wa … desu. For example, 私の名前はマイケルです is \"my name is Michael\". A more formal alternative is [name] と申します (… to mōshimasu), used on the phone or at a business meeting."),
         ("Is this my real name in Japanese?", "It is your name written in Japanese script, phonetically. A Japanese name would have kanji and a meaning; a katakana form has neither, which is exactly why it is used for foreign names."),
         ("Why does my name have a ー in it?", "That is a long vowel, and it usually comes from an English \"er\", \"ar\" or \"or\". Peter → ピーター. It marks length, not an extra letter."),
         ("Should I use katakana or kanji?", "Katakana for a foreign name, on every official form. Kanji would mean assigning your name characters that carry meanings you did not choose — a different and much bigger decision."),
@@ -2311,35 +2369,56 @@ PAGES.append({
         ("Can I use this for a tattoo or a business name?", "Please have a native speaker read it first. Katakana names look simple and are easy to get subtly wrong, and a tattoo is not a thing you revise."),
     ],
     "related": [
+        ("Japanese names", "How a Japanese name is built — surname, given name, reading", "/japanese-names/"),
         ("Japanese name generator", "A Japanese-style name with kanji and meaning", "/japanese-name-generator/"),
         ("Japanese last names", "115 surnames with romaji and meaning", "/japanese-last-names/"),
+        ("Japanese girl names", "165 given names with kanji and readings", "/japanese-girl-names/"),
+        ("Japanese boy names", "166 male and masculine given names", "/japanese-boy-names/"),
         ("Chinese names", "How the Chinese equivalent works", "/chinese-names/"),
-        ("Elf names", "For characters rather than people", "/elf-names/"),
     ],
 })
 
 PAGES.append({
     "path": "/japanese-last-names/",
     "dir": "japanese-last-names",
-    "title": "Japanese Last Names — 100+ Surnames With Romaji and Meaning",
-    "desc": ("Japanese surnames with kanji, romaji and the meaning of the kanji elements, plus notes on "
-             "readings, regional origins and the top ten most common names."),
-    "h1": "Japanese last names",
+    "title": "Japanese Last Names: 115 Surnames With Meanings & Romaji",
+    "desc": ("115 Japanese last names in frequency order — kanji, romaji, what the kanji elements mean, the "
+             "20 most common surnames, and notes on readings and origins."),
+    "h1": "Japanese last names: 115 common surnames with meanings",
     "lead": ("Japanese surnames with the kanji, the romaji an English speaker would search for, and what the "
-             "kanji elements actually mean — searchable and filterable by first letter."),
+             "kanji elements actually mean — searchable and filterable by first letter, in frequency order."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "jp-surnames"},
     "tool": tool_list("jp-surnames"),
     "sections": [
-        section("The ten most common Japanese surnames", """
+        section("The Japanese last names list, and how to read it", """
+<p>The table above is the <strong>Japanese last names list</strong> for this site: 115 surnames, ordered by how many people carry them. Each row gives the surname in kanji, its Hepburn romaji reading, and a gloss of the kanji elements — 佐藤 is <em>assist + wisteria</em>, 鈴木 is <em>bell + tree</em>.</p>
+<p>Use the search box for a reading or a meaning (<em>Sato</em>, <em>mountain</em>), the first-letter chips to jump to a letter, and the order control to switch between frequency and alphabetical order. Nothing here is guessed: the readings are the ones families use, which — as the section below explains — are not always what the characters suggest.</p>
+"""),
+        section("The 20 most common Japanese surnames", """
 <p>Sato, Suzuki, Takahashi, Tanaka, Watanabe, Ito, Yamamoto, Nakamura, Kobayashi and Kato account for a striking share of the population — roughly one person in ten carries one of the first three. If you are naming a Japanese character and want them to read as unremarkable, pick from this group.</p>
+""" + top_surnames_ja_html(20) + """
 <p>Most Japanese surnames are two kanji, and most of them were adopted in the Meiji era (1868–1912), when commoners were required to register a family name. That is why so many are transparently geographic: 山 mountain, 田 rice field, 川 river, 村 village, 本 base, 上 above, 下 below. 山田 is literally "mountain field".</p>
+""", wide=True ),
+        section("Japanese surnames and meanings: the kanji that keep showing up", """
+<p>Once you can read a dozen kanji elements, a Japanese surname starts to explain itself. These are the ones that recur most across the list:</p>
+<dl class="spec">
+<div><dt>山 / 田</dt><dd>mountain / rice field — 山田 (Yamada) "mountain field", 山本 (Yamamoto) "foot of the mountain"</dd></div>
+<div><dt>川 / 河</dt><dd>river — 石川 (Ishikawa) "stone river", 小川 (Ogawa) "small river"</dd></div>
+<div><dt>木 / 林 / 森</dt><dd>tree / woods / forest — 鈴木 (Suzuki), 小林 (Kobayashi), 森 (Mori)</dd></div>
+<div><dt>村 / 野</dt><dd>village / field — 中村 (Nakamura) "middle village", 野村 (Nomura)</dd></div>
+<div><dt>中 / 上 / 下 / 小 / 大 / 高</dt><dd>middle, above, below, small, big, tall — position and size words used to tell one place from another</dd></div>
+<div><dt>藤</dt><dd>wisteria — the mark of the Fujiwara clan and their retainers: 佐藤, 伊藤, 加藤, 藤田, 藤井</dd></div>
+<div><dt>口 / 石 / 松 / 井</dt><dd>mouth (an opening), stone, pine, well — 山口 (Yamaguchi) "mountain mouth", 松本 (Matsumoto) "pine base"</dd></div>
+</dl>
+<p>A gloss is not a family legend. 鈴木 does not mean every Suzuki sells bells; it records what the family was known by when the name was registered, and the characters are the part that can be checked.</p>
 """),
         section("Readings are not predictable", """
 <p>The one rule that matters: <strong>the same kanji can be read several ways, and the reading is not derivable from the characters.</strong> 東 is Higashi or Azuma. 上 is Ue or Kami. 角 is Sumi or Kaku. Two different families can share the kanji and pronounce it differently.</p>
 <p>This cuts both ways. When writing a name, the kanji is what identifies it; when speaking, the reading is what identifies it, and you cannot infer one from the other. That is why Japanese forms ask for both, and why name dictionaries list readings rather than translating characters.</p>
 <p>The romaji here uses Hepburn without macrons — <em>Takahashi</em>, not <em>Takahasi</em> or <em>Takahas.hi</em> — because that is the form people type into a search box.</p>
-<p>The reverse problem has its own page. Writing a name that is not Japanese in Japanese does not depend on nanori at all — the spelling is fixed by convention — and the <a href="{{ROOT}}japanese-name-converter/">Japanese name converter</a> works from a 150-entry checked list.</p>
+<p>The reverse problem has its own page. Writing a name that is not Japanese in Japanese does not depend on nanori at all — the spelling is fixed by convention — and the <a href="{{ROOT}}japanese-name-converter/">Japanese name converter</a> works from a 164-entry checked list.</p>
+<p>To see these surnames paired with given names, the <a href="{{ROOT}}japanese-girl-names/">Japanese girl names</a> and <a href="{{ROOT}}japanese-boy-names/">Japanese boy names</a> pages carry the other half, and the <a href="{{ROOT}}japanese-name-generator/">Japanese name generator</a> combines a surname from this list with a given name from either pool.</p>
 """),
         section("Regional flavour", """
 <p>Many surnames mark a region. 千葉 (Chiba), 宮崎 (Miyazaki) and 石川 (Ishikawa) are prefecture names used as surnames. 藤 (wisteria) appears in dozens of names — Fujiwara, Fujita, Fujimoto, Sato, Ito, Kato, Ando, Endo — because the Fujiwara clan was politically dominant for centuries and its name spread through branches and loyal retainers.</p>
@@ -2352,6 +2431,10 @@ PAGES.append({
 """),
     ],
     "faq": [
+        ("What is the most common Japanese surname?",
+         "佐藤 (Sato). 鈴木 (Suzuki) and 高橋 (Takahashi) follow, then 田中 (Tanaka) and 渡辺 (Watanabe) — the top five cover a large share of the population. Sato is written with the characters for 'assist' and 'wisteria'."),
+        ("What are common Japanese last names?",
+         "Sato, Suzuki, Takahashi, Tanaka, Watanabe, Ito, Yamamoto, Nakamura, Kobayashi, Kato, Yoshida and Yamada make up the top of the frequency list — the same twelve are shown in the table above with their readings and kanji meanings."),
         ("Are Japanese surnames written before or after the given name?",
          "In Japanese, the surname comes first: 佐藤 蓮 is Sato Ren — Sato is the family name. In English-language writing, Japanese names are usually reordered to given-name-first, Ren Sato, to match Western convention. Both conventions are in use, so the order in a document is worth checking."),
         ("Why do so many Japanese surnames mean places?",
@@ -2362,10 +2445,12 @@ PAGES.append({
          "For a real name no — the kanji are fixed by the family. For a fictional character, the given name kanji are a choice, but they should form a real, readable name: Japanese given names have conventional character sets, and a random pair of kanji reads as a mistake to a native reader."),
     ],
     "related": [
+        ("Japanese names", "How a Japanese name is built — surname, given name, reading", "/japanese-names/"),
         ("Japanese name generator", "Combine a surname with a given name", "/japanese-name-generator/"),
+        ("Japanese girl names", "165 given names with kanji and readings", "/japanese-girl-names/"),
+        ("Japanese boy names", "166 male and masculine given names", "/japanese-boy-names/"),
         ("Chinese surnames", "The Chinese surname list, same format", "/chinese-last-names/"),
         ("Elf names", "Fantasy names built from syllables", "/elf-names/"),
-        ("Chinese name generator", "Start from the Chinese side", "/"),
     ],
 })
 
@@ -2828,7 +2913,7 @@ PAGES.append({
         section("What a Japanese name generator can and cannot do", """
 <p>A <strong>Japanese name generator</strong> has one honest job: pick a surname and a given name from data and show both with their readings. That is what this page does, and it is why every result carries kanji, romaji and the gloss of the given-name characters rather than a name on its own.</p>
 <p>What a <strong>Japanese name generator</strong> cannot do is invent kanji combinations and call them names. Japanese given names use <em>nanori</em> — readings that exist only in names — so a pair of pretty characters with an invented reading produces something no native reader recognizes. The library here is curated for that reason, and the generator only draws from it.</p>
-<p>If you came for a different job, three of them live next door: <a href="{{ROOT}}japanese-name-converter/">turn your own name into katakana</a>, <a href="{{ROOT}}japanese-last-names/">read the surname list</a>, or <a href="{{ROOT}}japanese-names/">start with how a Japanese name is built</a>.</p>
+<p>If you came for a different job, several of them live next door: <a href="{{ROOT}}japanese-name-converter/">turn your own name into katakana</a>, <a href="{{ROOT}}japanese-last-names/">read the surname list</a>, or <a href="{{ROOT}}japanese-names/">start with how a Japanese name is built</a>. If you only want a feminine given name, the <a href="{{ROOT}}japanese-girl-name-generator/">Japanese girl name generator</a> is the same tool with the Girl pool already selected, and the <a href="{{ROOT}}japanese-girl-names/">Japanese girl names</a> and <a href="{{ROOT}}japanese-boy-names/">Japanese boy names</a> pages list the whole pool with kanji, readings and meanings.</p>
 """),
     ],
     "faq": [
@@ -3234,12 +3319,20 @@ PAGES.append({
 </ul>
 <p>English searches for Korean names use <em>male</em> and <em>female</em>; "boy names" and "girl names" are almost never typed for Korean, unlike Chinese and Japanese. The two lists here are built around that.</p>
 """ ),
+        section("The Korean names you will meet most", """
+<p>For surnames, the top five — 김 (Kim), 이 (Lee), 박 (Park), 최 (Choi) and 정 (Jeong) — cover about half the country; the table further up lists the twenty. For given names, these twelve are the common entries in the girl-name library, and the next table the common ones in the boy-name library.</p>
+""" + top_given_html(KOREAN["female"], "hangul", "roman", 12) + """
+""" + top_given_html(KOREAN["male"], "hangul", "roman", 12) + """
+<p>Both pools sit in full on <a href="{{ROOT}}korean-female-names/">Korean female names</a> and <a href="{{ROOT}}korean-male-names/">Korean male names</a>; to pair a surname from the list above with either, use the <a href="{{ROOT}}korean-name-generator/">Korean name generator</a> or the dedicated <a href="{{ROOT}}korean-male-name-generator/">Korean male name generator</a>.</p>
+""", wide=True ),
         section("Two tests before you commit", """
 <p><strong>Can it be read aloud?</strong> Korean romanization has real ambiguities — <em>ㅓ</em> becomes <em>eo</em>, <em>ㅡ</em> becomes <em>eu</em>, and a non-Korean reader will guess wrong on both. Write the name the way you want it pronounced and check that a Korean speaker reads it that way.</p>
 <p><strong>Do the hanja agree?</strong> If the name has hanja, the pair is what a Korean reader will look up. Two respectful characters can still form an unfortunate word when read together — the test is the same as for a Chinese name, and it needs a native ear rather than a dictionary.</p>
 """),
     ],
     "faq": [
+        ("What are common Korean names?",
+         "For surnames: 김 (Kim), 이 (Lee), 박 (Park), 최 (Choi) and 정 (Jeong) — about half the population carries one of the five. For given names, 민준 (Minjun), 서준 (Seojun), 도윤 (Doyun) and 예준 (Yejun) lead for boys, and 서연 (Seoyeon), 하은 (Haeun), 민서 (Minseo) and 서윤 (Seoyun) for girls."),
         ("Why is Kim sometimes written Gim?", "Because two romanization systems are in use. Revised Romanization, official in South Korea since 2000, writes 김 as Gim; the older McCune-Reischauer form Kim is what families and passports kept. Both describe the same surname."),
         ("Do Korean names have middle names?", "No. A Korean name is a one-syllable surname plus a two-syllable given name, and the given name is a single unit. When a middle name appears, it is usually a Western or baptismal name."),
         ("What is a dollimja?", "A generation syllable shared by siblings and cousins — the Korean equivalent of the Chinese 字辈. One syllable of the given name is fixed by the family and the other is chosen."),
@@ -3260,16 +3353,21 @@ PAGES.append({
 PAGES.append({
     "path": "/korean-male-names/",
     "dir": "korean-male-names",
-    "title": "Korean Male Names — 69 With Hangul, Romanization and Meaning",
-    "desc": ("Korean male names with hangul, Revised Romanization and the sense of each syllable — the 준, 민, "
-             "호 and 현 clusters, and why the English spelling differs."),
-    "h1": "Korean male names",
-    "lead": ("Male Korean given names cluster on a small set of syllables — 준, 민, 호, 현, 성, 재. Here are 69 of "
-             "them, with the hangul, the romanization and what each syllable carries."),
+    "title": "Korean Male Names: 69 Boy Names With Hangul & Meaning",
+    "desc": ("69 Korean male names — boy names with hangul, Revised Romanization and the sense of each "
+             "syllable, the 준, 민, 호 clusters, and the 12 most common in a table."),
+    "h1": "Korean male names: 69 boy names with hangul and meanings",
+    "lead": ("Korean boy names — the same list as Korean male names — cluster on a small set of syllables: 준, 민, "
+             "호, 현, 성, 재. Here are 69 of them, with the hangul, the romanization and what each syllable carries."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "kr-given", "gender": "male"},
     "tool": tool_list("kr-given", "male", placeholder="Minjun, wisdom, sky"),
     "sections": [
+        section("The most common Korean male names", """
+<p>These twelve are the entries tagged common in the library — the names a Korean reader will place as current and ordinary. Each row gives the hangul, the Revised Romanization and the sense of the two syllables.</p>
+""" + top_given_html(KOREAN["male"], "hangul", "roman", 12) + """
+<p>The list is built on real usage rather than a guess about which syllables sound strong: 민준 (Minjun), 서준 (Seojun) and 도윤 (Doyun) have sat at the top of most-registered baby names in South Korea for years. To see any of them in a full name, the <a href="{{ROOT}}korean-male-name-generator/">Korean male name generator</a> pairs them with a real surname, and the <a href="{{ROOT}}korean-names/">Korean names</a> page explains how the surname and given name fit together.</p>
+""", wide=True ),
         section("How a Korean male name is built", """
 <p>Two syllables, chosen as a pair. 민준, 서준, 도윤, 지호: the first syllable sets the register and the second completes it. Families read the pair as a unit, which is why the meaning column here glosses both halves rather than pretending the whole has a single definition.</p>
 <p>The male clusters are consistent enough to be a signal. <strong>준</strong> (talented, handsome) appears in an enormous share of modern boys' names, <strong>민</strong> (people) and <strong>현</strong> (wise) in the generation above, and <strong>호</strong> (vast) in the 1970s–90s cohort. A name ending in 호 reads slightly older than one ending in 준.</p>
@@ -3288,6 +3386,10 @@ PAGES.append({
 """),
     ],
     "faq": [
+        ("What are the most popular Korean male names?",
+         "민준 (Minjun), 서준 (Seojun), 도윤 (Doyun), 예준 (Yejun) and 시우 (Siu) head the most-registered lists for boys born in South Korea in recent years. The twelve common entries at the top of this page are the same set, with their romanization and syllable meanings."),
+        ("What is a common Korean boy's full name?",
+         "A surname from the twenty most common — 김 Kim, 이 Lee, 박 Park — followed by a two-syllable given name: 김민준 (Kim Minjun), 이서준 (Lee Seojun), 박도윤 (Park Doyun). The <a href=\"{{ROOT}}korean-male-name-generator/\">Korean male name generator</a> builds pairs like these from the library."),
         ("Are these real Korean names?", "Yes — real given names with the hangul and the romanization people use. Paired with a surname they are plausible combinations rather than a registered person's exact name."),
         ("Why do so many end in -jun?", "준 (talented, handsome) has been the dominant male second syllable for two decades. It is the Korean equivalent of a name ending in -son in English: common enough to be neutral."),
         ("Should I write Min-jun or Minjun?", "Both appear. Revised Romanization does not hyphenate given names, so Minjun is the official form; older documents and sports coverage often hyphenate."),
@@ -3307,16 +3409,21 @@ PAGES.append({
 PAGES.append({
     "path": "/korean-female-names/",
     "dir": "korean-female-names",
-    "title": "Korean Female Names — 74 Names, Hangul and Romanization",
-    "desc": ("Korean female names with hangul, Revised Romanization and the sense of each syllable — the 서, 연, "
-             "은 and 지 clusters, and the native-word names."),
-    "h1": "Korean female names",
-    "lead": ("Female Korean given names cluster on 서, 연, 은, 지, 아 — light, open syllables. Here are 74, with "
-             "the hangul, the romanization, and what each half carries."),
+    "title": "Korean Female Names — 74 Girl Names With Hangul & Meaning",
+    "desc": ("Korean female names — 74 Korean girl names with hangul, Revised Romanization and the sense of "
+             "each syllable, plus the 12 most common names in a table."),
+    "h1": "Korean female names: 74 girl names with hangul and meanings",
+    "lead": ("Korean girl names — the same list as Korean female names — cluster on 서, 연, 은, 지, 아, light, open "
+             "syllables. Here are 74, with the hangul, the romanization, and what each half carries."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "kr-given", "gender": "female"},
     "tool": tool_list("kr-given", "female", placeholder="Seoyeon, grace, star"),
     "sections": [
+        section("The most common Korean female names", """
+<p>These twelve are the entries tagged common in the library — the names a Korean reader will place as current and ordinary. Each row gives the hangul, the Revised Romanization and the sense of the two syllables.</p>
+""" + top_given_html(KOREAN["female"], "hangul", "roman", 12) + """
+<p>The top of the list is remarkably stable: 서연 (Seoyeon), 하은 (Haeun), 민서 (Minseo), 서윤 (Seoyun) and 지민 (Jimin) have sat near the top for years. If you want a Korean girl's name that sounds current, these are the ones a reader will place as born in the 2010s. To see one in a full name, the <a href="{{ROOT}}korean-female-name-generator/">Korean female name generator</a> pairs it with a real surname.</p>
+""", wide=True ),
         section("What a Korean female name sounds like", """
 <p>Open syllables and soft endings. 서연, 하은, 민서, 지아: the second syllable usually opens rather than closes, which is what makes the register read as light. Compare the male cluster — 준, 현, 성 are closed and harder — and you have the whole difference.</p>
 <p>The top of the list is remarkably stable: 서연, 하은, 민서, 서윤 and 지민 have sat near the top for years. If you want a name that sounds current, those are the ones a Korean reader will place as "born in the 2010s".</p>
@@ -3343,6 +3450,10 @@ PAGES.append({
 """),
     ],
     "faq": [
+        ("What are the most popular Korean female names?",
+         "서연 (Seoyeon), 하은 (Haeun), 민서 (Minseo), 서윤 (Seoyun) and 지민 (Jimin) have been among the most registered names for girls in South Korea for years. The twelve common entries at the top of this page are the same set, with their romanization and syllable meanings."),
+        ("What are some Korean girl names with meanings?",
+         "서연 (Seoyeon) \u2014 auspicious + soft, long; 하은 (Haeun) \u2014 river, summer + grace; 민서 (Minseo) \u2014 people + auspicious; 수아 (Sua) \u2014 water, excellence + child; 지아 (Jia) \u2014 wisdom + child. Native-word names such as 하늘 (sky) and 별 (star) carry their meaning directly."),
         ("Are these real Korean names?", "Yes — real given names with hangul and the romanization in use. With a surname they are plausible combinations, not the registered name of a specific person."),
         ("Why is 서연 spelled Seoyeon and not Seo-yeon?", "Revised Romanization does not hyphenate given names, so Seoyeon is the official form; older documents often write Seo-yeon."),
         ("What are native Korean names?", "Names with no hanja, taken from ordinary words — 하늘 (sky), 슬기 (wisdom), 봄 (spring). They have grown steadily since the 1990s, especially for girls."),
