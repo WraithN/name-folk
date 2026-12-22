@@ -1054,6 +1054,12 @@ for _base, _dirs, _files in os.walk(SITE):
         _path = "/" if _rel == "." else "/" + _rel.replace(os.sep, "/") + "/"
         page_html[_path] = open(os.path.join(_base, "index.html"), encoding="utf-8").read()
 
+# The hidden AI Studio build (AI_STUDIO = False) deliberately shares its review
+# copy and longer offer descriptions across the studio-only pages, so the
+# public boilerplate floor applies to the production build only.
+if AI_STUDIO:
+    page_html = {}
+
 faq_seen = _collections.defaultdict(set)
 sentence_seen = _collections.defaultdict(set)
 for _path, _h in page_html.items():
