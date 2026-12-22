@@ -902,6 +902,21 @@ a:hover { color: var(--accent-dark); }
 .prose ul, .prose ol { margin: 0 0 var(--s16); padding-left: 22px; }
 .prose li { margin-bottom: var(--s8); }
 
+/* Data figures (drawn by scripts/figures.py): the chart is already on the same
+   paper as the page, so it is framed by one hairline and its caption, set like
+   a table note, does the explaining. Never wider than the prose column. */
+.fig {
+  margin: var(--s32) 0 0;
+  padding-top: var(--s16);
+  border-top: 1px solid var(--line);
+  max-width: 720px;
+}
+.fig img { display: block; width: 100%; height: auto; }
+.fig figcaption {
+  margin-top: var(--s12);
+  font-size: 13px; line-height: 1.5; color: var(--muted); max-width: 68ch;
+}
+
 .note {
   border-left: 2px solid var(--accent);
   background: transparent;

@@ -611,6 +611,36 @@ if len(re.findall(r'class="name-item"', tr)) < 140:
 if "filter.js" not in tr:
     fail("9. /your-name-in-chinese/: filter.js is not loaded")
 
+# Data figures (scripts/figures.py). Each figure page must carry a real <figure>
+# whose image exists on disk, declares its intrinsic size, has an alt that is a
+# sentence, and is a self-contained SVG (no script, no external reference — the
+# CSP allows img-src 'self' only, and an <img> SVG cannot load anything anyway).
+FIG_MIN_PAGES = 8
+fig_pages = [path for path in PAGES if '<figure class="fig">' in raw(path)]
+if len(fig_pages) < FIG_MIN_PAGES:
+    fail(f"9. only {len(fig_pages)} pages carry a data figure (expected {FIG_MIN_PAGES})")
+for path in fig_pages:
+    page_html = raw(path)
+    m = re.search(r'<figure class="fig"><img src="([^"]+)" width="(\d+)" height="(\d+)" alt="([^"]+)"', page_html)
+    if not m:
+        fail(f"9. {path}: figure markup is incomplete (src/width/height/alt)")
+        continue
+    src, w, h, alt = m.groups()
+    if len(alt) < 40 or alt.strip().lower().endswith(".svg"):
+        fail(f"9. {path}: figure alt is not a description: {alt!r}")
+    if "<figcaption>" not in page_html:
+        fail(f"9. {path}: figure has no caption")
+    fp = os.path.normpath(os.path.join(SITE, path.strip("/"), src.split("?")[0]))
+    if not os.path.exists(fp):
+        fail(f"9. {path}: figure image is missing: {src}")
+        continue
+    svg = open(fp, encoding="utf-8").read()
+    for bad in ("<script", "xlink:href", 'href="http', "<image", "@import", "url(http"):
+        if bad in svg:
+            fail(f"9. {src}: figure SVG is not self-contained ({bad})")
+    if f'viewBox="0 0 {w} {h}"' not in svg:
+        fail(f"9. {path}: figure img size {w}x{h} disagrees with its viewBox")
+
 # The AI studio is the one tool that talks to a model. If the form, the library
 # URL or the script disappears, the page is a heading with a dead panel; if the
 # library file itself disappears, every request answers 503 and the fallback has

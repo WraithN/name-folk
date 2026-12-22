@@ -17,6 +17,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pinyin  # noqa: E402  (scripts/pinyin.py — syllable split + respelling)
+import figures  # noqa: E402  (scripts/figures.py — data charts for list pages)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
@@ -4364,12 +4365,12 @@ def asset_version():
     serving its old version because nobody added it here.
     """
     h = hashlib.sha256()
-    for rel in ("assets/css", "assets/js", "assets/data"):
+    for rel in ("assets/css", "assets/js", "assets/data", "assets/img"):
         folder = os.path.join(SITE, *rel.split("/"))
         if not os.path.isdir(folder):
             continue
         for name in sorted(os.listdir(folder)):
-            if name.endswith((".css", ".js", ".json")):
+            if name.endswith((".css", ".js", ".json", ".svg")):
                 with open(os.path.join(folder, name), "rb") as f:
                     h.update(f.read())
     return h.hexdigest()[:10]
@@ -4552,6 +4553,10 @@ def build():
         f.write(json.dumps(ai_library(), ensure_ascii=False, separators=(",", ":")))
         f.write("\n")
 
+    # The data figures are SVG assets under assets/img/; written here so that
+    # asset_version() (and therefore every ?v= URL) covers them too.
+    fig_meta = figures.ensure(SITE)
+
     asset_v = asset_version()
 
     sitemap = []
@@ -4606,6 +4611,8 @@ def build():
             "{{LEAD}}": esc(page["lead"]),
             "{{TRUST}}": trust_html(page),
             "{{AI_TABS}}": ai_tabs_html(page),
+            "{{LEADFIG}}": (figures.figure_html(figures.FIGURE_FOR[page["path"]], fig_meta)
+                            if page["path"] in figures.FIGURE_FOR else ""),
             "{{TOOL}}": tool_html,
             "{{ANALYTICS}}": analytics_block(),
             "{{PITCH}}": page.get("pitch", ""),
