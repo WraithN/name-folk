@@ -256,6 +256,14 @@ for path, p in parsed.items():
             json.loads(block)
         except json.JSONDecodeError as e:
             fail(f"5. {path}: bad JSON-LD ({e})")
+    # Entity and freshness must be on every page, not only on /about/: a model
+    # or a rich result that reads one page should still find the publisher and
+    # the date without crawling the rest of the site.
+    joined = "\n".join(p.jsonld)
+    if '"@type": "Organization"' not in joined or '"sameAs"' not in joined:
+        fail(f"5. {path}: Organization JSON-LD with sameAs is missing")
+    if '"@type": "WebPage"' not in joined or '"dateModified"' not in joined:
+        fail(f"5. {path}: WebPage JSON-LD with dateModified is missing")
 
 # 6 -------------------------------------------------------- sitemap / robots
 sm_file = os.path.join(SITE, "sitemap.xml")
@@ -285,6 +293,23 @@ else:
         fail("6. robots.txt does not point at the sitemap")
     if "Disallow: /" in rb:
         fail("6. robots.txt disallows the whole site")
+
+# llms.txt is the AI-crawler map. It must list every public page and nothing
+# else — a hidden AI page leaking into it would announce a page that is off.
+llms = os.path.join(SITE, "llms.txt")
+if not os.path.exists(llms):
+    fail("6. llms.txt missing")
+else:
+    lt = open(llms, encoding="utf-8").read()
+    if not lt.startswith("# Namefolk"):
+        fail("6. llms.txt does not start with the site name")
+    missing = [p for p in PAGES if f"({BASE}{p})" not in lt]
+    if missing:
+        fail(f"6. llms.txt is missing pages: {missing[:5]}")
+    listed = set(re.findall(r"\((%s/[^)]*)\)" % re.escape(BASE), lt))
+    extra = [u for u in listed if u[len(BASE):] not in PAGES and "/sitemap.xml" not in u]
+    if extra:
+        fail(f"6. llms.txt lists URLs that are not built pages: {extra[:5]}")
 
 # 7 ------------------------------------------------------------ deploy files
 for name in ("_headers", "_redirects", "404.html"):
@@ -767,14 +792,15 @@ else:
     def speak_urls(html):
         return re.findall(r'data-speak="([^"]+)"', html)
 
-    # List rows carry exactly one clip each. Counts reflect SSR_LIST_LIMIT=100.
+    # List rows carry exactly one clip each. Counts reflect SSR_LIST_LIMIT=200,
+    # which is above every current list, so each page ships its whole list.
     expected_buttons = {
-        "/chinese-last-names/": 100,   # 109 surnames capped at 100
+        "/chinese-last-names/": 109,
         "/chinese-girl-names/": 69,
         "/chinese-boy-names/": 56,
-        "/japanese-last-names/": 100,  # 115 surnames capped at 100
-        "/japanese-girl-names/": 100,  # 165 given names capped at 100
-        "/japanese-boy-names/": 100,   # 166 given names capped at 100
+        "/japanese-last-names/": 115,
+        "/japanese-girl-names/": 165,
+        "/japanese-boy-names/": 166,
         "/korean-female-names/": 74,
         "/korean-male-names/": 69,
     }

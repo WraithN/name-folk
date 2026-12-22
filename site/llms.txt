@@ -1,0 +1,71 @@
+# Namefolk
+
+> Namefolk is a free name generator and name-meaning reference for Chinese, Japanese, Korean and elf names. Every name comes from a checked library with its characters, its reading and a plain-language gloss; no language model invents a name, a reading or a meaning, and no account is needed.
+
+Key facts:
+- Free and unlimited generators; nothing on the site is for sale.
+- Names are stored data, not model output — a name can be checked against the library.
+- Chinese entries carry characters, Hanyu Pinyin with tone marks and a gloss.
+- Japanese entries carry kanji, Hepburn romaji and a gloss; nanori readings are not guessed
+  from the characters.
+- Korean entries carry hangul, Revised Romanization and the sense of each syllable; hanja
+  are chosen by the family and are not printed as fact.
+- Elf names are built from four syllable families (High, Wood, Dark, Sea) with glossed parts.
+- Meanings gloss characters or syllables; they are not claims about any real person or clan.
+- A correction contact is on every page: support@namefolk.app.
+- The 109 Chinese surnames are also published as open data (CC BY 4.0): https://github.com/WraithN/chinese-surnames
+
+## Chinese names
+
+- [Chinese name generator](https://namefolk.app/): Build a Chinese name from a real surname list and a given name that fits, then read what every character means. Free, instant, no sign-up.
+- [Chinese names and meanings](https://namefolk.app/chinese-names/): How a Chinese name works: surname then given name, about three characters, with the meaning carried by the characters. Plus the 20 most common surnames.
+- [Chinese surnames: the 109 most common last names](https://namefolk.app/chinese-last-names/): 109 Chinese surnames ranked by how common they are — with characters, pinyin, meaning and the English spellings you actually see (Lee, Chang, Wong).
+- [Chinese girl names](https://namefolk.app/chinese-girl-names/): Chinese given names with a feminine lean, each with characters, pinyin and a plain-language meaning. Filter by first letter or search by meaning.
+- [Chinese boy names](https://namefolk.app/chinese-boy-names/): Chinese given names with a masculine lean, each with characters, pinyin and a plain-language meaning. Browse by first letter or search by meaning.
+- [My name in Chinese](https://namefolk.app/your-name-in-chinese/): Type your name for the standard Chinese transliteration: characters, pinyin split into syllables, and a plain-English reading for 143 checked names.
+- [How to check a Chinese name](https://namefolk.app/chinese-name-check/): Before you commit to a Chinese name, run three checks: does it sound like something else, does it fit the family, and does it suit the use.
+
+## Japanese names
+
+- [Japanese name generator](https://namefolk.app/japanese-name-generator/): Generate a Japanese name: a real surname plus a given name, shown in kanji and Hepburn romaji, with the meaning of the given-name kanji.
+- [Japanese girl name generator](https://namefolk.app/japanese-girl-name-generator/): Generate a Japanese girl's name: a real surname plus a feminine given name, in kanji and Hepburn romaji, with the meaning of every name.
+- [Japanese names and meanings](https://namefolk.app/japanese-names/): How Japanese names work: surname first, why the reading can't be guessed from the kanji, the 20 most common surnames and what -san actually means.
+- [Japanese last names](https://namefolk.app/japanese-last-names/): Japanese surnames with kanji, romaji and the meaning of the kanji elements, plus notes on readings, regional origins and the top ten most common names.
+- [Japanese girl names](https://namefolk.app/japanese-girl-names/): Japanese girl names with kanji, the reading people actually use, and what each one means — sorted by era, from classic -ko names to 2020s favorites.
+- [Japanese boy names — male and masculine names](https://namefolk.app/japanese-boy-names/): Japanese boy names with kanji, the reading people actually use and the meaning of each character — from -ro and -ta classics to today's 陽翔 and 颯太.
+- [Your name in Japanese](https://namefolk.app/japanese-name-converter/): Type your name and get the exact katakana Japanese uses, from 150 checked names — plus the five rules that decide the spelling.
+
+## Korean names
+
+- [Korean name generator](https://namefolk.app/korean-name-generator/): Roll a full Korean name: one of the twenty most common surnames plus a given name, shown in hangul, Revised Romanization, and what the syllables carry.
+- [Korean male name generator](https://namefolk.app/korean-male-name-generator/): Generate a Korean male name: one of the 20 most common surnames plus a masculine given name, in hangul and Revised Romanization, with syllable meanings.
+- [Korean female name generator](https://namefolk.app/korean-female-name-generator/): Generate a Korean female name: one of the 20 most common surnames plus a feminine given name, in hangul and Revised Romanization, with syllable meanings.
+- [Korean names and meanings](https://namefolk.app/korean-names/): How a Korean name works: one syllable for the surname, two for the given name, and an English spelling that is usually not the official romanization.
+- [Korean male names](https://namefolk.app/korean-male-names/): Korean male names with hangul, Revised Romanization and the sense of each syllable — the 준, 민, 호 and 현 clusters, and why the English spelling differs.
+- [Korean female names](https://namefolk.app/korean-female-names/): Korean female names with hangul, Revised Romanization and the sense of each syllable — the 서, 연, 은 and 지 clusters, and the native-word names.
+- [Your name in Korean](https://namefolk.app/your-name-in-korean/): How Western names are written in Korean: the standard hangul spelling for 140 common names, the sounds Korean lacks, and why it is not a Korean name.
+
+## Elf names
+
+- [Elf name generator](https://namefolk.app/elf-name-generator/): Generate elf names on demand from four syllable families. Pick High, Wood, Dark or Sea, get a pronounceable name and the meaning of its parts.
+- [Elf names](https://namefolk.app/elf-names/): Elf names built from a syllable system: High, Wood, Dark and Sea elf families, each with pronounceable names and the meaning of their parts explained.
+- [High elf names](https://namefolk.app/high-elf-names/): High elf names with light, sky, silver and dawn in them, and endings for crown, whisper and tower — 100 names with meanings.
+- [Wood elf names](https://namefolk.app/wood-elf-names/): Wood elf names from the green half of the syllable set — leaf, brook, fern, blossom and oak — with 100 names and the meaning of every part.
+- [Dark elf names](https://namefolk.app/dark-elf-names/): Dark elf names from the shadow syllable set — shadow, thorn, cinder, raven and night — with clipped endings. 100 names with meanings.
+- [Night elf names](https://namefolk.app/night-elf-names/): Night elf names built from moonlight: night, moon, silver and dusk openings with endings for stars and tide — 100 names with meanings.
+- [Elf on the Shelf names](https://namefolk.app/elf-on-the-shelf-names/): 150+ Elf on the Shelf names — cute, funny and magical — with meanings, boy and girl ideas, and how to pick one your child can actually shout.
+
+## English names
+
+- [Nonbinary names](https://namefolk.app/nonbinary-names/): Nonbinary names: 70 names English already uses across genders, with meaning, pronunciation, origin and how common each is.
+
+## About this site
+
+- [About Namefolk](https://namefolk.app/about/): Namefolk generates Chinese names, Japanese names, Korean names and elf names from checked libraries, with the reading and the meaning printed next to every name.
+- [Pricing](https://namefolk.app/pricing/): Every generator is free and unlimited. Nothing else is for sale yet: the planned features are listed in the order people ask for them, and an email against one is the whole price.
+- [Privacy](https://namefolk.app/privacy/): Namefolk keeps no accounts and sets no cookies. Here is exactly what is recorded when you use the site, including the cookieless analytics scripts, where it goes, and how to have it deleted.
+- [Terms of use](https://namefolk.app/terms/): The plain version: Namefolk is free, there is no account, nothing is sold, and the names are suggestions rather than advice or a legal clearance.
+
+## Optional
+
+- [Open dataset: 109 Chinese surnames (CSV and JSON, CC BY 4.0)](https://github.com/WraithN/chinese-surnames)
