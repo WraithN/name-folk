@@ -26,7 +26,7 @@ BASE = "https://namefolk.app"
 # The AI generator and existing-name review are built but not published. One
 # switch removes both pages, their nav/footer/home-index/related links, their
 # sitemap entries and the AI-specific copy on /about/, /privacy/, /terms/,
-# /pricing/ and /chinese-name-check/ — so nothing public mentions a feature
+# /pricing/ and /chinese-name-check/, so nothing public mentions a feature
 # that is not there. Flip it to True only after real-provider acceptance;
 # scripts/check_site.py carries the same flag and the deployment gate fails
 # loudly if the two disagree.
@@ -36,7 +36,7 @@ AI_PATHS = {"/ai-name-generator/", "/name-review/"}
 # One source for the date: the sitemap lastmod and the footer must agree, or the
 # page claims an older update than the file that describes it. The date is per
 # page and comes from src/data/lastmod.json, which scripts/lastmod.py derives
-# from git history — that keeps the build a pure function of committed files,
+# from git history; that keeps the build a pure function of committed files,
 # which the deploy check ("committed site/ must match a fresh build") needs.
 # TODAY is only the fallback for a page that has no recorded date yet.
 TODAY = "2026-12-18"
@@ -68,12 +68,12 @@ def human_date(iso):
 # Internal links are page-relative, never absolute. BASE stays in canonical,
 # og:url, JSON-LD and sitemap; <a href> uses this token so the same build works
 # at the domain root, on a *.pages.dev preview, under a sub-path and over
-# file:// — an absolute https://namefolk.app href breaks all three of those.
+# file://, an absolute https://namefolk.app href breaks all three of those.
 ROOT_TOKEN = "{{ROOT}}"
 
 # Cloudflare Web Analytics. Paste the token from the Cloudflare dashboard
 # (Analytics & Logs -> Web Analytics -> Add site) and rebuild. Leave it empty
-# and no script is emitted at all — the site ships with zero tracking by default.
+# and no script is emitted at all, the site ships with zero tracking by default.
 CF_ANALYTICS_TOKEN = ""
 
 # pvuv.ai analytics. The site id is public - it ships in every page's HTML -
@@ -106,7 +106,7 @@ NB = load("nonbinary.json")
 # ---------------------------------------------------------------- gender labels
 # A given name's classification is derived from the pool it lives in. Four
 # Japanese readings appear in BOTH pools, so they are Unisex rather than being
-# labeled by whichever pool is currently drawn — the rule is pure data and is
+# labeled by whichever pool is currently drawn, the rule is pure data and is
 # mirrored in app.js, which reads the same gender field out of db.js.
 GENDER_CULTURES = (
     ("zh", CH, "hanzi"),
@@ -283,7 +283,7 @@ AI_CULTURES = [
 #
 # Every page used to ship an empty <div id="results"> and fill it in JavaScript,
 # which meant the HTML a crawler (and a reader without JS) received contained
-# zero names — the content these pages exist for was, in the only sense that
+# zero names, the content these pages exist for was, in the only sense that
 # matters to a search engine, not written. These helpers render the first batch
 # into the document at build time; the browser takes over from there.
 #
@@ -376,7 +376,7 @@ def name_grid(entries, filter_key=None):
     """Shared two-line grid: big script, small Latin reading.
 
     Used by the katakana table and the Chinese transliteration table, which is
-    why the class is neutral — the same markup, two scripts."""
+    why the class is neutral, the same markup, two scripts."""
     cells = "".join(
         '<div class="name-item"><span class="k">' + esc(e["big"]) + "</span>"
         '<span class="l">' + esc(e["latin"]) + " · " + esc(e["small"]) + "</span></div>"
@@ -440,7 +440,7 @@ def lookup_card(entry):
         '<p class="lookup-kicker">Not in the checked list</p>'
         '<p class="lookup-miss-line">That spelling is not one of the 143 forms here. '
         "The table below still has every checked transliteration, and a name that is not "
-        "in it is not a name you should invent — the characters were fixed by convention.</p>"
+        "in it is not a name you should invent, the characters were fixed by convention.</p>"
         '<p class="lookup-miss-line">If you need a name rather than a sound, '
         '<a href="{{ROOT}}">build a real Chinese name</a> from the surname and given-name '
         "library, or read <a href=\"{{ROOT}}chinese-names/\">how a Chinese name is built</a>.</p>"
@@ -465,7 +465,7 @@ def pinyin_sounds_html():
         ("r", "between English r and the zh above", "Ruì 瑞", "rway"),
         ("ü", "“ee” with the lips rounded", "Lǜ 吕", "lyoo"),
         ("e", "“uh” as in the", "Kè 克", "kuh"),
-        ("-i after z c s", "not “ee” — a flat “uh”", "Sī 斯", "suh"),
+        ("-i after z c s", "not “ee”, a flat “uh”", "Sī 斯", "suh"),
         ("ao", "“ow” as in now", "Bǎo 保", "bow"),
         ("ai", "“eye”", "Mài 迈", "my"),
         ("ou", "“oh”", "Lóu 娄", "loh"),
@@ -507,7 +507,7 @@ def converter_tool():
         "</div>"
         "</form>"
         '<div class="tool-head">'
-        '<p class="tool-status" id="convert-status">Type a name — the katakana updates as you type.</p>'
+        '<p class="tool-status" id="convert-status">Type a name, the katakana updates as you type.</p>'
         '<button class="linkbtn" id="convert-copy" type="button">Copy</button>'
         "</div>"
         '<div class="convert-out"><span class="convert-kana" data-kana>—</span></div>'
@@ -538,7 +538,7 @@ def top_surnames_ja_html(limit=20):
 # The same surname under the systems an English reader actually meets: Mandarin
 # pinyin (mainland, the standard), Wade-Giles (older, still used in Taiwan),
 # Cantonese (Hong Kong and many overseas families), Hokkien (Singapore,
-# Malaysia). Only variants that are well established are listed — a guessed
+# Malaysia). Only variants that are well established are listed, a guessed
 # romanization is worse than none.
 SURNAME_VARIANTS = [
     ("王", "Wáng", "Wong (Cantonese), Ong (Hokkien)"),
@@ -655,7 +655,7 @@ def night_items(count=100):
     sets, closed with a star, radiance or tide ending.
 
     A cross rather than a copy of an existing family, so this page does not
-    repeat the dark elf list — the whole point is that night and dark elves are
+    repeat the dark elf list, the whole point is that night and dark elves are
     different traditions and should not read the same."""
     fams = {f["id"]: f for f in ELF["families"]}
     openings = ([(fams["dark"], p) for p in fams["dark"]["prefixes"]]
@@ -989,7 +989,7 @@ def crumbs(trail, root):
             parts.append(f"<span>{esc(label)}</span>")
         else:
             # "/" means Home: from a one-level page that is "../", from the root
-            # page "./". Never an absolute "/" — that leaves the site over file://.
+            # page "./". Never an absolute "/"; that leaves the site over file://.
             target = (root or "./") if href == "/" else root + href.lstrip("/")
             parts.append(f'<a href="{target}">{esc(label)}</a>')
     return '<span class="sep">/</span>'.join(parts)
@@ -1187,12 +1187,74 @@ def interest_box(feature, options=None):
     )
 
 
-def interest_block(culture):
+# Per-page variants of the interest block. The girl-only Japanese generator and
+# the male/female Korean generators sit directly beside their main generator in
+# search and share its job; without these, the two pages carried the same
+# paragraph verbatim, which reads as a template to a visitor and to a crawler.
+INTEREST_VARIANTS = {
+    "girl": (
+        "The generator pairs a real surname with a feminine given name from the library. It cannot "
+        "tell you which reading a Japanese family would actually register for a girl's name, or how the "
+        "romanized form will sound read aloud by an English speaker. These are the three checks people ask "
+        "for, and none of them exist yet:",
+        [
+            ("Readings", "Girls' names lean hardest on nanori: 結衣 is Yui, 陽菜 is Hina, and neither reading "
+             "follows from the characters alone. The page prints the everyday reading, not every valid one."),
+            ("Sound", "Whether a girl's full name stays light when said quickly in Japanese, and whether an "
+             "English reader of the romaji lands anywhere near it; the -e and -o endings are where it slips."),
+            ("Use", "A name for a daughter is judged differently from a name for a character in a novel — "
+             "the check would depend on which one you are choosing for."),
+        ],
+        "If it is built, the honest version says what it cannot judge. A reading is a household decision as "
+        "much as a dictionary one, and how a girl's name will age is not something any tool can see: a name "
+        "that sounds fresh this year can date her whole generation by school age.",
+    ),
+    "male": (
+        "The generator pairs one of the twenty most common surnames with a masculine given name from the "
+        "library. It cannot tell you whether the hanja behind the hangul carry the sense you want, or how an "
+        "English reader will say the romanized spelling. These are the three checks people ask for, and none "
+        "of them exist yet:",
+        [
+            ("Hanja", "A boy's name is where the character choice carries the most weight: 俊 (talented), "
+             "浩 (vast), 民 (people). The syllable and its common sense are printed; the hanja are the family's to fix."),
+            ("Sound", "How a name with closing syllables (준, 현, 성) lands said fast in Korean, and whether a "
+             "non-Korean reader gets the romanization right — ㅓ and ㅡ have no English equivalent."),
+            ("Use", "A son's name, a protagonist's name and a pen name are judged by three different "
+             "audiences; the check would judge against the one you state."),
+        ],
+        "If it is built, the honest version says what it cannot judge. A generation syllable (돌림자, dollimja) "
+        "is fixed by the family rather than the dictionary, and two names that sound fine alone can collide "
+        "with a cousin's — nothing outside the household can settle that.",
+    ),
+    "female": (
+        "The generator pairs one of the twenty most common surnames with a feminine given name from the "
+        "library. It cannot tell you which hanja a family would write behind the hangul, or how an English "
+        "speaker reading the romanization will land. These are the three checks people ask for, and none of "
+        "them exist yet:",
+        [
+            ("Hanja", "The generator gives the syllable and its common sense — 서연 might be 瑞姸 or 書延. "
+             "Which characters a girl's name carries is settled by the family, not by a tool."),
+            ("Sound", "How the open syllables of a girl's name (서, 연, 은, 지) flow when said quickly, and "
+             "whether an English reader of \"Seoyeon\" gets anywhere near it."),
+            ("Use", "A name for a daughter, a character and a pen name are judged by different tests; the "
+             "check would be run against the one you state."),
+        ],
+        "If it is built, the honest version says what it cannot judge. Sibling sets, a shared generation "
+        "syllable and how a name sits beside her surname are family knowledge, and a name that is fashionable "
+        "this decade can feel dated by the time she is grown.",
+    ),
+}
+
+
+def interest_block(culture, variant=None):
     """The demand hook, attached to the name on screen rather than to a pricing page.
 
     It asks for a want, not a payment: no price, no checkout, no promise of
     delivery. The three checks are the ones people ask for by email, and the
     copy says plainly which part of them cannot be judged from the outside.
+    A page that shares a culture with another generator (the girl-only page
+    beside its main generator, the male and female pages beside Korean) passes
+    a variant so the two pages do not carry the same paragraph word for word.
     """
     if not culture:
         return ""
@@ -1203,7 +1265,7 @@ def interest_block(culture):
             '<p class="interest-kicker">AI review available · human review still planned</p>'
             '<h2 class="interest-h">Is <span data-interest-name>this name</span> right for you?</h2>'
             '<p class="interest-lead">The <a href="' + ROOT_TOKEN + 'name-review/#' + review_culture + '">'
-            "AI name review</a> assesses the name against the use you choose — a person, a character or a brand — "
+            "AI name review</a> assesses the name against the use you choose, a person, a character or a brand — "
             "and keeps checked library facts separate from its opinion. It cannot certify dialect homophones, "
             "every Japanese reading, Korean hanja meaning from Hangul or your family's own rules.</p>"
             '<ul class="interest-list">'
@@ -1220,7 +1282,7 @@ def interest_block(culture):
         )
     # One block per culture: the checks differ by naming tradition, and a
     # Chinese-only paragraph reused on the Japanese, Korean and elf generators
-    # tells a visitor (and a crawler) that the page is boilerplate — it reads
+    # tells a visitor (and a crawler) that the page is boilerplate; it reads
     # as "reads well in Mandarin" next to an elf name.
     blocks = {
         "zh": (
@@ -1229,8 +1291,8 @@ def interest_block(culture):
             "the language your child will actually grow up speaking. These are the three checks people ask "
             "for, and none of them exist yet:",
             [
-                ("Homophones", "The obvious Mandarin collisions, and — for a child growing up "
-                 "abroad — how the romanized name sounds said out loud in English."),
+                ("Homophones", "The obvious Mandarin collisions, and, for a child growing up "
+                 "abroad: how the romanized name sounds said out loud in English."),
                 ("Family fit", "字辈 characters, sibling pairs, characters the family already "
                  "uses, and names already taken in the household."),
                 ("Use", "A person, a character in a book, a brand: the same name is judged "
@@ -1268,7 +1330,7 @@ def interest_block(culture):
                 ("Hanja", "The generator prints the syllable and its common sense. The actual characters "
                  "are chosen by the family at birth, and one syllable can stand for several: 서 can be 瑞, 書 or 序."),
                 ("Sound", "How the full name sounds said quickly in Korean, and whether an English speaker "
-                 "reading the romanization will land anywhere near it — the ㄹ and the tense consonants have "
+                 "reading the romanization will land anywhere near it, the ㄹ and the tense consonants have "
                  "no English equivalent."),
                 ("Use", "A person, a character in a book, a brand: the same name is judged "
                  "differently, and it would be judged against the one you state."),
@@ -1283,7 +1345,7 @@ def interest_block(culture):
             "the other names around it. These are the three checks people ask for, and none of them exist yet:",
             [
                 ("Consistency", "One syllable family per culture or faction. Mixing High and Dark in one "
-                 "people reads as noise rather than variety — the generator cannot know which one you are building."),
+                 "people reads as noise rather than variety, the generator cannot know which one you are building."),
                 ("Sayability", "How the name holds up when a reader or a table says it aloud, and whether "
                  "two names in the same cast stop being distinguishable — Aelthil and Vaelthil blur at speed."),
                 ("Use", "A player character, a novel, a brand: the same name is judged differently, and "
@@ -1297,11 +1359,14 @@ def interest_block(culture):
     lead, checks, caveat = blocks["zh"]
     if culture in ("ja", "ko", "elf"):
         lead, checks, caveat = blocks[culture]
+    if variant and variant in INTEREST_VARIANTS:
+        lead, checks, caveat = INTEREST_VARIANTS[variant]
     checks_html = "".join(
         f"<li><strong>{esc(title)}.</strong> {esc(body)}</li>" for title, body in checks
     )
+    data_attr = culture + ("-" + variant if variant else "")
     return (
-        f'<aside class="interest" data-interest-block="{culture}">'
+        f'<aside class="interest" data-interest-block="{esc(data_attr)}">'
         '<p class="interest-kicker">Not built yet · leave an address to ask for it</p>'
         '<h2 class="interest-h">Is <span data-interest-name>this name</span> right for you?</h2>'
         f'<p class="interest-lead">{esc(lead)}</p>'
@@ -1541,7 +1606,7 @@ PAGES = []
 PAGES.append({
     "path": "/",
     "dir": "",
-    "title": "Chinese Name Generator — Surname and Given Name, With Meanings",
+    "title": "Chinese Name Generator: Surname & Given Name, With Meanings",
     "desc": ("Build a Chinese name from a real surname list and a given name that fits, then read what every "
              "character means. Free, instant, no sign-up."),
     "h1": "Chinese name generator",
@@ -1573,7 +1638,7 @@ PAGES.append({
         section("How this generator picks names", """
 <p>Two lists do the work: a surname list and a given-name list, each entry carrying characters, pinyin, a meaning gloss, a gender lean and a rarity tag.</p>
 <ul>
-<li><strong>Surnames are weighted by real frequency.</strong> Wang, Li and Zhang come up far more often than Wei or Xue, because that is how the population is actually distributed — the top 20 names cover a large share of 1.4 billion people.</li>
+<li><strong>Surnames are weighted by real frequency.</strong> Wang, Li and Zhang come up far more often than Wei or Xue, because that is how the population is actually distributed, the top 20 names cover a large share of 1.4 billion people.</li>
 <li><strong>Given names are picked from a curated set, not assembled letter by letter.</strong> Every entry was written as a name a person could plausibly carry, with a meaning that explains both characters.</li>
 <li><strong>Nothing is invented when you click Generate.</strong> The generator is a weighted random draw over the library, so it returns the same name twice rather than producing a string no Chinese speaker would recognize.</li>
 </ul>
@@ -1581,15 +1646,15 @@ PAGES.append({
 """),
         section("Reading the pinyin", """
 <p>Pinyin is written with tone marks in this library: <em>Lǐ</em> is the third tone, <em>Wáng</em> the second. Tones are not decoration — <em>mǎi</em> (buy) and <em>mài</em> (sell) differ only by tone.</p>
-<p>If you need the name without diacritics — for a passport, a form, an email signature — drop the marks and use <em>Li Yuxuan</em>. Do not drop the space: <em>Li</em> is the surname, <em>Yuxuan</em> the given name, and mashing them into <em>Liyuxuan</em> makes the surname ambiguous.</p>
+<p>If you need the name without diacritics, for a passport, a form, an email signature — drop the marks and use <em>Li Yuxuan</em>. Do not drop the space: <em>Li</em> is the surname, <em>Yuxuan</em> the given name, and mashing them into <em>Liyuxuan</em> makes the surname ambiguous.</p>
 """),
         section("Everything on this site", """
-<p>Every page, in one place. The sections are independent — a Chinese name and an elf name are not variations of each other — but all of them share the same rule: no invented meanings, no model writing the names, and a reading printed next to every name.</p>
+<p>Every page, in one place. The sections are independent, a Chinese name and an elf name are not variations of each other, but all of them share the same rule: no invented meanings, no model writing the names, and a reading printed next to every name.</p>
 """ + site_index_html("/") ),
     ],
     "faq": [
         ("Is this a real Chinese name?",
-         "The surname is real and common, and the given name is a name people actually carry. What it is not is a registered name for a specific person — it is a plausible, defensible combination. If you are choosing a name for yourself, have a native speaker read it aloud before you commit."),
+         "The surname is real and common, and the given name is a name people actually carry. What it is not is a registered name for a specific person; it is a plausible, defensible combination. If you are choosing a name for yourself, have a native speaker read it aloud before you commit."),
         ("Can I use one of these as my own Chinese name?",
          "Yes, that is what most people use this for. Keep the surname first, keep the tones, and check the full name for homophones: say it out loud next to your own language's sounds and ask a Chinese speaker whether it reads as anything unintended."),
         ("Why does the meaning only describe the given name?",
@@ -1610,12 +1675,12 @@ PAGES.append({
     "path": "/chinese-last-names/",
     "dir": "chinese-last-names",
     "title": "Common Chinese Surnames: 109 Last Names With Meanings",
-    "desc": ("109 Chinese surnames ranked by how common they are — with characters, pinyin, meaning and the "
+    "desc": ("109 Chinese surnames ranked by how common they are, with characters, pinyin, meaning and the "
              "English spellings you actually see (Lee, Chang, Wong)."),
     "h1": "Chinese surnames: 109 common last names with meanings",
     "lead": ("In Chinese, surname is 姓 (xìng). Chinese surnames are one character each, inherited, and "
              "written before the given name. The same family turns up as Lee and Li, Chang and Zhang, Wong "
-             "and Huang — one name, four romanization systems. Here are the 109 most common Chinese "
+             "and Huang, one name, four romanization systems. Here are the 109 most common Chinese "
              "surnames, with the characters, the reading and the meaning."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "cn-surnames"},
@@ -1627,27 +1692,27 @@ PAGES.append({
 <p>The twenty most common Chinese surnames are written out with their meanings <strong>further down this page</strong>; what follows first is what a surname is and why one family can appear as Lee, Li and Wong.</p>
 """),
         section("What a Chinese surname is, and why it is also Lee, Chang and Wong", """
-<p>There are thousands of Chinese surnames, but the distribution is extremely top-heavy: the twenty most common ones cover roughly half the population, and the top hundred cover the large majority. That is why a name generator leaning on Wang, Li, Zhang, Liu and Chen feels realistic — it is.</p>
+<p>There are thousands of Chinese surnames, but the distribution is extremely top-heavy: the twenty most common ones cover roughly half the population, and the top hundred cover the large majority. That is why a name generator leaning on Wang, Li, Zhang, Liu and Chen feels realistic; it is.</p>
 <p>A Chinese surname is inherited rather than chosen, which is why the meaning column here glosses the character instead of explaining a choice nobody made. The Chinese last names on this page are ordered by how often they are carried, so the top of the list is the list you will actually meet.</p>
 <p>Three things trip up English speakers:</p>
 <ul>
 <li><strong>The surname is written first.</strong> 王小明 is surnamed Wang. Translators often flip it to Xiaoming Wang for English readers, which is a formatting choice, not a different name.</li>
-<li><strong>One sound, several characters.</strong> Zhang can be 张 or 章; Xiao can be 肖 or 萧; Ji can be 纪 or 吉. The pinyin does not tell you which one you have met — the characters do.</li>
+<li><strong>One sound, several characters.</strong> Zhang can be 张 or 章; Xiao can be 肖 or 萧; Ji can be 纪 or 吉. The pinyin does not tell you which one you have met, the characters do.</li>
 <li><strong>Compound surnames exist.</strong> Most surnames are one character, but a small group take two: 欧阳, 司马, 上官, 诸葛. They are rare and instantly recognizable as such.</li>
 </ul>
-<p>Historically 姓 and 氏 were different things — 姓 marked a lineage, 氏 a branch or territory — but in modern usage 姓 simply means surname, and the two words are used interchangeably.</p>
+<p>Historically 姓 and 氏 were different things — 姓 marked a lineage, 氏 a branch or territory, but in modern usage 姓 simply means surname, and the two words are used interchangeably.</p>
 """),
         section("The 20 most common Chinese surnames, with readings and meanings", """
 <p>The first twenty entries in the list above carry a rank, taken from the current frequency table for the People's Republic of China. Rank is a rough ordering, not an exact count: the top few names are separated by fractions of a percent, and the ordering shifts slowly between censuses.</p>
 <p>The top three are 王 (Wáng, king or royal), 李 (Lǐ, plum tree) and 张 (Zhāng, to open, to spread out). They are followed by 刘 (Liú, an old battle-axe), 陈 (Chén, to lay out or old), 杨 (Yáng, poplar), 黄 (Huáng, yellow), 赵 (Zhào) and 吴 (Wú), both ancient state names, and 周 (Zhōu, a circle or all around).</p>
 <p>Eleven to twenty keep the same register: 徐 (Xú, slow, unhurried), 孙 (Sūn, grandchild), 马 (Mǎ, horse), 朱 (Zhū, vermilion red), 胡 (Hú, beard or wild), 郭 (Guō, the outer city wall), 何 (Hé, to carry), 高 (Gāo, tall), 林 (Lín, forest) and 罗 (Luó, a net).</p>
-<p>Read the twenty as a group and the pattern is plain: almost none of them is a compliment. Two are state names, one is a wall, one a forest, two are trees, one an animal, two are colors. A surname recorded what a family was known by — a place, a trade, a thing — which is why the glosses read flat beside a given name, where the wish is placed.</p>
+<p>Read the twenty as a group and the pattern is plain: almost none of them is a compliment. Two are state names, one is a wall, one a forest, two are trees, one an animal, two are colors. A surname recorded what a family was known by, a place, a trade, a thing, which is why the glosses read flat beside a given name, where the wish is placed.</p>
 <p>Ranking matters for one practical reason. If you are picking a surname for a character, a common one reads as an ordinary person and a rare one reads as a deliberate choice. If you are transliterating your own name into a Chinese surname, the most common characters are also the easiest for others to write from memory.</p>
 <p>Once you have a surname, the <a href="{{ROOT}}">Chinese name generator</a> pairs it with a given name from the same library and prints the character, the reading and the meaning together.</p>
 """),
         section("Choosing between characters", """
 <p>When two surnames share a reading, the choice is usually fixed by family, not preference. The exceptions are people who changed their surname, or who chose a Chinese name for themselves — there, pick the character whose meaning you can defend, because someone will ask.</p>
-<p>王 for 'king', 文 for 'literary', 高 for 'tall', 康 for 'health', 安 for 'calm' — these read as deliberate. 朱 is vermilion, 黄 is yellow, 白 is white; color surnames are common and unremarkable, not poetic.</p>
+<p>王 for 'king', 文 for 'literary', 高 for 'tall', 康 for 'health', 安 for 'calm', these read as deliberate. 朱 is vermilion, 黄 is yellow, 白 is white; color surnames are common and unremarkable, not poetic.</p>
 """),
         section("Surname, last name, family name: one list, three words", """
 <p>Surname, last name and family name are not three things. They are three English words for one Chinese word: <strong>姓</strong> (xìng). The only difference is which tradition you learned the naming vocabulary in — <em>last name</em> comes from the western habit of writing the family name second, which is exactly why it is called "last" and exactly what Chinese does not do.</p>
@@ -1655,18 +1720,18 @@ PAGES.append({
 """),
         section("Chinese surnames and meanings: what the gloss tells you", """
 <p>Most Chinese surnames are not poetic, and it is worth saying what they actually are. Three origins cover the majority: <strong>place names</strong> (the state, estate or village a family came from), <strong>titles and offices</strong> held by an ancestor, and <strong>a character borrowed</strong> from an earlier name in the same line.</p>
-<p>The meaning column here glosses the character as it is used today. 王 is "king" because that is what the character means and what the title meant — not because every Wang descends from royalty, which would be both unlikely and untraceable after three thousand years. 马 is "horse". 牛 is "ox". A surname built from an animal is a common pattern across many cultures and is not an insult in Chinese.</p>
+<p>The meaning column here glosses the character as it is used today. 王 is "king" because that is what the character means and what the title meant, not because every Wang descends from royalty, which would be both unlikely and untraceable after three thousand years. 马 is "horse". 牛 is "ox". A surname built from an animal is a common pattern across many cultures and is not an insult in Chinese.</p>
 <p>What the gloss is <em>not</em> is an etymology of your family. Chinese surnames are old enough that most claimed origins are clan legend; the character's meaning is the only part that can be checked.</p>
 """),
         section("The table is also published as open data", """
-<p>The same 109 surnames are on GitHub as CSV and JSON — the characters, the pinyin with and without tone marks, the gloss, the frequency rank and the rarity tag — under CC BY 4.0.</p>
+<p>The same 109 surnames are on GitHub as CSV and JSON, the characters, the pinyin with and without tone marks, the gloss, the frequency rank and the rarity tag — under CC BY 4.0.</p>
 <p><a href="https://github.com/WraithN/chinese-surnames">github.com/WraithN/chinese-surnames</a>. Take it if it saves you the transcription, credit the source, and open an issue if a reading is wrong so the fix lands in both places rather than one.</p>
 """),
         section("Why one surname has three English spellings", """
 <p>The name on the immigration record, the name on the passport and the name on the restaurant sign can all belong to the same family. Four romanization systems are in use, and which one a family ended up with usually depends on where the paperwork was filed and when.</p>
 <ul>
-<li><strong>Hanyu Pinyin</strong> — the mainland standard since 1958, and what this page uses: Zhang, Li, Chen, Huang.</li>
-<li><strong>Wade-Giles</strong> — the older system, still visible in Taiwan and in anything printed before 1980: Chang, Hsu, Tsai, Hsieh.</li>
+<li><strong>Hanyu Pinyin</strong>, the mainland standard since 1958, and what this page uses: Zhang, Li, Chen, Huang.</li>
+<li><strong>Wade-Giles</strong>, the older system, still visible in Taiwan and in anything printed before 1980: Chang, Hsu, Tsai, Hsieh.</li>
 <li><strong>Cantonese</strong> — Hong Kong and many overseas families: Wong, Chan, Lee, Ng, Cheung.</li>
 <li><strong>Hokkien and other southern systems</strong> — Singapore, Malaysia, the Chinese diaspora in Southeast Asia: Tan for 陈, Lim for 林, Ong for 王.</li>
 </ul>
@@ -1674,14 +1739,14 @@ PAGES.append({
 """ + variant_list_html() ),
         section("The Hundred Family Surnames, and why the classic order looks wrong", """
 <p>For a thousand years the standard introduction to surnames was a primer called <strong>百家姓</strong> (Bǎijiāxìng), "the hundred family surnames": four characters to a line, rhymed, so a child could chant it. It first appears in the Song dynasty, and its opening line gives the date away — <strong>赵 钱 孙 李</strong>, the surname of the imperial house followed by those of the court around it.</p>
-<p>The received text carries roughly five hundred surnames, most of them single-character, with around sixty compound names (欧阳, 司马, 上官, 诸葛) at the end. So "hundred" in the title was never a count — it meant "the standard set", the way "the hundred" is used for the people who matter.</p>
+<p>The received text carries roughly five hundred surnames, most of them single-character, with around sixty compound names (欧阳, 司马, 上官, 诸葛) at the end. So "hundred" in the title was never a count; it meant "the standard set", the way "the hundred" is used for the people who matter.</p>
 <p>That is why the classic order looks arbitrary next to this page. 百家姓 is ordered by politics and by rhyme, not by how many people carry each surname. This list is the opposite: frequency first, so the top of the page is what you will actually meet.</p>
 """),
         section("Three orders, and which one you want", """
 <p>A list of Chinese surnames can be sorted three ways, and they answer different questions.</p>
 <ul>
-<li><strong>By frequency</strong> — this page's default. Answers "what will I actually meet?". The top twenty cover roughly half the population.</li>
-<li><strong>By pinyin</strong> — the dictionary order used in indexes, registries and forms. Answers "where do I find this surname on a list?". The <em>Order</em> control above switches to it; tone marks are ignored for sorting, so Wáng and Wāng sit together the way they do in a printed index.</li>
+<li><strong>By frequency</strong>; this page's default. Answers "what will I actually meet?". The top twenty cover roughly half the population.</li>
+<li><strong>By pinyin</strong>, the dictionary order used in indexes, registries and forms. Answers "where do I find this surname on a list?". The <em>Order</em> control above switches to it; tone marks are ignored for sorting, so Wáng and Wāng sit together the way they do in a printed index.</li>
 <li><strong>By 百家姓 order</strong> — historical and pedagogical, not useful for lookup, but it is the order a grandparent may expect.</li>
 </ul>
 <p>If you are building anything that a Chinese reader will search, sort by pinyin. If you are writing or choosing, sort by frequency.</p>
@@ -1689,18 +1754,18 @@ PAGES.append({
         section("Where the surnames cluster", """
 <p>Chinese surnames are not spread evenly across the country, and the pattern is old enough to be a useful clue when a character's home province matters.</p>
 <p>Broadly: <strong>王, 李, 张, 刘, 赵</strong> dominate the north and center; <strong>陈, 林, 黄, 吴</strong> are strongest in Fujian, Guangdong and Taiwan; <strong>梁, 韦, 罗</strong> are more common in the south-west; <strong>马, 韩, 杨</strong> in the north-west. A surname rare nationally can be the most common one in a single county, because a family that settled somewhere stayed there for centuries.</p>
-<p>These are broad patterns rather than statistics — the exact percentages move with every census and differ between the mainland, Taiwan and the diaspora. Treat them as a hint, not a fact about any individual.</p>
+<p>These are broad patterns rather than statistics, the exact percentages move with every census and differ between the mainland, Taiwan and the diaspora. Treat them as a hint, not a fact about any individual.</p>
 """),
     ],
     "faq": [
         ("How do you say 'surname' in Chinese?",
-         "Surname is 姓 (xìng) — the family name you inherit from your parents, written first in a Chinese name. In everyday speech people also say 姓氏 (xìngshì) when talking about surnames in general. The surname is not chosen; only the given name is."),
+         "Surname is 姓 (xìng), the family name you inherit from your parents, written first in a Chinese name. In everyday speech people also say 姓氏 (xìngshì) when talking about surnames in general. The surname is not chosen; only the given name is."),
         ("What is the most common Chinese surname?",
          "王 (Wáng), carried by roughly 7% of the population — close to a hundred million people. 李 (Lǐ) is second and 张 (Zhāng) third. Together the top three cover about one person in five, which is why a name generator leaning on them feels realistic."),
         ("What are the most common Chinese surnames?",
-         "王 (Wáng), 李 (Lǐ), 张 (Zhāng), 刘 (Liú) and 陈 (Chén), in that order. 杨, 黄, 赵, 吴 and 周 complete the top ten, and the twenty most common surnames cover roughly half the population — which is why the top of the list on this page is the list you will actually meet."),
+         "王 (Wáng), 李 (Lǐ), 张 (Zhāng), 刘 (Liú) and 陈 (Chén), in that order. 杨, 黄, 赵, 吴 and 周 complete the top ten, and the twenty most common surnames cover roughly half the population, which is why the top of the list on this page is the list you will actually meet."),
         ("Do Chinese surnames have meanings?",
-         "Each character has a literal gloss — 王 'king', 李 'plum tree', 张 'to open, to spread out' — and that is what the meaning column shows. It is the character's dictionary meaning, not a family history: a surname records what a family was once known by, and most claimed clan origins are legend."),
+         "Each character has a literal gloss — 王 'king', 李 'plum tree', 张 'to open, to spread out', and that is what the meaning column shows. It is the character's dictionary meaning, not a family history: a surname records what a family was once known by, and most claimed clan origins are legend."),
         ("Why is the same Chinese surname spelled differently in English?",
          "Because four romanization systems are in use. Hanyu Pinyin is the mainland standard (Zhang, Li, Huang), Wade-Giles is older and still common in Taiwan (Chang, Hsu, Tsai), Cantonese spellings dominate Hong Kong and many overseas families (Cheung, Lee, Wong), and Hokkien appears in Singapore and Malaysia (Tan, Lim). Lee and Li are one surname; so are Chang and Zhang, and Wong and Huang."),
         ("What are uncommon Chinese last names?",
@@ -1764,13 +1829,13 @@ PAGES.append({
 """),
         section("Check the sound before you commit", """
 <p>The single most common mistake is choosing characters one at a time and never saying the pair aloud. Homophone traps are real and memorable: 诗婷 read quickly can sound like 尸停, and any name ending in 香 invites jokes about 屎香.</p>
-<p>The safe procedure is short. Write the pinyin with tones, say it three times at conversation speed, then ask a Chinese speaker whether it resembles any everyday word. If it does, swap one character — usually the second one — and repeat.</p>
+<p>The safe procedure is short. Write the pinyin with tones, say it three times at conversation speed, then ask a Chinese speaker whether it resembles any everyday word. If it does, swap one character — usually the second one, and repeat.</p>
 <p>If you would rather see finished pairs than assemble one, the <a href="{{ROOT}}">Chinese name generator</a> rolls a full name and shows the pinyin with tones.</p>
 <div class="note">This list deliberately excludes combinations with known homophone problems. That is also why some pretty character pairs you might expect are missing.</div>
 """),
         section("Girl names, female names, or names for girls?", """
-<p>English searchers use four phrasings for the same list: <em>Chinese girl names</em>, <em>Chinese female names</em>, <em>Chinese names for girls</em>, and <em>Chinese women's names</em>. Chinese has one: 女名 (nǚmíng), "female given name". There is no separate naming grammar — a woman's name is not marked, and the same characters can appear in a man's name.</p>
-<p>What actually separates them is convention, and convention moves by decade. 秀, 英, 兰 and 芳 cluster in names from the 1950s–70s. 静, 怡, 欣 and 悦 belong to the 1990s. 一诺, 梓涵 and 可欣 read as 2010s. A name that sounds dated to a Chinese speaker is usually a birth year, not a mistake — which is why the tags on this list name an era rather than a rule.</p>
+<p>English searchers use four phrasings for the same list: <em>Chinese girl names</em>, <em>Chinese female names</em>, <em>Chinese names for girls</em>, and <em>Chinese women's names</em>. Chinese has one: 女名 (nǚmíng), "female given name". There is no separate naming grammar, a woman's name is not marked, and the same characters can appear in a man's name.</p>
+<p>What actually separates them is convention, and convention moves by decade. 秀, 英, 兰 and 芳 cluster in names from the 1950s–70s. 静, 怡, 欣 and 悦 belong to the 1990s. 一诺, 梓涵 and 可欣 read as 2010s. A name that sounds dated to a Chinese speaker is usually a birth year, not a mistake, which is why the tags on this list name an era rather than a rule.</p>
 <p>The practical consequence: if you want a name that sounds current, you are looking for the character families a decade is using, not for a feminine suffix. Chinese has none.</p>
 <p>A given name is only half of a Chinese name, though. The surname comes first and is fixed by the family, and the ranked list of <a href="{{ROOT}}chinese-last-names/">Chinese surnames</a> covers that half with the reading and the meaning of each.</p>
 """),
@@ -1779,11 +1844,11 @@ PAGES.append({
         ("What are some Chinese names for girls?",
          "The list above holds 100 of them — from modern favourites like 梓涵 (Zǐhán) and 书瑶 (Shūyáo) to mid-century classics like 秀英 (Xiùyīng) and 桂兰 (Guìlán). Each row gives the characters, the pinyin with tones and what the characters mean, so you can choose by meaning, by sound or by era."),
         ("What is the difference between Chinese girl names and Chinese female names?",
-         "None. Both translate 女名 (nǚmíng). English has four phrasings for the same list — girl names, female names, names for girls, women's names — and Chinese treats them as one category, marked by convention rather than by grammar."),
+         "None. Both translate 女名 (nǚmíng). English has four phrasings for the same list — girl names, female names, names for girls, women's names, and Chinese treats them as one category, marked by convention rather than by grammar."),
         ("Are these names common in China today?",
          "They fall into two groups. Names like 秀英, 丽华, 慧敏 are extremely common but belong to earlier generations; names like 雨萱, 若曦, 芷晴 are common among children born since about 2000. Both are ordinary Chinese names — just from different decades."),
         ("Can a girl's name be used for a boy?",
-         "Some characters are neutral — 宇, 晨, 一, 欣 — and carry no strong gender signal. Others, like 婉, 淑, 兰, 瑶, are firmly feminine, and a boy with one of those would be commented on. If you want a neutral name, pick from the neutral character list rather than from this page."),
+         "Some characters are neutral — 宇, 晨, 一, 欣, and carry no strong gender signal. Others, like 婉, 淑, 兰, 瑶, are firmly feminine, and a boy with one of those would be commented on. If you want a neutral name, pick from the neutral character list rather than from this page."),
         ("Should the given name be one character or two?",
          "Two is the modern default and the safer choice. One-character given names exist and are perfectly valid, but a large share of the population already uses the most common single characters, so single-character names collide far more often."),
         ("What does the meaning line describe?",
@@ -1805,7 +1870,7 @@ PAGES.append({
              "meaning. Browse by first letter or search by meaning."),
     "h1": "Chinese boy names",
     "lead": ("Given names with a masculine lean: virtue words, landscape words, and the classical quotations "
-             "many of them come from — each with characters and reading."),
+             "many of them come from, each with characters and reading."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "cn-given", "gender": "male"},
     "tool": tool_list("cn-given", "male"),
@@ -1816,12 +1881,12 @@ PAGES.append({
 <li><strong>Virtue:</strong> 志 will · 诚 sincerity · 谦 humility · 毅 resolve · 仁 benevolence · 信 trust</li>
 <li><strong>Scale:</strong> 宇 universe · 浩 vast · 海 sea · 峰 peak · 山 mountain · 天 sky · 龙 dragon</li>
 <li><strong>Light:</strong> 明 bright · 光 light · 晨 dawn · 旭 rising sun · 晖 radiance</li>
-<li><strong>Classical sources:</strong> 浩然 from Mencius, 致远 from Zhuge Liang, 修远 from Qu Yuan, 思齐 from the Analects — a name lifted from a line of text reads as educated.</li>
+<li><strong>Classical sources:</strong> 浩然 from Mencius, 致远 from Zhuge Liang, 修远 from Qu Yuan, 思齐 from the Analects, a name lifted from a line of text reads as educated.</li>
 </ul>
 <p>The generational pattern is as visible as it is for girls' names: 建国, 志强, 国强 for the mid-century; 伟, 磊, 涛, 峰 as single characters through the 1980s and 90s; 子轩, 浩宇, 泽宇, 亦辰 since 2000.</p>
 """),
         section("How to tell a name from a word", """
-<p>Some characters are so common in names that they barely function as words any more: 伟 (great), 磊 (upright stones), 浩 (vast) appear in names constantly and rarely in conversation. Others are ordinary nouns — 石 stone, 江 river, 林 forest — and a name built from them reads plainer, almost rustic.</p>
+<p>Some characters are so common in names that they barely function as words any more: 伟 (great), 磊 (upright stones), 浩 (vast) appear in names constantly and rarely in conversation. Others are ordinary nouns — 石 stone, 江 river, 林 forest, and a name built from them reads plainer, almost rustic.</p>
 <p>Neither is wrong. A rustic name is a legitimate register, and plenty of real names use 石 or 山. What you want to avoid is mixing registers: a formal classical character next to an everyday one reads as accidental rather than deliberate.</p>
 """),
         section("Gender-neutral options", """
@@ -1829,7 +1894,7 @@ PAGES.append({
 <p>Beware of assuming a character is neutral because it sounds neutral in translation. 涛 and 峰 are overwhelmingly male; 瑶, 婉 and 蕾 overwhelmingly female.</p>
 """),
         section("Which characters make a boy's name sound strong?", """
-<p>The English phrasings vary — <em>Chinese boy names</em>, <em>Chinese male names</em>, <em>names for boys</em>, <em>first names for males</em> — but Chinese has one word, 男名 (nánmíng), and one convention. Nothing in the grammar marks a name as male; what marks it is the character set a generation reaches for.</p>
+<p>The English phrasings vary — <em>Chinese boy names</em>, <em>Chinese male names</em>, <em>names for boys</em>, <em>first names for males</em>, but Chinese has one word, 男名 (nánmíng), and one convention. Nothing in the grammar marks a name as male; what marks it is the character set a generation reaches for.</p>
 <p><strong>The warrior characters</strong> are a real cluster, and the search that finds this page usually wants them. 武 (wǔ) military, 勇 (yǒng) brave, 毅 (yì) resolute, 刚 (gāng) firm, 锋 (fēng) blade edge, 勋 (xūn) merit, 战 (zhàn) battle, 戈 (gē) halberd.</p>
 <p>Use them with restraint. A name is a claim the child has to carry: 战 (battle) is a strong word to hand someone who turns out to be a quiet child, while 毅 (resolute) describes a quality rather than a weapon and ages far better. The pattern that works is one hard character plus one softening one — 毅 + 文, 锋 + 宁 — rather than two from the list above.</p>
 """),
@@ -1845,7 +1910,7 @@ PAGES.append({
 """),
         section("Picking for the adult, not for the baby", """
 <p>A Chinese name is fixed for life and appears on a diploma, a business card and a passport. That changes what "a nice name" means.</p>
-<p><strong>Names that age well</strong> tend to be one strong character and one neutral one — 志远, 明轩, 若川 — because the strong half does the characterising and the neutral half keeps it sayable at forty. <strong>Names that date</strong> are the ones that were fashionable in a single decade: 建国 and 卫东 read 1960s the way 子轩 and 浩然 read 2010s. Neither is wrong; both are a birth certificate for the era.</p>
+<p><strong>Names that age well</strong> tend to be one strong character and one neutral one — 志远, 明轩, 若川, because the strong half does the characterising and the neutral half keeps it sayable at forty. <strong>Names that date</strong> are the ones that were fashionable in a single decade: 建国 and 卫东 read 1960s the way 子轩 and 浩然 read 2010s. Neither is wrong; both are a birth certificate for the era.</p>
 <p>If you want a name that reads timeless rather than young, avoid the character currently at the top of the popularity chart and check the pair against a person in their fifties: 志远 works at 8 and at 58; some of the prettiest modern pairs do not.</p>
 <p>None of this touches the surname. It is inherited rather than chosen, which is why the ranked list of <a href="{{ROOT}}chinese-last-names/">Chinese surnames</a> is worth reading before the given name rather than after it.</p>
 <p>If you want to see either kind on a full name, the <a href="{{ROOT}}">Chinese name generator</a> builds one from this library and writes the character meanings underneath.</p>
@@ -1884,31 +1949,31 @@ PAGES.append({
     "tool": "",
     "sections": [
         section("The shape of a Chinese name", """
-<p>Surname first, given name second, no space. <strong>王浩然</strong> is 王 (Wáng) plus 浩然 (Hàorán) — the surname is one character, the given name is two, and together they are three. Nothing goes between them, and there is no middle name in the English sense: 浩然 is one name, not a first name plus something else.</p>
+<p>Surname first, given name second, no space. <strong>王浩然</strong> is 王 (Wáng) plus 浩然 (Hàorán), the surname is one character, the given name is two, and together they are three. Nothing goes between them, and there is no middle name in the English sense: 浩然 is one name, not a first name plus something else.</p>
 <p>Single-character given names exist (王伟) but they have been the minority since the 1980s, and a two-character given name is now the default. That is worth knowing before you pick: a name that looks elegant in a list of three-character names will read as older or more formal if you shorten it.</p>
-<p>Written in English the order flips — <em>Haoran Wang</em>, given name first — which is why the romanized form of the same person looks like two different names depending on who wrote it down.</p>
+<p>Written in English the order flips — <em>Haoran Wang</em>, given name first, which is why the romanized form of the same person looks like two different names depending on who wrote it down.</p>
 <p>To see the three parts assembled, the <a href="{{ROOT}}">Chinese name generator</a> prints a surname and a given name together, in that order, with both readings.</p>
 """),
         section("What the word for “name” actually is", """
 <p>If you came here asking how to say <em>name</em> in Chinese, the answer is three different words doing three different jobs:</p>
 <ul>
-<li><strong>名字</strong> (míngzi) — the everyday word, "name", the thing you are given.</li>
-<li><strong>姓名</strong> (xìngmíng) — the formal word, "full name", surname included. Used on forms.</li>
+<li><strong>名字</strong> (míngzi), the everyday word, "name", the thing you are given.</li>
+<li><strong>姓名</strong> (xìngmíng), the formal word, "full name", surname included. Used on forms.</li>
 <li><strong>姓</strong> (xìng) — surname, the part you inherit and almost never change.</li>
 </ul>
 <p>"My name is…" is 我叫… (wǒ jiào…), which takes the full name and needs no verb for "is". Chinese rarely uses a copula when introducing a name, and that is the single most common thing non-speakers get wrong in the first sentence.</p>
 """),
         section("The twenty most common surnames", """
-<p>Ranked by how often the surname is carried today. The full list — a hundred and nine <a href="{{ROOT}}chinese-last-names/">Chinese surnames</a>, each with its reading and character gloss — is on its own page.</p>
+<p>Ranked by how often the surname is carried today. The full list, a hundred and nine <a href="{{ROOT}}chinese-last-names/">Chinese surnames</a>, each with its reading and character gloss — is on its own page.</p>
 """ + top_surnames_html(20), wide=True ),
         section("Where the meaning comes from", """
 <p>Two layers, and it is worth keeping them apart.</p>
-<p><strong>The character's own gloss.</strong> 浩 is "vast", 然 is "so, thus" — a dictionary meaning that exists before any name does. The lists on this site carry that gloss, because it is the part you can check.</p>
+<p><strong>The character's own gloss.</strong> 浩 is "vast", 然 is "so, thus", a dictionary meaning that exists before any name does. The lists on this site carry that gloss, because it is the part you can check.</p>
 <p><strong>The combination.</strong> 浩然 as a pair reads "vast and upright", which is a claim about a person rather than a translation of two characters. That layer is convention: Chinese readers will reach for the same association, but it is not in the dictionary.</p>
 <p>What is <em>not</em> a source of meaning: the sound alone. A name that means something admirable and sounds like something unfortunate is not a good name, which is the check most name lists skip. <a href="{{ROOT}}chinese-boy-names/">The boy list</a> and <a href="{{ROOT}}chinese-girl-names/">the girl list</a> both keep the gloss visible so you can make that judgment yourself.</p>
 """),
         section("What changes between the generations", """
-<p>Chinese given names carry a birth year the way English names carry a class. 秀英, 桂兰 and 建国 read 1950s–70s; 静怡, 欣悦 and 子轩 read 1990s; 一诺, 梓涵 and 可欣 read 2010s. This is not a rule anyone wrote down — it is what a decade of parents happened to like at the same time.</p>
+<p>Chinese given names carry a birth year the way English names carry a class. 秀英, 桂兰 and 建国 read 1950s–70s; 静怡, 欣悦 and 子轩 read 1990s; 一诺, 梓涵 and 可欣 read 2010s. This is not a rule anyone wrote down; it is what a decade of parents happened to like at the same time.</p>
 <p>For a fictional character the era is useful: a 28-year-old with a 1950s name is either from a very traditional family or the author did not check. For a real child it is a warning against taking the most popular name of the moment, because the popularity is visible decades later.</p>
 """),
         section("The three checks before you commit", """
@@ -1928,7 +1993,7 @@ PAGES.append({
     "faq": [
         ("Is a Chinese name one word or three?", "Three characters, usually: one surname plus a two-character given name. Chinese writes them with no space, which is why a name looks like one long word in a list and like three separate characters in a dictionary."),
         ("Do Chinese people have middle names?", "No. A Chinese name is a surname plus a one- or two-character given name, and the given name is a single unit. 浩然 is one name, not two."),
-        ("Why does the surname come first?", "Because Chinese writes the family before the individual — the opposite of the English convention, which is why 王浩然 becomes Haoran Wang when it is romanized. Both orders describe the same person."),
+        ("Why does the surname come first?", "Because Chinese writes the family before the individual, the opposite of the English convention, which is why 王浩然 becomes Haoran Wang when it is romanized. Both orders describe the same person."),
         ("How do you say “name” in Chinese?", "名字 (míngzi) for the everyday word, 姓名 (xìngmíng) on forms, 姓 (xìng) for the surname alone. “My name is…” is 我叫… (wǒ jiào…)."),
         ("Can I choose a Chinese name for myself?", "People do, and it is common among learners and for professional use. The three checks above still apply, and the surname is the part to be most careful with: taking a rare or famous surname reads as a claim about your family."),
     ],
@@ -1977,18 +2042,18 @@ PAGES.append({
     "sections": [
         section("Type your name, read it back", """
 <p>Michael is <strong>迈克尔</strong>, said <em>Mài-kè-ěr</em> — my-kuh-ar. Three characters standing in for three beats. Smith is <strong>史密斯</strong>, <em>Shǐ-mì-sī</em> — shir-mee-suh. The characters were chosen for their sound and nothing else: 迈 means "to stride", 尔 is a literary "you", 姆 is "nurse", and strung together they mean nothing at all.</p>
-<p>That is not a flaw. It is the only honest way to carry a name that has no Chinese meaning: you are writing the sound, so you pick the sound. And the form was fixed once, by convention, then reused by everyone with your name — which is why "what is my name in Chinese?" has an answer to look up rather than a choice to make.</p>
+<p>That is not a flaw. It is the only honest way to carry a name that has no Chinese meaning: you are writing the sound, so you pick the sound. And the form was fixed once, by convention, then reused by everyone with your name, which is why "what is my name in Chinese?" has an answer to look up rather than a choice to make.</p>
 <p>Say it the way the syllables are divided: surname or given name in one breath, one beat per character, no stress on any of them.</p>
 """ + translit_grid(TRANSLIT) ),
         section("How to pronounce a Chinese name", """
-<p><strong>Chinese name pronunciation</strong> comes down to two things English does not have: a tone inside every syllable, and a syllable boundary in a place you would not guess. That is why the pinyin above is divided — <strong>Mài-kè-ěr</strong>, not <em>Màikè'ěr</em> — and why the reading sits beside it.</p>
+<p><strong>Chinese name pronunciation</strong> comes down to two things English does not have: a tone inside every syllable, and a syllable boundary in a place you would not guess. That is why the pinyin above is divided — <strong>Mài-kè-ěr</strong>, not <em>Màikè'ěr</em>, and why the reading sits beside it.</p>
 <p>Chinese has no stress and no consonant cluster at the end of a syllable: each character is one syllable, given roughly equal time, and the movement happens inside it.</p>
-<p><strong>Tone is pitch, not emphasis.</strong> The mark on the vowel is one of four: mā (high and flat), má (rising), mǎ (dips, then rises), mà (falls). 迈 is mài, fourth tone — a short, decided fall, close to a curt "my!". A wrong tone still leaves the name recognizable; a wrong syllable boundary does not.</p>
-<p>Four letters carry most of the confusion. <strong>x</strong> is "sh" with the lips spread, <strong>q</strong> is "ch", <strong>j</strong> is "j", and <strong>zh / ch / sh</strong> are those same sounds with the tongue curled further back. After z, c and s the letter i is not "ee" at all — it is the flat "uh" of Sī 斯.</p>
+<p><strong>Tone is pitch, not emphasis.</strong> The mark on the vowel is one of four: mā (high and flat), má (rising), mǎ (dips, then rises), mà (falls). 迈 is mài, fourth tone, a short, decided fall, close to a curt "my!". A wrong tone still leaves the name recognizable; a wrong syllable boundary does not.</p>
+<p>Four letters carry most of the confusion. <strong>x</strong> is "sh" with the lips spread, <strong>q</strong> is "ch", <strong>j</strong> is "j", and <strong>zh / ch / sh</strong> are those same sounds with the tongue curled further back. After z, c and s the letter i is not "ee" at all; it is the flat "uh" of Sī 斯.</p>
 <p>The rest of the inventory, with a name it appears in:</p>
 """ + pinyin_sounds_html(), wide=True ),
         section("Why it looks strange to a Chinese speaker", """
-<p>Because transliteration draws on a small set of characters that are almost never used in real names. 迈, 尔, 姆, 斯, 特, 弗 appear constantly in foreign names and hardly ever in a Chinese one. A Chinese reader sees 迈克尔 and immediately knows the bearer is foreign — the same way an English reader sees "Zhang Wei" and knows the bearer is not.</p>
+<p>Because transliteration draws on a small set of characters that are almost never used in real names. 迈, 尔, 姆, 斯, 特, 弗 appear constantly in foreign names and hardly ever in a Chinese one. A Chinese reader sees 迈克尔 and immediately knows the bearer is foreign, the same way an English reader sees "Zhang Wei" and knows the bearer is not.</p>
 <p>Compare a name built for a person: 浩 (vast), 静 (still), 毅 (resolute), 欣 (glad). Those characters carry meaning, they are common in names, and they are chosen by families. A transliteration is chosen by convention, once, and then reused by everyone with your name.</p>
 """),
         section("Transliteration or a real Chinese name — pick one", """
@@ -2006,12 +2071,12 @@ PAGES.append({
 """),
         section("Where the standard form matters", """
 <p>For anything official, consistency beats elegance. One spelling across the visa, the bank account, the lease and the delivery slip saves a queue at the counter, and Chinese clerks match names by characters, not by sound.</p>
-<p>Two practical notes. Mainland Mandarin and Cantonese transliterations differ — Michael is 迈克尔 in Mandarin and 米高 in Hong Kong usage — so a name chosen in one place may not match a document issued in the other. And some well-known names use an older convention rather than a closer phonetic match: John is 约翰, not something that sounds more like "John", because the form was fixed long ago and everyone knows it.</p>
+<p>Two practical notes. Mainland Mandarin and Cantonese transliterations differ — Michael is 迈克尔 in Mandarin and 米高 in Hong Kong usage, so a name chosen in one place may not match a document issued in the other. And some well-known names use an older convention rather than a closer phonetic match: John is 约翰, not something that sounds more like "John", because the form was fixed long ago and everyone knows it.</p>
 """),
     ],
     "faq": [
-        ("What is my name in Chinese?", "It is the standard transliteration of your name — 迈克尔 for Michael, 史密斯 for Smith — and it is in the table above if it is one of the 143 checked forms. The question gets asked three ways (what is my name in Chinese, what is my Chinese name, what is your name in Chinese) and has one answer. It is not a Chinese name: it carries the sound of your name and no meaning, which is exactly what it is for."),
-        ("How do I say “my name is…” in Chinese?", "我叫 (wǒ jiào) plus your name: 我叫迈克尔 is “my name is Michael”, literally “I am called”. 我 is “I”, 叫 is “to be called”, and the name follows with no article. The polite written form introduces the surname instead — 免贵姓 plus the surname — but for a first meeting 我叫 is what people say."),
+        ("What is my name in Chinese?", "It is the standard transliteration of your name — 迈克尔 for Michael, 史密斯 for Smith, and it is in the table above if it is one of the 143 checked forms. The question gets asked three ways (what is my name in Chinese, what is my Chinese name, what is your name in Chinese) and has one answer. It is not a Chinese name: it carries the sound of your name and no meaning, which is exactly what it is for."),
+        ("How do I say “my name is…” in Chinese?", "我叫 (wǒ jiào) plus your name: 我叫迈克尔 is “my name is Michael”, literally “I am called”. 我 is “I”, 叫 is “to be called”, and the name follows with no article. The polite written form introduces the surname instead — 免贵姓 plus the surname, but for a first meeting 我叫 is what people say."),
         ("How do you pronounce Chinese names?", "One syllable per character, at an even pace, with the tone carried inside the syllable. Fix two things first: x, q and j are not the English letters, and the syllable division is not obvious — 迈克尔 is Mài-kè-ěr, three beats, not “my-keer”."),
         ("Is 迈克尔 my name in Chinese?", "It is your name written with Chinese characters for its sound. It carries no meaning and no family history, which is exactly what a transliteration is for."),
         ("Do Chinese people use these transliterations for themselves?", "No. They are used for foreign people and for translated works. A Chinese person's own name is chosen by the family, has meaning, and is normally written in characters they were given at birth."),
@@ -2042,37 +2107,37 @@ PAGES.append({
     "tool": "",
     "sections": [
         section("Test one: say it out loud, surname first", """
-<p>Chinese names fail on sound more than on meaning. Read the surname and given name as one word — not as two words with a pause — because that is how they are spoken.</p>
+<p>Chinese names fail on sound more than on meaning. Read the surname and given name as one word, not as two words with a pause, because that is how they are spoken.</p>
 <p>The example every Chinese speaker already knows is <strong>史珍香</strong> (Shǐ Zhēnxiāng): three perfectly respectable characters that, run together, sound like 屎真香. Nobody chose it on purpose. It is the classic proof that checking characters one at a time does not work.</p>
-<p>The procedure takes a minute. Write the name in tone-marked pinyin. Say it three times at conversation speed. Then ask a Chinese speaker whether it resembles an everyday word. If it does, change one character — usually the second — and repeat. Tone matters: the same syllable at a different tone is a different word, so a name that is safe in one tone can be unfortunate in another.</p>
+<p>The procedure takes a minute. Write the name in tone-marked pinyin. Say it three times at conversation speed. Then ask a Chinese speaker whether it resembles an everyday word. If it does, change one character — usually the second, and repeat. Tone matters: the same syllable at a different tone is a different word, so a name that is safe in one tone can be unfortunate in another.</p>
 """),
         section("Test two: does it fit the family", """
 <p>A name is not chosen in isolation. Four things have to be checked, and none of them are visible in a name list.</p>
 <ul>
-<li><strong>字辈</strong> — the generational character fixed by the father's line. If your family uses one, a name without it reads as a break with the family, however good the characters are.</li>
-<li><strong>Siblings</strong> — a pattern already set by an older child. Two children with unrelated naming styles read as two separate decisions.</li>
-<li><strong>Characters already in use</strong> — a cousin, an uncle, a grandfather. Reusing a senior relative's character is the most common reason a name is rejected after the fact.</li>
-<li><strong>Taboo characters</strong> — a character in an ancestor's name is avoided in many families, even today.</li>
+<li><strong>字辈</strong>, the generational character fixed by the father's line. If your family uses one, a name without it reads as a break with the family, however good the characters are.</li>
+<li><strong>Siblings</strong>, a pattern already set by an older child. Two children with unrelated naming styles read as two separate decisions.</li>
+<li><strong>Characters already in use</strong>, a cousin, an uncle, a grandfather. Reusing a senior relative's character is the most common reason a name is rejected after the fact.</li>
+<li><strong>Taboo characters</strong>, a character in an ancestor's name is avoided in many families, even today.</li>
 </ul>
 <p>The surname itself is inherited rather than chosen, so this test is mostly about the given name. If you are choosing a Chinese name from scratch instead of checking one you already have, the ranked list of <a href="{{ROOT}}chinese-last-names/">Chinese surnames</a> shows which family names are ordinary (Wang, Li, Zhang) and which announce a deliberate choice.</p>
 """),
         section("Test three: does it fit the use", """
 <p>The same name is judged differently depending on what it is for, and a name that passes one test can fail another.</p>
-<p><strong>A person</strong> needs a name that survives being said by a teacher, a boss and a landlord — which usually means nothing too literary and nothing too clever. <strong>A character in a novel</strong> can carry a meaning on the nose, because the reader is meant to notice it. <strong>A brand</strong> needs the opposite of a personal name: short, easy to say, and checked for unfortunate readings in the languages your customers speak, not just in Mandarin.</p>
+<p><strong>A person</strong> needs a name that survives being said by a teacher, a boss and a landlord, which usually means nothing too literary and nothing too clever. <strong>A character in a novel</strong> can carry a meaning on the nose, because the reader is meant to notice it. <strong>A brand</strong> needs the opposite of a personal name: short, easy to say, and checked for unfortunate readings in the languages your customers speak, not just in Mandarin.</p>
 """),
         section("A checklist you can run in ten minutes", """
 <ul>
 <li>Write the full name in characters and in tone-marked pinyin.</li>
 <li>Say it aloud three times, surname joined to given name, at normal speed.</li>
-<li>Ask a Chinese speaker: "does this sound like any everyday word?" — an open question, not "is this OK?".</li>
+<li>Ask a Chinese speaker: "does this sound like any everyday word?", an open question, not "is this OK?".</li>
 <li>Check the 字辈 with the family, and search the family for the characters you plan to use.</li>
 <li>Say what the name is for: a person, a character, a brand. Judge it against that, not against a generic standard.</li>
-<li>Write the name on something small — a name card, a form — and look at it again the next day. Names that fail usually fail on the second look, not the first.</li>
+<li>Write the name on something small, a name card, a form, and look at it again the next day. Names that fail usually fail on the second look, not the first.</li>
 </ul>
 """),
         section("What these tests cannot tell you", """
 <p>Three limits, stated plainly, because every guide that skips them is selling something.</p>
-<p><strong>Dialect.</strong> The sound test above is a Mandarin test. A name that is clean in Beijing can be a joke in Guangzhou or Xiamen, where Cantonese, Hokkien and Hakka have different homophones. If your family speaks one of those, the check has to be run in that language too — and that needs a speaker of it, not a dictionary.</p>
+<p><strong>Dialect.</strong> The sound test above is a Mandarin test. A name that is clean in Beijing can be a joke in Guangzhou or Xiamen, where Cantonese, Hokkien and Hakka have different homophones. If your family speaks one of those, the check has to be run in that language too, and that needs a speaker of it, not a dictionary.</p>
 <p><strong>Era.</strong> A name reads as a birth year. 建国 reads 1960s; 梓涵 reads 2010s. Whether that matters depends on whether you want the name to sound current, and no rule decides it for you.</p>
 <p><strong>Two characters chosen separately.</strong> A pair can pass every individual check and still not read as a name, because names are recognized as units. That judgment is the one thing that genuinely needs a person who has heard thousands of them.</p>
 <p>If you have not chosen a name yet, start from the <a href="{{ROOT}}">Chinese name generator</a>, then run the three tests above on what it gives you.</p>
@@ -2081,7 +2146,7 @@ PAGES.append({
 """ + (
             """<p>The <a href="{{ROOT}}name-review/">AI name review</a> can assess the name against your stated use, show which readings and meanings are actually in this site's library, and turn the sound and family questions into a list for a native speaker. It does not certify homophones or replace a human dialect check.</p>
 """ if AI_STUDIO else
-            """<p>This site does not sell a checker, and there is no automatic one here — an automatic homophone check would need every dialect and would still miss the pair-reading that matters most. What is planned is a review: one name, checked against these three tests by a person, with the dialect limits stated rather than hidden.</p>
+            """<p>This site does not sell a checker, and there is no automatic one here, an automatic homophone check would need every dialect and would still miss the pair-reading that matters most. What is planned is a review: one name, checked against these three tests by a person, with the dialect limits stated rather than hidden.</p>
 """ + interest_box("name-review")
         ), wide=True ),
     ],
@@ -2090,7 +2155,7 @@ PAGES.append({
         ("What is the most common mistake?", "Choosing characters one at a time and never reading the whole name aloud. 史珍香 is the famous example: three good characters, one unfortunate word."),
         ("Should I use 五行 or 五格 (name numerology)?", "This page does not. Those systems are widely used in Chinese naming practice, but they are not evidence about how a name sounds or reads, and this site only makes claims it can check. If a family wants them, that is a family decision, not a correction."),
         ("Why can't a tool check the sound?", "Because the failure mode is a pun in a specific dialect at a specific tone, and the set of dialects is large. A tool would either check Mandarin only and overstate its coverage, or miss the puns that matter." + (" The AI review can suggest precise questions for a native speaker, but it does not claim to have heard every dialect." if AI_STUDIO else "")),
-        ("Is a name that sounds fine in Mandarin safe everywhere?", "No. Cantonese, Hokkien and Hakka have different homophones. A name clean in Beijing can be a joke in Guangzhou — the check has to happen in the language the family actually speaks."),
+        ("Is a name that sounds fine in Mandarin safe everywhere?", "No. Cantonese, Hokkien and Hakka have different homophones. A name clean in Beijing can be a joke in Guangzhou, the check has to happen in the language the family actually speaks."),
     ],
     "related": [
         ("Chinese names", "How the parts are built, and what meanings do", "/chinese-names/"),
@@ -2115,8 +2180,8 @@ PAGES.append({
     "tool": "",
     "sections": [
         section("The shape of a Japanese name", """
-<p>Surname first, given name second: <strong>佐藤 蓮</strong> is Sato (surname) and Ren (given name). Written in English the order flips — <em>Ren Sato</em> — which is why the same person looks like two different names depending on the document. There is no middle name, and the two parts are usually separated by a space in romanization and by nothing at all in Japanese.</p>
-<p>Two characters per surname is the norm (佐藤, 鈴木, 高橋) and one or two for the given name. That means a full Japanese name is typically four characters, and reading a Japanese document is mostly a matter of knowing where the surname stops — which is not always obvious, because some surnames are one character and some are three.</p>
+<p>Surname first, given name second: <strong>佐藤 蓮</strong> is Sato (surname) and Ren (given name). Written in English the order flips — <em>Ren Sato</em>, which is why the same person looks like two different names depending on the document. There is no middle name, and the two parts are usually separated by a space in romanization and by nothing at all in Japanese.</p>
+<p>Two characters per surname is the norm (佐藤, 鈴木, 高橋) and one or two for the given name. That means a full Japanese name is typically four characters, and reading a Japanese document is mostly a matter of knowing where the surname stops, which is not always obvious, because some surnames are one character and some are three.</p>
 """),
         section("Surnames and given names are different problems", """
 <p>They behave differently, and mixing them up is the most common mistake in lists like this one.</p>
@@ -2128,10 +2193,10 @@ PAGES.append({
 <p>And if the name is not Japanese at all, it is not chosen but transliterated: the <a href="{{ROOT}}japanese-name-converter/">Japanese name converter</a> is the page for that.</p>
 """),
         section("The twenty most common surnames", """
-<p>In frequency order. The full list — a hundred and fifteen, with romaji and the gloss of each character — is on the <a href="{{ROOT}}japanese-last-names/">Japanese last names</a> page.</p>
+<p>In frequency order. The full list, a hundred and fifteen, with romaji and the gloss of each character — is on the <a href="{{ROOT}}japanese-last-names/">Japanese last names</a> page.</p>
 """ + top_surnames_ja_html(20), wide=True ),
         section("The reading is not in the characters", """
-<p>This is the fact that breaks every foreign approximation of Japanese naming. <strong>陽菜</strong> is usually read Hina — sun and greens — but the same characters can be Haruna, and neither reading is derivable from the kanji. <strong>東海林</strong> is read Shoji. <strong>一</strong> can be Hajime, Ichi or Kazu.</p>
+<p>This is the fact that breaks every foreign approximation of Japanese naming. <strong>陽菜</strong> is usually read Hina — sun and greens, but the same characters can be Haruna, and neither reading is derivable from the kanji. <strong>東海林</strong> is read Shoji. <strong>一</strong> can be Hajime, Ichi or Kazu.</p>
 <p>Japanese naming uses <em>nanori</em>: readings that were coined for names and never appear in ordinary vocabulary. A dictionary tells you the character's everyday reading and is therefore wrong about the name roughly half the time. This is why every name on this site is printed with its reading next to it, and why a list of kanji alone is unusable.</p>
 """),
         section("What changes by generation", """
@@ -2140,7 +2205,7 @@ PAGES.append({
 <p>For a character this is a shortcut to age. A 25-year-old called 幸子 needs an explanation; so does a 60-year-old called 陽翔.</p>
 """),
         section("Gender-neutral names", """
-<p>The list is short but real: 光 (Hikaru), 薫 (Kaoru), 樹 (Itsuki), 空 (Sora), 湊 (Minato), 蒼 (Ao), 誠 (Makoto), 春 (Haru), 葵 (Aoi). All are carried by both men and women, and none of them reads as a compromise — which is not true of most gendered names pushed into the middle.</p>
+<p>The list is short but real: 光 (Hikaru), 薫 (Kaoru), 樹 (Itsuki), 空 (Sora), 湊 (Minato), 蒼 (Ao), 誠 (Makoto), 春 (Haru), 葵 (Aoi). All are carried by both men and women, and none of them reads as a compromise, which is not true of most gendered names pushed into the middle.</p>
 <p>Note that neutrality lives in the <em>reading</em> as much as the characters. 光 is neutral as Hikaru; the same character read Hikari leans feminine in modern use.</p>
 """),
         section("Japanese names for girls and boys", """
@@ -2155,18 +2220,18 @@ PAGES.append({
 <p>Three conventions change how a Japanese name looks once it leaves Japanese:</p>
 <ul>
 <li><strong>Order flips.</strong> 佐藤 蓮 is Sato Ren in Japan and almost always Ren Sato in English-language writing. Both are correct; pick one and keep it within a document.</li>
-<li><strong>Hepburn romanization.</strong> し is <em>shi</em>, つ is <em>tsu</em>, ふ is <em>fu</em>; a long vowel is written with a macron (Satō) in careful text and plainly (Sato) in forms, search and headlines — this site uses the plain form.</li>
+<li><strong>Hepburn romanization.</strong> し is <em>shi</em>, つ is <em>tsu</em>, ふ is <em>fu</em>; a long vowel is written with a macron (Satō) in careful text and plainly (Sato) in forms, search and headlines; this site uses the plain form.</li>
 <li><strong>No middle name, no hyphen.</strong> Ren Sato is two words. A hyphenated given name is a Western habit, not a Japanese one.</li>
 </ul>
 <p>If your name is not Japanese and you need it written in Japanese script, that is transliteration rather than translation: the <a href="{{ROOT}}japanese-name-converter/">Japanese name converter</a> does it in katakana, the script Japanese reserves for foreign names.</p>
 """),
         section("Two tests before you commit", """
 <p><strong>Can it be read?</strong> Hand the name to a Japanese speaker without a reading written next to it. If they hesitate, the name costs its bearer a lifetime of corrections. This is the single most useful test, and it cannot be run by a non-speaker.</p>
-<p><strong>Can it be written?</strong> All the kanji used here are in common use, so a form will accept them. The inventive names of the 2000s sometimes cannot be typed at all — a real problem when the child reaches a bank counter.</p>
+<p><strong>Can it be written?</strong> All the kanji used here are in common use, so a form will accept them. The inventive names of the 2000s sometimes cannot be typed at all, a real problem when the child reaches a bank counter.</p>
 """),
     ],
     "faq": [
-        ("What are the most common Japanese names?", "For surnames: Sato, Suzuki, Takahashi, Tanaka and Watanabe (佐藤, 鈴木, 高橋, 田中, 渡辺). For given names the popular set today includes 蓮 (Ren), 陽翔 (Haruto) and 颯太 (Sota) for boys, and 陽菜 (Hina), 結衣 (Yui) and 凛 (Rin) for girls — the full lists carry the kanji, the reading and the meaning."),
+        ("What are the most common Japanese names?", "For surnames: Sato, Suzuki, Takahashi, Tanaka and Watanabe (佐藤, 鈴木, 高橋, 田中, 渡辺). For given names the popular set today includes 蓮 (Ren), 陽翔 (Haruto) and 颯太 (Sota) for boys, and 陽菜 (Hina), 結衣 (Yui) and 凛 (Rin) for girls, the full lists carry the kanji, the reading and the meaning."),
         ("How do you write a Japanese name in English?", "Given name first, surname second — Ren Sato — in Hepburn romanization, with long vowels usually written plainly (Sato rather than Satō) in forms and search. On Japanese documents the order is reversed: Sato Ren."),
         ("Is it surname first or given name first?", "Surname first in Japanese and on Japanese forms; given name first when the name is romanized into English. Ren Sato and 佐藤 蓮 are the same person."),
         ("Why can't I guess the reading?", "Because Japanese names use nanori — readings coined for names that never appear in ordinary vocabulary. 陽菜 is usually Hina, 東海林 is Shoji, and no rule takes you from the characters to the reading."),
@@ -2193,13 +2258,13 @@ PAGES.append({
              "sorted by era, from classic -ko names to 2020s favorites."),
     "h1": "Japanese girl names",
     "lead": ("Every name here is one people carry: the kanji, the reading actually used, and what the "
-             "characters say. The era tag matters more than the meaning — a girl's name dates its bearer."),
+             "characters say. The era tag matters more than the meaning, a girl's name dates its bearer."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "jp-given", "gender": "female"},
     "tool": tool_list("jp-given", "female"),
     "sections": [
         section("What a Japanese girl's name is made of", """
-<p>One or two kanji, rarely more, with a reading that is not derivable from the characters alone. <strong>陽菜</strong> is usually Hina — sun plus greens — and nothing about the characters tells you that. Japanese given names use <em>nanori</em>, readings that exist only in names, and the same pair of characters can belong to several different names.</p>
+<p>One or two kanji, rarely more, with a reading that is not derivable from the characters alone. <strong>陽菜</strong> is usually Hina — sun plus greens, and nothing about the characters tells you that. Japanese given names use <em>nanori</em>, readings that exist only in names, and the same pair of characters can belong to several different names.</p>
 <p>This is why every entry on this page carries the reading next to the kanji. A list of kanji without readings is unusable: a Japanese reader would have to guess, and would often guess wrong.</p>
 """),
         section("The three eras you can hear", """
@@ -2213,12 +2278,12 @@ PAGES.append({
 """),
         section("Reading it out loud is the hard part", """
 <p>Three things go wrong when non-speakers choose a Japanese name.</p>
-<p><strong>The reading is guessed.</strong> 陽菜 can be Hina or Haruna; 心 is Kokoro but also Shin. Ask the family, or check the intended reading against common usage — a name whose reading nobody gets right on the first attempt costs the child a lifetime of corrections.</p>
+<p><strong>The reading is guessed.</strong> 陽菜 can be Hina or Haruna; 心 is Kokoro but also Shin. Ask the family, or check the intended reading against common usage, a name whose reading nobody gets right on the first attempt costs the child a lifetime of corrections.</p>
 <p><strong>The sound collides.</strong> Japanese has few syllables, so homophones are dense. A name that means something lovely can sound like an ordinary word; the check is the same one you would do in any language — say the whole name, first and last, at speed.</p>
 <p><strong>The kanji are too clever.</strong> The <em>kirakira</em> names of the 2000s pushed readings far from the characters (地球 read as "Earth", 光宙 as Pikachu). Some are now legal adults who go by a nickname. If the aim is a name rather than a statement, the characters should agree with the reading.</p>
 """),
         section("Choosing one", """
-<p>Start from the sound, then check the characters, then check the era you are landing in. If the name reads as a decade you did not intend, that is not a mistake — it is a choice you should make on purpose, especially for a character whose age the reader is meant to infer.</p>
+<p>Start from the sound, then check the characters, then check the era you are landing in. If the name reads as a decade you did not intend, that is not a mistake; it is a choice you should make on purpose, especially for a character whose age the reader is meant to infer.</p>
 <p>For a real child, the practical test is simple: can a teacher read it from the register on the first day, and can a clerk write it without asking twice? Both are answered by the reading, not by the meaning.</p>
 <p>If you would rather see the names in full, paired with a real surname, the <a href="{{ROOT}}japanese-girl-name-generator/">Japanese girl name generator</a> rolls them into full names with the kanji and romaji, and the <a href="{{ROOT}}japanese-names/">Japanese names</a> page explains how the surname and given name fit together.</p>
 <p>All of that assumes the name is Japanese. A name from outside Japan is not chosen from kanji; it is written in katakana, and the <a href="{{ROOT}}japanese-name-converter/">Japanese name converter</a> handles that case from a checked list rather than a rule.</p>
@@ -2228,7 +2293,7 @@ PAGES.append({
         ("Are these real Japanese names?", "Yes. Each entry is a name people carry, with the kanji and the reading actually used. The combination of a real surname with one of them is plausible rather than a registered person's exact name."),
         ("Why do so many end in -ko?", "子 (ko) means child and was the default ending for girls' names from the Meiji period through the 1970s. It fell out of fashion in the 1980s and now reads as an older generation."),
         ("Can the same kanji have different readings?", "Constantly. 陽菜 is Hina or Haruna; 心 is Kokoro or Shin. Name readings (nanori) are not predictable from the characters, which is why the reading is printed next to every name here."),
-        ("What is a kirakira name?", "A name whose reading is pushed far from what the characters say — the 2000s fashion for uniqueness. Some are striking, many cause the bearer a lifetime of explanations. This list keeps readings close to the characters."),
+        ("What is a kirakira name?", "A name whose reading is pushed far from what the characters say, the 2000s fashion for uniqueness. Some are striking, many cause the bearer a lifetime of explanations. This list keeps readings close to the characters."),
         ("Can I use one of these for a character in a novel?", "Yes. They are ordinary names, not trademarked characters. If the character is Japanese, pair it with a real surname — mixing a given name with an invented surname reads as a mistake."),
     ],
     "related": [
@@ -2254,7 +2319,7 @@ PAGES.append({
     "tool": tool_list("jp-given", "male"),
     "sections": [
         section("What a Japanese boy's name is made of", """
-<p>Usually two kanji, sometimes one, with a reading that follows convention rather than the characters. <strong>陽翔</strong> is Haruto — sun plus soar — and the reading is a name reading, not a dictionary one. The character 翔 ("to soar") appears in a large share of modern boys' names for exactly that reason.</p>
+<p>Usually two kanji, sometimes one, with a reading that follows convention rather than the characters. <strong>陽翔</strong> is Haruto — sun plus soar, and the reading is a name reading, not a dictionary one. The character 翔 ("to soar") appears in a large share of modern boys' names for exactly that reason.</p>
 <p>The endings do most of the signalling: <em>-ro</em> (郎, son) belongs to the 一郎 / 太郎 generation, <em>-ta</em> and <em>-to</em> (太, 人, 斗) belong to the 1990s and after, and single-character names like 樹, 湊 and 蒼 have come back over the last twenty years.</p>
 """),
         section("The three eras you can hear", """
@@ -2266,7 +2331,7 @@ PAGES.append({
 <p>For a character, the era is the fastest way to signal age without stating it. A 20-year-old called 和夫 needs an explanation; a 60-year-old called 陽翔 needs a different one.</p>
 """),
         section("Masculine, male, or just boys' names", """
-<p>English searchers reach for three phrases — <em>masculine Japanese names</em>, <em>male Japanese names</em>, <em>Japanese boy names</em> — and Japanese has one word, 男名 (nanamei), for a male given name. Nothing in the grammar marks a name as male; the marking is in the characters a generation favors and in the endings below.</p>
+<p>English searchers reach for three phrases — <em>masculine Japanese names</em>, <em>male Japanese names</em>, <em>Japanese boy names</em>, and Japanese has one word, 男名 (nanamei), for a male given name. Nothing in the grammar marks a name as male; the marking is in the characters a generation favors and in the endings below.</p>
 <p>What actually makes a Japanese given name read as masculine, in order of strength:</p>
 <ul>
 <li><strong>Endings.</strong> <em>-ta</em> (太), <em>-to</em> (人, 斗), <em>-suke</em> (介, 助) and the older <em>-ro</em> (郎, son) are overwhelmingly male. A name ending in 子 is overwhelmingly female, which is the single clearest signal in the language.</li>
@@ -2279,16 +2344,16 @@ PAGES.append({
 <p>They are also heavy. 武 reads as a claim about the person, and a quiet child carries it awkwardly. The names that age best combine one strong character with a neutral one — 勇 + 人, 剛 + 太 — rather than stacking two from the list.</p>
 """),
         section("Reading and paperwork", """
-<p>Two practical tests apply to every name on this page. <strong>Can a teacher read it from a register?</strong> If the reading is unusual, the child spends their school years correcting people. <strong>Can a clerk type it?</strong> Every kanji here is in common use (the 常用漢字 set plus standard name characters), so a form will accept it — which is not true of the more inventive names of the 2000s.</p>
-<p>Both tests assume a Japanese name. For a name that is not, the question is not which kanji to choose but which katakana the language already uses for it — the <a href="{{ROOT}}japanese-name-converter/">Japanese name converter</a> answers that one.</p>
+<p>Two practical tests apply to every name on this page. <strong>Can a teacher read it from a register?</strong> If the reading is unusual, the child spends their school years correcting people. <strong>Can a clerk type it?</strong> Every kanji here is in common use (the 常用漢字 set plus standard name characters), so a form will accept it, which is not true of the more inventive names of the 2000s.</p>
+<p>Both tests assume a Japanese name. For a name that is not, the question is not which kanji to choose but which katakana the language already uses for it, the <a href="{{ROOT}}japanese-name-converter/">Japanese name converter</a> answers that one.</p>
 """),
     ],
     "faq": [
-        ("Are these real Japanese names?", "Yes — real given names with the kanji and reading people use. Paired with a real surname they are plausible combinations, not the registered name of a specific person."),
+        ("Are the boy names here genuine Japanese names?", "Yes — real given names with the kanji and reading people use. Paired with a real surname they are plausible combinations, not the registered name of a specific person."),
         ("Why do so many end in -ta or -ro?", "郎 (ro, son) marked birth order in the 一郎 / 二郎 era; 太 (ta, great) took over in the 1980s and 1990s. Endings are the fastest way to date a Japanese name."),
         ("Is 陽翔 really Haruto?", "Yes. 陽 (sun) and 翔 (soar) are read Haru and To in names. Name readings (nanori) are not predictable from the characters, which is why every entry prints the reading."),
         ("Can a boy's name be one kanji?", "Yes, and it has become more common: 樹, 湊, 蒼, 駿, 純. Single-character names read as modern and slightly spare."),
-        ("Can I use these for a character?", "Yes. Pair them with a real surname from the Japanese last names list; an invented surname next to a real given name is what makes a name look wrong to a Japanese reader."),
+        ("Can I give one of these names to a character?", "Yes. Pair them with a real surname from the Japanese last names list; an invented surname next to a real given name is what makes a name look wrong to a Japanese reader."),
     ],
     "related": [
         ("Japanese girl names", "The other half of the same library", "/japanese-girl-names/"),
@@ -2302,10 +2367,10 @@ PAGES.append({
     "path": "/japanese-name-converter/",
     "dir": "japanese-name-converter",
     "title": "Japanese Name Converter — Your Name in Katakana (164 Names)",
-    "desc": ("Type your name and get the exact katakana Japanese uses, from 164 checked names — plus the "
+    "desc": ("Type your name and get the exact katakana Japanese uses, from 164 checked names, plus the "
              "five rules that decide the spelling and how to say \"my name is\"."),
     "h1": "Japanese name converter: your name in Japanese",
-    "lead": ("Foreign names are written in katakana, and the spelling is not a translation — it is how the "
+    "lead": ("Foreign names are written in katakana, and the spelling is not a translation; it is how the "
              "sounds survive in Japanese. Type a name below; the list underneath covers the ones people ask about most."),
     "mode": "none",
     "modecfg": {"mode": "none"},
@@ -2329,10 +2394,10 @@ PAGES.append({
 <p>Two more that come up constantly: <strong>v</strong> is written ヴ in modern usage (ヴィクター) though older text uses バ; and <strong>l</strong> and <strong>r</strong> collapse into the same row, which is why <em>Laura</em> and <em>Raura</em> would look identical.</p>
 """),
         section("The names people ask about most", """
-<p>Hand-checked spellings, not machine output — these are the forms Japanese actually uses. Anything outside this list goes through the rule engine above, which is labeled as approximate for a reason.</p>
+<p>Hand-checked spellings, not machine output, these are the forms Japanese actually uses. Anything outside this list goes through the rule engine above, which is labeled as approximate for a reason.</p>
 """ + kana_grid(KANA) ),
         section("Why your name comes out longer", """
-<p>Japanese has about a fifth of the distinct syllables English does, so sounds that English distinguishes simply do not exist. <strong>Smith</strong> is five katakana for five letters because every consonant needed a vowel attached. <strong>Strengths</strong> — one syllable in English — becomes something close to ストレングス, five syllables, and most Japanese speakers will still find it hard.</p>
+<p>Japanese has about a fifth of the distinct syllables English does, so sounds that English distinguishes simply do not exist. <strong>Smith</strong> is five katakana for five letters because every consonant needed a vowel attached. <strong>Strengths</strong>, one syllable in English — becomes something close to ストレングス, five syllables, and most Japanese speakers will still find it hard.</p>
 <p>This is not a defect in the conversion. It is what happens when a language with closed syllables meets one without them, and it is why Japanese speakers often shorten foreign names in speech: <em>Michael</em> becomes マイケル in writing and マイク in the office.</p>
 """),
         section("How to write your name in Japanese, step by step", """
@@ -2348,22 +2413,22 @@ PAGES.append({
 <p>Once you have the katakana, introducing yourself takes one sentence. The everyday form is <strong>私の名前はマイケルです</strong> — <em>watashi no namae wa Maikeru desu</em>, "my name is Michael". 名前 (namae) is "name"; 私の (watashi no) is "my".</p>
 <p>Two phrases are worth knowing alongside it:</p>
 <ul>
-<li><strong>〜と申します</strong> (<em>to mōshimasu</em>) — the polite, businesslike "I am called…": マイケルと申します. Use it on the phone or at a first meeting.</li>
+<li><strong>〜と申します</strong> (<em>to mōshimasu</em>), the polite, businesslike "I am called…": マイケルと申します. Use it on the phone or at a first meeting.</li>
 <li><strong>よろしくお願いします</strong> (<em>yoroshiku onegaishimasu</em>) — "pleased to meet you", said at the end of the introduction. There is no exact English equivalent, and leaving it out is not rude, only abrupt.</li>
 </ul>
 <p>Note that the name does not change inside the sentence: マイケル stays マイケル whether you write it on a form or say it aloud.</p>
 """),
         section("If you actually live in Japan", """
-<p>Then the katakana spelling stops being a curiosity and becomes paperwork. Your residence card carries your name in katakana (or in Latin letters, for some nationalities), bank forms ask for カタカナ, and delivery slips are printed with it. Getting the spelling consistent matters more than getting it elegant — one version across every document.</p>
+<p>Then the katakana spelling stops being a curiosity and becomes paperwork. Your residence card carries your name in katakana (or in Latin letters, for some nationalities), bank forms ask for カタカナ, and delivery slips are printed with it. Getting the spelling consistent matters more than getting it elegant, one version across every document.</p>
 <p>Some residents also register a 通称名, a Japanese-style alias used for everyday life. That is a different thing again: an alias has kanji and a meaning, and it is registered, not invented. This page does neither; it gives you the phonetic spelling that the forms are asking for.</p>
 """),
     ],
     "faq": [
-        ("What is my name in Japanese?", "Type it in the converter above. An English name is written phonetically in katakana — Michael is マイケル (Ma-i-ke-ru), Emily is エミリー (E-mi-rii) — and the checked list on this page gives the conventional spelling for 164 common names. If your name is on the list, use that form; if not, treat the rule-engine output as a draft."),
+        ("What is my name in Japanese?", "Type it in the converter above. An English name is written phonetically in katakana — Michael is マイケル (Ma-i-ke-ru), Emily is エミリー (E-mi-rii), and the checked list on this page gives the conventional spelling for 164 common names. If your name is on the list, use that form; if not, treat the rule-engine output as a draft."),
         ("How do you say \"my name is\" in Japanese?", "私の名前は [name] です — watashi no namae wa … desu. For example, 私の名前はマイケルです is \"my name is Michael\". A more formal alternative is [name] と申します (… to mōshimasu), used on the phone or at a business meeting."),
         ("Is this my real name in Japanese?", "It is your name written in Japanese script, phonetically. A Japanese name would have kanji and a meaning; a katakana form has neither, which is exactly why it is used for foreign names."),
         ("Why does my name have a ー in it?", "That is a long vowel, and it usually comes from an English \"er\", \"ar\" or \"or\". Peter → ピーター. It marks length, not an extra letter."),
-        ("Should I use katakana or kanji?", "Katakana for a foreign name, on every official form. Kanji would mean assigning your name characters that carry meanings you did not choose — a different and much bigger decision."),
+        ("Should I use katakana or kanji?", "Katakana for a foreign name, on every official form. Kanji would mean assigning your name characters that carry meanings you did not choose, a different and much bigger decision."),
         ("Why is L written as R?", "Japanese has one liquid consonant row (ラ リ ル レ ロ) used for both l and r. Laura and Raura would be identical in katakana; context, not spelling, tells them apart."),
         ("Can I trust the output for a name not in the list?", "Treat it as a draft. The rule engine follows the same five rules, but unusual clusters need a speaker's ear. The list above is the part that is checked."),
         ("Can I use this for a tattoo or a business name?", "Please have a native speaker read it first. Katakana names look simple and are easy to get subtly wrong, and a tattoo is not a thing you revise."),
@@ -2408,7 +2473,7 @@ PAGES.append({
 <div><dt>木 / 林 / 森</dt><dd>tree / woods / forest — 鈴木 (Suzuki), 小林 (Kobayashi), 森 (Mori)</dd></div>
 <div><dt>村 / 野</dt><dd>village / field — 中村 (Nakamura) "middle village", 野村 (Nomura)</dd></div>
 <div><dt>中 / 上 / 下 / 小 / 大 / 高</dt><dd>middle, above, below, small, big, tall — position and size words used to tell one place from another</dd></div>
-<div><dt>藤</dt><dd>wisteria — the mark of the Fujiwara clan and their retainers: 佐藤, 伊藤, 加藤, 藤田, 藤井</dd></div>
+<div><dt>藤</dt><dd>wisteria, the mark of the Fujiwara clan and their retainers: 佐藤, 伊藤, 加藤, 藤田, 藤井</dd></div>
 <div><dt>口 / 石 / 松 / 井</dt><dd>mouth (an opening), stone, pine, well — 山口 (Yamaguchi) "mountain mouth", 松本 (Matsumoto) "pine base"</dd></div>
 </dl>
 <p>A gloss is not a family legend. 鈴木 does not mean every Suzuki sells bells; it records what the family was known by when the name was registered, and the characters are the part that can be checked.</p>
@@ -2416,33 +2481,33 @@ PAGES.append({
         section("Readings are not predictable", """
 <p>The one rule that matters: <strong>the same kanji can be read several ways, and the reading is not derivable from the characters.</strong> 東 is Higashi or Azuma. 上 is Ue or Kami. 角 is Sumi or Kaku. Two different families can share the kanji and pronounce it differently.</p>
 <p>This cuts both ways. When writing a name, the kanji is what identifies it; when speaking, the reading is what identifies it, and you cannot infer one from the other. That is why Japanese forms ask for both, and why name dictionaries list readings rather than translating characters.</p>
-<p>The romaji here uses Hepburn without macrons — <em>Takahashi</em>, not <em>Takahasi</em> or <em>Takahas.hi</em> — because that is the form people type into a search box.</p>
-<p>The reverse problem has its own page. Writing a name that is not Japanese in Japanese does not depend on nanori at all — the spelling is fixed by convention — and the <a href="{{ROOT}}japanese-name-converter/">Japanese name converter</a> works from a 164-entry checked list.</p>
+<p>The romaji here uses Hepburn without macrons — <em>Takahashi</em>, not <em>Takahasi</em> or <em>Takahas.hi</em>, because that is the form people type into a search box.</p>
+<p>The reverse problem has its own page. Writing a name that is not Japanese in Japanese does not depend on nanori at all, the spelling is fixed by convention, and the <a href="{{ROOT}}japanese-name-converter/">Japanese name converter</a> works from a 164-entry checked list.</p>
 <p>To see these surnames paired with given names, the <a href="{{ROOT}}japanese-girl-names/">Japanese girl names</a> and <a href="{{ROOT}}japanese-boy-names/">Japanese boy names</a> pages carry the other half, and the <a href="{{ROOT}}japanese-name-generator/">Japanese name generator</a> combines a surname from this list with a given name from either pool.</p>
 """),
         section("Regional flavour", """
-<p>Many surnames mark a region. 千葉 (Chiba), 宮崎 (Miyazaki) and 石川 (Ishikawa) are prefecture names used as surnames. 藤 (wisteria) appears in dozens of names — Fujiwara, Fujita, Fujimoto, Sato, Ito, Kato, Ando, Endo — because the Fujiwara clan was politically dominant for centuries and its name spread through branches and loyal retainers.</p>
+<p>Many surnames mark a region. 千葉 (Chiba), 宮崎 (Miyazaki) and 石川 (Ishikawa) are prefecture names used as surnames. 藤 (wisteria) appears in dozens of names — Fujiwara, Fujita, Fujimoto, Sato, Ito, Kato, Ando, Endo, because the Fujiwara clan was politically dominant for centuries and its name spread through branches and loyal retainers.</p>
 <p>The names at the bottom of the list — 星野 (star field), 月島 (moon island), 朝霧 (morning mist) — are real surnames but read as poetic, and a character with one of those is being characterised by it whether the author intended that or not.</p>
 """),
         section("Family name, surname, last name: one list, three words", """
-<p>Family name, surname and last name describe the same thing here. Japanese has one word for it — <strong>姓</strong> (sei) in the modern sense, or 名字 (myōji) in ordinary use — and the English alternatives are historical accidents, not distinctions.</p>
+<p>Family name, surname and last name describe the same thing here. Japanese has one word for it — <strong>姓</strong> (sei) in the modern sense, or 名字 (myōji) in ordinary use, and the English alternatives are historical accidents, not distinctions.</p>
 <p>The confusion comes from the word "last": English learned to call it the last name because its own names put the family at the end, and Japanese does the opposite. A Japanese surname is the <em>first</em> thing written and the <em>last</em> thing said in a romanized form. Every entry on this page is all three at once.</p>
 <p>One more usage note worth knowing: Japanese women often keep their own surname after marriage rather than adopting the husband's, and in many contexts the family surname is a legal matter rather than a social one. 姓 is the right word on a form; 名字 is what people say out loud.</p>
 """),
     ],
     "faq": [
         ("What is the most common Japanese surname?",
-         "佐藤 (Sato). 鈴木 (Suzuki) and 高橋 (Takahashi) follow, then 田中 (Tanaka) and 渡辺 (Watanabe) — the top five cover a large share of the population. Sato is written with the characters for 'assist' and 'wisteria'."),
+         "佐藤 (Sato). 鈴木 (Suzuki) and 高橋 (Takahashi) follow, then 田中 (Tanaka) and 渡辺 (Watanabe). The top five cover a large share of the population. Sato is written with the characters for 'assist' and 'wisteria'."),
         ("What are common Japanese last names?",
-         "Sato, Suzuki, Takahashi, Tanaka, Watanabe, Ito, Yamamoto, Nakamura, Kobayashi, Kato, Yoshida and Yamada make up the top of the frequency list — the same twelve are shown in the table above with their readings and kanji meanings."),
+         "Sato, Suzuki, Takahashi, Tanaka, Watanabe, Ito, Yamamoto, Nakamura, Kobayashi, Kato, Yoshida and Yamada make up the top of the frequency list, the same twelve are shown in the table above with their readings and kanji meanings."),
         ("Are Japanese surnames written before or after the given name?",
          "In Japanese, the surname comes first: 佐藤 蓮 is Sato Ren — Sato is the family name. In English-language writing, Japanese names are usually reordered to given-name-first, Ren Sato, to match Western convention. Both conventions are in use, so the order in a document is worth checking."),
         ("Why do so many Japanese surnames mean places?",
-         "Because most of them were created in a short window. When the Meiji government required every household to register a surname, people took names from where they lived — a mountain, a field, a village, a river mouth. Surnames that predate that period belong mostly to former samurai and noble families, like Fujiwara or Sugawara."),
+         "Because most of them were created in a short window. When the Meiji government required every household to register a surname, people took names from where they lived, a mountain, a field, a village, a river mouth. Surnames that predate that period belong mostly to former samurai and noble families, like Fujiwara or Sugawara."),
         ("Is 'Sato' the same as 'Satoh' or 'Satou'?",
          "Same name, different romanization. 佐藤 is Satō with a long final vowel; it is written Sato, Satoh or Satou depending on the system and the family's own preference. For search and forms, Sato is the standard."),
         ("Can I pick any kanji to go with a surname?",
-         "For a real name no — the kanji are fixed by the family. For a fictional character, the given name kanji are a choice, but they should form a real, readable name: Japanese given names have conventional character sets, and a random pair of kanji reads as a mistake to a native reader."),
+         "For a real name no, the kanji are fixed by the family. For a fictional character, the given name kanji are a choice, but they should form a real, readable name: Japanese given names have conventional character sets, and a random pair of kanji reads as a mistake to a native reader."),
     ],
     "related": [
         ("Japanese names", "How a Japanese name is built — surname, given name, reading", "/japanese-names/"),
@@ -2456,15 +2521,15 @@ PAGES.append({
 
 ELF_TEXT = """
 <p>Want names rolled on demand instead of reading a list? The <a href="{{ROOT}}elf-name-generator/">elf name generator</a> does that, filtered by family.</p>
-<p>Looking for the December toy instead? Those are the <a href="{{ROOT}}elf-on-the-shelf-names/">Elf on the Shelf names</a> — a scout elf on a shelf, not a fantasy elf, and a completely separate list.</p>
+<p>Looking for the December toy instead? Those are the <a href="{{ROOT}}elf-on-the-shelf-names/">Elf on the Shelf names</a>, a scout elf on a shelf, not a fantasy elf, and a completely separate list.</p>
 <p>There is no registry of elf names, so anything claiming to be authoritative is inventing its own authority. What a usable elf-name tool needs instead is a consistent sound system: a small set of syllables, each with a meaning, combined by rule.</p>
-<p>This library has four families — High, Wood, Dark and Sea — and each has its own syllables:</p><ul>
+<p>This library has four families — High, Wood, Dark and Sea, and each has its own syllables:</p><ul>
 <li><strong>High elf:</strong> long vowels and luminous starts. <em>Ael</em> light, <em>Cael</em> sky, <em>Ith</em> silver, <em>Syl</em> moon.</li>
 <li><strong>Wood elf:</strong> soft consonants and short vowels. <em>Fen</em> leaf, <em>Thal</em> green, <em>Nim</em> brook, <em>Mae</em> blossom.</li>
 <li><strong>Dark elf:</strong> sibilants and clipped endings. <em>Vae</em> shadow, <em>Zin</em> thorn, <em>Mor</em> night, <em>Cyr</em> raven.</li>
 <li><strong>Sea elf:</strong> water and tide. <em>Mar</em> tide, <em>Ond</em> wave, <em>Cor</em> coral, <em>Pel</em> deep water.</li>
 </ul>
-<p>Endings carry the second half of the meaning: <em>thil</em> of the stars, <em>dith</em> veil, <em>essa</em> blessing or pearl, <em>ond</em> deep root. So <em>Aelthil</em> reads as "light of the stars" — a name whose meaning can be explained, which is exactly what a player or a writer needs when someone asks.</p>
+<p>Endings carry the second half of the meaning: <em>thil</em> of the stars, <em>dith</em> veil, <em>essa</em> blessing or pearl, <em>ond</em> deep root. So <em>Aelthil</em> reads as "light of the stars", a name whose meaning can be explained, which is exactly what a player or a writer needs when someone asks.</p>
 """
 
 PAGES.append({
@@ -2474,7 +2539,7 @@ PAGES.append({
     "desc": ("Elf names built from a syllable system: High, Wood, Dark and Sea elf families, each with "
              "pronounceable names and the meaning of their parts explained."),
     "h1": "Elf names",
-    "lead": ("Names built from four syllable families — High, Wood, Dark and Sea — so every name is "
+    "lead": ("Names built from four syllable families — High, Wood, Dark and Sea, so every name is "
              "pronounceable, consistent within its family, and has a meaning you can explain."),
     "mode": "elf-list",
     "modecfg": {"mode": "elf-list", "count": 48},
@@ -2500,7 +2565,7 @@ PAGES.append({
         ("Are these names from a specific book or game?",
          "No. These are original combinations from a syllable system, not names taken from any published setting. That is deliberate: borrowed names carry a setting's lore with them, and original ones can be dropped into any world without contradiction."),
         ("How many elf names can this generate?",
-         "Each family combines eighteen to twenty prefixes with fifteen to seventeen endings, which works out to about 1,160 distinct names across all four. The list above is a sample, not the whole set — and the inventory is the limit, so extending it is a matter of adding syllables, not adding a model."),
+         "Each family combines eighteen to twenty prefixes with fifteen to seventeen endings, which works out to about 1,160 distinct names across all four. The list above is a sample, not the whole set, and the inventory is the limit, so extending it is a matter of adding syllables, not adding a model."),
         ("Why does each name have a meaning?",
          "Because the syllables have meanings, so the name does too — <em>Vae</em> shadow plus <em>dith</em> veil gives a shadow veil. A meaning line is the difference between a name and a random string of letters, and it is what lets you answer when someone asks what it means."),
         ("How do I pick one for a character?",
@@ -2520,7 +2585,7 @@ PAGES.append({
 # ---------------------------------------------------------------- elf families
 #
 # One page per syllable family. The data already exists — 18 to 20 openings and
-# 15 to 17 endings per family — so each page ships 100+ real names at build time
+# 15 to 17 endings per family, so each page ships 100+ real names at build time
 # instead of a spinner, and each one answers the setting questions that sit in
 # the same search results (Skyrim, D&D, WoW) without pretending to be a wiki.
 
@@ -2528,7 +2593,7 @@ PAGES.append({
     "path": "/dark-elf-names/",
     "dir": "dark-elf-names",
     "title": "Dark Elf Names — 100+ Shadow, Thorn and Cinder Names",
-    "desc": ("Dark elf names from the shadow syllable set — shadow, thorn, cinder, raven and night — with "
+    "desc": ("Dark elf names from the shadow syllable set — shadow, thorn, cinder, raven and night, with "
              "clipped endings. 100 names with meanings."),
     "h1": "Dark elf names",
     "lead": ("The same syllable system as the other families, turned cold: shadow, thorn, cinder, raven, "
@@ -2543,15 +2608,15 @@ PAGES.append({
 """),
         section("Where these names fit, and where they do not", """
 <p>Three settings own this corner of the genre and they do not agree with each other. Dungeons &amp; Dragons drow names lean on apostrophes and doubled consonants. Skyrim's Dunmer use short, blunt, almost Japanese-sounding forms. World of Warcraft blood elves go ornate and melodic, closer to high elf than to dark.</p>
-<p>The names on this page are original combinations from one syllable system — not from any of those settings, and not lifted from their characters. That is deliberate: a borrowed name arrives with its setting's lore attached, and you spend the rest of the campaign explaining why your elf is called that.</p>
+<p>The names on this page are original combinations from one syllable system, not from any of those settings, and not lifted from their characters. That is deliberate: a borrowed name arrives with its setting's lore attached, and you spend the rest of the campaign explaining why your elf is called that.</p>
 <p>Where these names do not fit: the December scout elf. That tradition has its own list, <a href="{{ROOT}}elf-on-the-shelf-names/">Elf on the Shelf names</a>, where a name has to survive being shouted across a room by a five-year-old.</p>
 """),
         section("The two mistakes everyone makes", """
 <p><strong>Apostrophe soup.</strong> Two apostrophes in one name is a genre joke at this point. One is a rhythm mark; three is a keyboard accident. These names use none, and they still read dark.</p>
-<p><strong>Consonant pileups.</strong> A name that the reader stumbles over gets skimmed, and a skimmed name is a forgotten character. The syllable table avoids collisions on purpose — the generator drops doubled letters and inserts a bridge consonant between two vowels — so every name on this page is readable on the first attempt.</p>
+<p><strong>Consonant pileups.</strong> A name that the reader stumbles over gets skimmed, and a skimmed name is a forgotten character. The syllable table avoids collisions on purpose, the generator drops doubled letters and inserts a bridge consonant between two vowels, so every name on this page is readable on the first attempt.</p>
 """),
         section("Picking one for a character", """
-<p>Start from the role, not from the sound. <strong>An enforcer</strong> takes a clipped two-syllable name (<em>Zinryn</em>, <em>Kaeiss</em>) because it sounds like a decision. <strong>An exile or a scholar</strong> takes three syllables with a veil or a gloom on the end (<em>Moraedith</em>, <em>Naevelir</em>) because it sounds like someone who has been elsewhere a long time. <strong>A villain</strong> should not get the darkest name in the list — the reader has to be able to say it without flinching, or the threat reads as theatrical.</p>
+<p>Start from the role, not from the sound. <strong>An enforcer</strong> takes a clipped two-syllable name (<em>Zinryn</em>, <em>Kaeiss</em>) because it sounds like a decision. <strong>An exile or a scholar</strong> takes three syllables with a veil or a gloom on the end (<em>Moraedith</em>, <em>Naevelir</em>) because it sounds like someone who has been elsewhere a long time. <strong>A villain</strong> should not get the darkest name in the list, the reader has to be able to say it without flinching, or the threat reads as theatrical.</p>
 """),
     ],
     "faq": [
@@ -2560,7 +2625,7 @@ PAGES.append({
         ("Why are there no apostrophes?",
          "Because most readers trip on them and the genre uses more of them than it needs. The dark sound here comes from the syllable meanings and the clipped endings, not from punctuation."),
         ("Can I use these in a novel or a game?",
-         "Yes. They are ordinary combinations of invented syllables, so nothing stops you — the same is true of the whole library. Nothing on this site is a trademark clearance, though: a name you build a brand around deserves its own search."),
+         "Yes. They are ordinary combinations of invented syllables, so nothing stops you, the same is true of the whole library. Nothing on this site is a trademark clearance, though: a name you build a brand around deserves its own search."),
         ("What is the difference between these and the names on the elf names page?",
          "Only the family. That page mixes all four syllable sets; this one is the dark set alone, so every name here reads cold."),
     ],
@@ -2587,18 +2652,18 @@ PAGES.append({
     "tool": tool_elf_list(),
     "sections": [
         section("What a wood elf name sounds like", """
-<p>Soft consonants, short vowels, and an ending that lands on something growing. The openings in this family are almost all nouns you could point at outdoors — <em>Fen</em> leaf, <em>Thal</em> green, <em>Nim</em> brook, <em>Sil</em> fern, <em>Mae</em> blossom, <em>Dor</em> oak, <em>Wynn</em> meadow, <em>Las</em> mist — and the endings are the part of the plant you are looking at: <em>-del</em> leaf-shadow, <em>-eth</em> grove, <em>-im</em> moss, <em>-ara</em> thicket, <em>-ond</em> deep root.</p>
+<p>Soft consonants, short vowels, and an ending that lands on something growing. The openings in this family are almost all nouns you could point at outdoors — <em>Fen</em> leaf, <em>Thal</em> green, <em>Nim</em> brook, <em>Sil</em> fern, <em>Mae</em> blossom, <em>Dor</em> oak, <em>Wynn</em> meadow, <em>Las</em> mist, and the endings are the part of the plant you are looking at: <em>-del</em> leaf-shadow, <em>-eth</em> grove, <em>-im</em> moss, <em>-ara</em> thicket, <em>-ond</em> deep root.</p>
 """),
         section("Two syllables, and why that matters", """
 <p>Wood elf names run two syllables where high elf names run three or more. That is the whole difference in register: a two-syllable name sounds like someone you could meet, and a three-syllable one sounds like someone with a title. <em>Nimdel</em> is a ranger. <em>Aelthilwen</em> is a ranger's queen.</p>
 <p>It also makes the names easier to keep apart in a party or a chapter. If two wood elves in the same story both end in <em>-eth</em>, the reader will merge them by page four.</p>
 """),
         section("Where these names fit", """
-<p>D&amp;D wood elves, Skyrim's Bosmer, and any setting where elves live close to the ground rather than in towers. The names here are original — built from the syllable table, not taken from a published setting — so they can be dropped into any world without dragging a license or a backstory along.</p>
+<p>D&amp;D wood elves, Skyrim's Bosmer, and any setting where elves live close to the ground rather than in towers. The names here are original — built from the syllable table, not taken from a published setting, so they can be dropped into any world without dragging a license or a backstory along.</p>
 <p>If you came here looking for the Christmas toy rather than a fantasy wood elf, the list you want is <a href="{{ROOT}}elf-on-the-shelf-names/">Elf on the Shelf names</a>.</p>
 """),
         section("The mistake that flattens this family", """
-<p>Soft endings are the point, and soft endings everywhere make every name sound the same. If a roster of six wood elves all end in <em>-eth</em> and <em>-del</em>, they read as one character with six names. Mix in one hard consonant — <em>Dorrin</em>, <em>Thalk</em> — and the soft ones start working again.</p>
+<p>Soft endings are the point, and soft endings everywhere make every name sound the same. If a roster of six wood elves all end in <em>-eth</em> and <em>-del</em>, they read as one character with six names. Mix in one hard consonant — <em>Dorrin</em>, <em>Thalk</em>, and the soft ones start working again.</p>
 """),
     ],
     "faq": [
@@ -2626,22 +2691,22 @@ PAGES.append({
              "tower — 100 names with meanings."),
     "h1": "High elf names",
     "lead": ("High elf names are the long ones: open vowels, luminous openings — <em>ael</em> light, "
-             "<em>cael</em> sky, <em>ith</em> silver, <em>syl</em> moon — and endings for crown, whisper or tower."),
+             "<em>cael</em> sky, <em>ith</em> silver, <em>syl</em> moon, and endings for crown, whisper or tower."),
     "mode": "elf-list",
     "modecfg": {"mode": "elf-list", "count": 100, "family": "high"},
     "tool": tool_elf_list(),
     "sections": [
         section("What makes a name sound high", """
 <p>Light and altitude, stated in the syllables rather than implied by them. <em>Ael</em> light, <em>Cael</em> sky, <em>El</em> star, <em>Ith</em> silver, <em>Vaen</em> dawn, <em>Syl</em> moon, <em>Ther</em> gold, <em>Lyr</em> song — then an ending that closes with authority: <em>-ria</em> crown, <em>-ndor</em> high tower, <em>-wen</em> whisper, <em>-ien</em> ancient.</p>
-<p>Nothing in that list is harsh. There is no <em>k</em>, no <em>x</em>, no clipped final consonant, which is exactly why the family reads as carved rather than grown — the sound never has to stop abruptly.</p>
+<p>Nothing in that list is harsh. There is no <em>k</em>, no <em>x</em>, no clipped final consonant, which is exactly why the family reads as carved rather than grown, the sound never has to stop abruptly.</p>
 """),
         section("Three syllables and the stress rule", """
 <p>High elf names here run three syllables or more, and the stress falls on the second: ael-THI-len, cae-LY-ria, ith-VAEN-or. Say them with the stress on the first syllable and they collapse into generic fantasy; put it late and they sound like a spell being cast.</p>
-<p>The same rule is why the names in this family get long without becoming unreadable — the vowels are open and the bridge consonant between two vowels is fixed, so there is always something to hold on to.</p>
+<p>The same rule is why the names in this family get long without becoming unreadable, the vowels are open and the bridge consonant between two vowels is fixed, so there is always something to hold on to.</p>
 """),
         section("Where these names fit", """
 <p>D&amp;D high elves, Skyrim's Altmer, and any setting where the elves are older, richer and colder than the people around them. These names are original combinations rather than Tolkien's Elvish or a setting's canon, which means no lore arrives with them and no explanation is owed.</p>
-<p>For the December scout elf, none of this applies — the names for that tradition are in <a href="{{ROOT}}elf-on-the-shelf-names/">Elf on the Shelf names</a>.</p>
+<p>For the December scout elf, none of this applies, the names for that tradition are in <a href="{{ROOT}}elf-on-the-shelf-names/">Elf on the Shelf names</a>.</p>
 """),
         section("Two ways this family goes wrong", """
 <p><strong>Everything ends in -iel.</strong> Or <em>-wen</em>, or <em>-ria</em>. One ending repeated across a cast turns six characters into one. Vary the ending before you vary anything else.</p>
@@ -2676,38 +2741,38 @@ PAGES.append({
              "stars and tide — 100 names with meanings."),
     "h1": "Night elf names",
     "lead": ("Night elf names are the moonlit half of the syllable set: night, moon, silver and dusk openings, "
-             "closed with endings for stars, radiance or tide. Not the same tradition as dark elves — that is the "
+             "closed with endings for stars, radiance or tide. Not the same tradition as dark elves; that is the "
              "point of the page."),
     "mode": "elf-list",
     "modecfg": {"mode": "elf-list", "count": 100, "source": "night"},
     "tool": tool_elf_night(),
     "sections": [
         section("What makes a name read as night elf", """
-<p>Two things, and they pull in opposite directions on purpose. The <strong>opening</strong> is cold or nocturnal — <em>Mor</em> night, <em>Vae</em> shadow, <em>Nae</em> void, <em>Xan</em> dusk, <em>Syl</em> moon, <em>Ith</em> silver, <em>El</em> star — and the <strong>ending</strong> is luminous: <em>-thil</em> of the stars, <em>-ria</em> crown, <em>-ael</em> radiance, <em>-essa</em> blessing, or, from the sea set, <em>-yll</em> tide and <em>-ena</em> foam.</p>
+<p>Two things, and they pull in opposite directions on purpose. The <strong>opening</strong> is cold or nocturnal — <em>Mor</em> night, <em>Vae</em> shadow, <em>Nae</em> void, <em>Xan</em> dusk, <em>Syl</em> moon, <em>Ith</em> silver, <em>El</em> star, and the <strong>ending</strong> is luminous: <em>-thil</em> of the stars, <em>-ria</em> crown, <em>-ael</em> radiance, <em>-essa</em> blessing, or, from the sea set, <em>-yll</em> tide and <em>-ena</em> foam.</p>
 <p>That combination is the whole trick. A name that ends on ash or silence is dark elf; a name that ends on stars or radiance while opening in the dark is night elf. <em>Mordith</em> is a veil over the night. <em>Morthil</em> is the stars through it.</p>
 """),
         section("Night elf is not dark elf", """
-<p>The two get mixed constantly and they should not be. Dark elves in most settings are subterranean and severe — D&amp;D's drow, Skyrim's Dunmer — and their names are clipped and hard. Night elves are moon-and-forest creatures whose names are long and luminous even when the meaning is shadow.</p>
-<p>Practically: if a name sounds like a warning, it is dark elf. If it sounds like a prayer said outdoors at midnight, it is night elf. The syllable table makes the difference explicit, and the two pages on this site share no names — the night list draws its openings from the dark set and its endings from the high and sea sets, so the result belongs to neither.</p>
+<p>The two get mixed constantly and they should not be. Dark elves in most settings are subterranean and severe — D&amp;D's drow, Skyrim's Dunmer, and their names are clipped and hard. Night elves are moon-and-forest creatures whose names are long and luminous even when the meaning is shadow.</p>
+<p>Practically: if a name sounds like a warning, it is dark elf. If it sounds like a prayer said outdoors at midnight, it is night elf. The syllable table makes the difference explicit, and the two pages on this site share no names, the night list draws its openings from the dark set and its endings from the high and sea sets, so the result belongs to neither.</p>
 """),
         section("Where these names fit", """
-<p>Night elves are most familiar from Warcraft, where the kaldorei convention pairs a nature word with a long, soft ending — the shape of Malfurion, Tyrande or Illidan without any of their letters. Those are Blizzard's characters; the names on this page are original combinations of invented syllables, built to sit in the same register without borrowing from a setting.</p>
+<p>Night elves are most familiar from Warcraft, where the kaldorei convention pairs a nature word with a long, soft ending, the shape of Malfurion, Tyrande or Illidan without any of their letters. Those are Blizzard's characters; the names on this page are original combinations of invented syllables, built to sit in the same register without borrowing from a setting.</p>
 <p>They also work outside it: any world where elves are nocturnal, druidic, or bound to a moon rather than a throne. If the setting has a moon cult, a night list reads more native than the high elf one.</p>
 """),
         section("Picking one for a character", """
-<p>Start from what the character does at night. <strong>A sentinel or ranger</strong> takes a short two-syllable name ending in a tide or foam sound — it carries across a dark forest when shouted. <strong>A druid or priestess</strong> takes the long ending, stars or radiance, because the name is spoken in ritual and should sound like it. <strong>An exile</strong> takes a void or dusk opening with a luminous ending: the contrast does the work, and the reader hears the fall without being told about it.</p>
+<p>Start from what the character does at night. <strong>A sentinel or ranger</strong> takes a short two-syllable name ending in a tide or foam sound; it carries across a dark forest when shouted. <strong>A druid or priestess</strong> takes the long ending, stars or radiance, because the name is spoken in ritual and should sound like it. <strong>An exile</strong> takes a void or dusk opening with a luminous ending: the contrast does the work, and the reader hears the fall without being told about it.</p>
 """),
     ],
     "faq": [
-        ("Are these night elf names from Warcraft?", "No. They are original combinations from a syllable system that pairs nocturnal openings with luminous endings. Warcraft's kaldorei names have their own sound and are Blizzard's — this page borrows the register, not the names."),
+        ("Are these night elf names from Warcraft?", "No. They are original combinations from a syllable system that pairs nocturnal openings with luminous endings. Warcraft's kaldorei names have their own sound and are Blizzard's; this page borrows the register, not the names."),
         ("What is the difference between night elf and dark elf names?", "The ending decides it. Dark elf names close on ash, silence or a blade; night elf names close on stars, radiance or tide even when they open in darkness. The two lists here share no names."),
-        ("Can I use these in a novel or a game?", "Yes — they are ordinary combinations of invented syllables. Nothing here is a trademark clearance, and a name you build a brand around deserves its own search."),
+        ("Are these elf names free to use in a story or a game?", "Yes; they are ordinary combinations of invented syllables. Nothing here is a trademark clearance, and a name you build a brand around deserves its own search."),
         ("Why do night elf names sound longer?", "Because the endings are luminous and vowel-heavy, and the bridge consonant rule keeps them pronounceable. Two syllables is the minimum; three is where they start to sound like a tradition rather than a label."),
         ("Do night elves have surnames?", "In most settings they use a house or lineage name, often a second syllable pair. This library generates given names; a surname can be built the same way from another pair."),
     ],
     "related": [
         ("Elf names", "All four families in one list", "/elf-names/"),
-        ("Dark elf names", "Shadow, thorn and ash — the colder cousin", "/dark-elf-names/"),
+        ("Dark elf names", "Shadow, thorn and ash, the colder cousin", "/dark-elf-names/"),
         ("High elf names", "Luminous, three syllables", "/high-elf-names/"),
         ("Elf name generator", "Roll a new batch by family", "/elf-name-generator/"),
     ],
@@ -2717,11 +2782,11 @@ PAGES.append({
     "path": "/elf-on-the-shelf-names/",
     "dir": "elf-on-the-shelf-names",
     "title": "Elf on the Shelf Names: 150+ Best Cute & Funny Ideas (2026)",
-    "desc": ("150+ Elf on the Shelf names — cute, funny and magical — with meanings, boy and girl ideas, "
+    "desc": ("150+ Elf on the Shelf names — cute, funny and magical, with meanings, boy and girl ideas, "
              "and how to pick one your child can actually shout."),
     "h1": "Elf on the Shelf names",
     "lead": ("The doll arrives on the first of December and needs a name by breakfast. This is the Christmas "
-             "toy — the scout elf that moves at night — not a fantasy elf, and the names below are the ones "
+             "toy, the scout elf that moves at night, not a fantasy elf, and the names below are the ones "
              "households actually use, each tagged with the sort of elf it fits."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "shelf"},
@@ -2750,7 +2815,7 @@ PAGES.append({
 <li><strong>Diminutives of ordinary names.</strong> Buddy, Ollie, Toby, Tilly, Winnie, Greta, Hattie, Lottie. These read as warm and lived-in, and they are the safest choice: nobody has ever been confused by an elf called Tilly.</li>
 <li><strong>Plants and nature.</strong> Holly, Ivy, Juniper, Hazel, Willow, Cedar, Fig, Plum, Moss, Twig. Seasonal without being a pun, and the ones that work in January as well as December.</li>
 <li><strong>Festive words.</strong> Noelle (from <em>natalis</em>, birth), Tinsel, Jingle, Frost, Snowflake, Comet, Star. The highest-risk group: the name announces the joke, and by the twenty-third you have said it forty times.</li>
-<li><strong>Ordinary objects, used deliberately.</strong> Pickles, Biscuit, Pudding, Mittens, Noodle, Pixel, Biscuit-grade silliness. This is where a child's sense of humour actually lives — and where an adult's patience runs out fastest.</li>
+<li><strong>Ordinary objects, used deliberately.</strong> Pickles, Biscuit, Pudding, Mittens, Noodle, Pixel, Biscuit-grade silliness. This is where a child's sense of humour actually lives, and where an adult's patience runs out fastest.</li>
 </ul>
 <p>The origin line under each name is the real answer to "what does it mean". Most are word origins rather than meanings: Holly is the plant, Buddy is an old word for a brother, Noelle is a birth. None of them carry the family meaning a Chinese or Japanese name does, which is exactly why the notes on behavior sit beside them.</p>
 """),
@@ -2759,7 +2824,7 @@ PAGES.append({
 <p><strong>Anything you cannot spell.</strong> You will write it on a card, on a note from the elf, and in a group chat. Twice a week.</p>
 """),
         section("What the tradition actually is", """
-<p>The doll and the book arrived together in 2005: a scout elf who watches during the day, flies back to report, and lands somewhere new each morning. The one rule that matters is that it cannot be touched, which is the rule that makes the whole thing work — the elf has to move on its own for the story to hold.</p>
+<p>The doll and the book arrived together in 2005: a scout elf who watches during the day, flies back to report, and lands somewhere new each morning. The one rule that matters is that it cannot be touched, which is the rule that makes the whole thing work, the elf has to move on its own for the story to hold.</p>
 <p>Naming the elf is not in the book. Households added it, the way households add everything. That is also why the names on this page are ordinary human names and kitchen-shelf words rather than fantasy inventions: nobody is naming an elf in the Tolkien sense. They are naming a doll that is about to end up in the fruit bowl.</p>
 <p><em>The Elf on the Shelf is a book and doll from CCA and B, LLC. This page is an independent list of names families use and is not affiliated with or endorsed by them.</em></p>
 """),
@@ -2775,17 +2840,17 @@ PAGES.append({
         ("Can we rename our elf after the first week?",
          "Yes, and children usually do once they see what the elf is like. Nothing about the tradition depends on the name staying fixed."),
         ("Is Elf on the Shelf a brand?",
-         "Yes — the book and doll are from CCA and B, LLC. This page is an independent list of names families use, not an official one, and it is not affiliated with them."),
+         "Yes, the book and doll are from CCA and B, LLC. This page is an independent list of names families use, not an official one, and it is not affiliated with them."),
         ("What if my child picks a name I cannot stand?",
          "Say yes. The elf lasts three weeks and the child remembers being allowed to choose. You can steer the shortlist by reading two or three options out loud rather than the whole list."),
         ("Do the names have to be Christmassy?",
-         "No. Half the list is ordinary human names — <em>Pete</em>, <em>Toby</em>, <em>Maisie</em> — and those often age better than a pun, because the joke in the house becomes the elf rather than the name."),
+         "No. Half the list is ordinary human names — <em>Pete</em>, <em>Toby</em>, <em>Maisie</em>, and those often age better than a pun, because the joke in the house becomes the elf rather than the name."),
         ("What are good boy Elf on the Shelf names?",
          "The list tags 55 names as boy names: <em>Buddy</em>, <em>Sparky</em>, <em>Jasper</em>, <em>Milo</em>, <em>Pip</em>, <em>Finn</em>, <em>Ollie</em>, <em>Toby</em>, <em>Max</em> and <em>Theo</em> are the ones families reach for first. Favor two syllables that a five-year-old can shout, and avoid anything you would not want to say forty times before Christmas."),
         ("What are cute Elf on the Shelf names for a girl?",
          "The list tags 56 names as girl names: <em>Sparkle</em>, <em>Holly</em>, <em>Ivy</em>, <em>Noelle</em>, <em>Belle</em>, <em>Tilly</em>, <em>Poppy</em>, <em>Hazel</em>, <em>Winnie</em> and <em>Willow</em> are the most-picked. Festive words like <em>Snowflake</em> and <em>Tinsel</em> sit in the either-way group, so they work for any elf."),
         ("What are funny Elf on the Shelf names?",
-         "The either-way list has the joke names: <em>Pickles</em>, <em>Sprinkles</em>, <em>Zigzag</em>, <em>Biscuit</em>, <em>Noodle</em>, <em>Pudding</em>, <em>Gizmo</em>, <em>Patches</em> and <em>Bubbles</em>. They suit an elf that gets into mischief — but a pun wears thin by the third week, so pair it with an ordinary first name if you are unsure."),
+         "The either-way list has the joke names: <em>Pickles</em>, <em>Sprinkles</em>, <em>Zigzag</em>, <em>Biscuit</em>, <em>Noodle</em>, <em>Pudding</em>, <em>Gizmo</em>, <em>Patches</em> and <em>Bubbles</em>. They suit an elf that gets into mischief, but a pun wears thin by the third week, so pair it with an ordinary first name if you are unsure."),
         ("What should we name two Elf on the Shelf friends?",
          "Give the pair clearly different lengths and first letters so a child can keep them apart at speed — <em>Pip</em> and <em>Sparkle</em>, or <em>Buddy</em> and <em>Tilly</em>. Avoid pairs that sound alike, like <em>Sparkle</em> and <em>Sparkles</em>, and keep the names you choose consistent from December to December."),
     ],
@@ -2817,7 +2882,7 @@ PAGES.append({
                       for f in ELF["families"])
             + "</div></div>"
         ),
-        note="Roll again as many times as you like — the names come from a local syllable library, not a model call."
+        note="Roll again as many times as you like, the names come from a local syllable library, not a model call."
     ),
     "sections": [
         section("How to use it without producing a joke name", """
@@ -2825,7 +2890,7 @@ PAGES.append({
 <ol>
 <li><strong>Choose the family first.</strong> One family per character, or per faction. Mixing High and Dark in one culture reads as inconsistency, not variety.</li>
 <li><strong>Say it out loud before you write it down.</strong> If you stumble, delete it. A name readers cannot pronounce is a name they skip over.</li>
-<li><strong>Keep the endings apart across a cast.</strong> If your protagonist is Aelthil, do not name the antagonist Vaelthil — the two will blur, and readers will lose track of who is who.</li>
+<li><strong>Keep the endings apart across a cast.</strong> If your protagonist is Aelthil, do not name the antagonist Vaelthil, the two will blur, and readers will lose track of who is who.</li>
 </ol>
 <p>The generator avoids double consonants at the join and caps names at thirteen letters for exactly this reason.</p>
 """ ),
@@ -2841,12 +2906,12 @@ PAGES.append({
 """ ),
         section("Beyond elves", """
 <p>The same engine is useful for any non-human culture that needs a consistent sound: dwarves if you favor the ground and growth syllables with shorter joins, sea peoples from the water set, and fae or spirits from the light set with three syllables instead of two.</p>
-<p>The rule that makes it work is the same in every case — a small syllable inventory, used consistently. A culture whose names draw on fifty unrelated sounds does not sound like a culture; it sounds like a list.</p>
+<p>The rule that makes it work is the same in every case, a small syllable inventory, used consistently. A culture whose names draw on fifty unrelated sounds does not sound like a culture; it sounds like a list.</p>
 """ ),
     ],
     "faq": [
         ("Is the generator deterministic?",
-         "No. Each roll draws independently, so you will get different names. If you want the same name again, copy it — there is no seed to reproduce the batch."),
+         "No. Each roll draws independently, so you will get different names. If you want the same name again, copy it; there is no seed to reproduce the batch."),
         ("Can the same name appear twice?",
          "Not within one batch: duplicates are filtered out. Across batches it can happen, because the syllable pool is deliberately finite."),
         ("What if I want a name for a male or female elf?",
@@ -2871,7 +2936,7 @@ PAGES.append({
              "romaji, with the meaning of the given-name kanji."),
     "h1": "Japanese name generator",
     "lead": ("A surname people actually carry, a given name that goes with it, and both the kanji and the "
-             "romaji — so the name is usable in a story, a form, or a conversation."),
+             "romaji, so the name is usable in a story, a form, or a conversation."),
     "mode": "jp-full",
     "modecfg": {"mode": "jp-full", "count": 12},
     "interest": "ja",
@@ -2912,17 +2977,17 @@ PAGES.append({
 """ ),
         section("What a Japanese name generator can and cannot do", """
 <p>A <strong>Japanese name generator</strong> has one honest job: pick a surname and a given name from data and show both with their readings. That is what this page does, and it is why every result carries kanji, romaji and the gloss of the given-name characters rather than a name on its own.</p>
-<p>What a <strong>Japanese name generator</strong> cannot do is invent kanji combinations and call them names. Japanese given names use <em>nanori</em> — readings that exist only in names — so a pair of pretty characters with an invented reading produces something no native reader recognizes. The library here is curated for that reason, and the generator only draws from it.</p>
+<p>What a <strong>Japanese name generator</strong> cannot do is invent kanji combinations and call them names. Japanese given names use <em>nanori</em> — readings that exist only in names, so a pair of pretty characters with an invented reading produces something no native reader recognizes. The library here is curated for that reason, and the generator only draws from it.</p>
 <p>If you came for a different job, several of them live next door: <a href="{{ROOT}}japanese-name-converter/">turn your own name into katakana</a>, <a href="{{ROOT}}japanese-last-names/">read the surname list</a>, or <a href="{{ROOT}}japanese-names/">start with how a Japanese name is built</a>. If you only want a feminine given name, the <a href="{{ROOT}}japanese-girl-name-generator/">Japanese girl name generator</a> is the same tool with the Girl pool already selected, and the <a href="{{ROOT}}japanese-girl-names/">Japanese girl names</a> and <a href="{{ROOT}}japanese-boy-names/">Japanese boy names</a> pages list the whole pool with kanji, readings and meanings.</p>
 """),
     ],
     "faq": [
         ("Is this a real Japanese name?",
-         "The surname is real and common, and the given name is one people carry. It is a plausible combination rather than a registered name for a specific person — there is no claim that anyone on earth has exactly this name plus this spelling."),
+         "The surname is real and common, and the given name is one people carry. It is a plausible combination rather than a registered name for a specific person; there is no claim that anyone on earth has exactly this name plus this spelling."),
         ("What does this Japanese name generator actually do?",
          "It draws a real surname from a list of 115 ranked by frequency, draws a given name from the male, female or combined pool, and shows the result in kanji with Hepburn romaji and the meaning of the given-name characters. It does not invent kanji or meanings."),
         ("Is there a Japanese name maker or converter as well?",
-         "Those are the same job seen from two angles. A generator builds a Japanese name from the library, which is this page. A converter spells a name you already have — a foreign one — in katakana, and that is the separately linked page."),
+         "Those are the same job seen from two angles. A generator builds a Japanese name from the library, which is this page. A converter spells a name you already have, a foreign one — in katakana, and that is the separately linked page."),
         ("Why is the given name sometimes one kanji and sometimes two?",
          "Both are normal. Two-kanji given names (陽翔, 美咲) are common and read as modern; one-kanji names (蓮, 誠, 翼) are equally real and often read as slightly more classical or more assertive."),
         ("Can the surname and given name I get be combined differently?",
@@ -2932,7 +2997,7 @@ PAGES.append({
         ("Is this a random Japanese name generator?",
          "Yes. Each roll randomly draws a real surname and a real given name from the library, with no repeat inside a batch, so a Japanese names generator that produces fresh combinations on every click is exactly what this is. The entries are curated even though the pairing is random; no kanji or reading is invented."),
         ("Does every generated Japanese name show its meaning?",
-         "It does — this is a Japanese name generator with meanings built in. Each result prints the kanji, the Hepburn romaji and the gloss of the given-name characters together, rather than a name on its own, so you can judge whether the meaning fits the person or character."),
+         "It does; this is a Japanese name generator with meanings built in. Each result prints the kanji, the Hepburn romaji and the gloss of the given-name characters together, rather than a name on its own, so you can judge whether the meaning fits the person or character."),
     ],
     "related": [
         ("Japanese names", "How the surname and given name fit together", "/japanese-names/"),
@@ -2958,6 +3023,7 @@ PAGES.append({
     "mode": "jp-full",
     "modecfg": {"mode": "jp-full", "count": 12, "gender": "female"},
     "interest": "ja",
+    "interest_variant": "girl",
     "tool": tool_generate(
         "jp-full", 12,
         extra_fields=(
@@ -2972,15 +3038,15 @@ PAGES.append({
         section("What makes a Japanese given name read as feminine", """
 <p>Japanese names are not grammatically gendered the way many European names are, so a name signals feminine through convention rather than a rule. Three patterns carry most of the signal, and every name in the Girl pool follows at least one of them.</p>
 <ul>
-<li><strong>Feminine endings.</strong> <em>-ko</em> (子, child) in 花子 and 莉子, <em>-mi</em> (美, beauty) in 美咲 and 絵美, <em>-ka</em> (花/香, flower or fragrance) in 百花, and <em>-na</em> in 陽菜. The endings are tendencies, not laws — 蓮 can be used for any gender — but they are how a reader guesses.</li>
+<li><strong>Feminine endings.</strong> <em>-ko</em> (子, child) in 花子 and 莉子, <em>-mi</em> (美, beauty) in 美咲 and 絵美, <em>-ka</em> (花/香, flower or fragrance) in 百花, and <em>-na</em> in 陽菜. The endings are tendencies, not laws — 蓮 can be used for any gender, but they are how a reader guesses.</li>
 <li><strong>Nature kanji read as gentle.</strong> 桜 cherry blossom, 葵 hollyhock, 楓 maple, 咲 blossom, 雛 the young bird. The same characters appear in masculine names with different readings, which is why the curated reading matters more than the character alone.</li>
-<li><strong>Sound-first modern names.</strong> Parents increasingly choose a soft spoken form — Hina, Yua, Himari — and then fit kanji to it. Two different kanji sets can share one sound, so the generator always prints the kanji and the romaji together rather than a sound on its own.</li>
+<li><strong>Sound-first modern names.</strong> Parents increasingly choose a soft spoken form — Hina, Yua, Himari, and then fit kanji to it. Two different kanji sets can share one sound, so the generator always prints the kanji and the romaji together rather than a sound on its own.</li>
 </ul>
 <p>None of this is a verdict about who may use a name. It describes how the name is read in present-day Japanese usage, which is the information a writer or a parent actually needs.</p>
 """),
         section("How this generator builds a girl's name", """
 <p>Every roll does the same two draws, in order. First a surname from the 115-name frequency list, so the result looks like a name you could meet rather than an invented family. Then a given name from the feminine pool of 165 curated entries, never assembled character by character.</p>
-<p>The result is printed three ways at once: the kanji as it appears on a document (佐藤 陽菜), the Hepburn romaji a non-Japanese reader can say (Sato Hina), and the meaning of the given-name kanji. The kanji is not predictable from the sound because of <em>nanori</em>, the name-only readings, so a generator that invented pretty characters with guessed readings would produce something no native reader recognizes — this one only draws names people carry.</p>
+<p>The result is printed three ways at once: the kanji as it appears on a document (佐藤 陽菜), the Hepburn romaji a non-Japanese reader can say (Sato Hina), and the meaning of the given-name kanji. The kanji is not predictable from the sound because of <em>nanori</em>, the name-only readings, so a generator that invented pretty characters with guessed readings would produce something no native reader recognizes; this one only draws names people carry.</p>
 <p>It is a <strong>random Japanese girl name generator</strong> in the honest sense: each roll is a fresh random pairing from the library, and no combination is repeated inside one batch. Switch the chip to Any to draw from the combined male and female pools, or to Boy to compare.</p>
 """),
         section("Surname first, then the given name", """
@@ -3023,16 +3089,16 @@ PRICING_INTRO = (
 PRICING_WHY_TITLE = "Free allowances and optional credit packs" if AI_STUDIO else "Why nothing is for sale yet"
 PRICING_WHY_BODY = (
     """<p>The ordinary generators are not a trial and will not be taken away. Rolling names and reading their meanings costs almost nothing to serve. AI requests cost more, so review gets 3 free requests per network per UTC day and AI selection gets 1; these are request allowances for syntactically valid submissions that reach the allowance check; malformed input rejected before that point is not counted. A provider failure still uses a free request, while a paid credit reserved for a failed provider call or unusable model output is returned.</p>
-<p>If the operator has configured Waffo, each tool can offer a separate paid pack of review or name-generation credits. Paid credits are spent only after that network's free allowance for that tool is used. There is no subscription and no account: the browser creates an <strong>NF-… access code</strong>, and the server stores only its SHA-256 hash plus the balance. Save the code — it is the only way to restore paid usage after clearing browser data or changing device. Prices, taxes and the final charge are shown by Waffo checkout, not invented here.</p>
+<p>If the operator has configured Waffo, each tool can offer a separate paid pack of review or name-generation credits. Paid credits are spent only after that network's free allowance for that tool is used. There is no subscription and no account: the browser creates an <strong>NF-… access code</strong>, and the server stores only its SHA-256 hash plus the balance. Save the code; it is the only way to restore paid usage after clearing browser data or changing device. Prices, taxes and the final charge are shown by Waffo checkout, not invented here.</p>
 <p>The planned export, commercial-batch, human-review and name-from-mine features are not included in these AI credit packs and are not pre-sold. If one never gets built, no payment for that feature has been taken.</p>"""
     if AI_STUDIO else
     """<p>It is easy to put a price on a page and call the page a product. It is harder to find out whether anyone wants the thing before it exists. So the order here is reversed: ask first, build second, price third.</p>
-<p>The free generators are not a trial and will not be taken away. Rolling names and reading their meanings costs almost nothing to serve, which is why it can stay free forever. The planned features cost real work — a file built to your columns, a batch cleared for commercial use, a person reading one name against a family — and each one gets built when the addresses asking for it justify the work.</p>
+<p>The free generators are not a trial and will not be taken away. Rolling names and reading their meanings costs almost nothing to serve, which is why it can stay free forever. The planned features cost real work, a file built to your columns, a batch cleared for commercial use, a person reading one name against a family, and each one gets built when the addresses asking for it justify the work.</p>
 <p>That means no pre-order, no founding-member discount, no fake checkout button. If a planned feature never gets built, nothing was charged and nothing is owed.</p>"""
 )
 
 REVIEW_AVAILABLE_ITEM = (
-    "\n      <li><strong>AI name review</strong> — an existing Chinese, Japanese or Korean name, judged against your use; 3 free requests per network per UTC day</li>"
+    "\n      <li><strong>AI name review</strong>, an existing Chinese, Japanese or Korean name, judged against your use; 3 free requests per network per UTC day</li>"
     "\n      <li><strong>AI name generator</strong> — 1 free model request per network per UTC day; the ordinary generators remain unlimited</li>"
     if AI_STUDIO else ""
 )
@@ -3066,7 +3132,7 @@ PRICE_CARDS = f"""
       <li><strong>Bulk export</strong> — 100 names in one file, readings and meanings filled in</li>
       <li><strong>Commercial batch</strong> — names cleared for a game, a brand or a novel</li>
       {REVIEW_PLANNED_ITEM}
-      <li><strong>From your own name</strong> — a Chinese or Japanese name built out of the one you already have</li>
+      <li><strong>From your own name</strong>, a Chinese or Japanese name built out of the one you already have</li>
     </ul>
     <p class="price-foot">Ask for one below</p>
   </div>
@@ -3075,7 +3141,7 @@ PRICE_CARDS = f"""
     ("bulk-export", "Bulk export — 100 names in a file"),
     ("commercial-batch", "Commercial batch — cleared for a game or brand"),
     ("name-review", "Human name review — dialect homophones and family fit" if AI_STUDIO else "Name review — homophones and family fit"),
-    ("name-from-mine", "From my own name — a Chinese or Japanese name built from mine"),
+    ("name-from-mine", "From my own name, a Chinese or Japanese name built from mine"),
 ]) + ("""
 <p class="price-caveat">AI credit packs appear in the tool only when Waffo checkout and D1 credit storage are configured. If no pack or price is shown, AI paid checkout is unavailable and nothing can be bought. The other planned features above are a queue, not a catalogue or a pre-order.</p>
 """ if AI_STUDIO else """
@@ -3086,7 +3152,7 @@ PAGES.append({
     "path": "/about/",
     "dir": "about",
     "title": "About Namefolk — Every Name Comes From a Checked Library",
-    "desc": ("Namefolk generates Chinese names, Japanese names, Korean names and elf names from checked "
+    "desc": ("Namefolk generates Chinese, Japanese and Korean names and elf names from checked "
              "libraries, with the reading and the meaning printed next to every name."),
     "h1": "About Namefolk",
     "lead": ("Namefolk is a tool that generates Chinese names, Japanese names, Korean names and elf names. Every name comes "
@@ -3096,23 +3162,23 @@ PAGES.append({
     "tool": "",
     "sections": [
         section("What this site is", """
-<p><strong>Namefolk is a name generator for Chinese names, Japanese names, Korean names and elf names.</strong> It is one site rather than four because the four libraries are built the same way — a curated set of names, each with the characters, the reading a person actually uses, and a plain gloss of what those characters say.</p>
+<p><strong>Namefolk is a name generator for Chinese names, Japanese names, Korean names and elf names.</strong> It is one site rather than four because the four libraries are built the same way, a curated set of names, each with the characters, the reading a person actually uses, and a plain gloss of what those characters say.</p>
 <p>There are two kinds of page here. The <strong>generators</strong> roll names from the library: <a href="{{ROOT}}">Chinese</a>, <a href="{{ROOT}}japanese-name-generator/">Japanese</a>, and <a href="{{ROOT}}elf-name-generator/">elf</a>. The <strong>lists</strong> are reference pages you can read and search: surnames, given names, elf families. Both draw on the same data, so a name you see in a list is a name the generator can produce.</p>
 """),
         section("What it is not", """
-<p><strong>No language model writes a name here.</strong> Nothing invents a name, a reading or a meaning when you click Generate. That is a deliberate constraint: a model asked for Chinese names will produce three characters that look plausible and are wrong — an unusable name for a person, and a fabricated etymology for a writer.</p>
+<p><strong>No language model writes a name here.</strong> Nothing invents a name, a reading or a meaning when you click Generate. That is a deliberate constraint: a model asked for Chinese names will produce three characters that look plausible and are wrong, an unusable name for a person, and a fabricated etymology for a writer.</p>
 """ + (
 """<p><strong>Free tools, with optional AI credits.</strong> There is no account and no subscription. The ordinary generators are free; the AI tools have separate daily free allowances, and may offer one-time paid credit packs through Waffo when the operator has configured them. If no pack or price is shown in the tool, paid checkout is unavailable. Separately, a visitor can leave an email address against a planned feature.</p>""" if AI_STUDIO else """<p><strong>Nothing is for sale.</strong> There is no account, no subscription, no price and no checkout. The pages that describe planned features say so in those words, and the only thing a visitor can submit is an email address against a feature they want.</p>"""
 ) + """
 <p><strong>No invented authority.</strong> The site does not claim to know every dialect, does not promise that a name is free of puns, and does not describe itself as a cultural authority. Where a judgment needs a native speaker, the page says so and stops.</p>
 """),
         *([section("Where the model is involved", """
-<p>The <a href="{{ROOT}}ai-name-generator/">AI studio</a> sends a brief to a language model. The constraint above still holds, because the model is given a numbered list of library entries and answers with numbers and a reason — it never types a name. The name, the reading and the meaning in the result are rebuilt from the library, so the only thing the model can get wrong is the choice, and the choice is printed next to its reason where you can judge it.</p>
+<p>The <a href="{{ROOT}}ai-name-generator/">AI studio</a> sends a brief to a language model. The constraint above still holds, because the model is given a numbered list of library entries and answers with numbers and a reason; it never types a name. The name, the reading and the meaning in the result are rebuilt from the library, so the only thing the model can get wrong is the choice, and the choice is printed next to its reason where you can judge it.</p>
 <p>The <a href="{{ROOT}}name-review/">AI name review</a> works the other way round: you bring an existing name, and the model assesses its fit for a person, character or brand. Exact library matches are shown separately from its opinion. If the writing is outside the library, or the reading and meaning are supplied by you, the report says so; the model is not allowed to present those as checked facts.</p>
 <p>Neither feature saves the name or notes you send. What this site keeps is a salted counter for each daily allowance and, only if you buy or restore paid credits, an access-code hash and credit ledger. The <a href="{{ROOT}}privacy/">privacy page</a> has the detail.</p>
 """)] if AI_STUDIO else []),
         section("How the libraries are built", """
-<p>Names are curated by hand and stored as data, not generated at runtime. Each entry holds the characters, the reading, a short gloss of the characters, a rarity and, where it is useful, an era tag — because a Chinese name from the 1960s and one from the 2010s are different signals, and a list that ignores that is only half useful.</p>
+<p>Names are curated by hand and stored as data, not generated at runtime. Each entry holds the characters, the reading, a short gloss of the characters, a rarity and, where it is useful, an era tag, because a Chinese name from the 1960s and one from the 2010s are different signals, and a list that ignores that is only half useful.</p>
 <p>Readings are the part most name lists get wrong. Japanese given names use <em>nanori</em>, readings that exist only in names, so 陽菜 is Hina and not something derivable from the characters. Chinese surnames have several characters per sound — 张 and 章 are both Zhang. Printing a kanji or a character without its reading produces a list nobody can use, which is why every row on this site carries one.</p>
 """),
         section("Who it is for", """
@@ -3159,16 +3225,16 @@ PAGES.append({
     "path": "/privacy/",
     "dir": "privacy",
     "title": "Privacy — What Namefolk Collects, in Plain English",
-    "desc": "Namefolk keeps no accounts and sets no cookies. Here is exactly what is recorded when you use the "
-            "site, including the cookieless analytics scripts, where it goes, and how to have it deleted.",
+    "desc": "Namefolk keeps no accounts and sets no cookies. Exactly what the cookieless analytics record, "
+            "where it goes and how to have it deleted.",
     "h1": "Privacy",
     "lead": ("There is no account and no cookie here. "
              + ("Five kinds of information can be recorded — page views and product events counted by cookieless analytics, a name-event "
                 "counter, an email address if you type one, separate salted rows for the AI tools' daily "
-                "allowances, and an access-code hash plus order/credit ledger if you use paid packs — each described below."
+                "allowances, and an access-code hash plus order/credit ledger if you use paid packs, each described below."
                 if AI_STUDIO else
                 "Three things get recorded — page views counted by two cookieless analytics scripts, a separate "
-                "counter when a page produces a name, and an email address if you type one — each "
+                "counter when a page produces a name, and an email address if you type one, each "
                 "described below in the order it happens.")),
     "mode": "none",
     "modecfg": {"mode": "none"},
@@ -3183,7 +3249,7 @@ PAGES.append({
 <p>The events it sends contain the page path, the page you arrived from (including any UTM campaign parameters), your screen size, language and time zone, and coarse device signals the service uses to separate people from bots. Your IP address reaches the service only to be turned into a keyed hash and is never stored as plain text; nothing on this site gives it your name or email address. The service's own privacy policy is at <a href="https://www.pvuv.ai/privacy">pvuv.ai/privacy</a>.</p>""" + ("""
 <p>The review tool also sends a small product event when you submit or finish a report. It contains the name tradition, intended use, verdict, whether the writing matched the library, and an error code when something fails — never the name, reading, meaning, notes or email address.</p>""" if AI_STUDIO else "") + """
 <p>The second script is not added by this site's code at all: Cloudflare's edge network injects its own Web Analytics beacon into every response, and it counts the same kinds of page views from the same requests. It is cookieless as well, does not follow visitors across other websites, and is switched on or off in the Cloudflare dashboard rather than in these pages; its statistics stay inside the Cloudflare account that hosts the site.</p>
-<p>Blocking either script changes nothing about the site — every generator and list works without them, and no feature is gated on being measured.</p>
+<p>Blocking either script changes nothing about the site, every generator and list works without them, and no feature is gated on being measured.</p>
 """),
         section("An email address, only if you type one", """
 """ + ("""<p>The AI review form does not ask for or store an email address. The separate interest form asks for an address against a planned feature, so that you can be told if that feature gets built.""" if AI_STUDIO else """<p>The site has one form. It asks for an address against a planned feature, so that you can be told if that feature gets built.""") + """ If you submit it, three things are stored: the address, the feature you picked, and the day.</p>
@@ -3196,7 +3262,7 @@ PAGES.append({
 """)] if AI_STUDIO else []),
         *([PAID_PRIVACY_SECTION] if AI_STUDIO else []),
         section("What is not here", """
-<p>No cookies: both analytics scripts run in cookieless mode and nothing else on the site writes one. No Google Analytics, no Meta pixel, no advertising tag. No account, no login, no profile. No selling or sharing of anything with a data broker — the analytics services process page-view statistics and are never given an email address or anything you type, so the data here is a set of pseudonymous counters""" + (", salted allowance rows and, only for paid AI use, a code hash with order/credit rows" if AI_STUDIO else "") + """ and, if you typed it, an address.""" + (" The paid access code itself is stored in localStorage, not a cookie." if AI_STUDIO else "") + """</p>
+<p>No cookies: both analytics scripts run in cookieless mode and nothing else on the site writes one. No Google Analytics, no Meta pixel, no advertising tag. No account, no login, no profile. No selling or sharing of anything with a data broker, the analytics services process page-view statistics and are never given an email address or anything you type, so the data here is a set of pseudonymous counters""" + (", salted allowance rows and, only for paid AI use, a code hash with order/credit rows" if AI_STUDIO else "") + """ and, if you typed it, an address.""" + (" The paid access code itself is stored in localStorage, not a cookie." if AI_STUDIO else "") + """</p>
 """),
         section("Who processes it", """
 <ul>
@@ -3209,12 +3275,12 @@ PAGES.append({
 <p>""" + ("These services act as processors for the functions described above; Waffo is involved only when optional paid checkout is used." if AI_STUDIO else "All three are processors acting on the site's instructions.") + """ None is given data beyond what the paragraphs above describe.</p>
 """),
         section("How long it is kept", """
-<p>Usage rows are kept for 90 days and then deleted — the site only needs a quarter to see a trend. An email address you submitted is kept until the feature ships or until you ask for it to be removed, whichever comes first.""" + (" The AI limit rows contain no name, brief, review notes or address; during AI use, rows older than 90 days are cleaned up automatically, while cleanup during an idle period waits for the next AI request." if AI_STUDIO else "") + (""" Paid order, code-hash, credit and refund rows are kept separately for as long as balances, refund handling and financial records require them; they contain no reviewed names or briefs.""" if AI_STUDIO else "") + """</p>
+<p>Usage rows are kept for 90 days and then deleted, the site only needs a quarter to see a trend. An email address you submitted is kept until the feature ships or until you ask for it to be removed, whichever comes first.""" + (" The AI limit rows contain no name, brief, review notes or address; during AI use, rows older than 90 days are cleaned up automatically, while cleanup during an idle period waits for the next AI request." if AI_STUDIO else "") + (""" Paid order, code-hash, credit and refund rows are kept separately for as long as balances, refund handling and financial records require them; they contain no reviewed names or briefs.""" if AI_STUDIO else "") + """</p>
 <p>The two services keep their statistics under their own retention rules: pvuv.ai does not promise a fixed automatic deletion date, and Cloudflare's retention is set by the hosting account. Because neither script stores anything in your browser, there is nothing on your device to clear; each new pvuv visit starts from a new random identifier that cannot be linked to the previous one.</p>
 """),
         section("Asking for it to be deleted", """
 <p>Email <a href="mailto:support@namefolk.app">support@namefolk.app</a> and say which address you used. It is deleted, along with any usage rows, and you get a reply confirming it. There is no account to close because there is no account.</p>
-<p>Because the usage rows contain no identifier, a deletion request can only cover an email address you actually submitted — the counters cannot be traced to a person by design.""" + (""" Paid code-hash and ledger rows can be located only if you provide the access code through the support channel; clearing localStorage alone does not delete their server-side balance or order history.""" if AI_STUDIO else "") + """ The analytics statistics are pseudonymous: they hold no name or email, and because no identifier is stored in the browser, the service's random per-visit ids cannot be tied back to a person or linked across visits; email the address above to ask about any records.</p>
+<p>Because the usage rows contain no identifier, a deletion request can only cover an email address you actually submitted, the counters cannot be traced to a person by design.""" + (""" Paid code-hash and ledger rows can be located only if you provide the access code through the support channel; clearing localStorage alone does not delete their server-side balance or order history.""" if AI_STUDIO else "") + """ The analytics statistics are pseudonymous: they hold no name or email, and because no identifier is stored in the browser, the service's random per-visit ids cannot be tied back to a person or linked across visits; email the address above to ask about any records.</p>
 """),
         section("Children", """
 <p>The site is written for adults choosing a name, and it has no accounts, no comments and no user-generated content. The Elf on the Shelf page is written for parents, not for children. If a child has submitted an address, email the address above and it will be removed.</p>
@@ -3255,14 +3321,14 @@ PAGES.append({
             """<p>A free set of name generators and reference lists for Chinese names, Japanese names, Korean names and elf names. There is no account, no subscription and no payment of any kind. The pages that describe planned features say so and sell nothing.</p>"""
         )),
         section("The names are suggestions, not advice", """
-<p>A name from this site is a plausible, defensible combination — not a registered name, not a cultural ruling, and not a legal clearance. Nothing here is trademark advice, and a name you build a brand around deserves its own search.</p>
+<p>A name from this site is a plausible, defensible combination, not a registered name, not a cultural ruling, and not a legal clearance. Nothing here is trademark advice, and a name you build a brand around deserves its own search.</p>
 """ + ("""
 <p>The <a href="{{ROOT}}ai-name-generator/">AI studio</a> ranks the same library by reading a brief. The ranking is a suggestion about your text, not a judgment about a person, and the characters, readings and meanings still come from the library rather than from the model. The <a href="{{ROOT}}name-review/">AI name review</a> assesses an existing name for your stated use; its verdict and watchouts are AI opinions, not verified readings, cultural rulings, homophone clearance or legal advice.</p>
 """ if AI_STUDIO else "") + """
-<p>Where a judgment needs a native speaker — homophones in a particular dialect, whether a character pair reads as a name — the pages say so rather than guessing. Take that seriously before you print anything permanent.</p>
+<p>Where a judgment needs a native speaker — homophones in a particular dialect, whether a character pair reads as a name, the pages say so rather than guessing. Take that seriously before you print anything permanent.</p>
 """),
         section("Using the names", """
-<p>The names themselves are ordinary combinations of real characters or invented syllables, and you are free to use one for a person, a character or a product name. What you may not do is copy the compiled library in bulk for redistribution or resale — the selection, readings and glosses are the work.</p>
+<p>The names themselves are ordinary combinations of real characters or invented syllables, and you are free to use one for a person, a character or a product name. What you may not do is copy the compiled library in bulk for redistribution or resale, the selection, readings and glosses are the work.</p>
 <p>Do not use the site in a way that degrades it for others: no scraping at a rate that costs the operator money, no automated abuse of """ + ("""the forms or AI endpoints""" if AI_STUDIO else """the one form on the site""") + """.</p>
 """),
         section("Accuracy and corrections", """
@@ -3270,7 +3336,7 @@ PAGES.append({
 <p>The site is provided as it is, without warranty. It is not liable for a decision made on the basis of a name it suggested.</p>
 """),
         section("Changes", """
-<p>These terms may change as the site does. The date at the bottom of every page reflects the last change. If you need something more formal than this page — a signed agreement, a license for bulk use — email the address above and ask.</p>
+<p>These terms may change as the site does. The date at the bottom of every page reflects the last change. If you need something more formal than this page, a signed agreement, a license for bulk use — email the address above and ask.</p>
 """),
     ],
     "faq": [],
@@ -3288,7 +3354,7 @@ PAGES.append({
     "desc": ("How a Korean name works: one syllable for the surname, two for the given name, and an English "
              "spelling that is usually not the official romanization."),
     "h1": "Korean names and meanings",
-    "lead": ("One syllable for the surname, two for the given name, no middle name — and an English spelling "
+    "lead": ("One syllable for the surname, two for the given name, no middle name, and an English spelling "
              "that usually predates the official system. Those two facts explain most of what surprises people."),
     "mode": "none",
     "modecfg": {"mode": "none"},
@@ -3304,10 +3370,10 @@ PAGES.append({
 <p>Both are "correct" in their own context, which is why a Korean surname can appear three ways in three places. If you are searching for a family, search all of them — <em>Lee</em> and <em>I</em> are the same surname, so are <em>Park</em> and <em>Bak</em>.</p>
 """),
         section("The twenty surnames you will meet", """
-<p>In frequency order. Roughly half of South Korea carries one of the top five, which is why a name list leaning on 김, 이, 박 feels realistic — it is.</p>
+<p>In frequency order. Roughly half of South Korea carries one of the top five, which is why a name list leaning on 김, 이, 박 feels realistic; it is.</p>
 """ + top_surnames_ko_html(20), wide=True ),
         section("What a given name is made of", """
-<p>Traditionally two hanja, chosen by the family, and read as a pair rather than as two separate words. Siblings and cousins often share one syllable — the <strong>돌림자</strong> (dollimja), a generation character — exactly as Chinese families use a 字辈. If a family has one, a name without it reads as a break with the family, however good the syllables are.</p>
+<p>Traditionally two hanja, chosen by the family, and read as a pair rather than as two separate words. Siblings and cousins often share one syllable, the <strong>돌림자</strong> (dollimja), a generation character — exactly as Chinese families use a 字辈. If a family has one, a name without it reads as a break with the family, however good the syllables are.</p>
 <p>The other half of the picture is native Korean: names with no hanja at all, taken from ordinary words. 하늘 (sky), 슬기 (wisdom), 봄 (spring), 별 (star), 미소 (smile), 가온 (the center). These have grown steadily since the 1990s and now sit comfortably beside hanja names.</p>
 """),
         section("Male names, female names, and where they overlap", """
@@ -3327,7 +3393,7 @@ PAGES.append({
 """, wide=True ),
         section("Two tests before you commit", """
 <p><strong>Can it be read aloud?</strong> Korean romanization has real ambiguities — <em>ㅓ</em> becomes <em>eo</em>, <em>ㅡ</em> becomes <em>eu</em>, and a non-Korean reader will guess wrong on both. Write the name the way you want it pronounced and check that a Korean speaker reads it that way.</p>
-<p><strong>Do the hanja agree?</strong> If the name has hanja, the pair is what a Korean reader will look up. Two respectful characters can still form an unfortunate word when read together — the test is the same as for a Chinese name, and it needs a native ear rather than a dictionary.</p>
+<p><strong>Do the hanja agree?</strong> If the name has hanja, the pair is what a Korean reader will look up. Two respectful characters can still form an unfortunate word when read together, the test is the same as for a Chinese name, and it needs a native ear rather than a dictionary.</p>
 """),
     ],
     "faq": [
@@ -3335,7 +3401,7 @@ PAGES.append({
          "For surnames: 김 (Kim), 이 (Lee), 박 (Park), 최 (Choi) and 정 (Jeong) — about half the population carries one of the five. For given names, 민준 (Minjun), 서준 (Seojun), 도윤 (Doyun) and 예준 (Yejun) lead for boys, and 서연 (Seoyeon), 하은 (Haeun), 민서 (Minseo) and 서윤 (Seoyun) for girls."),
         ("Why is Kim sometimes written Gim?", "Because two romanization systems are in use. Revised Romanization, official in South Korea since 2000, writes 김 as Gim; the older McCune-Reischauer form Kim is what families and passports kept. Both describe the same surname."),
         ("Do Korean names have middle names?", "No. A Korean name is a one-syllable surname plus a two-syllable given name, and the given name is a single unit. When a middle name appears, it is usually a Western or baptismal name."),
-        ("What is a dollimja?", "A generation syllable shared by siblings and cousins — the Korean equivalent of the Chinese 字辈. One syllable of the given name is fixed by the family and the other is chosen."),
+        ("What is a dollimja?", "A generation syllable shared by siblings and cousins, the Korean equivalent of the Chinese 字辈. One syllable of the given name is fixed by the family and the other is chosen."),
         ("Are native Korean names common?", "Increasingly. Names with no hanja, taken from ordinary words — 하늘 (sky), 슬기 (wisdom), 봄 (spring) — have grown since the 1990s, especially for girls."),
         ("Do Korean names have meanings like Chinese ones?", "Only if they have hanja. The meaning lives in the characters, not in the sound, so a native-word name means what the word means and a hanja name means what the pair of characters says."),
     ],
@@ -3357,23 +3423,23 @@ PAGES.append({
     "desc": ("69 Korean male names — boy names with hangul, Revised Romanization and the sense of each "
              "syllable, the 준, 민, 호 clusters, and the 12 most common in a table."),
     "h1": "Korean male names: 69 boy names with hangul and meanings",
-    "lead": ("Korean boy names — the same list as Korean male names — cluster on a small set of syllables: 준, 민, "
+    "lead": ("Korean boy names, the same list as Korean male names — cluster on a small set of syllables: 준, 민, "
              "호, 현, 성, 재. Here are 69 of them, with the hangul, the romanization and what each syllable carries."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "kr-given", "gender": "male"},
     "tool": tool_list("kr-given", "male", placeholder="Minjun, wisdom, sky"),
     "sections": [
         section("The most common Korean male names", """
-<p>These twelve are the entries tagged common in the library — the names a Korean reader will place as current and ordinary. Each row gives the hangul, the Revised Romanization and the sense of the two syllables.</p>
+<p>The twelve masculine names below carry the common tag in the library, the ones a Korean reader hears on boys and young men now, not on their grandfathers. Reading a row: hangul first, then Revised Romanization, then what the two syllables carry.</p>
 """ + top_given_html(KOREAN["male"], "hangul", "roman", 12) + """
-<p>The list is built on real usage rather than a guess about which syllables sound strong: 민준 (Minjun), 서준 (Seojun) and 도윤 (Doyun) have sat at the top of most-registered baby names in South Korea for years. To see any of them in a full name, the <a href="{{ROOT}}korean-male-name-generator/">Korean male name generator</a> pairs them with a real surname, and the <a href="{{ROOT}}korean-names/">Korean names</a> page explains how the surname and given name fit together.</p>
+<p>The order reflects real usage rather than a guess about which syllables sound strong: 민준 (Minjun), 서준 (Seojun) and 도윤 (Doyun) have sat at the top of most-registered baby names in South Korea for years. To see any of them in a full name, the <a href="{{ROOT}}korean-male-name-generator/">Korean male name generator</a> pairs them with a real surname, and the <a href="{{ROOT}}korean-names/">Korean names</a> page explains how the surname and given name fit together.</p>
 """, wide=True ),
         section("How a Korean male name is built", """
 <p>Two syllables, chosen as a pair. 민준, 서준, 도윤, 지호: the first syllable sets the register and the second completes it. Families read the pair as a unit, which is why the meaning column here glosses both halves rather than pretending the whole has a single definition.</p>
 <p>The male clusters are consistent enough to be a signal. <strong>준</strong> (talented, handsome) appears in an enormous share of modern boys' names, <strong>민</strong> (people) and <strong>현</strong> (wise) in the generation above, and <strong>호</strong> (vast) in the 1970s–90s cohort. A name ending in 호 reads slightly older than one ending in 준.</p>
 """),
         section("Why the English spelling looks wrong", """
-<p>Korean romanization has two systems and the surnames kept the older one. Inside given names the official system (Revised Romanization, 2000) is more often followed — so you will see <em>Minjun</em> rather than <em>Min-chun</em> — but the surname in front of it may still be <em>Kim</em> instead of <em>Gim</em>, and <em>Lee</em> instead of <em>I</em>.</p>
+<p>Korean romanization has two systems and the surnames kept the older one. Inside given names the official system (Revised Romanization, 2000) is more often followed, so you will see <em>Minjun</em> rather than <em>Min-chun</em>, but the surname in front of it may still be <em>Kim</em> instead of <em>Gim</em>, and <em>Lee</em> instead of <em>I</em>.</p>
 <p>Two letters to watch: <strong>ㅓ</strong> is written <em>eo</em> (Seo, Jeong, Hyeon) and <strong>ㅡ</strong> as <em>eu</em> (Eun, Seung). An English reader who guesses will say "ee-oh" and "you"; neither is close.</p>
 """),
         section("The meaning depends on the hanja", """
@@ -3387,14 +3453,14 @@ PAGES.append({
     ],
     "faq": [
         ("What are the most popular Korean male names?",
-         "민준 (Minjun), 서준 (Seojun), 도윤 (Doyun), 예준 (Yejun) and 시우 (Siu) head the most-registered lists for boys born in South Korea in recent years. The twelve common entries at the top of this page are the same set, with their romanization and syllable meanings."),
+         "민준 (Minjun), 서준 (Seojun), 도윤 (Doyun), 예준 (Yejun) and 시우 (Siu) head the most-registered lists for boys born in South Korea in recent years. The table near the top of this page lists the same twelve with hangul, romanization and syllable meanings."),
         ("What is a common Korean boy's full name?",
          "A surname from the twenty most common — 김 Kim, 이 Lee, 박 Park — followed by a two-syllable given name: 김민준 (Kim Minjun), 이서준 (Lee Seojun), 박도윤 (Park Doyun). The <a href=\"{{ROOT}}korean-male-name-generator/\">Korean male name generator</a> builds pairs like these from the library."),
-        ("Are these real Korean names?", "Yes — real given names with the hangul and the romanization people use. Paired with a surname they are plausible combinations rather than a registered person's exact name."),
+        ("Are the Korean male names here real names people are given?", "Yes — real given names with the hangul and the romanization people use. Paired with a surname they are plausible combinations rather than a registered person's exact name."),
         ("Why do so many end in -jun?", "준 (talented, handsome) has been the dominant male second syllable for two decades. It is the Korean equivalent of a name ending in -son in English: common enough to be neutral."),
         ("Should I write Min-jun or Minjun?", "Both appear. Revised Romanization does not hyphenate given names, so Minjun is the official form; older documents and sports coverage often hyphenate."),
         ("Do Korean men have hanja in their names?", "Most do, though native-Korean names without hanja are increasing. The hanja is recorded at birth and is what the name means."),
-        ("Can I use these for a character?", "Yes — they are ordinary names. Pair them with a real surname from the Korean names page; an invented surname next to a real given name is what makes a name look wrong to a Korean reader."),
+        ("Could one of these work for a character in a story?", "Yes; they are ordinary names. Pair them with a real surname from the Korean names page; an invented surname next to a real given name is what makes a name look wrong to a Korean reader."),
     ],
     "related": [
         ("Korean names", "How the surname and given name fit together", "/korean-names/"),
@@ -3413,36 +3479,36 @@ PAGES.append({
     "desc": ("Korean female names — 74 Korean girl names with hangul, Revised Romanization and the sense of "
              "each syllable, plus the 12 most common names in a table."),
     "h1": "Korean female names: 74 girl names with hangul and meanings",
-    "lead": ("Korean girl names — the same list as Korean female names — cluster on 서, 연, 은, 지, 아, light, open "
+    "lead": ("Korean girl names, the same list as Korean female names — cluster on 서, 연, 은, 지, 아, light, open "
              "syllables. Here are 74, with the hangul, the romanization, and what each half carries."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "kr-given", "gender": "female"},
     "tool": tool_list("kr-given", "female", placeholder="Seoyeon, grace, star"),
     "sections": [
         section("The most common Korean female names", """
-<p>These twelve are the entries tagged common in the library — the names a Korean reader will place as current and ordinary. Each row gives the hangul, the Revised Romanization and the sense of the two syllables.</p>
+<p>These twelve are the entries tagged common in the library, the names a Korean reader will place as current and ordinary. Each row gives the hangul, the Revised Romanization and the sense of the two syllables.</p>
 """ + top_given_html(KOREAN["female"], "hangul", "roman", 12) + """
 <p>The top of the list is remarkably stable: 서연 (Seoyeon), 하은 (Haeun), 민서 (Minseo), 서윤 (Seoyun) and 지민 (Jimin) have sat near the top for years. If you want a Korean girl's name that sounds current, these are the ones a reader will place as born in the 2010s. To see one in a full name, the <a href="{{ROOT}}korean-female-name-generator/">Korean female name generator</a> pairs it with a real surname.</p>
 """, wide=True ),
         section("What a Korean female name sounds like", """
-<p>Open syllables and soft endings. 서연, 하은, 민서, 지아: the second syllable usually opens rather than closes, which is what makes the register read as light. Compare the male cluster — 준, 현, 성 are closed and harder — and you have the whole difference.</p>
+<p>Open syllables and soft endings. 서연, 하은, 민서, 지아: the second syllable usually opens rather than closes, which is what makes the register read as light. Compare the male cluster — 준, 현, 성 are closed and harder, and you have the whole difference.</p>
 <p>The top of the list is remarkably stable: 서연, 하은, 민서, 서윤 and 지민 have sat near the top for years. If you want a name that sounds current, those are the ones a Korean reader will place as "born in the 2010s".</p>
 """),
         section("The native-word names", """
 <p>Not every Korean name has hanja. A steady share of female names is native Korean — ordinary words used as names:</p>
 <ul>
-<li><strong>하늘</strong> Haneul — the sky</li>
+<li><strong>하늘</strong> Haneul, the sky</li>
 <li><strong>슬기</strong> Seulgi — wisdom</li>
 <li><strong>봄</strong> Bom — spring</li>
-<li><strong>별</strong> Byeol — a star</li>
-<li><strong>미소</strong> Miso — a smile</li>
-<li><strong>가온</strong> Gaon — the center</li>
+<li><strong>별</strong> Byeol, a star</li>
+<li><strong>미소</strong> Miso, a smile</li>
+<li><strong>가온</strong> Gaon, the center</li>
 </ul>
 <p>These carry their meaning directly, with no hanja to look up, which is exactly why they became popular: the name says what it means.</p>
 """),
         section("Romanization: the same traps as the male list", """
 <p><strong>ㅓ</strong> is <em>eo</em> (Seoyeon, Jeong), <strong>ㅡ</strong> is <em>eu</em> (Eun), and <strong>ㅕ</strong> is <em>yeo</em>. An English reader will produce "see-oh-yon" for 서연 and "ee-uhn" for 은; both are wrong in ways that matter when the name is spoken aloud.</p>
-<p>Surnames keep the older spellings: Lee rather than I, Kim rather than Gim, Park rather than Bak. A Korean woman's full name therefore often mixes two systems — an old surname spelling and a new given-name one.</p>
+<p>Surnames keep the older spellings: Lee rather than I, Kim rather than Gim, Park rather than Bak. A Korean woman's full name therefore often mixes two systems, an old surname spelling and a new given-name one.</p>
 """),
         section("Choosing one", """
 <p>Read the romanized form aloud and check that a Korean speaker would recognize it. Then check the household: a generation syllable (돌림자) if the family uses one, and characters already carried by an older relative.</p>
@@ -3454,11 +3520,11 @@ PAGES.append({
          "서연 (Seoyeon), 하은 (Haeun), 민서 (Minseo), 서윤 (Seoyun) and 지민 (Jimin) have been among the most registered names for girls in South Korea for years. The twelve common entries at the top of this page are the same set, with their romanization and syllable meanings."),
         ("What are some Korean girl names with meanings?",
          "서연 (Seoyeon) \u2014 auspicious + soft, long; 하은 (Haeun) \u2014 river, summer + grace; 민서 (Minseo) \u2014 people + auspicious; 수아 (Sua) \u2014 water, excellence + child; 지아 (Jia) \u2014 wisdom + child. Native-word names such as 하늘 (sky) and 별 (star) carry their meaning directly."),
-        ("Are these real Korean names?", "Yes — real given names with hangul and the romanization in use. With a surname they are plausible combinations, not the registered name of a specific person."),
+        ("Do Korean girls really carry these names?", "Yes — real given names with hangul and the romanization in use. With a surname they are plausible combinations, not the registered name of a specific person."),
         ("Why is 서연 spelled Seoyeon and not Seo-yeon?", "Revised Romanization does not hyphenate given names, so Seoyeon is the official form; older documents often write Seo-yeon."),
         ("What are native Korean names?", "Names with no hanja, taken from ordinary words — 하늘 (sky), 슬기 (wisdom), 봄 (spring). They have grown steadily since the 1990s, especially for girls."),
         ("Do Korean women change their surname on marriage?", "By law a woman keeps her own surname; children usually take the father's. A couple's surnames staying different is normal and not a statement."),
-        ("Can I use one for a character?", "Yes. Pair it with a real surname — an invented surname next to a real given name is what reads as a mistake."),
+        ("Can I use one for a character?", "Yes. Pair it with a real surname; an invented surname next to a real given name is what reads as a mistake."),
     ],
     "related": [
         ("Korean names", "How the surname and given name fit together", "/korean-names/"),
@@ -3497,23 +3563,23 @@ PAGES.append({
 <p>If you only want one gender, two pages do the same job with the pool already restricted: the <a href="{{ROOT}}korean-male-name-generator/">Korean male name generator</a> and the <a href="{{ROOT}}korean-female-name-generator/">Korean female name generator</a>. Here, the <em>Given name for</em> chip changes the pool without leaving the page.</p>
 """),
         section("Why the surname is drawn from twenty, not invented", """
-<p>Roughly half of South Korea carries one of five surnames — 김, 이, 박, 최, 정 — and the top twenty cover the great majority. An invented surname next to a real given name is the single clearest sign that a name was made by someone who does not know Korean naming: it reads the way "John Smithington" would read in English.</p>
-<p>So the surname pool here is the real frequency list, and the given names are real given names. The combination is plausible rather than registered — a name you could meet, not a claim about a person.</p>
+<p>Roughly half of South Korea carries one of five surnames — 김, 이, 박, 최, 정, and the top twenty cover the great majority. An invented surname next to a real given name is the single clearest sign that a name was made by someone who does not know Korean naming: it reads the way "John Smithington" would read in English.</p>
+<p>So the surname pool here is the real frequency list, and the given names are real given names. The combination is plausible rather than registered, a name you could meet, not a claim about a person.</p>
 """),
         section("Reading it out loud", """
-<p>Two vowels decide whether the name is pronounceable by a non-Korean. <strong>ㅓ</strong> is written <em>eo</em> — Seo, Jeong, Hyeon — and sounds closer to "uh" than "ee-oh". <strong>ㅡ</strong> is written <em>eu</em> — Eun, Seung — and has no English equivalent; "oo" with the lips unrounded is the usual approximation.</p>
+<p>Two vowels decide whether the name is pronounceable by a non-Korean. <strong>ㅓ</strong> is written <em>eo</em> — Seo, Jeong, Hyeon, and sounds closer to "uh" than "ee-oh". <strong>ㅡ</strong> is written <em>eu</em> — Eun, Seung, and has no English equivalent; "oo" with the lips unrounded is the usual approximation.</p>
 <p>The consonants are easier: ㄱ sits between k and g, ㅂ between p and b, and ㄹ between r and l. That is why the same surname can be written Kim or Gim without either being wrong.</p>
 """),
         section("What the generator will not do", """
 <p>It will not invent hanja. A Korean name's meaning comes from the characters behind the syllables, and those are chosen by the family — 민 can be 民 (people) or 旻 (autumn sky). The gloss here gives the common syllable sense, and a family naming a child should fix the characters, not the sound alone.</p>
-<p>It also will not translate a Western name. If that is what you need, the <a href="{{ROOT}}your-name-in-korean/">name-in-Korean page</a> spells foreign names in hangul — a different job, and not a Korean name.</p>
+<p>It also will not translate a Western name. If that is what you need, the <a href="{{ROOT}}your-name-in-korean/">name-in-Korean page</a> spells foreign names in hangul, a different job, and not a Korean name.</p>
 """),
     ],
     "faq": [
-        ("Are these real Korean names?", "The surnames are the twenty most common in South Korea and the given names are names people carry. The pairing is a plausible combination rather than a registered person's exact name."),
+        ("Are the generated names real Korean names?", "The surnames are the twenty most common in South Korea and the given names are names people carry. The pairing is a plausible combination rather than a registered person's exact name."),
         ("Should I use Kim or Gim?", "Both are correct in different systems. Revised Romanization, official since 2000, writes 김 as Gim; families and passports kept the older Kim. Match whichever the person or document already uses."),
         ("Why is there no hanja in the output?", "Because the characters are the family's choice, not the generator's. The output gives the syllables and their common sense; a real name fixes specific characters at birth."),
-        ("Can I use a generated name for a character?", "Yes. Pair it with a real surname — which the generator already does — and check the romanization reads the way you want it pronounced."),
+        ("Can I use a generated name for a character?", "Yes. Pair it with a real surname, which the generator already does, and check the romanization reads the way you want it pronounced."),
         ("Can I generate a name specifically for a male or a female?",
          "Use the Given name for chip: Male draws only from the masculine pool and Female from the feminine one. There are also dedicated pages, the Korean male name generator and the Korean female name generator, which open with that pool already selected."),
         ("Is this a Korean name generator in Korean (한글)?",
@@ -3544,6 +3610,7 @@ PAGES.append({
     "mode": "kr-full",
     "modecfg": {"mode": "kr-full", "count": 12, "gender": "male"},
     "interest": "ko",
+    "interest_variant": "male",
     "tool": tool_generate(
         "kr-full", 12,
         extra_fields=(
@@ -3557,16 +3624,16 @@ PAGES.append({
     "sections": [
         section("How a Korean given name reads as masculine", """
 <p>A Korean name is a surname plus a two-syllable given name, and gender lives in those two syllables rather than in any grammar. Masculine given names draw repeatedly from a small set of hanja senses: 俊 (jun, talented), 浩 (ho, vast), 民 (min, the people), 勳 (hun, merit), 宇 (u, roof of the world), and 俊/서 (seo) in the hugely common Min-jun and Seo-jun.</p>
-<p>The list of most-registered boy names in South Korea is dominated by a handful of these — Min-jun, Seo-jun, Do-yun, Ye-jun, Si-u — and the Male pool here is built from that real usage, not from a guess about which syllables sound strong. A syllable alone is not gendered: 敏 can appear in a woman's name. The reading comes from the combination and the usage, which is why each entry is a complete name people carry.</p>
+<p>The list of most-registered boy names in South Korea is dominated by a handful of these — Min-jun, Seo-jun, Do-yun, Ye-jun, Si-u, and the Male pool here is built from that real usage, not from a guess about which syllables sound strong. A syllable alone is not gendered: 敏 can appear in a woman's name. The reading comes from the combination and the usage, which is why each entry is a complete name people carry.</p>
 <p>The gloss printed under a result is the common sense of its syllables. The underlying hanja are a family's choice, because one hangul syllable can stand for several characters — 민 may be 民 (people) or 旻 (autumn sky).</p>
 """),
         section("How this generator builds a name for a male character", """
-<p>Every roll makes two draws. The surname comes from the twenty most common in South Korea — 김, 이, 박, 최, 정 and the rest — because an invented surname next to a real given name is the clearest marker of a name made by someone outside the naming system. The given name is then drawn from the 69-entry masculine pool.</p>
+<p>Every roll makes two draws. The surname comes from the twenty most common in South Korea — 김, 이, 박, 최, 정 and the rest, because an invented surname next to a real given name is the clearest marker of a name made by someone outside the naming system. The given name is then drawn from the 69-entry masculine pool.</p>
 <p>The output keeps Korean order, surname first with no space in hangul: 김민준 is Kim Minjun. Two romanizations are worth knowing, the official Revised form (Gim Minjun) and the passport form families actually use (Kim Minjun); the generator shows the familiar spelling and the page explains the difference.</p>
 <p>It is a <strong>random Korean name generator for male names</strong> in the strict sense: random pairing of real entries, no repeats within a batch of twelve, and nothing invented. The Female chip or Any lets you compare against the other pools without leaving the page.</p>
 """),
         section("What the male pool is made of, and how to choose from it", """
-<p>This library holds 69 masculine given names: 44 common, 24 mid-frequency and exactly one rare (Gaon). Fifty-three are tagged modern and 14 classic. Every one is two syllables — there is no single-syllable male given name here — which matches the modern default for boys.</p>
+<p>This library holds 69 masculine given names: 44 common, 24 mid-frequency and exactly one rare (Gaon). Fifty-three are tagged modern and 14 classic. Every one is two syllables; there is no single-syllable male given name here, which matches the modern default for boys.</p>
 <p>Choosing from a batch is a casting decision. A <strong>common</strong> name reads as a peer, because it is what a classroom actually contains: Minjun, Seojun and Doyun are all in the top ten most registered. A <strong>classic</strong> name reads a generation older without sounding invented. The single <strong>rare</strong> entry is the only one that will stand out, which is either the point or the problem, depending on the character.</p>
 <p>Every entry, with its syllables and meaning, is listed on <a href="{{ROOT}}korean-male-names/">Korean male names</a>. If you want the generic tool instead — any surname, either pool — start at the <a href="{{ROOT}}korean-name-generator/">Korean name generator</a>.</p>
 """),
@@ -3574,13 +3641,13 @@ PAGES.append({
     "faq": [
         ("Is this a Korean name generator for a male name?",
          "Yes. The Male pool is selected by default, so every result pairs one of the twenty common surnames with a masculine given name from the 69-entry male pool. Switch to Any or Female with the chip if you want to compare."),
-        ("Are these real Korean names?",
-         "The surnames are the twenty most common in South Korea and the given names are names given to boys today. The specific pairing is plausible rather than registered to one person — it is a name you could meet, not a claim about an individual."),
-        ("Is the generation random?",
+        ("Are the generated male names real?",
+         "The surnames are the twenty most common in South Korea and the given names are names given to boys today. The specific pairing is plausible rather than registered to one person; it is a name you could meet, not a claim about an individual."),
+        ("How random is each roll of the male pool?",
          "Each roll randomly combines a surname with a masculine given name from the library, with no repeat inside a batch. Random means a fresh pairing of real entries; no syllables are invented."),
-        ("Why is there no hanja in the output?",
+        ("Why do the results show no hanja?",
          "Because the Chinese characters behind a hangul name are chosen by the family at birth. The result gives the syllables and their common sense; a family naming a son should settle the specific hanja, since one syllable can map to several characters."),
-        ("Kim or Gim — which romanization is correct?",
+        ("Kim or Gim, which romanization is correct?",
          "Both, in different systems. Revised Romanization, official since 2000, writes 김 as Gim, while passports and families largely keep the older Kim. Match whichever the person or document already uses."),
         ("Can I use a generated name for a male character in a novel or game?",
          "Yes. Pair it with a real surname, which the generator already does, check the romanization says what you intend, and fix the hanja if the story ever shows the characters."),
@@ -3607,6 +3674,7 @@ PAGES.append({
     "mode": "kr-full",
     "modecfg": {"mode": "kr-full", "count": 12, "gender": "female"},
     "interest": "ko",
+    "interest_variant": "female",
     "tool": tool_generate(
         "kr-full", 12,
         extra_fields=(
@@ -3637,9 +3705,9 @@ PAGES.append({
     "faq": [
         ("Is this a Korean name generator for a female name?",
          "Yes. Female is selected by default, so every result pairs a common surname with a given name from the 74-entry feminine pool. The chip switches to Male or the combined Any pool."),
-        ("Are these real Korean names?",
+        ("Are the names this page generates real?",
          "The surnames are the twenty most common in South Korea and the given names are names given to girls today. The pairing is a plausible combination rather than one registered person's exact name."),
-        ("Is the generation random?",
+        ("Does the generator really pick at random?",
          "Yes. Every roll randomly pairs a real surname with a feminine given name, with no repeat within a batch of twelve, and never invents a syllable."),
         ("What does the meaning under the name refer to?",
          "It is the common sense of the given-name syllables. The precise hanja are chosen by the family, because a single hangul syllable can represent several characters, so the generator explains the sound rather than claiming one fixed set of characters."),
@@ -3666,7 +3734,7 @@ PAGES.append({
              "the sounds Korean lacks, and why it is not a Korean name."),
     "h1": "Your name in Korean",
     "lead": ("Michael is 마이클. Korean writes foreign names in hangul, syllable by syllable, and the result "
-             "follows rules rather than letters — which is why the spelling looks nothing like the English."),
+             "follows rules rather than letters, which is why the spelling looks nothing like the English."),
     "mode": "none",
     "modecfg": {"mode": "none"},
     "tool": (
@@ -3689,7 +3757,7 @@ PAGES.append({
     "itemlist_items": [{"name": e["hangul"] + " — " + e["latin"]} for e in KOREAN_TRANSLIT[:120]],
     "sections": [
         section("How Korean writes a name from another language", """
-<p>Hangul is a syllabary: every block is a consonant and a vowel (and sometimes a final consonant), so a foreign name is rebuilt syllable by syllable. <strong>Michael</strong> becomes <strong>마이클</strong> — ma-i-keul — which is three blocks standing in for two English syllables.</p>
+<p>Hangul is a syllabary: every block is a consonant and a vowel (and sometimes a final consonant), so a foreign name is rebuilt syllable by syllable. <strong>Michael</strong> becomes <strong>마이클</strong> — ma-i-keul, which is three blocks standing in for two English syllables.</p>
 <p>The rules are published by the National Institute of Korean Language and they are consistent: a foreign name gets one standard spelling, and Korean media, passports and textbooks use it. You do not choose the spelling so much as adopt it.</p>
 """),
         section("The sounds Korean does not have", """
@@ -3703,11 +3771,11 @@ PAGES.append({
 </ul>
 """),
         section("A transliteration is not a Korean name", """
-<p>마이클 is how you write Michael in Korean script. It is not a Korean name: it has no hanja, no family choice behind it, and no meaning beyond the sound — which is exactly why Korean uses it for foreigners and never for itself.</p>
+<p>마이클 is how you write Michael in Korean script. It is not a Korean name: it has no hanja, no family choice behind it, and no meaning beyond the sound, which is exactly why Korean uses it for foreigners and never for itself.</p>
 <p>If you live or work in Korea, most people end up with both: the hangul spelling for paperwork, and a Korean name for daily use. That second one comes from the same library as everything else on this site — <a href="{{ROOT}}korean-male-names/">male</a> and <a href="{{ROOT}}korean-female-names/">female</a> given names, with the surname rules on <a href="{{ROOT}}korean-names/">the Korean names page</a>.</p>
 """),
         section("Where the spelling has to be consistent", """
-<p>For anything official — an alien registration card, a bank account, a lease — one hangul spelling carried across every document saves a counter argument. Korean clerks match names by characters, not by sound, so a variant spelling is a mismatch.</p>
+<p>For anything official, an alien registration card, a bank account, a lease, one hangul spelling carried across every document saves a counter argument. Korean clerks match names by characters, not by sound, so a variant spelling is a mismatch.</p>
 <p>Two notes worth having. Korean does not put a space inside the given name, so 마이클 리 is written with the space only between family and given name. And the surname comes first in Korean, the reverse of the English order, which is why Michael Lee becomes 리 마이클 in a Korean document.</p>
 """),
     ],
@@ -3715,7 +3783,7 @@ PAGES.append({
         ("Is this my real name in Korean?", "It is your name written in Korean script. It carries no meaning and no family history, which is what a transliteration is and why Korean uses it for foreign names."),
         ("Why does my name have extra vowels?", "Korean syllables need a vowel, so consonant clusters get one inserted: Smith becomes 스미스, five blocks for five letters."),
         ("Should I use hangul or romanized Korean?", "Hangul for anything inside Korea; romanization only when the form is in Latin script. The official romanization and the hangul spelling are two renderings of the same sound."),
-        ("Can I get a Korean name instead?", "Yes, and if you live in Korea you probably will. A Korean name has a surname, hanja and a family's choice behind it — that is a different thing from transliterating your existing name."),
+        ("Can I get a Korean name instead?", "Yes, and if you live in Korea you probably will. A Korean name has a surname, hanja and a family's choice behind it; that is a different thing from transliterating your existing name."),
         ("Is the surname written first or last?", "First in Korean: 리 마이클, not 마이클 리. English order applies only when the whole name is romanized."),
     ],
     "related": [
@@ -3743,7 +3811,7 @@ AI_ICONS = {
 
 def ai_icon(name, size=14):
     """A line icon cut in the site's stroke: 1.5px, round joins, currentColor.
-    Inline SVG only — the CSP has no icon font and no CDN, and these weigh
+    Inline SVG only, the CSP has no icon font and no CDN, and these weigh
     less than the bytes a webfont request would spend on the handshake."""
     return ('<svg class="ai-ic" width="' + str(size) + '" height="' + str(size)
             + '" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" '
@@ -3761,9 +3829,9 @@ def ai_label(icon_name, text, for_id=None):
 def type_case_svg():
     """The plate's opening illustration: the compositor's argument, drawn.
 
-    Left: the type case — every cell a name in the library, one cell emptied
+    Left: the type case, every cell a name in the library, one cell emptied
     because its sort has been lifted (that one in seal red). Right: the
-    composing stick setting three sorts in a line — the shortlist, one of them
+    composing stick setting three sorts in a line, the shortlist, one of them
     already sealed. The picture is the page's one claim: the model picks sorts
     from the case; it never casts new metal."""
     # Type case: 4x3 grid, one cell (row 2, col 3) left empty on purpose.
@@ -3825,7 +3893,7 @@ def ai_plate_head():
         '<div class="ai-plate-head">'
         + type_case_svg() +
         '<p class="ai-plate-cap">The case holds every name in the library. The model is the '
-        "compositor: it picks three sorts and sets them in a line — it never casts new metal.</p>"
+        "compositor: it picks three sorts and sets them in a line; it never casts new metal.</p>"
         "</div>"
     )
 
@@ -3873,7 +3941,7 @@ def ai_example():
         '<p class="caps">Example output</p>'
         '<div class="ai-cards">' + cards + "</div>"
         '<p class="hint">The names, the readings and the meanings come from the library. The reason '
-        "is the part the model writes — these three are written to show the shape.</p>"
+        "is the part the model writes, these three are written to show the shape.</p>"
         "</div>"
     )
 
@@ -3907,7 +3975,7 @@ def ai_tool():
         'data-share-url="{{CANONICAL}}">'
         '<div class="field">' + ai_label("person", "Your own name (optional)", "ai-name") +
         '<input class="search" id="ai-name" name="name" type="text" maxlength="40" '
-        'placeholder="Michael — or leave it blank" autocomplete="off"></div>'
+        'placeholder="Michael, or leave it blank" autocomplete="off"></div>'
         '<div class="field">' + ai_label("case", "Names from", "ai-culture") +
         '<select class="search" id="ai-culture" name="culture">' + options + "</select></div>"
         '<div class="field" data-ai-gender>' + ai_label("gender", "Given name for") +
@@ -3945,7 +4013,7 @@ PAGES.append({
     "dir": "ai-name-generator",
     "title": "AI Name Generator — Describe the Name, Get Three Picks",
     "desc": ("Describe the person, the sound and the feeling. A model reads the brief and picks "
-             "three names from the checked library, with a reason for each — it never invents a "
+             "three names from the checked library, with a reason for each; it never invents a "
              "character, a reading or a meaning."),
     "h1": "AI name generator",
     "lead": ("Write the brief once: who the name is for, what you want it to sound like, how it "
@@ -3959,13 +4027,13 @@ PAGES.append({
     "sections": [
         section("What the model is allowed to do", """
 <p><strong>It picks; it does not write.</strong> Your brief, the culture and the tags are turned into a candidate list from this site's library — real names, each with its reading and its meaning. The model receives that list numbered and answers with numbers: <em>pick 12 with surname 3, because…</em>. The name, the reading and the meaning in the result are then rebuilt from the library on the server, not from what the model typed.</p>
-<p>That constraint is the whole point. A model asked for a Chinese name will happily produce three characters that look plausible, a reading that is not how they are said, and an etymology it made up. Every one of those is worse than useless if the name is for a person, and a fabricated meaning is worse than useless for a writer. Here the only thing the model can get wrong is the choice — and a choice you can see, in a list, with its reason.</p>
-<p>What it adds over the plain generator is the part a list cannot do: reading a requirement. "Born in winter, nothing my cousin has, surname stays Li" is not a filter — it is a judgment, and that is what the model is for.</p>
+<p>That constraint is the whole point. A model asked for a Chinese name will happily produce three characters that look plausible, a reading that is not how they are said, and an etymology it made up. Every one of those is worse than useless if the name is for a person, and a fabricated meaning is worse than useless for a writer. Here the only thing the model can get wrong is the choice, and a choice you can see, in a list, with its reason.</p>
+<p>What it adds over the plain generator is the part a list cannot do: reading a requirement. "Born in winter, nothing my cousin has, surname stays Li" is not a filter; it is a judgment, and that is what the model is for.</p>
 """),
         section("How to write a brief that gets a good answer", """
 <p>The brief is read by a model, so the usual rules apply: say what matters, and say what to avoid.</p>
 <ul>
-<li><strong>Say who it is for.</strong> "A girl born in December" beats "a nice name" — it gives the model something to weigh.</li>
+<li><strong>Say who it is for.</strong> "A girl born in December" beats "a nice name"; it gives the model something to weigh.</li>
 <li><strong>Name the constraint that cannot move.</strong> A surname, a character already used in the family, a sound you cannot have. Those are the parts a list cannot infer.</li>
 <li><strong>Say the feeling, not the category.</strong> "Quiet and a bit old-fashioned" is usable. "Poetic" alone is a tag, and the tags are already there.</li>
 <li><strong>Leave it short.</strong> Three hundred characters is the limit; two sentences usually do better than ten.</li>
@@ -3977,12 +4045,12 @@ PAGES.append({
 <p>What the provider does with a request is governed by the provider's own terms, not by this site. If the brief is something you would not paste into a chat window, do not put it here. The <a href="{{ROOT}}privacy/">privacy page</a> describes the whole data map, including this route.</p>
 """),
         section("Choosing one and sharing it", """
-<p>Every card in a result carries a <strong>Choose this name</strong> button. Choosing collapses the shortlist to that one card — the other two disappear — stamps it with the red seal, and puts a share row underneath it: X, Facebook, Reddit, WhatsApp and Telegram, each opening the network's own share sheet with the name, its reading and its meaning already written.</p>
+<p>Every card in a result carries a <strong>Choose this name</strong> button. Choosing collapses the shortlist to that one card, the other two disappear — stamps it with the red seal, and puts a share row underneath it: X, Facebook, Reddit, WhatsApp and Telegram, each opening the network's own share sheet with the name, its reading and its meaning already written.</p>
 <p>What is shared is text plus a link to this page. The link does not encode the name and the site stores no choice: close the tab and the shortlist is gone, which is the same deal as everything else here. If you want the name itself kept, use the card's Copy button or your browser's share menu.</p>
 """),
         section("When the model is not switched on", """
 <p>This feature needs a model key configured on the deployment. Without one, the page does not pretend: the request comes back as unavailable, the panel says so, and the same filters are applied by a small picker in the browser using the same library file. You get names and reasons, without the model reading the brief.</p>
-<p>That fallback is not a degraded lie — it is the same library, the same readings and the same meanings, sorted by tag instead of by judgment. The label above the results says which one you are looking at.</p>
+<p>That fallback is not a degraded lie; it is the same library, the same readings and the same meanings, sorted by tag instead of by judgment. The label above the results says which one you are looking at.</p>
 """),
         section("Why not just ask a chatbot", """
 <p>You can, and for a first draft you probably will. The differences that matter here are narrow and practical:</p>
@@ -4193,7 +4261,7 @@ PAGES.append({
              "origin and how common each is."),
     "h1": "Nonbinary names",
     "lead": ("A name does not have a gender; usage does. These are names English already uses across "
-             "genders, with where each comes from, how it is said and how often you will meet it — plus "
+             "genders, with where each comes from, how it is said and how often you will meet it, plus "
              "how to choose one, and how to try it before it goes on a form."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "nb"},
@@ -4203,7 +4271,7 @@ PAGES.append({
         lean=True,
         sort_field=False,
         head="Meaning and origin",
-        note=("“Reads as” is how a name is usually encountered in English — a reading of usage, not a rule "
+        note=("“Reads as” is how a name is usually encountered in English, a reading of usage, not a rule "
               "and not a statement about the person. Common, familiar and uncommon are readings of how "
               "often you meet the name, not counts."),
     ),
@@ -4219,16 +4287,16 @@ PAGES.append({
 """),
         section("Enby names", """
 <p>Enby is a spelling of the letters NB — nonbinary — used as a noun by some people and disliked by others, so it is worth using only if the person you are talking about uses it. As a search phrase, “enby names” means the names nonbinary people use, and the honest answer is that there is no separate stock of them: any name can be an enby name, because the name is not what carries the identity.</p>
-<p>What makes a list useful is not a special category but the information around each name — how it reads, where it comes from, whether it will be misspelled. That is what the table above gives you. The ones with the least to explain — Robin, Rowan, Quinn, Kit, Ari, Sage, Wren — are the ones that come up again and again, and every one of them is in the list with its origin and its usage class.</p>
+<p>What makes a list useful is not a special category but the information around each name: how it reads, where it comes from, whether it will be misspelled. That is what the table above gives you. The ones with the least to explain — Robin, Rowan, Quinn, Kit, Ari, Sage, Wren — are the ones that come up again and again, and every one of them is in the list with its origin and its usage class.</p>
 """),
         section("They/them names", """
 <p>The phrase describes a pairing, not a category: a name someone uses while using they/them pronouns. No name requires a pronoun and no pronoun requires a name; the pronoun does the signalling, and the name does not have to help it.</p>
-<p>What makes a name easy to pair with they/them is the same thing that makes it read neutral — a weak gender signal gives a stranger one less assumption to make. River and Kit need no explanation. A name that reads strongly one way will still work; it will simply be corrected more often.</p>
+<p>What makes a name easy to pair with they/them is the same thing that makes it read neutral, a weak gender signal gives a stranger one less assumption to make. River and Kit need no explanation. A name that reads strongly one way will still work; it will simply be corrected more often.</p>
 <p>If you are changing both at once, introduce them together — “I'm Rowan, I use they/them” — in writing where you can (a signature, a profile) and out loud where you must. People follow the sentence you give them far more reliably than they follow a hint.</p>
 <p>For testing, ask someone to use the name and the pronoun in a sentence about you rather than to your face. “Rowan left their jacket” tells you more about how it lands than “hello, Rowan”.</p>
 """),
         section("Androgynous names", """
-<p>Androgynous describes a look as much as a name: something that reads as both, or as neither. For a name it usually means the reader cannot tell — which is a different goal from “a name with no gender”. Some people want to be unreadable; others want to be unremarkable. The two lead to different shortlists.</p>
+<p>Androgynous describes a look as much as a name: something that reads as both, or as neither. For a name it usually means the reader cannot tell, which is a different goal from “a name with no gender”. Some people want to be unreadable; others want to be unremarkable. The two lead to different shortlists.</p>
 <p>The names that read androgynous in English are the ones with the least to decode: short, unstressed, often a noun or a surname — Ash, Sage, Wren, Quinn, Robin, Rowan. Androgyny is also fashion, and fashion moves. A name that reads in-between now may read feminine in five years, which is why the table records usage rather than promising neutrality.</p>
 <p>And androgynous is not a synonym for nonbinary. Plenty of nonbinary people choose a name that reads clearly feminine or masculine on purpose; plenty of cis people choose an androgynous one. The word describes how the name is received, not who the person is.</p>
 """),
@@ -4245,7 +4313,7 @@ PAGES.append({
 <li><strong>Older given names</strong> — Jordan, Robin, Ariel, Micah, Kai. Names given to more than one gender for long enough that the usage is the evidence.</li>
 <li><strong>Myth and place</strong> — Phoenix, Atlas, Orion, Skye. Myth names are usually male in the source and neutral in modern use; place names arrive with no gender at all.</li>
 </ul>
-<p>Two cautions. This page is about English usage: in languages where names are gendered grammatically or by convention — Chinese, Japanese and Korean among them — a name carries its gender differently, and this site's <a href="{{ROOT}}chinese-names/">other</a> <a href="{{ROOT}}japanese-names/">pages</a> cover those traditions on their own terms. And a name borrowed from another language is still borrowed: check with a speaker before using one you only know from a list.</p>
+<p>Two cautions. This page is about English usage: in languages where names are gendered grammatically or by convention — Chinese, Japanese and Korean among them, a name carries its gender differently, and this site's <a href="{{ROOT}}chinese-names/">other</a> <a href="{{ROOT}}japanese-names/">pages</a> cover those traditions on their own terms. And a name borrowed from another language is still borrowed: check with a speaker before using one you only know from a list.</p>
 """),
         section("How to choose", """
 <p>The tests that matter are practical, and they are the same ones that apply to any name.</p>
@@ -4263,7 +4331,7 @@ PAGES.append({
 <li><strong>Say it out loud</strong> in a sentence you will actually say: “Hi, I'm __.” Three times is enough to hear whether it catches.</li>
 <li><strong>Use it where nobody knows you.</strong> A coffee order, a takeaway, a hotel booking. Strangers are the cheapest test there is.</li>
 <li><strong>Live with it for a week.</strong> A game character, an account, a handle. A week is long enough for the novelty to wear off.</li>
-<li><strong>Ask one person to use it</strong> — with they/them if that is the pairing you are testing — for a few days, and notice how it feels when someone else says it rather than when you do.</li>
+<li><strong>Ask one person to use it</strong>, with they/them if that is the pairing you are testing, for a few days, and notice how it feels when someone else says it rather than when you do.</li>
 <li><strong>Write it with your surname</strong> and read it back. The version on a form is the version you will live with.</li>
 <li><strong>Give it a fortnight.</strong> The first day tells you about novelty; the second week tells you about fit.</li>
 </ul>
@@ -4275,7 +4343,7 @@ PAGES.append({
         ("Do I have to choose a gender-neutral name to be nonbinary?", "No. Plenty of nonbinary people keep a name that reads clearly masculine or feminine, or use different names in different contexts. The name does not have to explain the identity."),
         ("Can I use one of these names if I am not nonbinary?", "Yes. They are ordinary English names with long histories; nobody owns them, and the table describes usage rather than permission."),
         ("Do I have to change my name legally?", "No. Most people use a new name socially first, sometimes for years. A legal change is a separate step with its own rules, it varies by country, and many people never do it."),
-        ("What if people keep using my old name?", "Correct it once, briefly, and move on — a long explanation turns a slip into a debate. If the same person keeps doing it, that is a decision they are making, and you can treat it as one."),
+        ("What if people keep using my old name?", "Correct it once, briefly, and move on, a long explanation turns a slip into a debate. If the same person keeps doing it, that is a decision they are making, and you can treat it as one."),
         ("Why do some rows say a name leans masculine or feminine?", "Because that is how the name usually lands in English right now. It is a reading of usage, not a rule about the name, and it changes with country and decade."),
         ("Are these names only for people who are changing theirs?", "No. Most were given at birth. The list is about usage, and naming a child from it is as valid as choosing one for yourself."),
     ],
@@ -4294,8 +4362,8 @@ PAGES.append({
               else "Pricing — The Generators Are Free, the Rest Is a Queue"),
     "desc": ("The ordinary generators are free and unlimited. AI review has 3 free requests per day and AI selection 1; optional Waffo credit packs are shown only when configured. Other planned features remain a queue."
              if AI_STUDIO else
-             "Every generator is free and unlimited. Nothing else is for sale yet: the planned features are "
-             "listed in the order people ask for them, and an email against one is the whole price."),
+             "Every generator is free and unlimited. Nothing else is for sale yet: planned features are "
+             "listed in the order people ask for them."),
     "h1": "Pricing",
     "lead": ("The generators are free and stay free. AI tools have separate daily free allowances, and optional paid credit packs appear only when checkout is configured. Everything else on this page is a queue — say which one you want and it moves up."
              if AI_STUDIO else
@@ -4310,23 +4378,23 @@ PAGES.append({
         section(
             "What the AI review checks" if AI_STUDIO else "What the review would check, if it gets built",
             ("""
-<p>The <a href="{{ROOT}}name-review/">AI name review</a> takes an existing Chinese, Japanese or Korean name and the use you state — a person, a character or a brand. It checks the exact writing against this site's library, reports any family include/avoid characters directly, and gives a qualitative second opinion on sound in English, meaning, naturalness and fit.</p>
+<p>The <a href="{{ROOT}}name-review/">AI name review</a> takes an existing Chinese, Japanese or Korean name and the use you state, a person, a character or a brand. It checks the exact writing against this site's library, reports any family include/avoid characters directly, and gives a qualitative second opinion on sound in English, meaning, naturalness and fit.</p>
 <p><strong>The honest part is what it cannot do.</strong> It does not certify dialect homophones, every possible Japanese reading, Korean hanja meaning from Hangul, family custom, trademark availability or luck. The report ends with specific questions for a native speaker. A human review of those language- and family-specific checks remains a separate planned feature.</p>
 """ if AI_STUDIO else """
-<p>You would send the name, the surname it sits next to, who it is for, and anything already fixed in the family — a generation character (字辈 in Chinese, 돌림자 in Korean), an older sibling, a name that is already used. Three checks, in this order:</p>
+<p>You would send the name, the surname it sits next to, who it is for, and anything already fixed in the family, a generation character (字辈 in Chinese, 돌림자 in Korean), an older sibling, a name that is already used. Three checks, in this order:</p>
 <ul>
 <li><strong>Homophones.</strong> The obvious collisions in the language, including the ones that only appear once surname and given name are read as one word. If the child will grow up outside the country, the romanized name gets read aloud in English too, because that is the version their classmates will use.</li>
-<li><strong>Family fit.</strong> Generational characters, sibling sets, characters the family already uses, and names already taken in the household — plus the hanja a Korean family would write behind the hangul, or the reading a Japanese family would register.</li>
-<li><strong>Use.</strong> A person, a character in a book, a brand — the same name is judged differently, and it would be judged against the use you state rather than against a generic standard.</li>
+<li><strong>Family fit.</strong> Generational characters, sibling sets, characters the family already uses, and names already taken in the household, plus the hanja a Korean family would write behind the hangul, or the reading a Japanese family would register.</li>
+<li><strong>Use.</strong> A person, a character in a book, a brand, the same name is judged differently, and it would be judged against the use you state rather than against a generic standard.</li>
 </ul>
 <p><strong>The honest part is what it cannot do.</strong> Pun judgment depends on the language and dialect a family actually speaks: Cantonese, Hokkien and Hakka do not agree with Mandarin, a name that is clean in Beijing can be a joke in Guangzhou, and a reading or a hanja is a household decision rather than a dictionary one. Any version of this feature that promises "no puns, guaranteed" is lying to you, and that version will not be built here.</p>
 """ )),
         section("What the bulk export would contain", """
 <p>One row per name, with the fields you would otherwise be copying by hand:</p>
 <ul>
-<li><strong>name</strong> — the characters for Chinese and Japanese, the composed form for elf</li>
+<li><strong>name</strong>, the characters for Chinese and Japanese, the composed form for elf</li>
 <li><strong>reading</strong> — pinyin or romaji, so it can be pronounced without a lookup</li>
-<li><strong>meaning</strong> — the character gloss or the syllable gloss, in the same wording used on the pages</li>
+<li><strong>meaning</strong>, the character gloss or the syllable gloss, in the same wording used on the pages</li>
 <li><strong>frequency</strong> — common, mid or rare, so a list of a hundred is not a hundred identical choices</li>
 <li><strong>tags</strong> — nature, virtue, literary, and so on, for filtering in your own tool</li>
 </ul>
@@ -4339,11 +4407,11 @@ PAGES.append({
          if AI_STUDIO else
          "No. Nothing on this site is for sale, no price is set, and no checkout exists. The free generators are the whole product today."),
         ("How does a planned feature get built?",
-         "By people asking for it. Pick a feature, leave an address, and it goes into the queue with a count behind it. When enough addresses are behind one, it gets built — and the list gets one email, at that point, not before."),
+         "By people asking for it. Pick a feature, leave an address, and it goes into the queue with a count behind it. When enough addresses are behind one, it gets built, and the list gets one email, at that point, not before."),
         ("What happens to the email I leave?",
          "It is stored with the feature you picked and the day, so the count can be made and so you can be told when it exists. No IP, no cookie, no profile. Reply once and ask and it is deleted; there is no account to close."),
         ("Will the free version be limited later?",
-         "No. Rolling names and reading their meanings stays free and unlimited. Anything paid would be a new capability — an export, a batch, a judgment — not a lock on what is already visible."),
+         "No. Rolling names and reading their meanings stays free and unlimited. Anything paid would be a new capability, an export, a batch, a judgment, not a lock on what is already visible."),
         ("Can I use the names commercially?",
          "The names themselves are ordinary combinations of real characters or fantasy syllables, so nothing stops you using one today. A commercial batch, when it exists, would add the cleared data and the license terms; it is not a trademark clearance, and a name you build a brand around deserves its own search."),
     ],
@@ -4388,7 +4456,7 @@ def redirects_file():
     """Cloudflare Pages _redirects.
 
     Deliberately rule-free: Pages only accepts a RELATIVE source path, so a
-    host-level `https://www.…` → apex redirect cannot live in this file — it is
+    host-level `https://www.…` → apex redirect cannot live in this file; it is
     parsed, rejected and silently skipped (wrangler warns: "Only relative URLs
     are allowed"). www → apex has to be a Redirect Rule in the dashboard, or the
     two hosts simply serve the same build and canonical sorts it out.
@@ -4405,7 +4473,7 @@ def redirects_file():
 
 def not_found_page():
     """404.html. Cloudflare Pages serves it for any unmatched path, keeping the
-    requested URL in the address bar — so everything here MUST be root-absolute
+    requested URL in the address bar, so everything here MUST be root-absolute
     (/assets/...), unlike the nine real pages, which are page-relative."""
     return """<!doctype html>
 <html lang="en">
@@ -4484,7 +4552,7 @@ def asset_version():
     deploy that edits site.css or app.js would otherwise keep serving the old
     bytes to anyone who visited within the cache window. This walks the two
     asset directories instead of naming files, because the list of names is
-    exactly the thing that goes stale — a new script (convert.js) once kept
+    exactly the thing that goes stale, a new script (convert.js) once kept
     serving its old version because nobody added it here.
     """
     h = hashlib.sha256()
@@ -4554,7 +4622,7 @@ def body_attr(page):
 
     The default --serif stack is Chinese-centric and contains no Japanese
     family, so on Windows a Japanese-only glyph (e.g. the shinjitai 桜) falls
-    back to a different font while its neighbors stay in SimSun — one name
+    back to a different font while its neighbors stay in SimSun, one name
     rendered in two weights. Tagging Japanese and Korean pages lets the CSS
     resolve every glyph through a single in-language family. Chinese and
     English pages keep a bare <body> (empty string) and their existing stack.
@@ -4573,7 +4641,7 @@ def llms_txt():
     """llms.txt (https://llmstxt.org): the site map an AI crawler can read.
 
     Written from the same PAGES dict the sitemap uses, so a page that exists is
-    listed and a listed page exists — the deploy gate asserts both directions.
+    listed and a listed page exists, the deploy gate asserts both directions.
     Only pages in the public build appear: the AI studio pages stay out while
     the switch is off.
     """
@@ -4621,7 +4689,7 @@ def llms_txt():
         "",
         "Key facts:",
         "- Free and unlimited generators; nothing on the site is for sale.",
-        "- Names are stored data, not model output — a name can be checked against the library.",
+        "- Names are stored data, not model output, a name can be checked against the library.",
         "- Chinese entries carry characters, Hanyu Pinyin with tone marks and a gloss.",
         "- Japanese entries carry kanji, Hepburn romaji and a gloss; nanori readings are not guessed",
         "  from the characters.",
@@ -4678,7 +4746,7 @@ def build():
         f.write(json.dumps(db, ensure_ascii=False, separators=(",", ":")))
         f.write(";\n")
 
-    # library.json — the AI studio's read-only source of truth. Written before
+    # library.json, the AI studio's read-only source of truth. Written before
     # asset_version() so a data change also busts the cached URL.
     lib_dir = os.path.join(SITE, "assets", "data")
     os.makedirs(lib_dir, exist_ok=True)
@@ -4749,7 +4817,7 @@ def build():
             "{{TOOL}}": tool_html,
             "{{ANALYTICS}}": analytics_block(),
             "{{PITCH}}": page.get("pitch", ""),
-            "{{INTEREST}}": interest_block(page.get("interest")),
+            "{{INTEREST}}": interest_block(page.get("interest"), page.get("interest_variant")),
             "{{SECTIONS}}": '<div class="prose">' + "".join(page["sections"]) + "</div>",
             "{{FAQ}}": faq_block(page["faq"]),
             "{{RELATED}}": related_block(page["related"]),
@@ -4768,7 +4836,7 @@ def build():
             html = html.replace(k, v)
         # Second pass: RELATED / PITCH are assembled before the page context is
         # known, so their links still carry {{ROOT}} at this point. {{CANONICAL}}
-        # needs it too — the TOOL substitution happens after the first pass
+        # needs it too, the TOOL substitution happens after the first pass
         # replaced CANONICAL in the template, so a token inside the tool would
         # otherwise survive both passes.
         html = (html.replace(ROOT_TOKEN, root)

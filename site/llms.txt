@@ -4,7 +4,7 @@
 
 Key facts:
 - Free and unlimited generators; nothing on the site is for sale.
-- Names are stored data, not model output — a name can be checked against the library.
+- Names are stored data, not model output, a name can be checked against the library.
 - Chinese entries carry characters, Hanyu Pinyin with tone marks and a gloss.
 - Japanese entries carry kanji, Hepburn romaji and a gloss; nanori readings are not guessed
   from the characters.
@@ -19,7 +19,7 @@ Key facts:
 
 - [Chinese name generator](https://namefolk.app/): Build a Chinese name from a real surname list and a given name that fits, then read what every character means. Free, instant, no sign-up.
 - [Chinese names and meanings](https://namefolk.app/chinese-names/): How a Chinese name works: surname then given name, about three characters, with the meaning carried by the characters. Plus the 20 most common surnames.
-- [Chinese surnames: 109 common last names with meanings](https://namefolk.app/chinese-last-names/): 109 Chinese surnames ranked by how common they are — with characters, pinyin, meaning and the English spellings you actually see (Lee, Chang, Wong).
+- [Chinese surnames: 109 common last names with meanings](https://namefolk.app/chinese-last-names/): 109 Chinese surnames ranked by how common they are, with characters, pinyin, meaning and the English spellings you actually see (Lee, Chang, Wong).
 - [Chinese girl names: 100 names for girls with meanings](https://namefolk.app/chinese-girl-names/): Chinese girl names: 100 given names with a feminine lean, each with characters, pinyin and a plain-language meaning. Search by meaning or by sound.
 - [Chinese boy names](https://namefolk.app/chinese-boy-names/): Chinese given names with a masculine lean, each with characters, pinyin and a plain-language meaning. Browse by first letter or search by meaning.
 - [My name in Chinese](https://namefolk.app/your-name-in-chinese/): Type your name for the standard Chinese transliteration: characters, pinyin split into syllables, and a plain-English reading for 143 checked names.
@@ -33,7 +33,7 @@ Key facts:
 - [Japanese last names: 115 common surnames with meanings](https://namefolk.app/japanese-last-names/): 115 Japanese last names in frequency order — kanji, romaji, what the kanji elements mean, the 20 most common surnames, and notes on readings and origins.
 - [Japanese girl names](https://namefolk.app/japanese-girl-names/): Japanese girl names with kanji, the reading people actually use, and what each one means — sorted by era, from classic -ko names to 2020s favorites.
 - [Japanese boy names — male and masculine names](https://namefolk.app/japanese-boy-names/): Japanese boy names with kanji, the reading people actually use and the meaning of each character — from -ro and -ta classics to today's 陽翔 and 颯太.
-- [Japanese name converter: your name in Japanese](https://namefolk.app/japanese-name-converter/): Type your name and get the exact katakana Japanese uses, from 164 checked names — plus the five rules that decide the spelling and how to say "my name is".
+- [Japanese name converter: your name in Japanese](https://namefolk.app/japanese-name-converter/): Type your name and get the exact katakana Japanese uses, from 164 checked names, plus the five rules that decide the spelling and how to say "my name is".
 
 ## Korean names
 
@@ -51,9 +51,9 @@ Key facts:
 - [Elf names](https://namefolk.app/elf-names/): Elf names built from a syllable system: High, Wood, Dark and Sea elf families, each with pronounceable names and the meaning of their parts explained.
 - [High elf names](https://namefolk.app/high-elf-names/): High elf names with light, sky, silver and dawn in them, and endings for crown, whisper and tower — 100 names with meanings.
 - [Wood elf names](https://namefolk.app/wood-elf-names/): Wood elf names from the green half of the syllable set — leaf, brook, fern, blossom and oak — with 100 names and the meaning of every part.
-- [Dark elf names](https://namefolk.app/dark-elf-names/): Dark elf names from the shadow syllable set — shadow, thorn, cinder, raven and night — with clipped endings. 100 names with meanings.
+- [Dark elf names](https://namefolk.app/dark-elf-names/): Dark elf names from the shadow syllable set — shadow, thorn, cinder, raven and night, with clipped endings. 100 names with meanings.
 - [Night elf names](https://namefolk.app/night-elf-names/): Night elf names built from moonlight: night, moon, silver and dusk openings with endings for stars and tide — 100 names with meanings.
-- [Elf on the Shelf names](https://namefolk.app/elf-on-the-shelf-names/): 150+ Elf on the Shelf names — cute, funny and magical — with meanings, boy and girl ideas, and how to pick one your child can actually shout.
+- [Elf on the Shelf names](https://namefolk.app/elf-on-the-shelf-names/): 150+ Elf on the Shelf names — cute, funny and magical, with meanings, boy and girl ideas, and how to pick one your child can actually shout.
 
 ## English names
 
@@ -61,9 +61,9 @@ Key facts:
 
 ## About this site
 
-- [About Namefolk](https://namefolk.app/about/): Namefolk generates Chinese names, Japanese names, Korean names and elf names from checked libraries, with the reading and the meaning printed next to every name.
-- [Pricing](https://namefolk.app/pricing/): Every generator is free and unlimited. Nothing else is for sale yet: the planned features are listed in the order people ask for them, and an email against one is the whole price.
-- [Privacy](https://namefolk.app/privacy/): Namefolk keeps no accounts and sets no cookies. Here is exactly what is recorded when you use the site, including the cookieless analytics scripts, where it goes, and how to have it deleted.
+- [About Namefolk](https://namefolk.app/about/): Namefolk generates Chinese, Japanese and Korean names and elf names from checked libraries, with the reading and the meaning printed next to every name.
+- [Pricing](https://namefolk.app/pricing/): Every generator is free and unlimited. Nothing else is for sale yet: planned features are listed in the order people ask for them.
+- [Privacy](https://namefolk.app/privacy/): Namefolk keeps no accounts and sets no cookies. Exactly what the cookieless analytics record, where it goes and how to have it deleted.
 - [Terms of use](https://namefolk.app/terms/): The plain version: Namefolk is free, there is no account, nothing is sold, and the names are suggestions rather than advice or a legal clearance.
 
 ## Optional

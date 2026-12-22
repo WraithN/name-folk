@@ -1024,6 +1024,74 @@ for rel, sources in sorted(inbound.items()):
     if len(sources) < 3:
         fail(f"10. /{rel}: only {len(sources)} page(s) link to it (needs 3)")
 
+# 11 ------------------------------------------- boilerplate / template floor
+# The clearest "made by a template" signals a crawler can read are the same
+# sentences and the same FAQ question showing up on URL after URL, plus the
+# punctuation rhythm of machine prose (a spaced em dash every thirty words).
+# Site-wide footer and disclaimer copy is whitelisted by marker; anything else
+# that repeats, or that pushes prose dash density past the ceiling, fails.
+import html as _html
+import collections as _collections
+
+TEMPLATE_MARKERS = (
+    "Namefolk generates", "Meanings here gloss", "not statements about any real person",
+    "Each name is built from two syllables", "If it is built, the honest version",
+    "These are the three checks people ask for", "leave an address to ask for it",
+    "One email if this gets built", "Skip to content", "© 2026 Namefolk",
+    "Is this name right for you", "The address and the feature you picked",
+    "Not built yet", "check your inbox", "Nothing here is a trademark clearance",
+)
+
+
+def _plain(s):
+    return re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+
+
+page_html = {}
+for _base, _dirs, _files in os.walk(SITE):
+    if "index.html" in _files:
+        _rel = os.path.relpath(_base, SITE)
+        _path = "/" if _rel == "." else "/" + _rel.replace(os.sep, "/") + "/"
+        page_html[_path] = open(os.path.join(_base, "index.html"), encoding="utf-8").read()
+
+faq_seen = _collections.defaultdict(set)
+sentence_seen = _collections.defaultdict(set)
+for _path, _h in page_html.items():
+    _h = re.sub(r"<script.*?</script>|<style.*?</style>", " ", _h, flags=re.S)
+    for _q, _a in re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", _h, re.S):
+        faq_seen[_plain(_q)].add(_path)
+    _chunks = re.findall(r"<(?:p|li|summary|h2|h3)[^>]*>(.*?)</(?:p|li|summary|h2|h3)>", _h, re.S)
+    for _c in _chunks:
+        for _s in re.split(r"(?<=[.!?])\s+", _plain(_c)):
+            if len(_s) >= 80:
+                sentence_seen[_s].add(_path)
+
+for _q, _ps in sorted(faq_seen.items()):
+    if len(_ps) > 1:
+        fail(f"11. FAQ question on {len(_ps)} pages: {_q!r} -> {sorted(_ps)[:4]}")
+
+for _s, _ps in sorted(sentence_seen.items()):
+    if len(_ps) >= 3 and not any(_m in _s for _m in TEMPLATE_MARKERS):
+        fail(f"11. sentence repeated on {len(_ps)} pages: {_s[:90]!r}")
+
+for _path, _h in sorted(page_html.items()):
+    _h = re.sub(r"<script.*?</script>|<style.*?</style>", " ", _h, flags=re.S)
+    _chunks = re.findall(r"<(?:p|li|summary|h2|h3)[^>]*>(.*?)</(?:p|li|summary|h2|h3)>", _h, re.S)
+    _prose = " ".join(_plain(_c) for _c in _chunks)
+    _w = len(_prose.split())
+    if _w >= 300:
+        _dens = _prose.count("—") * 1000.0 / _w
+        if _dens > 14:
+            fail(f"11. {_path}: prose em-dash density {_dens:.1f}/1000 words (ceiling 14)")
+
+for _path, _h in sorted(page_html.items()):
+    _t = re.search(r"<title>(.*?)</title>", _h, re.S)
+    _d = re.search(r'<meta name="description" content="(.*?)"', _h, re.S)
+    if _t and len(_html.unescape(_t.group(1))) > 62:
+        fail(f"11. {_path}: title is {len(_html.unescape(_t.group(1)))} chars (ceiling 62)")
+    if _d and len(_html.unescape(_d.group(1))) > 160:
+        fail(f"11. {_path}: description is {len(_html.unescape(_d.group(1)))} chars (ceiling 160)")
+
 # ------------------------------------------------------------------- report
 for w in warns:
     print("warn:", w)
