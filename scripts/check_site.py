@@ -795,8 +795,8 @@ else:
         manifest = {"items": {}}
         fail(f"9. audio-manifest.json is not valid JSON ({e})")
     items = manifest.get("items", {})
-    # zh 234 (109 surnames + 125 given), ja 433 unique readings, ko 163.
-    expected_per_lang = {"zh": 234, "ja": 433, "ko": 163}
+    # zh 265 (109 surnames + 156 given), ja 433 unique readings, ko 163.
+    expected_per_lang = {"zh": 265, "ja": 433, "ko": 163}
     seen_per_lang = {lang: 0 for lang in expected_per_lang}
     for key, url in items.items():
         lang = key.split(":", 1)[0]
@@ -826,7 +826,7 @@ else:
     # which is above every current list, so each page ships its whole list.
     expected_buttons = {
         "/chinese-last-names/": 109,
-        "/chinese-girl-names/": 69,
+        "/chinese-girl-names/": 100,
         "/chinese-boy-names/": 56,
         "/japanese-last-names/": 115,
         "/japanese-girl-names/": 165,

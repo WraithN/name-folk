@@ -19,8 +19,8 @@ Key facts:
 
 - [Chinese name generator](https://namefolk.app/): Build a Chinese name from a real surname list and a given name that fits, then read what every character means. Free, instant, no sign-up.
 - [Chinese names and meanings](https://namefolk.app/chinese-names/): How a Chinese name works: surname then given name, about three characters, with the meaning carried by the characters. Plus the 20 most common surnames.
-- [Chinese surnames: the 109 most common last names](https://namefolk.app/chinese-last-names/): 109 Chinese surnames ranked by how common they are — with characters, pinyin, meaning and the English spellings you actually see (Lee, Chang, Wong).
-- [Chinese girl names](https://namefolk.app/chinese-girl-names/): Chinese given names with a feminine lean, each with characters, pinyin and a plain-language meaning. Filter by first letter or search by meaning.
+- [Chinese surnames: 109 common last names with meanings](https://namefolk.app/chinese-last-names/): 109 Chinese surnames ranked by how common they are — with characters, pinyin, meaning and the English spellings you actually see (Lee, Chang, Wong).
+- [Chinese girl names: 100 names for girls with meanings](https://namefolk.app/chinese-girl-names/): Chinese girl names: 100 given names with a feminine lean, each with characters, pinyin and a plain-language meaning. Search by meaning or by sound.
 - [Chinese boy names](https://namefolk.app/chinese-boy-names/): Chinese given names with a masculine lean, each with characters, pinyin and a plain-language meaning. Browse by first letter or search by meaning.
 - [My name in Chinese](https://namefolk.app/your-name-in-chinese/): Type your name for the standard Chinese transliteration: characters, pinyin split into syllables, and a plain-English reading for 143 checked names.
 - [How to check a Chinese name](https://namefolk.app/chinese-name-check/): Before you commit to a Chinese name, run three checks: does it sound like something else, does it fit the family, and does it suit the use.

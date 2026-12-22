@@ -295,12 +295,13 @@ def registry():
         figs[slug] = dict(svg=bar_figure(kicker, title, sub, rows, note), w=W,
                           alt=title + ": " + ", ".join(f"{k} {v}" for k, v in rows) + ".")
 
-    theme_fig("cn-girl-themes", "Chinese girl names · themes", "What the 69 girl names mean",
+    ng, nb = len(ch["female"]), len(ch["male"])
+    theme_fig("cn-girl-themes", "Chinese girl names · themes", f"What the {ng} girl names mean",
               "Names carrying each theme tag; a name can carry more than one.",
-              ch["female"], "Counted from the 69 names in the Chinese girl-name library; tags overlap, so the bars add up to more than 69.")
-    theme_fig("cn-boy-themes", "Chinese boy names · themes", "What the 56 boy names mean",
+              ch["female"], f"Counted from the {ng} names in the Chinese girl-name library; tags overlap, so the bars add up to more than {ng}.")
+    theme_fig("cn-boy-themes", "Chinese boy names · themes", f"What the {nb} boy names mean",
               "Names carrying each theme tag; a name can carry more than one.",
-              ch["male"], "Counted from the 56 names in the Chinese boy-name library; tags overlap, so the bars add up to more than 56.")
+              ch["male"], f"Counted from the {nb} names in the Chinese boy-name library; tags overlap, so the bars add up to more than {nb}.")
     theme_fig("jp-girl-themes", "Japanese girl names · themes", "What the 165 girl names carry",
               "Names carrying each theme tag; a name can carry more than one.",
               jp["female"], "Counted from the 165 names in the Japanese girl-name library; tags overlap, so the bars add up to more than 165.")
@@ -324,7 +325,7 @@ def registry():
 
 
 CAPTIONS = {
-    "cn-girl-themes": "Theme tags across the 69 names in the Chinese girl-name list. Tags describe the characters' imagery, not the girl.",
+    "cn-girl-themes": "Theme tags across the 100 names in the Chinese girl-name list. Nature and classic names lead, and tags describe the characters' imagery, not the girl.",
     "cn-boy-themes": "Theme tags across the 56 names in the Chinese boy-name list. Virtue leads — the character glosses most often wish for it.",
     "jp-girl-themes": "Theme tags across the 165 names in the Japanese girl-name list. Classic (older) names are the largest single group.",
     "jp-boy-themes": "Theme tags across the 166 names in the Japanese boy-name list. Classic outnumbers modern by nearly five to one, so the list leans traditional.",

@@ -583,7 +583,7 @@ SITE_INDEX = [    ("AI", [
     ("Chinese", [
         ("/", "Chinese name generator"),
         ("/chinese-names/", "Chinese names and meanings"),
-        ("/chinese-last-names/", "Chinese last names"),
+        ("/chinese-last-names/", "Chinese surnames"),
         ("/chinese-girl-names/", "Chinese girl names"),
         ("/chinese-boy-names/", "Chinese boy names"),
         ("/your-name-in-chinese/", "My name in Chinese"),
@@ -1374,7 +1374,7 @@ NAV_TREE = [
     ("Chinese names", "Chinese", "/chinese", [
         ("/", "Chinese name generator"),
         ("/chinese-names/", "Chinese names overview"),
-        ("/chinese-last-names/", "Chinese last names"),
+        ("/chinese-last-names/", "Chinese surnames"),
         ("/chinese-girl-names/", "Chinese girl names"),
         ("/chinese-boy-names/", "Chinese boy names"),
         ("/your-name-in-chinese/", "Your name in Chinese"),
@@ -1591,18 +1591,23 @@ PAGES.append({
 PAGES.append({
     "path": "/chinese-last-names/",
     "dir": "chinese-last-names",
-    "title": "Chinese Surnames: 109 Common Last Names With Meanings",
+    "title": "Common Chinese Surnames: 109 Last Names With Meanings",
     "desc": ("109 Chinese surnames ranked by how common they are — with characters, pinyin, meaning and the "
              "English spellings you actually see (Lee, Chang, Wong)."),
-    "h1": "Chinese surnames: the 109 most common last names",
+    "h1": "Chinese surnames: 109 common last names with meanings",
     "lead": ("In Chinese, surname is 姓 (xìng). Chinese surnames are one character each, inherited, and "
              "written before the given name. The same family turns up as Lee and Li, Chang and Zhang, Wong "
-             "and Huang — one name, four romanization systems. Here are 109 Chinese surnames, with the "
-             "characters, the reading and the meaning."),
+             "and Huang — one name, four romanization systems. Here are the 109 most common Chinese "
+             "surnames, with the characters, the reading and the meaning."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "cn-surnames"},
     "tool": tool_list("cn-surnames"),
     "sections": [
+        section("The Chinese surnames list, and how to read it", """
+<p>The table above is the <strong>Chinese surnames list</strong> for this site: 109 surnames, ordered by how many people carry them. Each row gives the character, the pinyin reading with tone marks, a plain-English gloss and a frequency marker — <strong>#1</strong> to <strong>#20</strong> for the surnames whose place in the national frequency table is well established, and a common, mid or rare tag for the rest.</p>
+<p>Use the search box for a meaning or a sound (<em>jade</em>, <em>Wang</em>), the first-letter chips to jump to a letter, and the order control to switch between frequency and pinyin. Every character also has a pronunciation button, so you can hear the tone before you say the name aloud.</p>
+<p>The twenty most common Chinese surnames are written out with their meanings <strong>further down this page</strong>; what follows first is what a surname is and why one family can appear as Lee, Li and Wong.</p>
+"""),
         section("What a Chinese surname is, and why it is also Lee, Chang and Wong", """
 <p>There are thousands of Chinese surnames, but the distribution is extremely top-heavy: the twenty most common ones cover roughly half the population, and the top hundred cover the large majority. That is why a name generator leaning on Wang, Li, Zhang, Liu and Chen feels realistic — it is.</p>
 <p>A Chinese surname is inherited rather than chosen, which is why the meaning column here glosses the character instead of explaining a choice nobody made. The Chinese last names on this page are ordered by how often they are carried, so the top of the list is the list you will actually meet.</p>
@@ -1614,7 +1619,7 @@ PAGES.append({
 </ul>
 <p>Historically 姓 and 氏 were different things — 姓 marked a lineage, 氏 a branch or territory — but in modern usage 姓 simply means surname, and the two words are used interchangeably.</p>
 """),
-        section("The twenty most common, with readings and meanings", """
+        section("The 20 most common Chinese surnames, with readings and meanings", """
 <p>The first twenty entries in the list above carry a rank, taken from the current frequency table for the People's Republic of China. Rank is a rough ordering, not an exact count: the top few names are separated by fractions of a percent, and the ordering shifts slowly between censuses.</p>
 <p>The top three are 王 (Wáng, king or royal), 李 (Lǐ, plum tree) and 张 (Zhāng, to open, to spread out). They are followed by 刘 (Liú, an old battle-axe), 陈 (Chén, to lay out or old), 杨 (Yáng, poplar), 黄 (Huáng, yellow), 赵 (Zhào) and 吴 (Wú), both ancient state names, and 周 (Zhōu, a circle or all around).</p>
 <p>Eleven to twenty keep the same register: 徐 (Xú, slow, unhurried), 孙 (Sūn, grandchild), 马 (Mǎ, horse), 朱 (Zhū, vermilion red), 胡 (Hú, beard or wild), 郭 (Guō, the outer city wall), 何 (Hé, to carry), 高 (Gāo, tall), 林 (Lín, forest) and 罗 (Luó, a net).</p>
@@ -1630,7 +1635,7 @@ PAGES.append({
 <p>Surname, last name and family name are not three things. They are three English words for one Chinese word: <strong>姓</strong> (xìng). The only difference is which tradition you learned the naming vocabulary in — <em>last name</em> comes from the western habit of writing the family name second, which is exactly why it is called "last" and exactly what Chinese does not do.</p>
 <p>Every entry on this page is all three at once: it is the surname a Chinese speaker writes first, the family name inherited from the father in the overwhelming majority of cases, and the last name an English form would put at the end. If you are searching for "Chinese family names", this is the list.</p>
 """),
-        section("Chinese last names and what they mean", """
+        section("Chinese surnames and meanings: what the gloss tells you", """
 <p>Most Chinese surnames are not poetic, and it is worth saying what they actually are. Three origins cover the majority: <strong>place names</strong> (the state, estate or village a family came from), <strong>titles and offices</strong> held by an ancestor, and <strong>a character borrowed</strong> from an earlier name in the same line.</p>
 <p>The meaning column here glosses the character as it is used today. 王 is "king" because that is what the character means and what the title meant — not because every Wang descends from royalty, which would be both unlikely and untraceable after three thousand years. 马 is "horse". 牛 is "ox". A surname built from an animal is a common pattern across many cultures and is not an insult in Chinese.</p>
 <p>What the gloss is <em>not</em> is an etymology of your family. Chinese surnames are old enough that most claimed origins are clan legend; the character's meaning is the only part that can be checked.</p>
@@ -1674,6 +1679,10 @@ PAGES.append({
          "Surname is 姓 (xìng) — the family name you inherit from your parents, written first in a Chinese name. In everyday speech people also say 姓氏 (xìngshì) when talking about surnames in general. The surname is not chosen; only the given name is."),
         ("What is the most common Chinese surname?",
          "王 (Wáng), carried by roughly 7% of the population — close to a hundred million people. 李 (Lǐ) is second and 张 (Zhāng) third. Together the top three cover about one person in five, which is why a name generator leaning on them feels realistic."),
+        ("What are the most common Chinese surnames?",
+         "王 (Wáng), 李 (Lǐ), 张 (Zhāng), 刘 (Liú) and 陈 (Chén), in that order. 杨, 黄, 赵, 吴 and 周 complete the top ten, and the twenty most common surnames cover roughly half the population — which is why the top of the list on this page is the list you will actually meet."),
+        ("Do Chinese surnames have meanings?",
+         "Each character has a literal gloss — 王 'king', 李 'plum tree', 张 'to open, to spread out' — and that is what the meaning column shows. It is the character's dictionary meaning, not a family history: a surname records what a family was once known by, and most claimed clan origins are legend."),
         ("Why is the same Chinese surname spelled differently in English?",
          "Because four romanization systems are in use. Hanyu Pinyin is the mainland standard (Zhang, Li, Huang), Wade-Giles is older and still common in Taiwan (Chang, Hsu, Tsai), Cantonese spellings dominate Hong Kong and many overseas families (Cheung, Lee, Wong), and Hokkien appears in Singapore and Malaysia (Tan, Lim). Lee and Li are one surname; so are Chang and Zhang, and Wong and Huang."),
         ("What are uncommon Chinese last names?",
@@ -1713,12 +1722,13 @@ GIRL_TEXT = """
 PAGES.append({
     "path": "/chinese-girl-names/",
     "dir": "chinese-girl-names",
-    "title": "Chinese Girl Names — Given Names With Meaning and Pinyin",
-    "desc": ("Chinese given names with a feminine lean, each with characters, pinyin and a plain-language "
-             "meaning. Filter by first letter or search by meaning."),
-    "h1": "Chinese girl names",
-    "lead": ("Given names with a feminine lean, sorted by how the characters read rather than by popularity "
-             "charts — every entry explains what the two characters mean."),
+    "title": "Chinese Girl Names: 100 Names for Girls With Meanings",
+    "desc": ("Chinese girl names: 100 given names with a feminine lean, each with characters, pinyin and a "
+             "plain-language meaning. Search by meaning or by sound."),
+    "h1": "Chinese girl names: 100 names for girls with meanings",
+    "lead": ("Chinese names for girls, sorted by how the characters read rather than by popularity charts — "
+             "100 given names with a feminine lean, each with the pinyin reading and an explanation of what "
+             "the two characters mean."),
     "mode": "list",
     "modecfg": {"mode": "list", "source": "cn-given", "gender": "female"},
     "tool": tool_list("cn-given", "female"),
@@ -1748,6 +1758,8 @@ PAGES.append({
 """),
     ],
     "faq": [
+        ("What are some Chinese names for girls?",
+         "The list above holds 100 of them — from modern favourites like 梓涵 (Zǐhán) and 书瑶 (Shūyáo) to mid-century classics like 秀英 (Xiùyīng) and 桂兰 (Guìlán). Each row gives the characters, the pinyin with tones and what the characters mean, so you can choose by meaning, by sound or by era."),
         ("What is the difference between Chinese girl names and Chinese female names?",
          "None. Both translate 女名 (nǚmíng). English has four phrasings for the same list — girl names, female names, names for girls, women's names — and Chinese treats them as one category, marked by convention rather than by grammar."),
         ("Are these names common in China today?",
@@ -1762,7 +1774,7 @@ PAGES.append({
     "related": [
         ("Chinese name generator", "Pair a given name with a surname", "/"),
         ("Chinese boy names", "The masculine side of the same library", "/chinese-boy-names/"),
-        ("Chinese last names", "Surname list with pinyin and meaning", "/chinese-last-names/"),
+        ("Chinese surnames", "Surname list with pinyin and meaning", "/chinese-last-names/"),
         ("Japanese name generator", "Japanese given names and surnames", "/japanese-name-generator/"),
     ],
 })
@@ -1835,7 +1847,7 @@ PAGES.append({
     "related": [
         ("Chinese name generator", "Put a surname in front of a given name", "/"),
         ("Chinese girl names", "The feminine side of the same library", "/chinese-girl-names/"),
-        ("Chinese last names", "Surname list with pinyin and meaning", "/chinese-last-names/"),
+        ("Chinese surnames", "Surname list with pinyin and meaning", "/chinese-last-names/"),
         ("Elf names", "For fantasy characters instead", "/elf-names/"),
     ],
 })
@@ -4319,7 +4331,7 @@ def not_found_page():
       <h2>Go deeper</h2>
       <div class="related-grid">
         <a class="rel" href="/"><span class="t">Chinese name generator</span><span class="d">Surname plus given name, with the readings and meanings.</span></a>
-        <a class="rel" href="/chinese-last-names/"><span class="t">Chinese last names</span><span class="d">The 100 most frequent surnames, ranked.</span></a>
+        <a class="rel" href="/chinese-last-names/"><span class="t">Chinese surnames</span><span class="d">The 109 most frequent surnames, ranked.</span></a>
         <a class="rel" href="/japanese-last-names/"><span class="t">Japanese last names</span><span class="d">Kanji, romaji and what each name refers to.</span></a>
         <a class="rel" href="/elf-names/"><span class="t">Elf names</span><span class="d">Two-syllable names by family, with the parts spelled out.</span></a>
       </div>
@@ -4332,7 +4344,7 @@ def not_found_page():
     <div class="foot-in">
       <p class="foot-brand">Namefolk</p>
       <nav class="foot-nav" aria-label="Footer">
-        <a href="/chinese-last-names/">Chinese last names</a>
+        <a href="/chinese-last-names/">Chinese surnames</a>
         <a href="/japanese-last-names/">Japanese last names</a>
         <a href="/elf-names/">Elf names</a>
         <a href="/pricing/">Pricing</a>
