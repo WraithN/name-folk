@@ -4484,6 +4484,10 @@ def llms_txt():
         ("English names", ["/nonbinary-names/"]),
         ("About this site", ["/about/", "/pricing/", "/privacy/", "/terms/"]),
     ]
+    if AI_STUDIO:
+        # Only announced when the pages are actually built: with the switch off
+        # this section, like the pages, does not exist.
+        groups.append(("AI tools", ["/ai-name-generator/", "/name-review/"]))
     lines = [
         "# Namefolk",
         "",
@@ -4506,6 +4510,12 @@ def llms_txt():
         "- The 109 Chinese surnames are also published as open data (CC BY 4.0):"
         " https://github.com/WraithN/chinese-surnames",
     ]
+    if AI_STUDIO:
+        lines += [
+            "- Optional AI tools: an AI name generator that ranks the library against a written brief,"
+            " and an AI name review that gives a second opinion on a name you already have. Names,"
+            " readings and meanings still come from the library, never from the model.",
+        ]
     for title, paths in groups:
         rows = [e for e in (entry(x) for x in paths) if e]
         if rows:
